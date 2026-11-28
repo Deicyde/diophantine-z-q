@@ -164,3 +164,19 @@ It checks the abstract shape only, not the `RC/` definitions (whose fields were 
 - Computation for the verdict (by hand, from tex 1763–1765): for y² = x³ + 2ℓx² − 3ℓ²x, b₂ = 8ℓ, b₄ = −6ℓ²,
   b₆ = 0, b₈ = −9ℓ⁴; c₄ = b₂² − 24b₄ = 208ℓ²; Δ = −b₂²b₈ − 8b₄³ = 576ℓ⁶ + 1728ℓ⁶ = 2304ℓ⁶. 3 ∤ c₄, 3 | Δ:
   multiplicative at 3, v₃(N) = 1.
+
+## Item 2: second pass
+
+Three model readers drafted the tables (calibration; eq35 + prim_regular; common_coordinate + clearing_model +
+base_zero) under one brief: read-only, no Lean, file:line verified with grep. Their drafts were kept outside the
+repository and appended to the report under "Second pass".
+
+### Item 2 spot-checks (grep -n at main)
+
+- RC/Wiring/CalPointBlockZ.lean:398 `def CalibrationInputsP`; RC/Wiring/CalibrationPrints.lean:405 `def CalibrationInputsP` (two namesakes): match.
+- RC/Wiring/CalibrationLeaf3Witness.lean:222 `nonempty_calibrationModelH_of_milne`: match.
+- RC/Height/Discharge.lean:67 `regulator_inputs_sumDiff`; RC/Wiring/KmIdentPinned.lean:184 `leafHK`: match.
+- RC/Wiring/GenuineSwitchHPK.lean:208, :222; RC/Wiring/GenuineSwitchPKNonVacuity.lean:265; RC/Wiring/Uniform.lean:751; RC/Rings/OValuation.lean:241: match.
+- RC/CoefModules/Collapse.lean: the docstring (lines 20–45) limits `collapse_refuted_actual` to 2-power-torsion coefficients; the reader's summary was corrected in the report accordingly.
+- RC/Wiring/CommonCoordinate19Leaf.lean:113 `commonCoordinateInputsNF_of_genuineS`; RC/Wiring/CommonCoordinate6Exact.lean:68 `goodAt_of_support`; RC/Wiring/CommonCoordinate9.lean:32 `frobeniusTrace_proved`: match.
+- tex 11126 (bibitem nekovar): "Proposition 5.2.4, Theorems 6.3.4 and 7.8.8, and Sections 5.7 and 6.4" (the text cites "Proposition 7.8.8(ii)" at 3483 and 4616).
