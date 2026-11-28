@@ -137,7 +137,30 @@ scratch files as outside the automatic check's scope; a fold-only PR would carry
 
 ## Discharge check
 
-DISCHARGES_PLACEHOLDER
+Run once after `lake build +ZInQKernel.OneProof.Main +ZInQKernel.OneProof.Discharges` and the new modules
+(scratch/y3-milne-discharge/Discharges.lean). Base summary: 30 open, 22278 theorems checked, 323 discharge one.
+There are four new DISCHARGES lines, each assuming nothing. The existing line for milneZeroPreservingHomLN still assumes
+Y3Buzzard.ZeroPreservingIsHom, so it is not a discharge; the evidence for that row is the assemblies' signatures.
+
+```
+DISCHARGES [OpenResearchLeaves83.milneProp207At3] by Y3Buzzard.milneProp207At3_proof
+  still assumes: []
+  axioms: [propext, Classical.choice, Quot.sound]
+DISCHARGES [OpenResearchLeaves83.milneProp207At5] by Y3Buzzard.milneProp207At5_proof
+  still assumes: []
+  axioms: [propext, Classical.choice, Quot.sound]
+DISCHARGES [OpenResearchLeaves83.milneTorsionCount] by Y3Buzzard.milneRem84_proof
+  still assumes: []
+  axioms: [propext, Classical.choice, Quot.sound]
+DISCHARGES [OpenResearchLeaves83.milneThm125Pts] by Y3Buzzard.milneThm125Pts_proof
+  still assumes: []
+  axioms: [propext, Classical.choice, Quot.sound]
+DISCHARGES [OpenResearchLeaves83.milneZeroPreservingHomLN] by Y3Buzzard.zeroPreservingIsHomLN_of
+  still assumes: [Y3Buzzard.ZeroPreservingIsHom]
+  axioms: [propext, Classical.choice, Quot.sound]
+#discharges: 30 open hypotheses, 22314 theorems checked, 327 discharge one
+```
+
 
 ## The non-reduced case of the fourth row (open, unused)
 

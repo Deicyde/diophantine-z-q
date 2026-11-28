@@ -29,3 +29,4 @@ Base fbe27312ab9a4788800e9ddc36a3277b05570e61. Setup checks: all passed (branch,
 - PacketRed, Assembly: built first try.
 - Axioms: all new theorems [propext, Classical.choice, Quot.sound] (scratch/y3-milne-discharge/axioms.md).
 - scan_contrib: 0 hits in all nine Lean files.
+- #discharges: 30 open, 22314 checked, 327 discharge one; four new lines (scratch/y3-milne-discharge/discharges.md).
