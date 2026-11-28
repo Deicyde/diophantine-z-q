@@ -18,3 +18,14 @@ Base fbe27312ab9a4788800e9ddc36a3277b05570e61. Setup checks: all passed (branch,
 
 ## Build outcomes
 - first build of Rem84 triggered an upstream rebuild (stale traces in the worktree); 10-min background limit hit once, restarted.
+- Rem84: fixed `PkgI2.ObjBridge.toGrp` -> `ObjBridge.toGrp`; transfer done on B's own hom-type (hcard' := hcard by defeq),
+  `show` before rewriting with fibreMap_pow (rw cannot see through the let-bound Equiv). Built.
+- Prop207: bare `Etale` is ambiguous under `open LeafQM LeafQM.AV` -> write AlgebraicGeometry.Etale; composite with
+  eqToIso.hom needed explicit `@AlgebraicGeometry.Etale.etale_comp _ _ _ _ _ hiso this` (instance search does not
+  identify fiber object with (A.pullback _).F.left). Route (d) closed; fallback unused. Built.
+- ZeroHomRed: built first try. RigidityRed: built first try.
+- Thm125: IsMonHom transfer to fecAbVar needs explicit `@eq_of_eq_on_primary_torsion k _ _ B l hl hlk f g hf hg`
+  (instance search fails, explicit passing works). Built.
+- PacketRed, Assembly: built first try.
+- Axioms: all new theorems [propext, Classical.choice, Quot.sound] (scratch/y3-milne-discharge/axioms.md).
+- scan_contrib: 0 hits in all nine Lean files.
