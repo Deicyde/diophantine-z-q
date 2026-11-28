@@ -131,7 +131,7 @@ Assembly.lean (namespace Y3Buzzard)
 - `y3FullThreeRepZ30_of_printed_raynaud_red (hL) (hBz) (hE) (hRay) : Y3RouteA.Y3FullThreeRepZ30 :=
   y3FullThreeRepZ30_of_printed_raynaud_red_ml hL hBz milneThm125Pts_proof hE hRay`.
 
-Axioms (scratch/y3-milne-discharge/axioms.md): every theorem above gives [propext, Classical.choice, Quot.sound].
+Axioms (scratch/y3-milne-discharge/axioms.md): all 29 public declarations of the nine files are printed, and each gives [propext, Classical.choice, Quot.sound]; the two private lemmas of Prop207.lean are covered through fiberHom_iota_eq.
 The advisory scan (scripts/one_proof/sandbox/scan_contrib.py) reports 0 hits in all nine files. It flags the
 scratch files as outside the automatic check's scope; a fold-only PR would carry just the Lean files.
 

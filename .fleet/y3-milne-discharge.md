@@ -18,7 +18,7 @@ through `Y3Buzzard.y3FullThreeRepZ30_of_printed_raynaud_red hL hBz hE hRay`, whi
 Retire reviews.tsv:23-26 and :28 into reviews-retired.tsv, with a dated note. Fix the stale field docstrings (details in
 docs/research/y3-milne-discharge.md).
 
-What remains: ZeroPreservingIsHomLN over non-reduced bases (GIT Prop. 6.1 / EGA III 7.8.6). Nothing in Lean uses it after
-the reroute. The four rows that stay are outside this lane.
+What remains: ZeroPreservingIsHomLN over non-reduced bases (GIT Prop. 6.1 / EGA III 7.8.6). After the reroute nothing on the
+frozenTarget route uses it; the nine-row assembly and the older bundles still do. The four rows that stay are outside this lane.
 
 Final SHA of the work: dfa77f807 (this line is recorded in the commit after it).

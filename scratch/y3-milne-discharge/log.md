@@ -30,3 +30,4 @@ Base fbe27312ab9a4788800e9ddc36a3277b05570e61. Setup checks: all passed (branch,
 - Axioms: all new theorems [propext, Classical.choice, Quot.sound] (scratch/y3-milne-discharge/axioms.md).
 - scan_contrib: 0 hits in all nine Lean files.
 - #discharges: 30 open, 22314 checked, 327 discharge one; four new lines (scratch/y3-milne-discharge/discharges.md).
+- 11-28 integrator fixup before the fold (reviewer's verdict, WARNs 5 and 6): Axioms.lean prints all 29 public declarations of the nine files (9 added: etale_iota_natCast_ring, etale_iota_natCast, isFinite_iota_of_etale, ZeroPreservingIsHomLNRed, geometricallyReduced_of_smooth', isReduced_tensor_left, ActionMulCompatLNR, algPtSelfIso, fecAbVar_X); all [propext, Classical.choice, Quot.sound] (axioms.md). Fleet note: only the frozenTarget route stops using ZeroPreservingIsHomLN.
