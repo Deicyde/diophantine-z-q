@@ -12,7 +12,7 @@ Verdict: **error** (a false sentence; the proof survives under a reading the tex
   seeds for every total type at the fixed support. There are finitely many."
 
 Both sentences assert a source (a nonzero normalized even coefficient system) and a unit seed (a
-compatible typed graph with symbol one, Definition `ex:sec7-seed-partition`, tex 2170–2172) at **every**
+compatible typed graph with symbol one, Definition `ex:sec7-seed-partition`, tex 2177–2178) at **every**
 negative total type.
 
 ## What is wrong
@@ -20,7 +20,7 @@ negative total type.
 At a negative total type whose filter has root number −1 there is no unit seed and no source.
 
 1. The type fixes the unit squareclasses at the support, including the class mod 8 (tex 2016–2021). The
-   source's sign σ = −1 is fixed (tex 2037–2040). The support contains 2, 3 and the bad primes
+   source's sign σ = −1 is fixed (tex 2043–2045). The support contains 2, 3 and the bad primes
    (tex 1974–1975). So a total type is a signed unit filter in the sense of tex 1972–1979, and its
    parity is constant on the filter. The manuscript itself separates filters with even root number
    from filters with odd root number ("If its root number is even ... In an odd filter there is a
@@ -41,7 +41,7 @@ At a negative total type whose filter has root number −1 there is no unit seed
 ## Why the argument survives
 
 The proof uses a seed only "for the actual resulting total type" (tex 2384–2385) and "for the total type
-that actually occurs" (tex 10137). That type is the type of hk' with L_*(hk') ≠ 0 (tex 2383–2386,
+that actually occurs" (tex 10139). That type is the type of hk' with L_*(hk') ≠ 0 (tex 2349–2352,
 10064–10066), so its filter has even parity and contains a nonzero central value. The finitely many
 types whose filter contains some nonzero central value are fixed before h. Restricting both
 sentences to those types (the text's own "a nonzero reference coefficient", tex 10083–10084) repairs
