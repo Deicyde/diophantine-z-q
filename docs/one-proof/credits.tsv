@@ -38,3 +38,5 @@ egaIV_9_7_7_OL	statement-check	project	yes			item-m-adversarial-readings
 gaudronRemondSec9LowerGR1Weak	statement-check	project	yes			item-m-adversarial-readings	
 gaudronRemondThm14GR1	statement-check	project	yes			item-m-adversarial-readings	
 cmHeight62	proof	Claude Code lanes, at Jack's request	yes		https://github.com/Deicyde/diophantine-z-q/pull/252	cmheight62-fold	1e8472e0185a8af2ad803b79032efad7d9702fe5
+orientedTrace_inducesIsoH2	proof	CheyLoveday	unknown	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/160	pr-desk-records-1128	5e93af6c138558abdd2b8307badb3d389ac7dde7
+milneFiniteDegreeBoundPrint	proof	CheyLoveday	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/249	pr-desk-records-1128	0352785a3c46090edbeb17b9546cff0db9fea1e6

@@ -861,6 +861,8 @@ ZInQ.Manuscript.PoleS12.SilvermanRank.SilvermanAEC_C_16_5_5_RankOne
 | gaudronRemondSec9LowerGR1Weak | statement-check | project | yes |  |
 | gaudronRemondThm14GR1 | statement-check | project | yes |  |
 | cmHeight62 | proof | Claude Code lanes, at Jack's request | yes | https://github.com/Deicyde/diophantine-z-q/pull/252 |
+| orientedTrace_inducesIsoH2 | proof | CheyLoveday | unknown | https://github.com/Deicyde/diophantine-z-q/pull/160 |
+| milneFiniteDegreeBoundPrint | proof | CheyLoveday | yes | https://github.com/Deicyde/diophantine-z-q/pull/249 |
 
 
-<!-- render stamp: claims-free d233f41de8b3e628, output 50dd955bf0a45afb -->
+<!-- render stamp: claims-free 7bfedbe447ddfe0f, output 9e839e002f584789 -->
