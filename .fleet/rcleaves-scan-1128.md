@@ -41,4 +41,4 @@ type-checked (all UNCHECKED). One abstract check passed (c04, the G-3 compositio
 - Owner decisions: departure 6 (accept as manuscript correction), the E-9 pin, G-1/G-3 (stronger rewires), and
   the unit-k selection (departure 23).
 
-Final SHA: see the commit that adds this file (reported in the run's last message).
+Final SHA: 992149b067b787d68996ae2f90c2ca3312515798 (the commit that completed the report, log and this note; the only later commit is this SHA line).
