@@ -21,4 +21,4 @@ docs/research/y3-milne-discharge.md).
 What remains: ZeroPreservingIsHomLN over non-reduced bases (GIT Prop. 6.1 / EGA III 7.8.6). Nothing in Lean uses it after
 the reroute. The four rows that stay are outside this lane.
 
-Final SHA: see the commit that adds this file (its parent is listed in the last message).
+Final SHA of the work: dfa77f807 (this line is recorded in the commit after it).
