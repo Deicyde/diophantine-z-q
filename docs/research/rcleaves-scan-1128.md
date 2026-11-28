@@ -77,3 +77,44 @@ Obstructions to the converse `AddressDensityLeaf W → AddressDensityLeafGenuine
 Conclusion: G-1 is the faithful route (the text reads the seed and the even models on the very source of (E.11),
 tex 10288–10322), but under the fold rule it is a stronger hypothesis at the same count. It can enter only as an
 add-only variant, or by the owner's acceptance.
+
+## Departure 6, for the owner (item 3)
+
+**Question.** The text: "Prepare these sources and nonempty seeds for every total type at the fixed support"
+(tex 10131–10132), and "Prepare an even symbol for every possible total type at the finite fixed support [...]
+so this seed is nonempty" (tex 2360–2366). The Lean asks for seeds only at prepared types (`AuxFactorInputs`,
+RC/Wiring/AuxFactor3.lean:95; `PreparedType` :64). Its docstring (:82–87) says the text's version fails at negative
+types of root number −1.
+
+**Answer: the docstring is right. The sentence is false as written, and true under a reading the text supports.**
+From the manuscript's own definitions:
+1. *Total type.* A type records a prime's values under the fixed quadratic characters and its unit squareclasses at
+   S, including its class mod 8 (Definition `ex:sec7-typed-graph`, tex 2016–2021). A fixed filter prescribes the
+   total type and "the signed parameter convention of the source", h = σD (tex 2042–2045). The fixed support
+   contains 2, 3 and the bad primes (tex 1974–1975). So a negative total type is a signed unit filter in the sense
+   of Proposition `ex:sec7-nonvanishing`.
+2. *The root-number sign coordinate.* The text gives w(E^{(d)}) = w(E) χ_d(−N) for (d, N) = 1 (tex 8586–8588).
+   The parity is constant on a signed unit filter, and the text itself distinguishes even filters from odd filters,
+   "In an odd filter there is a simple-zero parameter" (tex 1976–1979). For E_ℓ (tex 1763–1765), c₄ = 208ℓ² and
+   Δ = 2304ℓ⁶, so the reduction at 3 is multiplicative and v₃(N) = 1. Flipping the unit class of d at 3 flips
+   χ_d(−N) and does not move the class mod 8. So among the negative types with D ≡ 7 (mod 8) (the rough
+   companion's, tex 10096–10098), half have root number −1.
+3. *Even symbol and unit seeds.* At such a type every central value vanishes, so (E.11) (tex 8141–8143) leaves no
+   reference with L_*(σD₀) ≠ 0 (the reference that Proposition `ex:app-even-phase` and tex 10083–10084 require). A
+   symbol read from zero coefficients is identically zero (Definition `ex:sec7-symbol`, tex 2068–2079), and a unit
+   seed is a graph with symbol one (tex 2177–2178). So there is no source and no seed. "The negative-discriminant
+   parity at two makes the total label nonzero, so this seed is nonempty" (tex 2365–2366) proves nonemptiness of a
+   seed that need not exist.
+4. *The supported reading.* The proof uses a seed only at "the actual resulting total type" (tex 2384–2385) or "the
+   total type that actually occurs" (tex 10139). That type is the type of hk' with L_*(hk') ≠ 0 (tex 2349–2352,
+   10064–10066), so its filter contains a nonzero value. The set of types whose filter contains a nonzero central
+   value is finite and independent of h, so preparing sources and seeds for exactly those types, before h, is
+   enough. This uses the text's own "a nonzero reference coefficient" (tex 10083).
+
+**Lean.** Both Lean forms implement the supported reading. `PreparedType` (types of negative squarefree d ≡ 1 mod
+8 prime to S with analytic rank zero) is contained in `HasReference` (RC/AuxInputs/Source.lean:20; containment
+`prepared_hasReference`, :31). The source-family route of G-2 produces seeds at every `HasReference` type. So
+departure 6 is not a narrowing of a true statement: it is the correction of a false one. The ERRORS-AT-ONCE note is
+.fleet/rcleaves-scan-1128-verdict.md. **For the owner:** accept the Lean's restriction as the faithful reading
+(suggested manuscript fix: "for every total type at the fixed support whose filter contains a parameter with nonzero
+central value"). The fold rule is not engaged, since no field changes.
