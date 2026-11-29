@@ -13,3 +13,9 @@ Seam half: AtkinLehner.lean:24-25 and report :206-207. GoodRowWire owners: SameP
 Assembly.lean:73; Row.lean:21-22, :57. Report :193-194. Line counts kept (git diff --numstat equal +/-).
 Rebuilt OK: SamePlace.Supersingular, SamePlace.PointForm, SamePlace.AtkinLehner, GoodRowWire.SamePlace,
 GoodRowWire.Row, GoodRowWire.Assembly.
+
+## Item 2 (D1) — RC/SamePlace/ResidueAt.lean
+stageNk (generic8 residueAt_natCast_ne_zero at place s i, htame), stage2k (residueAt_two_ne_zero, h₅),
+stagePoint (SamePlace.point), stageFrob (frobTwistSS p), stageSigma (sigmaQSS p with stageNk, stage2k).
+PerfectRing (ResidueAt v) p: found by instance search (inferInstance), Mathlib IsAlgClosed.perfectRing.
+DecidableEq: open scoped Classical (as GoodRowWire.Row). Build OK; axioms propext, Classical.choice, Quot.sound.

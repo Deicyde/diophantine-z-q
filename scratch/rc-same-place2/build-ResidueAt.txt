@@ -1,0 +1,7 @@
+⚠ [15357/15357] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.ResidueAt (6.7s)
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/ResidueAt.lean:95:0: 'ZInQ.Manuscript.RC.SamePlace.stageNk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/ResidueAt.lean:96:0: 'ZInQ.Manuscript.RC.SamePlace.stage2k' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/ResidueAt.lean:97:0: 'ZInQ.Manuscript.RC.SamePlace.stagePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/ResidueAt.lean:98:0: 'ZInQ.Manuscript.RC.SamePlace.stageFrob' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/ResidueAt.lean:99:0: 'ZInQ.Manuscript.RC.SamePlace.stageSigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (15357 jobs).
