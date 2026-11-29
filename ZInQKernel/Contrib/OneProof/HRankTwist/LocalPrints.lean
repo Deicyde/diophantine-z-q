@@ -81,7 +81,8 @@ def IsTateMatrixRep (E : WeierstrassCurve ℚ) (ℓ p : ℕ) [Fact ℓ.Prime] [F
 forms and Fermat's Last Theorem* (2nd ed.), 2007 revision of the 1995 text, Prop. 2.12 (a),
 p. 57 (printed page = PDF page). This is a proposition; nothing here asserts it.
 
-Verbatim printed text, p. 57, ll. 22–31: "**Proposition 2.12** *Suppose that `E` has
+Verbatim printed text, p. 57 (lines 22–31 of the text extract of that page):
+"**Proposition 2.12** *Suppose that `E` has
 multiplicative reduction at `p`. Let `q = q_{E,p} ∈ pℤ_p` be the multiplicative Tate period
 attached to `E`, defined as in section 1.1. Let `δ : G_p/I_p → {±1}` be the unique non-trivial
 unramified quadratic character of `G_p` if `E` has non-split multiplicative reduction, and let `δ`
