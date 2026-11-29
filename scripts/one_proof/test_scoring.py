@@ -1,6 +1,6 @@
 """Unit tests of render_open.py: the LEAF/GLUE scoring rule (ruling 2026-11-17: unread and unverified rows count as
 glue), reading the tables as raw text, claims.tsv rows of hypotheses that are no longer open, volatile.tsv rows,
-and the claims-sync lag.
+the claims-sync lag, and rc-steps.tsv (what Lean has reduced hRC to) against the Lean structures.
 
 Run: python3 -I scripts/one_proof/test_scoring.py   (or pytest scripts/one_proof/test_scoring.py)
 """
@@ -145,6 +145,90 @@ def test_claims_lag_is_a_note():
     assert not render_open.claims_lag_only(synced, open_md.replace('open', 'opne', 1), pages)  # hand edit
     assert not render_open.claims_lag_only(synced, open_md, pages + 'x\n')
     assert not render_open.claims_lag_only(synced, open_md.split('<!-- render stamp')[0], pages)  # no stamp
+
+LEAVES_LEAN = """structure PreLeaves (W : Nat) : Prop where
+  /-- The fixed support. A doc comment may hold a line that looks like a field:
+  them: the primitive kernel vectors. -/
+  stage_support : True
+  /-- A field whose type starts on the next line. -/
+  eq35 :
+    True
+
+/-- A former field, now a theorem. -/
+theorem PreLeaves.data_spec : True := trivial
+
+structure PostLeaves : Prop where
+  companion : True
+
+structure RCLeaves where
+  hlPrint : True
+  data : Nat
+  pre : True
+  post : True
+"""
+PRINTS_LEAN = "structure Prints : Prop where\n  /-- A print. -/\n  bcdt : True\n"
+
+
+def rc_row(structure, field, kind='step', status='open', shaped='no', proved_by=''):
+    return dict(structure=structure, field=field, kind=kind, status=status,
+                conclusion_shaped=shaped if kind == 'step' and status == 'open' else '', covers='what it covers',
+                proved_by=proved_by)
+
+
+def rc_rows():
+    return [rc_row('PreLeaves', 'stage_support'), rc_row('PreLeaves', 'eq35', shaped='yes'),
+            rc_row('PostLeaves', 'companion'), rc_row('RCLeaves', 'hlPrint', kind='cited'),
+            rc_row('Prints', 'bcdt', kind='cited'),
+            rc_row('PreLeaves', 'data_spec', status='proved', proved_by='PreLeaves.data_spec')]
+
+
+def rc_read(leaves=LEAVES_LEAN, prints=PRINTS_LEAN):
+    return {render_open.RC_LEAVES: leaves, render_open.RC_SOURCES['Prints']: prints}.get
+
+
+def test_lean_structure_fields():
+    f = render_open.lean_structure_fields
+    assert f(LEAVES_LEAN, 'PreLeaves') == ['stage_support', 'eq35']    # the doc comment's line is not a field
+    assert f(LEAVES_LEAN, 'PostLeaves') == ['companion']
+    assert f(LEAVES_LEAN, 'RCLeaves') == ['hlPrint', 'data', 'pre', 'post']
+    assert f(LEAVES_LEAN, 'Prints') is None
+
+
+def test_rc_steps_follow_the_lean_structures():
+    problems = render_open.rc_steps_problems
+    assert problems([], rc_read()) == []                               # no table, nothing to check
+    assert problems(rc_rows(), rc_read()) == []                        # data, pre and post are not rows
+    # a field that Lean proves leaves its structure: the open row is a problem until it is marked or removed
+    proved = LEAVES_LEAN.replace('  companion : True\n', '  other : True\n')
+    out = problems(rc_rows(), rc_read(leaves=proved))
+    assert any("['companion'] are no longer fields of PostLeaves" in p for p in out)
+    assert any("no open row for the fields ['other'] of PostLeaves" in p for p in out)
+    # a proved row must have left the structure and must name a theorem of the file
+    still = [r if r['field'] != 'stage_support' else rc_row('PreLeaves', 'stage_support', status='proved',
+                                                           proved_by='PreLeaves.nowhere') for r in rc_rows()]
+    out = problems(still, rc_read())
+    assert any('marked proved but is still a field' in p for p in out)
+    assert any('no theorem PreLeaves.nowhere' in p for p in out)
+    # vocabulary, duplicates, a missing source file
+    bad = rc_rows() + [rc_row('Prints', 'bcdt', kind='cited'), dict(rc_row('Elsewhere', 'x'), kind='guess')]
+    out = problems(bad, rc_read())
+    assert any('more than one row' in p for p in out)
+    assert any('unknown structure' in p for p in out) and any("unknown kind 'guess'" in p for p in out)
+    assert any('structure Prints was not found' in p for p in problems(rc_rows(), rc_read(prints=None)))
+
+
+def test_rc_steps_section_is_outside_the_counts():
+    plain = board()
+    with_steps = dict(board(), rc_steps=rc_rows())
+    assert render_open.validate(dict(plain, rc_steps=[])) == []
+    open_plain, pages_plain, status_plain = render_open.render(plain)
+    open_md, pages, status = render_open.render(with_steps)
+    assert 'Inside `hRC`' not in open_plain
+    assert '## Inside `hRC`: the reduction of Theorem 5.3' in open_md
+    assert '**3 steps of the manuscript are open.** 1 of them is conclusion-shaped' in open_md
+    assert '**2 cited results or readings are open.**' in open_md
+    assert '| `data_spec` | `PreLeaves` | what it covers | `PreLeaves.data_spec` |' in open_md
+    assert (pages, status) == (pages_plain, status_plain)              # no count and no wanted page changes
 
 if __name__ == '__main__':
     for name, fn in list(globals().items()):

@@ -16,6 +16,10 @@ A lane is one unit of project work: one issue (template "Lane"), one owner, one 
   or rename: do not start work on those. After editing volatile.tsv, the integrator re-renders OPEN.md in the same
   commit (`scripts/one_proof/render_open.py` runs from committed files; no Lean build is needed), so the "may change
   soon" marker appears before the fold that removes the rows.
+- **Inside `hRC`.** [rc-steps.tsv](rc-steps.tsv) lists what Lean has reduced `hRC` to: the fields of `PreLeaves`,
+  `PostLeaves`, `RCLeaves` and `Prints`. They are not rows of `frozenTarget` and enter no count; OPEN.md shows them in
+  its last section. A pull request that proves, adds or renames one of those fields updates the table in the same
+  change, and `render_open.py --check` fails until the table and OPEN.md follow.
 - **Before pushing.** Run `scripts/push_gate.sh`: it merges current `main` with your branch in memory, stops on
   conflicts, and checks that the merge neither drops board rows that `main` has nor adds rows that it does not (name
   intended ones in `REMOVES_ROWS` and `ADDS_ROWS`).

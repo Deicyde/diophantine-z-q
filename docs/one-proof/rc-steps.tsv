@@ -1,0 +1,24 @@
+structure	field	kind	status	conclusion_shaped	covers	proved_by
+PreLeaves	stage_support	step	open	no	The fixed support and the prepared filter (tex 1974–1975, 2404–2410, 2461–2462; Appendix F, tex 8226–8228, 8246–8258)	
+PreLeaves	aux_factor	step	open	no	The data behind the partitionable auxiliary factor (tex 2016–2185, 2296–2297, 2343–2401; Appendix G, tex 10055–10150); the seeds are asked only at the prepared types	
+PreLeaves	even_upper	step	open	no	The remaining inputs of the even upper bound (3.3b): (3.3a), the realized cubes, and (3.2), the output of Appendix E, taken as an input (Proposition `ex:sec7-even-upper`, tex 2295–2341; Appendix G, tex 10079–10129)	
+PreLeaves	odd_staged	step	open	yes	The odd side with the constructed stages: the objects of (3.4), the visibility models with the comparison (O.7), the fixed witness and the detector stages (tex 2404–2416, 2460–2536, 2595–2603, 8225–8405, 9101–9445)	
+PreLeaves	eq35	step	open	yes	The inputs of (3.5): the primitive coordinates with their switch data, (4.6) at the companion pairs, and the retained outer models (tex 2441–2446, 3987–4047, 4453–4460, 4909–5202)	
+PostLeaves	companion	step	open	no	The final companion `k` (tex 2595–2603, 2720–2721)	
+PostLeaves	address	step	open	yes	In the branch where the odd empty configuration is not a unit, the inputs of the address construction, with the K-split seed (Lemma `ex:sec7-ksplit-seed`) and the even reading (F.1) (tex 2588–2593, 9663–9750, 9905–9918, 10268–10270, 10501–10505)	
+PostLeaves	calibration	step	open	yes	The inputs of (4.6) at every address (tex 3987–4141)	
+PostLeaves	common_coordinate	step	open	yes	The inputs of (4.7) (Lemma `ex:arith-common-coordinate`, tex 4142–4328)	
+PostLeaves	prim_regular	step	open	yes	Height-one regularity of the primitive coordinates (tex 4976–5197)	
+PostLeaves	clearing_model	step	open	yes	The inputs of (5.9) over the full-condition triangle (5.6), with the budget (5.7) (tex 5394–5430, 5522–5543)	
+PostLeaves	base_zero	step	open	yes	Lemma `ex:arith-base-zero` at the base (tex 4330–4376)	
+Prints	bcdt	cited	open		Breuil–Conrad–Diamond–Taylor, Theorem A: every elliptic curve over ℚ is modular	
+Prints	kolyvagin	cited	open		A consequence of Kolyvagin, Theorem 1, for analytic rank at most one; its source is the preprint MPIM MPI/90-69	
+Prints	dd	cited	open		Dokchitser–Dokchitser, Theorem 1.8, composed with the identification of the root number with the sign of the functional equation	
+Prints	cst	cited	open		Cai–Shu–Tian, Theorem 1.1, split case: the explicit Gross–Zagier formula	
+RCLeaves	hlPrint	cited	open		Hoffstein–Luo, Math. Res. Lett. 4 (1997), §1, Theorem, pp. 435–436	
+RCLeaves	shimuraEmbeddings	cited	open		Shimura 1973, Theorem 1, pp. 525–526: each embedding of the coefficient field of a weight-two newform gives an eigenform	
+RCLeaves	carayolEulerFactors	reading	open		A joint reading of Shimura 1973, Theorem 1, and Carayol 1986, §0.8 Corollaire, p. 411: the elliptic curve of a rational newform and its Euler factors	
+RCLeaves	faltingsRigidity	reading	open		Faltings 1983, §5, Korollar 2 (iii ⇒ iv), p. 361, read through local factors: agreement at almost every prime gives agreement at every prime	
+PreLeaves	data_spec	step	proved		The data specification, from the fixed support and the stage link of the odd side	PreLeaves.data_spec
+PreLeaves	prepared_spec	step	proved		The prepared filter is positive, squarefree, 1 modulo 8 and prime to the support (tex 2344–2346, 2404–2410; Appendix G, tex 10059–10062)	PreLeaves.prepared_spec
+PreLeaves	odd	step	proved		The odd instance, with (O.2) at the witness	PreLeaves.odd

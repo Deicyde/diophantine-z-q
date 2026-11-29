@@ -719,6 +719,8 @@ polynomial. Lean proves it from these by the manuscript's descent (Section 5.1):
 (`ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean`). Only `hRC`, the restricted converse (Theorem 5.3), is
 the manuscript's own theorem; each entry's kind says what the others are. The former Route K inputs
 (Tian–Yuan–Zhang and Gross–Zagier) are no longer hypotheses.
+What Lean has reduced `hRC` to is listed after these entries, under
+[Inside `hRC`](#inside-hrc-the-reduction-of-theorem-53).
 
 ### hRC
 
@@ -1125,6 +1127,65 @@ ZInQ.Manuscript.PoleS12.HRankTwist.Local.TateThm2
 > in `ℤ_l`; the bound as `||E(k)| − (1 + q)| ≤ 2√q` in `ℝ`; (v) `E(k)` is Mathlib's
 > `E.toAffine.Point` (with the point at infinity).
 
+## Inside `hRC`: the reduction of Theorem 5.3
+
+`hRC` is one argument of `frozenTarget`. The rows of this section are not arguments of `frozenTarget` and
+are in none of the counts above. `ZInQ.Manuscript.RC.Wiring.restrictedConverseGenuine_of_leaves`
+(`ZInQKernel/Contrib/OneProof/RC/Wiring/Leaves.lean`) proves Theorem 5.3 in Lean from the fields of two structures,
+`Prints` and `RCLeaves`, and from interface data that those fields constrain. The fields are listed here
+so that progress on Theorem 5.3 can be read off this page: a row leaves the first two tables when Lean
+proves it. A step found only in the manuscript is proved in Lean and is not added as a row of
+`frozenTarget` ([DECISIONS.md](../DECISIONS.md), 2026-11-28). The roadmap chapter is
+[blueprint/roadmap/restricted-converse](../../blueprint/roadmap/restricted-converse/README.md).
+
+* **12 steps of the manuscript are open.** 8 of them are conclusion-shaped:
+  the module header of `Leaves.lean` lists them as stating their step's conclusion, or close to it, over
+  data that whoever discharges the structure chooses.
+* **8 cited results or readings are open.** A reading joins or restates printed sources and is not a print.
+* 3 former steps are now derived in Lean from the others.
+
+### Steps of the manuscript
+
+| field | structure | covers | conclusion-shaped |
+| --- | --- | --- | --- |
+| `stage_support` | `PreLeaves` | The fixed support and the prepared filter (tex 1974–1975, 2404–2410, 2461–2462; Appendix F, tex 8226–8228, 8246–8258) | no |
+| `aux_factor` | `PreLeaves` | The data behind the partitionable auxiliary factor (tex 2016–2185, 2296–2297, 2343–2401; Appendix G, tex 10055–10150); the seeds are asked only at the prepared types | no |
+| `even_upper` | `PreLeaves` | The remaining inputs of the even upper bound (3.3b): (3.3a), the realized cubes, and (3.2), the output of Appendix E, taken as an input (Proposition `ex:sec7-even-upper`, tex 2295–2341; Appendix G, tex 10079–10129) | no |
+| `odd_staged` | `PreLeaves` | The odd side with the constructed stages: the objects of (3.4), the visibility models with the comparison (O.7), the fixed witness and the detector stages (tex 2404–2416, 2460–2536, 2595–2603, 8225–8405, 9101–9445) | yes |
+| `eq35` | `PreLeaves` | The inputs of (3.5): the primitive coordinates with their switch data, (4.6) at the companion pairs, and the retained outer models (tex 2441–2446, 3987–4047, 4453–4460, 4909–5202) | yes |
+| `companion` | `PostLeaves` | The final companion `k` (tex 2595–2603, 2720–2721) | no |
+| `address` | `PostLeaves` | In the branch where the odd empty configuration is not a unit, the inputs of the address construction, with the K-split seed (Lemma `ex:sec7-ksplit-seed`) and the even reading (F.1) (tex 2588–2593, 9663–9750, 9905–9918, 10268–10270, 10501–10505) | yes |
+| `calibration` | `PostLeaves` | The inputs of (4.6) at every address (tex 3987–4141) | yes |
+| `common_coordinate` | `PostLeaves` | The inputs of (4.7) (Lemma `ex:arith-common-coordinate`, tex 4142–4328) | yes |
+| `prim_regular` | `PostLeaves` | Height-one regularity of the primitive coordinates (tex 4976–5197) | yes |
+| `clearing_model` | `PostLeaves` | The inputs of (5.9) over the full-condition triangle (5.6), with the budget (5.7) (tex 5394–5430, 5522–5543) | yes |
+| `base_zero` | `PostLeaves` | Lemma `ex:arith-base-zero` at the base (tex 4330–4376) | yes |
+
+### Cited results and readings
+
+| field | structure | kind | source |
+| --- | --- | --- | --- |
+| `bcdt` | `Prints` | cited | Breuil–Conrad–Diamond–Taylor, Theorem A: every elliptic curve over ℚ is modular |
+| `kolyvagin` | `Prints` | cited | A consequence of Kolyvagin, Theorem 1, for analytic rank at most one; its source is the preprint MPIM MPI/90-69 |
+| `dd` | `Prints` | cited | Dokchitser–Dokchitser, Theorem 1.8, composed with the identification of the root number with the sign of the functional equation |
+| `cst` | `Prints` | cited | Cai–Shu–Tian, Theorem 1.1, split case: the explicit Gross–Zagier formula |
+| `hlPrint` | `RCLeaves` | cited | Hoffstein–Luo, Math. Res. Lett. 4 (1997), §1, Theorem, pp. 435–436 |
+| `shimuraEmbeddings` | `RCLeaves` | cited | Shimura 1973, Theorem 1, pp. 525–526: each embedding of the coefficient field of a weight-two newform gives an eigenform |
+| `carayolEulerFactors` | `RCLeaves` | reading | A joint reading of Shimura 1973, Theorem 1, and Carayol 1986, §0.8 Corollaire, p. 411: the elliptic curve of a rational newform and its Euler factors |
+| `faltingsRigidity` | `RCLeaves` | reading | Faltings 1983, §5, Korollar 2 (iii ⇒ iv), p. 361, read through local factors: agreement at almost every prime gives agreement at every prime |
+
+### Former steps, now derived in Lean
+
+| former field | structure | covers | theorem |
+| --- | --- | --- | --- |
+| `data_spec` | `PreLeaves` | The data specification, from the fixed support and the stage link of the odd side | `PreLeaves.data_spec` |
+| `prepared_spec` | `PreLeaves` | The prepared filter is positive, squarefree, 1 modulo 8 and prime to the support (tex 2344–2346, 2404–2410; Appendix G, tex 10059–10062) | `PreLeaves.prepared_spec` |
+| `odd` | `PreLeaves` | The odd instance, with (O.2) at the witness | `PreLeaves.odd` |
+
+Generated from `docs/one-proof/rc-steps.tsv`. `render_open.py --check` compares that table with the
+structures in the Lean source, so it fails when a field is proved, added or renamed until the table
+follows.
+
 ## Credits
 
 | item | kind | contributor | AI-assisted | link |
@@ -1170,4 +1231,4 @@ ZInQ.Manuscript.PoleS12.HRankTwist.Local.TateThm2
 | cmHeight62 | proof | Claude Code lanes, at Jack's request | yes | https://github.com/Deicyde/diophantine-z-q/pull/252 |
 
 
-<!-- render stamp: claims-free 538d2be4288c85ed, output 63ac35af57ab6535 -->
+<!-- render stamp: claims-free 8721582c82d156c5, output f8264676a54a9e8a -->
