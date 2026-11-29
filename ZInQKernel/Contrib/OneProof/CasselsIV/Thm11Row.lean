@@ -39,13 +39,22 @@ Reading steps:
   footnote 12;
 * (vii) the codomain is written out as `ℚ ⧸ AddSubgroup.zmultiples (1 : ℚ)`, exactly the body of
   `SelmerTwoPower.QZ`, so the two agree by `rfl`; this file does not import the file that
-  defines `QZ`.
+  defines `QZ`;
+* (viii) the group law on `C` is the divisor law of p. 97 with zero the distinguished point `𝔬`,
+  i.e. the chord-and-tangent law on `E.Point`; `k̄` is the separable closure `ℚˢ` (char. 0).
 
 The roman gloss after the theorem ("In other words, l sets Ш / Ч in complete duality with itself,
 where Ч is the group of infinitely divisible elements of Ш") is not part of the enunciation and
 is not stated here. Neither is the finiteness of the `q`-primary part `Ц(q)` of `Ц = Ш / Ч` from
 the proof of Theorem 1.1 on p. 105; the consumer `casselsTateSquare_of_casselsIVThm11` needs
-neither. -/
+neither.
+
+The row asserts only that such a form exists. It does not identify `l` with Cassels's constructed
+pairing or assert its naturality, and the consumers use only the stated properties.
+
+The definition is stated for any Weierstrass curve over `ℚ`. It is applied only to the curves
+`E_ℓ` (`CasselsIVThm11Curves`), which are elliptic because their discriminant is `2304 ℓ⁶ ≠ 0`
+for `ℓ > 0`. -/
 def CasselsIVThm11 (E : WeierstrassCurve ℚ) : Prop :=
   ∃ l : sha E →+ sha E →+ ℚ ⧸ AddSubgroup.zmultiples (1 : ℚ), (∀ ξ, l ξ ξ = 0) ∧
     ∀ m : ℕ, 0 < m → ∀ η : sha E, (∀ ξ : sha E, m • ξ = 0 → l ξ η = 0) →
