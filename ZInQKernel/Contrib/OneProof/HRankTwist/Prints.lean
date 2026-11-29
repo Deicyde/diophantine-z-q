@@ -6,13 +6,15 @@ import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.HeckeSlash.BadPrime.
 /-!
 # Print rows for the twist route to `hRank`
 
-Three single-print rows, stated as propositions over existing objects. Nothing here asserts
-them; nothing here is proved.
+Four single-print rows, stated as propositions over existing objects. Nothing here asserts
+them. The only proof is the specialisation `gzThm73NonTorsionAtConductor_of_atLevel`.
 
 * `GZThm73NonTorsionAtConductor`: Gross–Zagier, *Heegner points and derivatives of L-series*,
   Invent. Math. 84 (1986), 225–320, Theorem (7.3), clause 1), p. 231, under the standing
   assumption printed on pp. 230–231 (the curve's own `q`-series is a newform of weight 2 and
   level equal to the conductor).
+* `GZThm73NonTorsionAtLevel`: the same clause in the form proved in Chapter V, §2,
+  pp. 309–312 (a newform of weight 2 and any level `N`, the level of the newform).
 * `ALThm6Converse`: Atkin–Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160,
   Theorem 6, the sentence beginning "Conversely", p. 157, with every printed conclusion.
 * `ALThm4`: the same paper, Theorem 4, p. 150 (strong multiplicity one across levels).
@@ -100,6 +102,55 @@ def GZThm73NonTorsionAtConductor (cond : WeierstrassCurve ℚ → ℕ) : Prop :=
       (∀ n : ℕ, 0 < n → (qExpansion 1 f.toCuspForm).coeff n = ((E.LFunction n : ℤ) : ℂ)) →
       ∀ F : ℂ → ℂ, Differentiable ℂ F → (∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s) →
         F 1 = 0 → deriv F 1 ≠ 0 → ∃ P : E.toAffine.Point, ¬ IsOfFinAddOrder P
+
+/-- **PRINT**, Gross–Zagier, Invent. Math. 84 (1986), Theorem (7.3), clause 1), in the form
+proved in Chapter V, §2, pp. 309–312: a newform of weight 2 and *any* level `N`, the level of
+the newform. This is a proposition; nothing here asserts it.
+
+Verbatim printed text. Setting, p. 310, ll. 6–11: "[...] and by Faltings' isogeny theorem any
+elliptic curve with `L(E, s) = L(f, s)` is isogenous to `E₀` and hence admits a covering map
+`π : X₀(N) → E` (`N` = level of `f`) defined over `ℚ` and sending the cusp `∞` to `0 ∈ E(ℚ)`.
+For the rest of this section we suppose given a newform `f` of weight 2 and level `N` and an
+elliptic curve `E` over `ℚ` related in this way." Restatement, p. 310, ll. 12–15: "The
+assertion of Theorem (7.3) of Chap. I was that, if `L(E, 1)` vanishes, the quotient of
+`L′(E, 1)` by the real period of a regular differential of `E/ℚ` is a non-zero rational multiple
+of the height of some point in `E(ℚ)`. This implied in particular that `rk E(ℚ) > 0` if
+`L′(E, 1) ≠ 0` [...]". Proof, p. 312, ll. 11–15 (table rows counted; the paragraph beginning
+"We now show"): "We now show how these results concerning the Birch–Swinnerton-Dyer conjecture
+over `K` can be used to prove the statements concerning the same conjecture over `ℚ` stated in
+Theorem (7.3) of Chap. I. This theorem is trivial if `L′(E, 1) = 0` (take `P = 0`), so we can
+assume `ord_{s=1} L(E, s) = 1`. [...]" and its last sentence: "If we take
+`P = P_K + P̄_K ∈ E(ℚ)`, and combine Theorem (2.1) and the last two formulas, we obtain the
+desired formula `L′(E, 1) = αΩĥ(P)` with `α ∈ ℚ^×`." Theorem (7.3), p. 231, as quoted for
+`GZThm73NonTorsionAtConductor`.
+
+Formalized: clause 1) of (7.3), in the setting of p. 310. Dictionary: (i) "a newform `f` of
+weight 2 and level `N`" is a Tau Ceti `Newform N 2` with trivial nebentypus `χ = 1` (a newform
+on `Γ₀(N)`; the setting is on `X₀(N)`, p. 310, l. 8). The `χ = 1` of p. 310, ll. 18–19 ("the
+trivial character `χ = 1`") is the class-group character of §1, not the nebentypus. `N` is
+arbitrary and is the level of `f`; nothing ties it to the conductor. (ii) "related in this way",
+`L(E, s) = L(f, s)` (p. 310, l. 7), is read as `a_n(f) = a_n(E)` (`E.LFunction n`) for every
+`n ≥ 1`, which is equivalent to equality of the two Dirichlet series on a right half-plane
+(uniqueness of Dirichlet coefficients). (iii) The L-series dictionary: `L(E, s)` and its
+coefficients are Mathlib's `E.LSeries` and `E.LFunction`. `L(E, 1) = 0` and `L′(E, 1) ≠ 0` are
+read through an entire function `F` equal to `E.LSeries` on `Re s > 3/2`. `F` is unique by the
+identity theorem; it exists in this setting because `L(E, s) = L(f, s)`. (iv) The conclusion is
+the clause-1) consequence, "`E(ℚ)` contains elements of infinite order" (p. 231; "`rk E(ℚ) > 0`
+if `L′(E, 1) ≠ 0`", p. 310, l. 15), as a point of `E.toAffine.Point` not of finite additive
+order. The main formula of (7.3) and clause 2) are not stated.
+
+It implies `GZThm73NonTorsionAtConductor cond` for every `cond`
+(`gzThm73NonTorsionAtConductor_of_atLevel`). -/
+def GZThm73NonTorsionAtLevel : Prop :=
+  ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∀ (N : ℕ) [NeZero N] (f : Newform N 2), f.χ = 1 →
+    (∀ n : ℕ, 0 < n → (qExpansion 1 f.toCuspForm).coeff n = ((E.LFunction n : ℤ) : ℂ)) →
+    ∀ F : ℂ → ℂ, Differentiable ℂ F → (∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s) →
+      F 1 = 0 → deriv F 1 ≠ 0 → ∃ P : E.toAffine.Point, ¬ IsOfFinAddOrder P
+
+/-- **PROVED**: the any-level form specialises to the conductor form, for every `cond`. -/
+theorem gzThm73NonTorsionAtConductor_of_atLevel (h : GZThm73NonTorsionAtLevel)
+    (cond : WeierstrassCurve ℚ → ℕ) : GZThm73NonTorsionAtConductor cond :=
+  fun E hE N _ _ f hχ hc F hF hL h1 hd => h E hE N f hχ hc F hF hL h1 hd
 
 /-- **PRINT**, Atkin–Lehner, Math. Ann. 185 (1970), Theorem 6, the converse sentence, p. 157,
 with the definitions of `R_q` (p. 155, (6.5)) and Lemma 33 (p. 156). This is a proposition;
