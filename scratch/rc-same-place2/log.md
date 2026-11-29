@@ -17,7 +17,7 @@ GoodRowWire.Row, GoodRowWire.Assembly.
 ## Item 2 (D1) — RC/SamePlace/ResidueAt.lean
 stageNk (generic8 residueAt_natCast_ne_zero at place s i, htame), stage2k (residueAt_two_ne_zero, h₅),
 stagePoint (SamePlace.point), stageFrob (frobTwistSS p), stageSigma (sigmaQSS p with stageNk, stage2k).
-PerfectRing (ResidueAt v) p: found by instance search (inferInstance), Mathlib IsAlgClosed.perfectRing.
+PerfectRing (ResidueAt v) p: an instance is found by instance search (inferInstance); which one was not recorded (PerfectRing is a Prop).
 DecidableEq: open scoped Classical (as GoodRowWire.Row). Build OK; axioms propext, Classical.choice, Quot.sound.
 
 ## Item 3 (a) (D6 pieces 1-3) — RC/SamePlace/HeckeT.lean
@@ -71,12 +71,64 @@ STOP (stop rule 1): N34 missing. Proposed Prop (N34, place form):
     (ModelGeneric6.pointPlace W 0).restrictAlong σ.toAlgHom _ = ModelGeneric6.pointPlace W 0 →
     ∃ (v : VariableChange K) (h : v • W = W), ∀ R, (ModelGeneric6.pointPlace W R).restrictAlong σ.toAlgHom _ =
       ModelGeneric6.pointPlace W (changePoints W W v h R)
-  Print: Silverman, The Arithmetic of Elliptic Curves, III.3.1(b) with II.2.4 (UNVERIFIED); textbook route only.
-  Missing inputs: L(2O) = span{1,x}, L(3O) = span{1,x,y} for Affine.FunctionField at the gate's infinite place
-  (functions regular at all finite places lie in the coordinate ring; pole orders of x^i, x^i y at O); then
+  Print: Silverman, The Arithmetic of Elliptic Curves, 2nd ed., 2009, III.3.1(b) with II.2.4 (UNVERIFIED); textbook route only.
+  Missing inputs (corrected after review): a bridge from the gate's origin place to TauCeti.Place.infinity W, whose L(n·O) Tau Ceti computes for Affine.FunctionField in any characteristic (ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Genus.lean:155),
+  and σ's action on the other places (the pole orders are in the vendored translation file); then
   CMHeight62Full.exists_variableChange_of_poleSpaces; then the function-field map of v vs σ (ext) and
   restrictAlong_vcFunHom for the point formula.
   With N34: D5 core S₁.g P = changePoints E' E' v h (S₂.g P) from exists_algEquiv_sepSeam_points + pointPlace_injective.
 D5 (b) sigmaAt_eq_of_sepSeam: open (needs the core). Item 8 (representative independence): not attempted (needs D5 core).
 
 ## Item 10 — report docs/research/rc-same-place2.md written.
+
+## Fixup rebuild (after the hand-off review)
+
+The fixup changed only docstrings, comments and #print axioms lines in Lean; no statement or proof changed. HeckeT, CoarseFibre, SeamUnique and Assembly were rebuilt one at a time, and their build-log tails regenerated.
+Lake's warning text for the rebuilt modules, whole:
+
+SeamUnique:
+
+```
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:84:0: automatically included section variable(s) unused in theorem `ZInQ.Manuscript.RC.SamePlace.infinite_point`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:113:0: automatically included section variable(s) unused in theorem `ZInQ.Manuscript.RC.SamePlace.exists_residue'`:
+  [DecidableEq K]
+  [IsAlgClosed K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [IsAlgClosed K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:125:0: automatically included section variable(s) unused in theorem `ZInQ.Manuscript.RC.SamePlace.ord_sub_pos_of_pos'`:
+  [DecidableEq K]
+  [IsAlgClosed K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [IsAlgClosed K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:167:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:178:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:228:0: automatically included section variable(s) unused in theorem `ZInQ.Manuscript.RC.SamePlace.algEquiv_isIntegral'`:
+  [DecidableEq K]
+  [IsAlgClosed K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] [IsAlgClosed K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:401:29: This simp argument is unused:
+  IntermediateField.mem_toSubfield
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AlgHom.fieldRange]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+```

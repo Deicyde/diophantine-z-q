@@ -22,7 +22,7 @@ Let `K` be algebraically closed. This file proves, **in every characteristic**:
 * the **seam/translation compatibility** `transl_comp_sepSeam`: for a separable seam `S` with
   kernel `H` and `T ∈ H`, `transl T ∘ S.ι = S.ι`;
 * **Artin + degree** `fieldRange_eq_fixedPoints_transl`: the image of `S.ι` is the fixed field of
-  the translations by `H` (Mathlib's `FixedPoints.finrank_eq_card`, both of degree `n = #H`);
+  the translations by `H` (Mathlib's `FixedPoints.finrank_eq_card`, both of degree `n = Nat.card H`);
 * `exists_algEquiv_of_sepSeam` and `exists_algEquiv_sepSeam_points`: for two separable seams
   `S₁ S₂ : SepSeam E H n` there is a `K`-algebra automorphism `σ` of the function field of
   `E' := E.cyclicQuotientCurve H n` with `S₂.ι ∘ σ = S₁.ι`, and then restricting the place of
@@ -31,14 +31,14 @@ Let `K` be algebraically closed. This file proves, **in every characteristic**:
 **Scoped stop (stop rule 1).** The remaining input of D5's core is N34: *a `K`-algebra
 automorphism of the function field of an elliptic curve `W` fixing the place of the origin is the
 function-field map of a variable change `v` with `v • W = W`, with point formula
-`changePoints W W v h`.* It is missing from the tree in this place framework (the pole spaces
-`L(2O) = ⟨1, x⟩` and `L(3O) = ⟨1, x, y⟩` are not available for `Affine.FunctionField`;
-`ZInQ.Contrib.CMHeight62Full.exists_variableChange_of_poleSpaces` is the algebraic step once they
-are). The exact Prop is in docs/research/rc-same-place2.md (Open targets). With N34, D5's core
+`changePoints W W v h`.* It is missing from the tree, but its main inputs are there: Tau Ceti computes the pole
+spaces `L(n·O)` of `Affine.FunctionField` in any characteristic, in its own place framework, and
+`ZInQ.Contrib.CMHeight62Full.exists_variableChange_of_poleSpaces` is the algebraic step; a bridge from the gate's places
+to Tau Ceti's, and σ's action on the other places, are not built. The exact Prop is in docs/research/rc-same-place2.md (Open targets). With N34, D5's core
 follows from `exists_algEquiv_sepSeam_points` and the injectivity of `pointPlace`.
 
 Provenance: the adapted blocks carry provenance lines (vendored source files, line ranges, base
-d87894014); `infinite_point`, the assembly of the group law into an action of `H`, and
+d87894014), among them the action of `H` (`translHom`, `translAction`); `infinite_point`, `exists_algEquiv_of_sepSeam` and
 `exists_algEquiv_sepSeam_points` are on the spot (c). The manuscript does not state uniqueness of
 separable quotients (tex 8487–8489, 9331–9339, 2943–2946). -/
 
@@ -228,7 +228,7 @@ def transl (R : W.toAffine.Point) : W.toAffine.FunctionField ≃ₐ[K] W.toAffin
 theorem algEquiv_isIntegral' {A B : Type*} [Field A] [Field B] [Algebra K A] [Algebra K B]
     (e : A ≃ₐ[K] B) : e.toAlgHom.toRingHom.IsIntegral :=
   RingHom.isIntegral_of_surjective _ e.surjective
-
+/-- **Characteristic-free restatement**, at the fixed gate with the witness `transl W R`, of the vendored `WeierstrassCurve.Affine.exists_algEquiv_restrictAlong_placeOfPoint_eq_add` (which assumes `CharZero`): restricting the place of `Q` along `transl W R` gives the place of `Q + R`. -/
 theorem transl_seam (R Q : W.toAffine.Point) :
     (ModelGeneric6.pointPlace W Q).restrictAlong (transl W R).toAlgHom
         (algEquiv_isIntegral' (transl W R)) =
@@ -286,7 +286,7 @@ end Transl
 
 section Artin
 
--- The blocks `translHom` … `mem_fixedPoints_transl_iff`, `fieldRange_le_fixedPoints_transl`,
+-- The blocks `translHom` … `mem_fixedPoints_transl_iff`, `transl_comp_sepSeam`, `fieldRange_le_fixedPoints_transl`,
 -- `fieldRange_eq_fixedPoints_transl` and `range_le_of_sepSeam` are adapted from `kerActHom` …
 -- `mem_fixedPoints_iff`, `τ_comp_eq_of_ker`, `fieldRange_le_fixedPoints`, `fieldRange_eq_fixedPoints` and
 -- `psi_range_le` (ZInQKernel/Contrib/CloudB2X0Transitive/Vendor/AnthropicFLT/P2M/Sol/S_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_isCentred.lean:232-341, base d87894014), with the kernel `H` of a separable seam and
@@ -473,3 +473,11 @@ end ZInQ.Manuscript.RC.SamePlace
 #print axioms ZInQ.Manuscript.RC.SamePlace.range_le_of_sepSeam
 #print axioms ZInQ.Manuscript.RC.SamePlace.exists_algEquiv_of_sepSeam
 #print axioms ZInQ.Manuscript.RC.SamePlace.exists_algEquiv_sepSeam_points
+#print axioms ZInQ.Manuscript.RC.SamePlace.exists_residue'
+#print axioms ZInQ.Manuscript.RC.SamePlace.ord_sub_pos_of_pos'
+#print axioms ZInQ.Manuscript.RC.SamePlace.algEquiv_isIntegral'
+#print axioms ZInQ.Manuscript.RC.SamePlace.pointPlace_injective
+#print axioms ZInQ.Manuscript.RC.SamePlace.translAction
+#print axioms ZInQ.Manuscript.RC.SamePlace.translFaithful
+#print axioms ZInQ.Manuscript.RC.SamePlace.mem_fixedPoints_transl_iff
+#print axioms ZInQ.Manuscript.RC.SamePlace.fieldRange_le_fixedPoints_transl

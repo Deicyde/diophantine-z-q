@@ -26,7 +26,7 @@ vendored Vélu composite and the actual seam maps; it mentions no class-set comp
 
 Seam independence of each term (D6 piece 4) and the `q + 1` count (piece 5) are rc-same-place3's.
 
-Provenance: on the spot (c). The manuscript asserts that the good Hecke correspondences extend
+Provenance: on the spot (c), apart from two blocks adapted from AtkinLehner.lean (provenance lines above them). The manuscript asserts that the good Hecke correspondences extend
 (tex 8479) and prints the neighbour sum (tex 8480–8487, 9042, 9067–9071, 2515–2520); a moduli
 `T_q` on pairs, the supersingularity of `q`-isogenous curves, a definition of "p-neighbor"
 (tex 8483) and the multiplicity convention of that sum are not printed. Sketch of piece 2: if
@@ -146,7 +146,7 @@ def heckeEnhanced {q : ℕ} (hq : q.Prime) (hqk : (q : K) ≠ 0) {N : ℕ} (hqN 
         ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqN) A.subgroup.1 A.subgroup.2⟩⟩
 
 /-! ### Piece 3: the target is supersingular -/
-
+-- Adapted from `sigmaEnhanced_isSupersingular` (ZInQKernel/Contrib/OneProof/RC/SamePlace/AtkinLehner.lean:224-238, base d87894014), with `heckeSeam` for `atkinSeam` and `q` for `Q`.
 theorem heckeEnhanced_isSupersingular (ell : ℕ) [Fact ell.Prime] [CharP K ell]
     {q : ℕ} (hq : q.Prime) (hqk : (q : K) ≠ 0) {N : ℕ} (hqN : ¬ q ∣ N)
     (A : EnhancedCurve K N) (D : CyclicSubgroups A.equation.toAffine.Point q)
@@ -164,7 +164,7 @@ theorem heckeEnhanced_isSupersingular (ell : ℕ) [Fact ell.Prime] [CharP K ell]
   exact torsionBy_eq_bot_of_surjective S.g (S.surjective ell hcop) hker hcop hA
 
 /-! ### The Hecke sum -/
-
+-- The body of `out_isSupersingular` is adapted from `sigmaAt_isSupersingular` (ZInQKernel/Contrib/OneProof/RC/SamePlace/AtkinLehner.lean:246-248, base d87894014), with `x.1` for `x`.
 omit [IsAlgClosed K] in
 /-- The supersingularity of the chosen representative of a supersingular class. -/
 theorem out_isSupersingular (ell : ℕ) {N : ℕ} (x : ssPoint K ell N) :
@@ -244,3 +244,8 @@ end ZInQ.Manuscript.RC.SamePlace
 #print axioms ZInQ.Manuscript.RC.SamePlace.heckeT
 #print axioms ZInQ.Manuscript.RC.SamePlace.heckeT_of_good
 #print axioms ZInQ.Manuscript.RC.SamePlace.heckeT_of_not_good
+#print axioms ZInQ.Manuscript.RC.SamePlace.prime_dvd_cast_ne_zero
+#print axioms ZInQ.Manuscript.RC.SamePlace.heckeSeam
+#print axioms ZInQ.Manuscript.RC.SamePlace.out_isSupersingular
+#print axioms ZInQ.Manuscript.RC.SamePlace.cast_ne_zero_of_not_dvd
+#print axioms ZInQ.Manuscript.RC.SamePlace.not_dvd_left_of_not_dvd_mul

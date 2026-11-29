@@ -18,7 +18,7 @@ corollary and item 8 stay open. Every module compiles with no `sorry` and no axi
 shows only `propext`, `Classical.choice` and `Quot.sound` for every printed declaration. Eight new modules are under
 `ZInQKernel/Contrib/OneProof/RC/SamePlace/`: ResidueAt, HeckeT, CoarseFibre, PointFrob, Assembly, CMResidue,
 AlgClosure and SeamUnique (D5). The INTERFACE block is unchanged (not pasted or edited) and composes with D4: the
-`hW` binder of `samePlaceData` and `stageSamePlace` is `ModelGeneric7.PointW … (X := …) (SamePlace.point …)`, which
+`hW` binder of `samePlaceData` is `ModelGeneric7.PointW … (X := coarseFibre …) (SamePlace.point …)`, and that of `stageSamePlace` is the same Prop written at `(X := stageX s hN hB i) (stagePoint s hN hB i)` (`stageX` and `stagePoint` are defined as `coarseFibre …` and `SamePlace.point …` at the stage), which
 elaborates. R-H's fallback was not needed.
 
 Pieces supplied, by field:
@@ -34,7 +34,7 @@ Pieces supplied, by field:
   `sigmaQ`, and this run's X and D5. D5's core is open (N34), so that assembly also waits on N34.
 * **point_frob**: proved (`point_frob`, D3), with no GLUE or ELLIOT input.
 * **frobenius_sq**: proved at X from J (GLUE: `J.classes.surjective`) and O (ELLIOT: `O.frobenius`) by SP1's route
-  R4. It inherits O's status, and a future discharge of O must not assume it.
+  R4. It inherits the status of both inputs, J (GLUE) and O (ELLIOT): a discharge of O alone leaves it resting on J, and a future discharge of J or O must not assume it.
 * O.hecke, O.atkin and O.frobenius are now real claims about the moduli X.T, X.W and X.frobenius. J is a real claim
   about the moduli X.ss.
 
@@ -45,15 +45,14 @@ D1, RC/SamePlace/ResidueAt.lean. The stage notation is as in the brief: `K := Re
 * `stageNk` (:54): `(N : K) ≠ 0`, which is `ModelGeneric8.residueAt_natCast_ne_zero (StageKummer.place s i) (stagePrime_not_dvd_tame s hN hB i)`.
 * `stage2k` (:60): `(2 : K) ≠ 0`, from `ModelGeneric8.residueAt_two_ne_zero`.
 * `stagePoint` (:70), `stageFrob` (:81), `stageSigma` (:88): `SamePlace.point`, `frobTwistSS p` and `sigmaQSS p … (stageNk …) (stage2k …)` at `K`.
-* Instances: `PerfectRing K p` is found by instance search (Mathlib's `IsAlgClosed.perfectRing`; an `example` in
-  the file checks it), and `DecidableEq K` comes from `open scoped Classical`.
+* Instances: an instance of `PerfectRing K p` is found by instance search (an `example` in the file checks that one exists; which one is not recorded, and `PerfectRing` is a `Prop`; by Mathlib's priorities `PerfectField.toPerfectRing` is the likely one), and `DecidableEq K` comes from `open scoped Classical`.
 
 D6 pieces 1–3, RC/SamePlace/HeckeT.lean:
 * `cyclic_map_of_coprime` (:57): a map with `Nat.card g.ker = q`, `q.Coprime N`, sends a cyclic subgroup of order `N` to a cyclic subgroup of order `N` (piece 2).
 * `finite_cyclicSubgroups` (:93): `Finite (CyclicSubgroups E(K) n)` for `(n : K) ≠ 0`, `(2 : K) ≠ 0`, from the vendored `WeierstrassCurve.card_torsionBy_eq_sq_of_isAlgClosed` (piece 1).
 * `heckeSeam` (:129), `heckeEnhanced` (:138), `heckeEnhanced_isSupersingular` (:150, piece 3), `out_isSupersingular` (:170), `heckeTerm` (:179).
-* `heckeSum` (:187): `∑ D : CyclicSubgroups (Quot.out x.1).equation q, of (heckeTerm … D)`, over `Fintype.ofFinite`.
-* `heckeT K ell N h2k q x` (:216): `heckeSum …` if `q.Prime ∧ ¬ q ∣ N * ell`, else `0`. `heckeT_of_good` (:223) and `heckeT_of_not_good` (:231) are the unfolding lemmas.
+* `heckeSum` (:187): `∑ D : CyclicSubgroups (Quot.out x.1).equation.toAffine.Point q, of (heckeTerm … D)`, over `Fintype.ofFinite`.
+* `heckeT K ell N h2k q x` (:216): `heckeSum …` if `q.Prime ∧ ¬ q ∣ N * ell`, else `0`. `heckeT_of_good` (:223) and `heckeT_of_not_good` (:231) are the unfolding lemmas. Helpers: `prime_dvd_cast_ne_zero` (:122), for `q` prime with `(q : K) ≠ 0`, every prime divisor of `q` is nonzero in `K` (the `hchar` input of `SepSeam.choose`); `cast_ne_zero_of_not_dvd` (:198), `(q : K) ≠ 0` for `q` prime with `¬ q ∣ N * ell` in characteristic `ell`; `not_dvd_left_of_not_dvd_mul` (:205), `¬ q ∣ N * ell → ¬ q ∣ N`.
 
 D2, RC/SamePlace/CoarseFibre.lean:
 * `atkinW` (:59): `if h : q.Prime ∧ 0 < N.factorization q then sigmaQSS ell h.1 h.2 hNk h2k x else x`.
@@ -94,7 +93,7 @@ D5 (scoped stop), RC/SamePlace/SeamUnique.lean. `K` is algebraically closed, in 
   `ModelGeneric6.pointPlace W P` are equal, if all places of `F'` are rational. Its helpers are `exists_residue'`
   (:113) and `ord_sub_pos_of_pos'` (:125), and `isRational_place` (:202) supplies rationality.
 * `transl W R` (:222) is the vendored `Point.translateFF R` at `ModelGeneric6.gate W`. `transl_seam` (:232):
-  restricting `pointPlace W Q` along `transl W R` gives `pointPlace W (Q + R)`. `pointPlace_injective` (:246).
+  restricting `pointPlace W Q` along `transl W R` gives `pointPlace W (Q + R)`. `pointPlace_injective` (:246). `algEquiv_isIntegral'` (:228): a `K`-algebra equivalence is integral (the `hσ` of N34).
 * `transl_add` (:250), the translation group law; `transl_zero` (:264); `transl_eq_one_imp` (:275), faithfulness.
 * `translHom` (:301), `translHom_injective` (:311), `translAction` (:319), `translFaithful` (:322) and `mem_fixedPoints_transl_iff` (:328).
 * `transl_comp_sepSeam` (:343): `(transl E T).toAlgHom.comp S.ι = S.ι` for `S : SepSeam E H n` and `T ∈ H`, the
@@ -112,12 +111,12 @@ GoodRowWire.SamePlace, Row and Assembly.
 
 1. **D9, the hCM-class → ssPoint bridge** (R-C). Its builder is an SP2 follow-up after the hCM lane's surjectivity.
    The proposed statement is an equivalence `HCMV21.EnhancedClasses p K N ≃ SamePlace.ssPoint K p N` at
-   `K = ResidueAt v` across universes (`SupersingularEnhanced` is in `Type 1`, `CoarseFibre.Point` in `Type`), compatible
-   with `levelDeuringClass`. It compares two independently defined class sets and defines neither J nor `X.Point` from
+   `K = ResidueAt v` across universes (`SupersingularEnhanced` is in `Type 1`, `CoarseFibre.Point` in `Type`).
+   It compares two independently defined class sets and defines neither J nor `X.Point` from
    the other; J stays GLUE. Ingredients:
    (1) Weierstrass curves against one-dimensional `PkgI3.AbVar K` in characteristic p, with points, level subgroups,
    and isomorphisms against variable changes. The tree builds none of this in characteristic p; a candidate route is
-   `ModelTarget.cubicGrp` (RC/ModelTarget/GroupObj.lean:28) with a `J0Cusps.projectiveAbVar`-style packaging
+   `ModelTarget.cubicGrp` (RC/ModelTarget/GroupObj.lean:28-29) with a `J0Cusps.projectiveAbVar`-style packaging
    (RC/J0Cusps/ProjectiveAbelian.lean:28) over `ResidueAt v`.
    (2) `E[p](K) = 0` against the rank form (RC/HCMV21/EnhancedObjects.lean:24), through the GLUE
    `SupersingularTorsionRankFour` (RC/HCMV21/DeuringRankFour.lean:48); RC/HCMV21 has no converse.
@@ -130,22 +129,22 @@ GoodRowWire.SamePlace, Row and Assembly.
    `v : VariableChange K` and `h : v • W = W` with
    `(ModelGeneric6.pointPlace W R).restrictAlong σ.toAlgHom hσ = ModelGeneric6.pointPlace W (changePoints W W v h R)`
    for every `R` (`hσ := SamePlace.algEquiv_isIntegral' σ`).
-   Print: Silverman, *The Arithmetic of Elliptic Curves*, Prop. III.3.1(b) with II.2.4 (UNVERIFIED); a textbook route,
+   Print: Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., 2009, Prop. III.3.1(b) with II.2.4 (UNVERIFIED); a textbook route,
    not a leaf. Missing inputs:
-   (i) the pole spaces at the gate's infinite place, `L(2O) = ⟨1, x⟩` and `L(3O) = ⟨1, x, y⟩`, in `Affine.FunctionField`:
-   functions regular at every finite place lie in the coordinate ring, and `x^i` and `x^i y` have pole orders `2i` and
-   `2i + 3`. The vendored file has `ord_Y_eq_neg_three_of_not_isFinitePlace` characteristic-free.
+   (i) a bridge from the gate's origin place to Tau Ceti's place at infinity, whose pole spaces the tree computes.
+   `WeierstrassCurve.Affine.mem_riemannRochSpace_natCast_zsmul_ofPoint_infinity_iff` (ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Genus.lean:155) gives `L(n·O)` at `TauCeti.Place.infinity W` for `Affine.FunctionField` in any characteristic, so `L(2O) = ⟨1, x⟩` and `L(3O) = ⟨1, x, y⟩`; in the gate's framework the vendored translation file has the pole orders (`ord_X_eq_neg_two_of_not_isFinitePlace`, `two_mul_ord_eq_of_not_isFinitePlace`, `natDegree_norm_smul_basis_max`).
+   Missing, as new short proofs from tree results: that `ModelGeneric6.pointPlace W 0` and `TauCeti.Place.infinity W` have the same valuation ring (from the vendored `WeierstrassCurve.Affine.algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero` and Tau Ceti's `WeierstrassCurve.Affine.isEquiv_infinityPlace_of_one_lt`), and that σ, which fixes that place, keeps `σ x` and `σ y` regular at every other place.
    (ii) Then `ZInQ.Contrib.CMHeight62Full.exists_variableChange_of_poleSpaces` (a Mathlib-only algebraic step) applies
    to `(σ x, σ y)`.
-   (iii) Then σ is the variable-change map `vcFunHom W v`, by `algHom_ext_charFree` or an ext on generators, and
-   `ModelGeneric6.restrictAlong_vcFunHom` gives the point formula.
+   (iii) Then σ is `vcFunHom W v` followed by the cast along `v • W = W`, by an ext on the generators `x` and `y` (Tau Ceti's `WeierstrassCurve.Affine.FunctionField.ringHom_ext`, with `vcFunHom_X` and `vcFunHom_Y`; `algHom_ext_charFree` would be circular here, since its hypothesis is N34's point formula), and
+   `ModelGeneric6.restrictAlong_vcFunHom` gives the point formula as `Point.addEquivVariableChange W v`, which a short conversion turns into `changePoints W W v h`.
    What follows once N34 exists: the D5 core `S₁.g P = changePoints E' E' v h (S₂.g P)` comes from
    `exists_algEquiv_sepSeam_points` (σ fixes the origin, since `S₂.g 0 = S₁.g 0 = 0`) and `pointPlace_injective`.
    The corollary `sigmaAt_eq_of_sepSeam` then follows through `pairClasses_eq_iff` and the class expression of
    `atkinImage`. So do item 8 (with generic8's `exists_seam_of_pairClasses_eq`) and rc-same-place3's piece 4 (the core
    at a kernel of order q).
 3. **D5 (b)**, `sigmaAt_eq_of_sepSeam`, exactly as the brief proposes. Open; it needs the D5 core.
-4. **Item 8**, representative independence of σ_Q. Open: not attempted, since it needs the D5 core. It is never a leaf,
+4. **Item 8**, representative independence of σ_Q: for `A A' : EnhancedCurve K N` with `Quot.mk _ A = Quot.mk _ A'`, `sigmaEnhanced hq he hQe hQ hNk h2k A = sigmaEnhanced hq he hQe hQ hNk h2k A'` (missing input: the D5 core; with it, generic8's `exists_seam_of_pairClasses_eq` gives this). Open: not attempted. It is never a leaf,
    and nothing in this run depends on it. No document calls X.W canonical.
 
 ## What rc-same-place3 inherits
@@ -155,7 +154,7 @@ GoodRowWire.SamePlace, Row and Assembly.
   `Nat.card D = q`. Only N34 is missing.
 * D6 piece 5, the q+1 count for D7's `Fin (q+1)`. Use `card_lines` (RC/Visibility/Lines.lean:173) and the vendored
   `AddCommGroup.nonempty_zmod_prod_addEquiv_torsionBy_of_card_torsionBy_eq_sq`, joined by a subgroups-to-lines bridge.
-  The index set of `heckeSum` (RC/SamePlace/HeckeT.lean:187) is `CyclicSubgroups (Quot.out x.1).equation q`, finite
+  The index set of `heckeSum` (RC/SamePlace/HeckeT.lean:187) is `CyclicSubgroups (Quot.out x.1).equation.toAffine.Point q`, finite
   by `finite_cyclicSubgroups` (:93).
 * D7, R-B's HeckePacket constructor over `stageRows`. Use `coarseFibre_T` (RC/SamePlace/CoarseFibre.lean:93) for
   `divisor_eq` and `stageSamePlace` (RC/SamePlace/Assembly.lean:76) for the row.
@@ -165,7 +164,7 @@ GoodRowWire.SamePlace, Row and Assembly.
 * **Inherited**: the Milne locators at tex 1784–1788 do not state the normalized-newform and Hecke claims.
 * **Inherited**: Jetchev–Kane (arXiv v1; journal version unread) does not print the Hecke, Atkin–Lehner or Frobenius
   compatibilities. The class correspondence is GLUE, and the three compatibilities are ELLIOT.
-* **Inherited**: Ribet 1990 Prop. 3.6 is the citable converse. Props. 3.3 and Rem. 3.5 defer their proofs and are
+* **Inherited**: Ribet 1990 Prop. 3.6 is the citable converse. Prop. 3.3 and Rem. 3.5 defer their proofs and are
   never cited as sources.
 * **Inherited**: the level-N correspondence is being built in the hCM lane.
 * **Inherited**: Jetchev–Kane and Cornut–Jetchev are printed as preprints (tex 11187–11193), so both are GLUE as
@@ -187,8 +186,8 @@ GoodRowWire.SamePlace, Row and Assembly.
   generic8's `atkinLevel_moduli_special_residueAt` fixes `Classical.decEq` (RC/ModelGeneric8/ResidueAt.lean:47). The
   two terms may differ syntactically; `DecidableEq` is a subsingleton, and the point_W assembly must reconcile them.
   The `LocalIntegers p` structure is `SamePlace.resAlgebra`.
-* **Link theorems**: `algHom_ext_charFree` is at the fixed gate `ModelGeneric6.gate`, while the vendored original
-  takes an arbitrary gate instance and `CharZero`. The hypotheses are incomparable, so no link theorem is stated.
+* **Link theorems**: `algHom_ext_charFree` and `transl_seam` are at the fixed gate `ModelGeneric6.gate`, over `K : Type`. Their vendored originals, `WeierstrassCurve.Affine.algHom_ext_of_forall_restrictAlong_placeOfPoint_eq` and `WeierstrassCurve.Affine.exists_algEquiv_restrictAlong_placeOfPoint_eq_add`, take `CharZero`, `AbelTheorem` and any centred gate instance, over `K : Type u`.
+  Each variant would imply its original at `K : Type`: every gate's `placeOfPoint` is its `pointEquivPlace` onto all places, and centred gates are unique (`WeierstrassCurve.Affine.GenusOnePlaceGate.ext_of_isCentred`, given `IsDedekindDomain`). Neither link is one line, so none is stated.
 * **Copies (adapted proof text, provenance lines in the file)**:
   - `finite_ord_ne_zero` comes from P2M/Sol/S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.lean:822-886.
   - `exists_residue'`, `ord_sub_pos_of_pos'` and `algHom_ext_charFree` come from the same file, :894-976.
@@ -197,16 +196,17 @@ GoodRowWire.SamePlace, Row and Assembly.
   - `translHom` through `range_le_of_sepSeam` come from the same file, :232-341.
   - All under ZInQKernel/Contrib/CloudB2X0Transitive/Vendor/AnthropicFLT/, base d87894014; source project
     anthropics/fermats-last-theorem, Apache-2.0, with its notice.
+  - In-repo copies (base d87894014): `heckeEnhanced_isSupersingular` (RC/SamePlace/HeckeT.lean:150) from `sigmaEnhanced_isSupersingular` (RC/SamePlace/AtkinLehner.lean:224-238), and the body of `out_isSupersingular` (HeckeT.lean:170) from `sigmaAt_isSupersingular` (AtkinLehner.lean:246-248).
 * **Vendored internal names used** (re-vendoring may rename them; all in
   ZInQKernel/Contrib/CloudB2X0Transitive/Vendor/AnthropicFLT/P2M/Sol/):
   - `P2MW.S_WeierstrassCurve_Affine_exists_algEquiv_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.Point.translateFF`
-    and `….kw_restrictAlong_translateFF_some_placeOfPoint_charFree`.
+    and `P2MW.S_WeierstrassCurve_Affine_exists_algEquiv_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.kw_restrictAlong_translateFF_some_placeOfPoint_charFree`.
   - `P2MW.S_WeierstrassCurve_Affine_IsogenyHomDatum_exists_pointHom_comp_eq_of_ker_le_of_isCentred.S13CIII.restrictAlong_algHomId`,
     `.isRational_of_deg_eq_one`, `.exists_factor_of_range_le`, `.finrankAlong_eq_finrank_fieldRange`,
     `.finrank_toSubfield_eq` and `.restrictAlong_congr`.
   - `P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.AlgebraicCurve.Place.ord_sub_evalAt_pos`
     and `….WeierstrassCurve.KwNo3aHbadRiqsucrA1a.no3ahbad_riqsucr_a1a_ord_pos_of_restrictAlong_ord_pos`.
-  - Public vendored theorem: `WeierstrassCurve.card_torsionBy_eq_sq_of_isAlgClosed`.
+  - Public vendored theorems: `WeierstrassCurve.card_torsionBy_eq_sq_of_isAlgClosed` (HeckeT), `WeierstrassCurve.hasPrincipalDivisors_functionField_of_isElliptic` and `AlgebraicCurve.Place.restrictAlong_restrictAlong` (SeamUnique).
 * **Print locators**: none is in the docs desk's checked table, so all are UNVERIFIED.
 
 ## Manuscript check
@@ -227,12 +227,12 @@ GoodRowWire.SamePlace, Row and Assembly.
 
 | Row | Tier | Reduces to |
 | --- | --- | --- |
-| N34 (the D5 core's last input) | medium (pole spaces in `Affine.FunctionField`, then a tree algebraic step) | Silverman, *The Arithmetic of Elliptic Curves*, III.3.1(b) and II.2.4 (UNVERIFIED; textbook route); the algebraic step is `CMHeight62Full.exists_variableChange_of_poleSpaces` |
-| D5 core and `sigmaAt_eq_of_sepSeam` (X.W comparison) | cheap extraction once N34 exists | route Artin + degree Q, ON THE SPOT (c), proved here up to N34 (RC/SamePlace/SeamUnique.lean:438); Silverman III.4.11–4.12 only as a textbook route, never a leaf |
+| N34 (the D5 core's last input) | medium (a bridge from the gate's places to Tau Ceti's `TauCeti.Place.infinity W`, whose pole spaces the tree computes, and σ's action on the other places; then a tree algebraic step, an ext on `x` and `y`, and the `changePoints` conversion) | Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., 2009, III.3.1(b) and II.2.4 (UNVERIFIED; textbook route); the algebraic step is `CMHeight62Full.exists_variableChange_of_poleSpaces` |
+| D5 core and `sigmaAt_eq_of_sepSeam` (X.W comparison) | cheap extraction once N34 exists | route Artin + degree Q, ON THE SPOT (c), proved here up to N34 (RC/SamePlace/SeamUnique.lean:438); Silverman III.4.11–4.12 (UNVERIFIED) only as a textbook route, never a leaf |
 | PointW and the final sp (the point_W assembly) | cheap extraction (once the D5 core lands) | generic8's `atkinLevel_moduli_special`, generic7's `atkinLevelAlg` and `Wint` lemma, SP1's `pointForm`, φ lemma, `point`, `sigmaQ`; this run's `stageSamePlace` and D5 |
-| D6 pieces 4–5 and D7 (rc-same-place3) | piece 4 cheap once N34 exists; piece 5 medium; D7 medium | piece 4 is `exists_algEquiv_sepSeam_points` + N34; piece 5 is `card_lines` + vendored torsion structure; D7 is the model lane's B, source, target |
+| D6 pieces 4–5 and D7 (rc-same-place3) | piece 4 cheap extraction once N34 exists; piece 5 medium; D7 medium | piece 4 is `exists_algEquiv_sepSeam_points` + N34; piece 5 is `card_lines` + vendored torsion structure; D7 is the model lane's B, source, target |
 | hCM-class -> ssPoint bridge (an SP2 follow-up after the hCM lane's surjectivity) | large missing theory | ingredient (1) needs abelian varieties in characteristic p (none in the tree); Deuring correspondence, Voight, *Quaternion Algebras*, 2021, Thm. 42.3.2 (UNVERIFIED) |
 | representative independence of X.W (unassigned unless item 8 is rerun after N34) and X.T (unassigned) | cheap extraction once N34 exists | D5 core + generic8's `exists_seam_of_pairClasses_eq` (RC/ModelGeneric8/ChangeSeam.lean:325) |
 | O (hCM lane, ELLIOT) | large missing theory | ELLIOT; Jetchev–Kane does not print the compatibilities |
-| J (GLUE) | large missing theory | Ribet 1990 Prop. 3.6 for the converse; the hCM lane's Lean proof in progress |
+| J (GLUE) | large missing theory | Jetchev–Kane, printed in the tex as an arXiv preprint (tex 11187–11193; journal version unread), and K. A. Ribet, *On modular representations of Gal(Q̄/Q) arising from modular forms*, Invent. Math. 100 (1990), Prop. 3.3, whose proof is deferred; Prop. 3.6 there is only the citable converse (UNVERIFIED); the hCM lane's Lean proof is in progress |
 | a direct proof of frobenius_sq (tex 8469–8473; unassigned) | large missing theory | Waterhouse, *Abelian varieties over finite fields*, Ann. Sci. ENS 1969, Thm. 4.1 (UNVERIFIED) |

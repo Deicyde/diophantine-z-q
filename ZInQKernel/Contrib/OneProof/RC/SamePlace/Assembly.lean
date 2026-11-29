@@ -19,8 +19,8 @@ type of `sp i` in `GoodRowWire.oddStagedOfSamePlace`:
 * `frobenius_sq`: rc-same-place1's `SamePlace.frobenius_involutive rfl J O`, from the class-set
   comparison `J` (GLUE: `J.classes.surjective`) and the operator comparison `O` (ELLIOT:
   `O.frobenius`) through the uniformizer involution, the route of the lead's ruling R4, not the
-  manuscript's `F_{ℓ₀²}`-rationality route (tex 8469–8473; ruling R-L). It inherits `O`'s
-  status, and a future discharge of `O` must not assume it.
+  manuscript's `F_{ℓ₀²}`-rationality route (tex 8469–8473; ruling R-L). It inherits the status of both inputs,
+  `J` (GLUE) and `O` (ELLIOT): a discharge of `O` alone leaves it resting on `J`, and a future discharge of `J` or `O` must not assume it.
 
 So `stageSamePlace` is conditional on `hW`, `J` and `O`; it retires no hypothesis of
 `oddStagedOfSamePlace`. Provenance: assembly, on the spot (c); the compatibilities are asserted

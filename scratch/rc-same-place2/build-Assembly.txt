@@ -1,4 +1,4 @@
-ℹ [15362/15362] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.Assembly (6.5s)
+ℹ [15362/15362] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.Assembly (6.1s)
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/Assembly.lean:99:0: 'ZInQ.Manuscript.RC.SamePlace.samePlaceData' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/Assembly.lean:100:0: 'ZInQ.Manuscript.RC.SamePlace.stageSamePlace' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/Assembly.lean:101:0: 'ZInQ.Manuscript.RC.SamePlace.stageSamePlace_point' depends on axioms: [propext, Classical.choice, Quot.sound]

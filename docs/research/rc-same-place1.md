@@ -188,7 +188,7 @@ That needs `open scoped Classical` for `DecidableEq`, as the tree does.
 
 ## Known issues
 
-* **Stale wording outside this run's edit rights**, listed for the integrator. Each item still names the hCM lane
+* **Stale wording outside this run's edit rights**, listed for the integrator. Each item except the first still names the hCM lane
   as owner of the same-place data, or the old generic5-item-4 input:
   * Lean docstrings (RC/GoodRowWire/SamePlace.lean:12, :28-29; RC/GoodRowWire/Assembly.lean:73;
     RC/GoodRowWire/Row.lean:21-22, :57): fixed by rc-same-place2's item 1 (line count kept);

@@ -129,3 +129,7 @@ end ZInQ.Manuscript.RC.SamePlace
 #print axioms ZInQ.Manuscript.RC.SamePlace.coarseFibre_T
 #print axioms ZInQ.Manuscript.RC.SamePlace.stageX
 #print axioms ZInQ.Manuscript.RC.SamePlace.stageX_ss
+#print axioms ZInQ.Manuscript.RC.SamePlace.coarseFibre_Point
+#print axioms ZInQ.Manuscript.RC.SamePlace.coarseFibre_ss
+#print axioms ZInQ.Manuscript.RC.SamePlace.coarseFibre_frobenius
+#print axioms ZInQ.Manuscript.RC.SamePlace.stageX_Point

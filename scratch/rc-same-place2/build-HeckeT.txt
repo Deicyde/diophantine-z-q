@@ -1,4 +1,4 @@
-ℹ [9725/9725] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.HeckeT (5.3s)
+ℹ [9725/9725] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.HeckeT (57s)
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:238:0: 'ZInQ.Manuscript.RC.SamePlace.cyclic_map_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:239:0: 'ZInQ.Manuscript.RC.SamePlace.finite_cyclicSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:240:0: 'ZInQ.Manuscript.RC.SamePlace.heckeEnhanced' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,4 +8,9 @@ info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:243:0: 'ZInQ.Manuscri
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:244:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:245:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:246:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT_of_not_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:247:0: 'ZInQ.Manuscript.RC.SamePlace.prime_dvd_cast_ne_zero' depends on axioms: [propext, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:248:0: 'ZInQ.Manuscript.RC.SamePlace.heckeSeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:249:0: 'ZInQ.Manuscript.RC.SamePlace.out_isSupersingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:250:0: 'ZInQ.Manuscript.RC.SamePlace.cast_ne_zero_of_not_dvd' depends on axioms: [propext, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:251:0: 'ZInQ.Manuscript.RC.SamePlace.not_dvd_left_of_not_dvd_mul' depends on axioms: [propext]
 Build completed successfully (9725 jobs).

@@ -1,8 +1,12 @@
-ℹ [15359/15359] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.CoarseFibre (6.6s)
+ℹ [15359/15359] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.CoarseFibre (27s)
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:126:0: 'ZInQ.Manuscript.RC.SamePlace.atkinW' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:127:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:128:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre_W' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:129:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre_T' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:130:0: 'ZInQ.Manuscript.RC.SamePlace.stageX' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:131:0: 'ZInQ.Manuscript.RC.SamePlace.stageX_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:132:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre_Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:133:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:134:0: 'ZInQ.Manuscript.RC.SamePlace.coarseFibre_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/CoarseFibre.lean:135:0: 'ZInQ.Manuscript.RC.SamePlace.stageX_Point' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (15359 jobs).
