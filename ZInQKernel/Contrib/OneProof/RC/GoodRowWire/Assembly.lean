@@ -70,7 +70,7 @@ Remaining hypotheses and their owners:
   `ModelGeneric5.subset_stageExclusions` gives `B' ⊆ s.B`, so `B' ⊇ (N φ(N)).primeFactors`
   suffices. `hcop` and `htame` are derived from it (`stage_coprime`,
   `ModelGeneric5.stagePrime_not_dvd_tame`).
-* `sp` (the same-place lane in the hCM lane; tex 8479–8492): `point`, `point_W`, `point_frob`,
+* `sp` (tex 8479–8492; `point` and `frobenius_sq`: the same-place lane (rc-same-place1); `point_frob` and the assembly with `PointW` as a hypothesis: rc-same-place2; `point_W` and the final `sp`: the point_W assembly): `point`, `point_W`, `point_frob`,
   `frobenius_sq` at every stage.
 * `J` (the hCM lane: the Jetchev–Kane class correspondence, GLUE; tex 8468–8474), `O` (the
   hCM lane: `PMAdelic.OperatorComparison`, the Hecke, Atkin–Lehner and Frobenius

@@ -1,12 +1,12 @@
 # rc-same-place1: the moduli-side coarse fibre X, first part
 
-**None yet.** This run completes no field of `GoodRowWire.SamePlaceData` and discharges no hypothesis of
-`GoodRowWire.oddStagedOfSamePlace`.
+**None yet.** This run completes no field of `GoodRowWire.SamePlaceData` and discharges no hypothesis of `GoodRowWire.oddStagedOfSamePlace`. The hRC GLUE row (`docs/one-proof/OPEN.md`, section hRC) and its
+odd-side input `PreLeaves.odd_staged` (`ZInQKernel/Contrib/OneProof/RC/Wiring/Leaves.lean:305`) are unchanged.
 
 No error verdict.
 
 Main result: all of items 1–7 are built. Every module compiles with no `sorry` and no axiom declaration.
-`#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for every new declaration.
+`#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound` for every printed declaration.
 The INTERFACE block is unchanged and composes with items 3, 4 and 6 (types read and checked; see Composition).
 
 Pieces supplied, by field of `SamePlaceData`:
@@ -190,8 +190,8 @@ That needs `open scoped Classical` for `DecidableEq`, as the tree does.
 
 * **Stale wording outside this run's edit rights**, listed for the integrator. Each item still names the hCM lane
   as owner of the same-place data, or the old generic5-item-4 input:
-  * Lean docstrings: RC/GoodRowWire/SamePlace.lean:12, :28-29; RC/GoodRowWire/Assembly.lean:73;
-    RC/GoodRowWire/Row.lean:21-22, :57;
+  * Lean docstrings (RC/GoodRowWire/SamePlace.lean:12, :28-29; RC/GoodRowWire/Assembly.lean:73;
+    RC/GoodRowWire/Row.lean:21-22, :57): fixed by rc-same-place2's item 1 (line count kept);
   * docs/research/rc-model-target.md:15-16, :61, :63, :169;
   * .fleet/rc-model-target.md:25-26;
   * docs/research/rc-model-neron.md:69, :82;
@@ -199,12 +199,12 @@ That needs `open scoped Classical` for `DecidableEq`, as the tree does.
   * docs/research/rc-goodrow-wire.md:114 (the relations row; Relations.hecke keeps that owner) and :150-152
     (HeckePacket.source_eq and target_eq, which SP2 now states through X.T).
 * **Accepted duplicates, for the fold**:
-  * `smulSubgroup_cyclic` duplicates generic7's Cyclicity piece;
-  * `pairTwist`/`frobTwist` duplicates generic7's characteristic-free `PairClasses.map` along a ring isomorphism.
+  * `SamePlace.smulSubgroup_cyclic` (RC/SamePlace/AtkinLehner.lean:64) and `ModelGeneric7.smulSubgroup_cyclic` (RC/ModelGeneric7/Interface.lean:92) share a short name in different namespaces, with different signatures;
+  * `SamePlace.pairTwist` (RC/SamePlace/FrobeniusTwist.lean:87) and `SamePlace.frobTwist` (:127) duplicate `ModelGeneric7.pairClassesMap` (RC/ModelGeneric7/PairMap.lean:129).
     SP2 proves the identification.
 * **The choice of separable seam** is fixed by `Classical.choice` in `SepSeam.choose`, and the representative by
-  `Quot.out`. Independence of both choices (so that σ_Q is the canonical moduli map) is SP2's X.W comparison and
-  is not used or claimed here. In characteristic `ell`, a seam followed by Frobenius is still a seam, so only
+  `Quot.out`. Independence of the separable seam at the fixed representative `Quot.out` is SP2's X.W comparison;
+  independence of `Quot.out` (and with it the canonicity of σ_Q) is recorded as open; nothing in SP1 uses either. In characteristic `ell`, a seam followed by Frobenius is still a seam, so only
   separable seams (degree `Q`) are allowed, and `SepSeam` records the degree.
 * **`IsSupersingular` takes `ell` explicitly** and is meant for `K` algebraically closed of characteristic `ell`. It is not
   `ringChar`-based; for such `K` the two agree.

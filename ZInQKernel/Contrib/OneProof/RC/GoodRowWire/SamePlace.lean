@@ -9,7 +9,7 @@ model `Pinned.Y0Level h₅ htame h₂` with `closed := ModelNeron.closed ell`. T
 generic5 lane instead of `(extension q hq he).choose`; `SamePlaceData.point_W_choose` proves the
 `GoodRow` form for every extension, through `eq_Wint_of_extendsAtkin`.
 
-Owner: the same-place lane in the hCM lane. This structure is an input of the wiring, never a
+Owners: `point` and `frobenius_sq`, the same-place lane (rc-same-place1); `point_frob` and the `SamePlaceData` assembly with `PointW` as a hypothesis, rc-same-place2; `point_W` and the final `sp`, the point_W assembly. This structure is an input of the wiring, never a
 leaf and never filled by a placeholder. -/
 
 noncomputable section
@@ -25,8 +25,8 @@ open PMQuotient (residueSource residueFrob)
 
 variable {ell N : ℕ} [Fact ell.Prime] [NeZero N]
 
-/-- **The same-place data at a stage** (tex 8479–8492; owner: the same-place lane in the hCM
-lane). The supersingular points `X.Point` of the coarse fibre map to geometric points of the
+/-- **The same-place data at a stage** (tex 8479–8492; owners: `point` and `frobenius_sq`, the same-place lane (rc-same-place1);
+`point_frob` and the assembly with `PointW` as a hypothesis, rc-same-place2; `point_W` and the final `sp`, the point_W assembly). The supersingular points `X.Point` of the coarse fibre map to geometric points of the
 special fibre of the pinned model `Pinned.Y0Level h₅ htame h₂` over the residue field `K`,
 compatibly with the Atkin–Lehner operators (through the integral operator `Wint` of
 `ModelGeneric5`, at the exact divisor `q ^ v_q(N)`), and with the prime-field Frobenius, which

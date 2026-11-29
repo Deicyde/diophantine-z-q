@@ -8,7 +8,7 @@ over `K` is **supersingular** when its `ell`-torsion is trivial, `E[ell](K) = {0
 Elliptic Curves*, 1986, Thm. V.3.1(a), UNVERIFIED). The predicate is invariant under variable
 changes (`isSupersingular_variableChange`, through the tree's point isomorphism
 `Point.addEquivVariableChange`), so it descends to the pair classes `PairClasses K N` of the
-pinned level model (`PairClasses.IsSupersingular`), and `ssPoint ell K N` is the subtype of
+pinned level model (`PairClasses.IsSupersingular`), and `ssPoint K ell N` is the subtype of
 supersingular classes: the `Point` type of the moduli-side coarse fibre `X` of the same-place
 lane (lead's ruling R2: `frobenius_sq` fails on ordinary points, and the Jetchev–Kane class
 bijection reaches only the supersingular locus).

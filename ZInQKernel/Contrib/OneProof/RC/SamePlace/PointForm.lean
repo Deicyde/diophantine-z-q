@@ -24,7 +24,7 @@ model `Pinned.Y0Level` with values in `K`, i.e. a map
   postcomposition with the `#(ZMod ell)`-power Frobenius `frobAlg ell K`, whose ring map is
   `frobenius K ell` (`frobAlg_toRingHom`).
 
-`point` (item 4) sends a supersingular pair class `x : ssPoint ell K N` to the special-fibre point
+`point` (item 4) sends a supersingular pair class `x : ssPoint K ell N` to the special-fibre point
 `pointForm.symm ((Pinned.Y0LevelPoints h₅ htame h₂).symm x.val)`, through the tree's actual point
 reading `Pinned.Y0LevelPoints`; it is injective.
 

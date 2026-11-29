@@ -18,8 +18,8 @@ For a stage setup `s`, a stage `i` with prime `p := (s.q.stage i).p`, the hypoth
   `readComplex_eq`, `read`, `read_frob`: the good cubic of `EcurveZ ℓ` over `ℤ_(p)`
   (target lane, `ModelTarget.goodTarget`, assembled through `GoodTarget.toGoodRow`);
 * `extension`: `ModelGeneric5.goodRow_extension` (witness `Wint`, generic5 lane);
-* `point`, `point_W`, `point_frob`, `frobenius_sq`: from `S : SamePlaceData …` (the same-place
-  lane in the hCM lane); `point_W` through `SamePlaceData.point_W_choose`.
+* `point`, `point_W`, `point_frob`, `frobenius_sq`: from `S : SamePlaceData …` (`point` and `frobenius_sq`: the same-place lane (rc-same-place1);
+  `point_frob` and the assembly with `PointW` as a hypothesis: rc-same-place2; `point_W` and the final `sp`: the point_W assembly); `point_W` through `SamePlaceData.point_W_choose`.
 
 The stage-prime hypotheses are `h₅ := stagePrime_five_le s i`, `htame :=
 stagePrime_not_dvd_tame s hN hB i`, `h₂ := two_le_level hN` (generic5), and `hΔ :=
@@ -54,7 +54,7 @@ theorem stage_coprime (i : ℕ) : (StageKummer.level ℓ).Coprime (s.q.stage i).
 
 variable [NeZero (StageKummer.level ℓ)]
 
-/-- **The same-place input at stage `i`** (owner: the same-place lane in the hCM lane;
+/-- **The same-place input at stage `i`** (owners: `point` and `frobenius_sq`, rc-same-place1; `point_frob` and the assembly with `PointW` as a hypothesis, rc-same-place2; `point_W` and the final `sp`, the point_W assembly;
 tex 8479–8492): `SamePlaceData` on the pinned model at `ell := (s.q.stage i).p`,
 `N := StageKummer.level ℓ`, with the stage-prime hypotheses of generic5, over the residue field
 `ResidueAt (StageKummer.place s i)` of the chosen place and the coarse fibre `X`. -/

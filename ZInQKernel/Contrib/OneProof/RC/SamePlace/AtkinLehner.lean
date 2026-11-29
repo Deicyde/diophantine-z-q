@@ -21,8 +21,8 @@ Let `K` be algebraically closed with `(N : K) ≠ 0` and `(2 : K) ≠ 0`, `q` a 
   `g`, written with exactly the class expression of the INTERFACE block
   (`ModelGeneric6.atkinImage`). `sigmaQ q` is `sigmaAt` at `Q = q^(v_q N)`
   (`TauCeti.Nat.isExactDivisor_primePow`): the moduli-side `X.W q` (never `J ∘ atkin ∘ J⁻¹`).
-  Independence of the seam and of `Quot.out` is expected (uniqueness of separable quotients)
-  but not proved here; it is SP2's X.W comparison, and nothing here uses it.
+  Independence of the separable seam at the fixed representative `Quot.out` is SP2's X.W comparison;
+  independence of `Quot.out` (and with it the canonicity of σ_Q) is recorded as open; SP1 uses neither.
 * (c) `surjective_of_isSeam`: in characteristic `ell` with `finrankAlong K ι` prime to `ell`, a
   seam is surjective on `K`-points (`SeparableAlong` from the vendored
   `Algebra.IsSeparable.of_coprime_finrank_expChar`, then the vendored
@@ -32,7 +32,7 @@ Let `K` be algebraically closed with `(N : K) ≠ 0` and `(2 : K) ≠ 0`, `q` a 
   trivial `ell`-torsion to trivial `ell`-torsion). `sigmaQSS` is σ_Q on `ssPoint K ell N`.
 
 Provenance: (a) is finite group theory, adapted from the order computation inside
-`ModelGeneric6.isAddCyclic_map_atkinSum` (RC/ModelGeneric6/Cyclicity.lean:155-159, base
+`ModelGeneric6.isAddCyclic_map_atkinSum` (RC/ModelGeneric6/Cyclicity.lean:140-159, base
 8b140cd2a); (b) is a definition; (c) is an assembly of vendored and Mathlib results, on the spot
 (c); (d) is on the spot (c). Sketch of (d): if `ell • P' = 0` and `g P = P'`, then `ell • P ∈ ker g`,
 so `Q • ell • P = 0`, so `Q • P ∈ E[ell] = 0`, so `Q • P' = 0`; as `Q` and `ell` are coprime,
