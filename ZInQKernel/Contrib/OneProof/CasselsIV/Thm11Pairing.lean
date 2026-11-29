@@ -1,32 +1,33 @@
-import ZInQKernel.Contrib.OneProof.CasselsIV.PairingInfDivRow
+import ZInQKernel.Contrib.OneProof.CasselsIV.Thm11Row
 import ZInQKernel.Contrib.OneProof.CasselsTatePairing
 import ZInQKernel.Contrib.OneProof.SilvermanPointHyp
 import ZInQKernel.Contrib.OneProof.HRankV1.Assembly
-import ZInQKernel.Contrib.OneProof.CasselsIV.InfDivisible
 
 /-!
-# The consumers of the Cassels–Tate pairing, re-rooted at the kernel = `χ` row
+# The consumers of the Cassels–Tate pairing, re-rooted at Cassels IV, Theorem 1.1, as printed
 
 `SelmerTwoPower.casselsTateSquare_of_pairing` (`CasselsTatePairing.lean`) reads the kernel
-hypothesis of `CasselsTatePairing` in two places only: the divisible factor of `Ш(E/ℚ)[2^∞]` lies in
-the kernel, and an element of the kernel is divisible by `2 ^ K`. Both hold with the kernel equal to
-`χ`, the infinitely divisible part (`CasselsIV.infDivisible`), the form printed in Cassels,
-J. reine angew. Math. 211 (1962), Theorem 1.1, p. 95, and §3 (viii), p. 104. This file copies the
-consumer chain with the row `SelmerTwoPower.CasselsTatePairingInfDiv` (`PairingInfDivRow.lean`) in
-place of `CasselsTatePairing`:
+hypothesis of `CasselsTatePairing` in two places only: the divisible factor of `Ш(E/ℚ)[2^∞]` pairs
+to zero with everything, and an element that pairs to zero with everything is divisible by
+`2 ^ K`. Both follow from the printed form of Cassels, J. reine angew. Math. 211 (1962),
+Theorem 1.1, p. 95 (the row `SelmerTwoPower.CasselsIVThm11`, `Thm11Row.lean`): the first from
+torsion and biadditivity alone, the second from alternation (stage (viii), p. 104) and the
+`m`-criterion at `m = 2 ^ K`. Cassels's gloss after the theorem (complete duality on `Ш / Ч`,
+`Ч` the group of infinitely divisible elements) and the finiteness of `Ц(q)` from the proof on
+p. 105 are not needed. This file copies the consumer chain with the row in place of
+`CasselsTatePairing`:
 
-* `SelmerTwoPower.casselsTatePairingInfDiv_iff`: the row with its codomain written as `QZ`, by
-  `rfl`;
-* `SelmerTwoPower.casselsTateSquare_of_pairingInfDiv`: the copy of `casselsTateSquare_of_pairing`;
-* `PoleS12.casselsTateSquareCurves_of_pairingInfDiv`,
-  `PoleS12.lemma54At_of_casselsTatePairingInfDiv`;
+* `SelmerTwoPower.casselsIVThm11_iff`: the row with its codomain written as `QZ`, by `rfl`;
+* `SelmerTwoPower.casselsTateSquare_of_casselsIVThm11`: the copy of
+  `casselsTateSquare_of_pairing`;
+* `PoleS12.casselsTateSquareCurves_of_casselsIVThm11`, `PoleS12.lemma54At_of_casselsIVThm11`;
 * `PoleS12.SilvermanRank.poleCompleteness_of_pointHyp_ct`: the copy of
   `SilvermanRank.poleCompleteness_of_pointHyp`;
 * `PoleS12.HRankV1.poleCompleteness_of_rows_ct`: the copy of `HRankV1.poleCompleteness_of_rows`,
   with the same row binders and only the Cassels–Tate input replaced.
 
 The private helpers of `CasselsTatePairing.lean` that the consumer uses are copied into the
-namespace `SelmerTwoPower.InfDiv`.
+namespace `SelmerTwoPower.Thm11`.
 -/
 
 noncomputable section
@@ -35,14 +36,15 @@ namespace ZInQ.Manuscript.SelmerTwoPower
 
 open TauCeti TauCeti.ContCohomology ZInQ.Cofinite
 
-/-- The row `CasselsTatePairingInfDiv` with its codomain written as `QZ`: the two agree by `rfl`
-(Cassels, J. reine angew. Math. 211 (1962), Theorem 1.1, p. 95). -/
-theorem casselsTatePairingInfDiv_iff (E : WeierstrassCurve ℚ) :
-    CasselsTatePairingInfDiv E ↔ ∃ b : sha E →+ sha E →+ QZ, (∀ x, b x x = 0) ∧
-      ∀ x, (∀ y, b x y = 0) ↔ x ∈ ZInQ.CasselsIV.infDivisible (sha E) :=
+/-- The row `CasselsIVThm11` with its codomain written as `QZ`: the two agree by `rfl` (Cassels,
+J. reine angew. Math. 211 (1962), Theorem 1.1, p. 95). -/
+theorem casselsIVThm11_iff (E : WeierstrassCurve ℚ) :
+    CasselsIVThm11 E ↔ ∃ l : sha E →+ sha E →+ QZ, (∀ ξ, l ξ ξ = 0) ∧
+      ∀ m : ℕ, 0 < m → ∀ η : sha E, (∀ ξ : sha E, m • ξ = 0 → l ξ η = 0) →
+        ∃ H : sha E, m • H = η :=
   Iff.rfl
 
-namespace InfDiv
+namespace Thm11
 
 -- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:322
 /-- An element killed by two coprime integers is zero. -/
@@ -123,39 +125,29 @@ theorem coe_eq_divInc_add_finInc
   rw [finInc_apply, divInc_apply, ← AddSubgroup.coe_add, ← map_add, Prod.mk_add_mk, add_zero,
     zero_add, Prod.mk.eta, AddEquiv.symm_apply_apply]
 
--- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:394
--- (adapted: `infDivisible` and `le_infDivisible` in place of `divisiblePart` and
--- `le_divisiblePart`)
-/-- The divisible factor lies in the infinitely divisible part `χ`. -/
-theorem divInc_mem_infDivisible
-    (e : AddCommGroup.primaryComponent (sha E) 2 ≃+ (Fin t → Q2Z2) × F) (d : Fin t → Q2Z2) :
-    divInc e d ∈ ZInQ.CasselsIV.infDivisible (sha E) := by
-  have hdiv : ∀ x ∈ (divInc e).range, ∀ n : ℕ, n ≠ 0 → ∃ g ∈ (divInc e).range, n • g = x := by
-    rintro _ ⟨d, rfl⟩ n hn
-    refine ⟨divInc e (DivisibleBy.div d (n : ℤ)), ⟨_, rfl⟩, ?_⟩
-    rw [← map_nsmul, ← natCast_zsmul, DivisibleBy.div_cancel d (by exact_mod_cast hn)]
-  exact ZInQ.CasselsIV.le_infDivisible hdiv ⟨d, rfl⟩
-
 end Restriction
 
-end InfDiv
+end Thm11
 
 -- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:406
--- (adapted: the hypothesis is `CasselsTatePairingInfDiv E`; the helpers are the copies in
--- `InfDiv`; line 425 uses `InfDiv.divInc_mem_infDivisible`, lines 461–463 use
--- `ZInQ.CasselsIV.mem_infDivisible`; docstring rewritten; lines 451, 457–458 and 465 re-wrapped
--- to 100 columns)
-/-- **The Cassels–Tate pairing with kernel `χ` gives the Cassels–Tate square property.** The proof
-of `casselsTateSquare_of_pairing`: for a decomposition `Ш(E/ℚ)[2^∞] ≅ (ℚ₂/ℤ₂)^t × F` with `F`
-finite, the divisible factor lies in `χ`, hence in the kernel, so the pairing descends to `F`; an
-element of `F` that pairs to zero with `F` pairs to zero with all of `Ш(E/ℚ)`, so it lies in `χ`
-and is divisible by `2 ^ K`, hence zero; and the order of `F[2]` is a square
-(`isSquare_card_tors_two_of_alternating`). Cassels, J. reine angew. Math. 211 (1962), Theorem 1.1,
-p. 95, and §3 (viii), p. 104. -/
-theorem casselsTateSquare_of_pairingInfDiv (E : WeierstrassCurve ℚ)
-    (h : CasselsTatePairingInfDiv E) : CasselsTateSquare E := by
+-- (adapted: the hypothesis is `CasselsIVThm11 E`; the helpers are the copies in `Thm11`;
+-- (a) lines 424–425 (`hδ0`) are proved from torsion and biadditivity: with `n • z = 0`,
+-- `divInc e d = n • divInc e (d / n)`; (b) lines 461–463 apply the `m`-criterion at
+-- `m = 2 ^ K` after alternation; docstring rewritten; lines 451, 457–458 and 465 re-wrapped to
+-- 100 columns)
+/-- **Cassels IV, Theorem 1.1, as printed, gives the Cassels–Tate square property.** The proof of
+`casselsTateSquare_of_pairing`: for a decomposition `Ш(E/ℚ)[2^∞] ≅ (ℚ₂/ℤ₂)^t × F` with `F`
+finite, every class of the divisible factor is `n` times a class of the divisible factor for the
+order `n` of any given `z`, so it pairs to zero with `z`, and the pairing descends to `F`; an
+element `x` of `F` that pairs to zero with `F` pairs to zero with all of `Ш(E/ℚ)`, so by
+alternation every `ξ` with `2 ^ K • ξ = 0` has `l ξ x = 0`, the `m`-criterion at `m = 2 ^ K`
+makes `x` divisible by `2 ^ K`, and `x = 0`; and the order of `F[2]` is a square
+(`isSquare_card_tors_two_of_alternating`). Cassels, J. reine angew. Math. 211 (1962),
+Theorem 1.1, p. 95, and stage (viii), p. 104. -/
+theorem casselsTateSquare_of_casselsIVThm11 (E : WeierstrassCurve ℚ)
+    (h : CasselsIVThm11 E) : CasselsTateSquare E := by
   classical
-  obtain ⟨b, halt, hker⟩ := h
+  obtain ⟨b, halt, hcrit⟩ := h
   intro t F _ _ e
   -- skew-symmetry
   have hskew : ∀ x y, b x y = -b y x := fun x y => by
@@ -163,9 +155,16 @@ theorem casselsTateSquare_of_pairingInfDiv (E : WeierstrassCurve ℚ)
     simp only [map_add, AddMonoidHom.add_apply, halt, zero_add, add_zero] at this
     rw [eq_neg_iff_add_eq_zero]
     rwa [add_comm] at this
-  -- the divisible factor is in the kernel
-  have hδ0 : ∀ d z, b z (InfDiv.divInc e d) = 0 := fun d z => by
-    rw [hskew, (hker (InfDiv.divInc e d)).mpr (InfDiv.divInc_mem_infDivisible e d) z, neg_zero]
+  -- the divisible factor pairs to zero with everything (torsion and biadditivity)
+  have hδ0 : ∀ d z, b z (Thm11.divInc e d) = 0 := fun d z => by
+    obtain ⟨n, hn0, hn⟩ :=
+      exists_nsmul_eq_zero_H1 E (z : H1 (AbsoluteGaloisGroup ℚ) E.PointCoeff)
+    have hnz : n • z = 0 :=
+      Subtype.ext (by rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero]; exact hn)
+    have hd : Thm11.divInc e d = n • Thm11.divInc e (DivisibleBy.div d (n : ℤ)) := by
+      rw [← map_nsmul, ← natCast_zsmul, DivisibleBy.div_cancel d (by exact_mod_cast hn0)]
+    rw [hd, map_nsmul, ← AddMonoidHom.nsmul_apply, ← map_nsmul, hnz, map_zero,
+      AddMonoidHom.zero_apply]
   -- `Ш[2^∞]` and `F` are `2`-groups
   have hS2 : ∀ s : AddCommGroup.primaryComponent (sha E) 2, ∃ k : ℕ, 2 ^ k • s = 0 := fun s => by
     obtain ⟨k, hk⟩ := AddCommGroup.mem_primaryComponent.mp s.2
@@ -183,35 +182,35 @@ theorem casselsTateSquare_of_pairingInfDiv (E : WeierstrassCurve ℚ)
     have hle : k f ≤ Finset.univ.sup k := Finset.le_sup (Finset.mem_univ f)
     rw [← Nat.sub_add_cancel hle, pow_add, mul_nsmul', hk, nsmul_zero]
   -- the pairing on `F`
-  let β : F →+ F →+ QZ := (b.compl₂ (InfDiv.finInc e)).comp (InfDiv.finInc e)
-  have hβ : ∀ f g, β f g = b (InfDiv.finInc e f) (InfDiv.finInc e g) := fun _ _ => rfl
+  let β : F →+ F →+ QZ := (b.compl₂ (Thm11.finInc e)).comp (Thm11.finInc e)
+  have hβ : ∀ f g, β f g = b (Thm11.finInc e f) (Thm11.finInc e g) := fun _ _ => rfl
   -- non-degeneracy on `F`
   have hnd : ∀ f, (∀ g, β f g = 0) → f = 0 := by
     intro f hf
     obtain ⟨kf, hkf⟩ := h2F f
-    have hx2 : 2 ^ kf • InfDiv.finInc e f = 0 := by rw [← map_nsmul, hkf, map_zero]
+    have hx2 : 2 ^ kf • Thm11.finInc e f = 0 := by rw [← map_nsmul, hkf, map_zero]
     -- `finInc e f` pairs to zero with `Ш[2^∞]`
     have hSz : ∀ s : AddCommGroup.primaryComponent (sha E) 2,
-        b (InfDiv.finInc e f) s = 0 := fun s => by
-      rw [InfDiv.coe_eq_divInc_add_finInc e s, map_add, hδ0, zero_add, ← hβ]
+        b (Thm11.finInc e f) s = 0 := fun s => by
+      rw [Thm11.coe_eq_divInc_add_finInc e s, map_add, hδ0, zero_add, ← hβ]
       exact hf _
     -- and with every class: split off the odd part
-    have hall : ∀ y, b (InfDiv.finInc e f) y = 0 :=
-      InfDiv.pairing_eq_zero_of_twoPrimary b hx2 (fun y => by
+    have hall : ∀ y, b (Thm11.finInc e f) y = 0 :=
+      Thm11.pairing_eq_zero_of_twoPrimary b hx2 (fun y => by
           obtain ⟨N, hN0, hN⟩ :=
             exists_nsmul_eq_zero_H1 E (y : H1 (AbsoluteGaloisGroup ℚ) E.PointCoeff)
           exact ⟨N, hN0, Subtype.ext (by
             rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero]; exact hN)⟩)
         (fun s hs => hSz ⟨s, AddCommGroup.mem_primaryComponent.mpr hs⟩)
-    -- so `finInc e f` lies in `χ`, and `f = 0`
-    have hxD := (hker (InfDiv.finInc e f)).mp hall
-    obtain ⟨g, hg⟩ :=
-      ZInQ.CasselsIV.mem_infDivisible.mp hxD (2 ^ K) (pow_ne_zero _ two_ne_zero)
+    -- so, by alternation and the `m`-criterion at `m = 2 ^ K`, `finInc e f` is divisible by
+    -- `2 ^ K`, and `f = 0`
+    obtain ⟨g, hg⟩ := hcrit (2 ^ K) (pow_pos (by norm_num) K) (Thm11.finInc e f)
+      fun ξ _ => by rw [hskew, hall ξ, neg_zero]
     have hgS : g ∈ AddCommGroup.primaryComponent (sha E) 2 :=
       AddCommGroup.mem_primaryComponent.mpr
         ⟨K + kf, by rw [pow_add, mul_comm, mul_nsmul', hg, hx2]⟩
     have he : (2 ^ K) • (⟨g, hgS⟩ : AddCommGroup.primaryComponent (sha E) 2) = e.symm (0, f) :=
-      Subtype.ext (by rw [AddSubgroup.coe_nsmul, ← InfDiv.finInc_apply]; exact hg)
+      Subtype.ext (by rw [AddSubgroup.coe_nsmul, ← Thm11.finInc_apply]; exact hg)
     have := congrArg e he
     rw [map_nsmul, AddEquiv.apply_symm_apply] at this
     have hf' := congrArg Prod.snd this
@@ -226,34 +225,34 @@ namespace ZInQ.Manuscript.PoleS12
 open ZInQ.Manuscript.SelmerTwoPower
 
 -- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:487
-/-- The Cassels–Tate square property of the curves `E_ℓ` from the kernel = `χ` row (Cassels,
-J. reine angew. Math. 211 (1962), Theorem 1.1, p. 95). -/
-theorem casselsTateSquareCurves_of_pairingInfDiv (h : CasselsTatePairingInfDivCurves) :
+/-- The Cassels–Tate square property of the curves `E_ℓ` from Cassels IV, Theorem 1.1, as printed
+(J. reine angew. Math. 211 (1962), p. 95). -/
+theorem casselsTateSquareCurves_of_casselsIVThm11 (h : CasselsIVThm11Curves) :
     CasselsTateSquareCurves :=
-  fun ℓ hℓ hsf hmod => casselsTateSquare_of_pairingInfDiv _ (h ℓ hℓ hsf hmod)
+  fun ℓ hℓ hsf hmod => casselsTateSquare_of_casselsIVThm11 _ (h ℓ hℓ hsf hmod)
 
 -- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:490
-/-- **Lemma 5.4 at the curves `E_ℓ` from the Cassels–Tate pairing with kernel `χ`** (Cassels,
-J. reine angew. Math. 211 (1962), Theorem 1.1, p. 95). -/
-theorem lemma54At_of_casselsTatePairingInfDiv (h : CasselsTatePairingInfDivCurves) :
+/-- **Lemma 5.4 at the curves `E_ℓ` from Cassels IV, Theorem 1.1, as printed** (J. reine angew.
+Math. 211 (1962), p. 95). -/
+theorem lemma54At_of_casselsIVThm11 (h : CasselsIVThm11Curves) :
     PoleRC.Lemma54At SelmerTwoPower.SelmerCorankOne :=
-  lemma54At_of_casselsTate (casselsTateSquareCurves_of_pairingInfDiv h)
+  lemma54At_of_casselsTate (casselsTateSquareCurves_of_casselsIVThm11 h)
 
 end ZInQ.Manuscript.PoleS12
 
 namespace ZInQ.Manuscript.PoleS12.SilvermanRank
 
 -- copied from ZInQKernel/Contrib/OneProof/SilvermanPointHyp.lean:23
--- (adapted: `hCT : CasselsTatePairingInfDivCurves` and `lemma54At_of_casselsTatePairingInfDiv`)
-/-- The pole construction of `poleCompleteness_of_pointHyp`, with the Cassels–Tate pairing input
-in the kernel = `χ` form (`CasselsTatePairingInfDivCurves`; Cassels, J. reine angew. Math. 211
-(1962), Theorem 1.1, p. 95). Theorem 5.3 and the point hypothesis are unchanged. -/
+-- (adapted: `hCT : CasselsIVThm11Curves` and `lemma54At_of_casselsIVThm11`)
+/-- The pole construction of `poleCompleteness_of_pointHyp`, with the Cassels–Tate input in the
+printed form of Cassels IV, Theorem 1.1 (`CasselsIVThm11Curves`; J. reine angew. Math. 211
+(1962), p. 95). Theorem 5.3 and the point hypothesis are unchanged. -/
 theorem poleCompleteness_of_pointHyp_ct
-    (hRC : SelmerTwoPower.RestrictedConverseGenuine) (hCT : CasselsTatePairingInfDivCurves)
+    (hRC : SelmerTwoPower.RestrictedConverseGenuine) (hCT : CasselsIVThm11Curves)
     (hRank : PoleRC.PoleRCPointHyp) : PoleCompleteness :=
   PoleRC.poleCompleteness_of_crm
     (PoleRC.crm_of_restrictedConverse_proved_pt SelmerTwoPower.SelmerCorankOne hRC
-      (lemma54At_of_casselsTatePairingInfDiv hCT) hRank)
+      (lemma54At_of_casselsIVThm11 hCT) hRank)
     simultaneousConstruction
 
 end ZInQ.Manuscript.PoleS12.SilvermanRank
@@ -263,12 +262,12 @@ namespace ZInQ.Manuscript.PoleS12.HRankV1
 open ZInQ.Manuscript.PoleS12.HRankTwist.Local
 
 -- copied from ZInQKernel/Contrib/OneProof/HRankV1/Assembly.lean:58
--- (adapted: `hCT : CasselsTatePairingInfDivCurves` and `poleCompleteness_of_pointHyp_ct`)
-/-- **The pole construction from the rows, Cassels–Tate input in the kernel = `χ` form.**
+-- (adapted: `hCT : CasselsIVThm11Curves` and `poleCompleteness_of_pointHyp_ct`)
+/-- **The pole construction from the rows, Cassels–Tate input as printed in Cassels IV.**
 `PoleCompleteness` from Theorem A of Breuil–Conrad–Diamond–Taylor, R1–R5, R6S′, R6a,
-`carayolThmAFrob`, Theorem 5.3 (`RestrictedConverseGenuine`) and the Cassels–Tate pairing with
-kernel the infinitely divisible part (`CasselsTatePairingInfDivCurves`; Cassels, J. reine angew.
-Math. 211 (1962), Theorem 1.1, p. 95, and §3 (viii), p. 104). -/
+`carayolThmAFrob`, Theorem 5.3 (`RestrictedConverseGenuine`) and Cassels IV, Theorem 1.1, as
+printed, for the curves `E_ℓ` (`CasselsIVThm11Curves`; J. reine angew. Math. 211 (1962), p. 95,
+with skew-symmetry as defined in stage (viii), p. 104). -/
 theorem poleCompleteness_of_rows_ct
     (bcdtThmAPrinted : HRankTwist.BCDT.BCDTThmAPrinted)
     (gzThm73NonTorsionAtLevel : HRankTwist.GZThm73NonTorsionAtLevel)
@@ -277,7 +276,7 @@ theorem poleCompleteness_of_rows_ct
     (serre1972Sec41Rem2Trace : Serre1972Sec41Rem2) (tate1974Thm2 : TateThm2)
     (carayolThmAFrob : CarayolRefold.CarayolThmAFrob)
     (hRC : ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine)
-    (hCT : ZInQ.Manuscript.PoleS12.CasselsTatePairingInfDivCurves) :
+    (hCT : ZInQ.Manuscript.PoleS12.CasselsIVThm11Curves) :
     ZInQ.Manuscript.PoleCompleteness :=
   ZInQ.Manuscript.PoleS12.SilvermanRank.poleCompleteness_of_pointHyp_ct hRC hCT
     (ZInQ.Manuscript.PoleRC.poleRCPointHyp_of_hRankV1Target
