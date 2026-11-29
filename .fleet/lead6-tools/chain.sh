@@ -1,7 +1,8 @@
 #!/bin/bash
 # usage: chain.sh N REF
 # Full landing chain for origin/REF (fetched here, so run it from a tmux window, where git fetch works).
-# Builds REF in ~/dzq-check2, one Lean job at a time (each in a 60G systemd scope, LEAN_NUM_THREADS=16), and writes
+# Builds REF in ~/dzq-check2, one Lean job at a time (each in a MEMMAX systemd scope, 4 threads, CPUQuota=1600%, nice,
+# started only at load <= 120 with >= 20 GB available), and writes
 # ~/dzq-runs/wN-done atomically at the end. Each autoland key appears exactly once; when a key covers several
 # sub-checks its value is the largest sub-exit and a "<KEY>-PARTS" line lists them. Logs: ~/dzq-runs/wN/.
 # Stages: lake build ZInQKernel; print_axioms + check_target; every Contrib module; contrib-check; AllContrib;
@@ -19,8 +20,15 @@ flock -n 9 || { echo "another chain holds $R/chain.lock"; exit 1; }
 mkdir -p "$D"; rm -f "$OUT" "$OUT.tmp"
 T0=$(date +%s)
 note() { echo "$(date +%m-%d_%H:%M:%S) $*" >> "$D/progress.txt"; }
-# One Lean/lake job, foreground, capped.
-L() { systemd-run --user --scope -q -p MemoryMax=60G env LEAN_NUM_THREADS=16 "$@"; }
+# One Lean/lake job, foreground, in the shared-host form (inbox 46z): LEAN_NUM_THREADS=4, CPUQuota=1600%,
+# MemoryMax=$MEMMAX (default 60G), nice. Before each job, wait until the 1-minute load is <= 120 and at least
+# 20 GB of memory is available.
+MEMMAX=${MEMMAX:-60G}
+gate() { local l a w=0; while true; do l=$(cut -d' ' -f1 /proc/loadavg); a=$(free -g | awk '/^Mem:/{print $7}')
+    awk -v l="$l" 'BEGIN{exit !(l <= 120)}' && [ "$a" -ge 20 ] && return
+    [ $w = 0 ] && note "  waiting for load <= 120 and >= 20G available (load $l, ${a}G available)"; w=1; sleep 60; done; }
+L() { gate; note "  (4 threads, CPUQuota=1600%, nice) $*"
+  LEAN_NUM_THREADS=4 systemd-run --user --scope -q -p CPUQuota=1600% -p MemoryMax=$MEMMAX nice "$@"; }
 # 0 if every "depends on axioms" list in the file is standard and nothing mentions sorry, else 1.
 axok() { python3 -I -c '
 import sys
@@ -84,6 +92,17 @@ printf '%s\n' 'import ZInQKernel.OneProof.Main' '#print axioms ZInQ.OneProof.fro
 L lake env lean "$D/FrozenTargetAxioms.lean" > "$D/frozen-target-axioms.txt" 2>&1; E_OAL=$?
 python3 -I scripts/one_proof/check_axioms.py "$D/frozen-target-axioms.txt" > "$D/check-axioms.txt" 2>&1; E_OAC=$?
 
+# 8b. extra Lean files named by the inbox entry (EXTRA_LEAN, space-separated paths): each must exit 0 with no
+# "error" line and only standard axioms; folded into CHECK-EXIT.
+E_EXTRA=0; EXTRA_PARTS=""
+for x in ${EXTRA_LEAN:-}; do
+  k=$(basename "$x" .lean); note "extra $x"
+  L lake env lean "$x" > "$D/extra-$k.log" 2>&1; e=$?
+  grep -q ': error' "$D/extra-$k.log" && [ $e = 0 ] && e=97
+  a=$(axok "$D/extra-$k.log"); grep -q 'depends on axioms' "$D/extra-$k.log" || a=0
+  EXTRA_PARTS="$EXTRA_PARTS $k=$e/ax$a"; E_EXTRA=$(max "$E_EXTRA" "$e" "$a")
+done
+
 # 9. open-statements.json regenerated from the build must equal the committed one
 note "open statements"
 { L lake env lean scripts/one_proof/OpenStatements.lean; echo "GEN-EXIT=$?"; git diff --stat --exit-code -- docs/one-proof/open-statements.json; echo "DIFF-EXIT=$?"; } > "$D/open-statements.log" 2>&1
@@ -103,6 +122,9 @@ PY=$(
   PR_BODY="$(git log --format=%B "origin/main..$SHA")" py guard_rows python3 scripts/guard/check_pr.py rows --base origin/main
 )
 pv() { echo "$PY" | sed -n "s/^$1=//p"; }
+
+# 10b. roadmap drift check (not in CI; report only)
+python3 scripts/roadmap/check_current.py > "$D/roadmap.log" 2>&1; E_ROAD=$?
 
 # 11. Blueprint Pages steps (autoform at the CI pin)
 note "site"
@@ -126,7 +148,7 @@ SITELINE=$(grep -E '^site: ' "$D/site.txt" | tail -1)
 # 12. assemble
 [ "$(git rev-parse HEAD)" = "$SHA" ] || { note "check2 HEAD moved during the chain"; E_BUILD=98; }
 git diff --quiet || { git status --porcelain | head > "$D/dirty-at-end.txt"; }
-CHECK=$(max "$E_BUILD" "$E_PRINTAX" "$E_TARGET" "$(sv CHECK)" "$(pv test_scoring)" "$(pv claims_tests)" "$(pv check_lean)" "$(pv inventory)" "$(pv guard_rows)")
+CHECK=$(max "$E_BUILD" "$E_PRINTAX" "$E_TARGET" "$(sv CHECK)" "$(pv test_scoring)" "$(pv claims_tests)" "$(pv check_lean)" "$(pv inventory)" "$(pv guard_rows)" "$E_EXTRA")
 RENDER=$(max "$(sv RENDER)" "$(pv render_open)" "$E_OSG" "$E_OSD")
 MKDOCS=$(max "$(sv MKDOCS)" "$(sv MANUSCRIPT)")
 LEAVES=$(max "$E_LPRE" "$E_LV" "$E_LVAX")
@@ -135,7 +157,9 @@ FROZEN=$(tr '\n' ' ' < "$D/frozen-target-axioms.txt" | tr -s ' ' | grep -o "'ZIn
 {
   echo "head ${SHA:0:8} $SHA $REF w$N"
   echo "CHECK-EXIT=$CHECK"
-  echo "CHECK-PARTS: build-ZInQKernel=$E_BUILD print_axioms=$E_PRINTAX check_target=$E_TARGET autoform-check=$(sv CHECK) test_scoring=$(pv test_scoring) claims_tests=$(pv claims_tests) check_lean=$(pv check_lean) inventory=$(pv inventory) guard_rows=$(pv guard_rows)"
+  echo "CHECK-PARTS: build-ZInQKernel=$E_BUILD print_axioms=$E_PRINTAX check_target=$E_TARGET autoform-check=$(sv CHECK) test_scoring=$(pv test_scoring) claims_tests=$(pv claims_tests) check_lean=$(pv check_lean) inventory=$(pv inventory) guard_rows=$(pv guard_rows) extra=$E_EXTRA"
+  [ -n "$EXTRA_PARTS" ] && echo "EXTRA-PARTS:$EXTRA_PARTS"
+  echo "roadmap check_current (report only): exit $E_ROAD"
   echo "CHECKLR-EXIT=$(max "$(sv CHECKLR)")"
   echo "RENDER-EXIT=$RENDER"
   echo "RENDER-PARTS: autoform-render=$(sv RENDER) render_open-check=$(pv render_open) open-statements-gen=$E_OSG open-statements-diff=$E_OSD"
