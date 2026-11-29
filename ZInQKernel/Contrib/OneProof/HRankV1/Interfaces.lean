@@ -11,21 +11,21 @@ the live-row abstractions and the package Props below, as the check that the con
 
 Package owners (design note, row owner, 2026-11-29; interim 2):
 
-* P-E: `CurveLFacts`, `G1LocalGood` (Mathlib's `a_p` from the reduction mod `p`).
-* P-Gal: `TateRepExists`, `FrobeniusExists`, `LocalFrobeniusExists`, `UnramifiedLocal`,
-  `SerreToTate`, `CompletionEmbedding` (each a separate transport).
+* P-E: `CurveLFacts`, `G1LocalGood` (Mathlib's `a_p` from the reduction mod `p`),
+  `LFunctionEulerQ` (G2, the Euler-product structure of Mathlib's `L(E, s)`).
+* P-Gal: `TateRepExists`, `FrobeniusExists`, `LocalFrobeniusExists`, `LocalInertiaMaps`,
+  `UnramifiedLocal`, `SerreToTate`, `CompletionEmbedding` (each a separate transport).
 * P-Tr: `GoodTraceOfSerre` (R6S `Serre1972Sec41Rem2` + G1 ⇒ `GoodTraceDictionary`).
 * P-BN: `TraceConjOfIrreducible` (over a subfield `F` of `ℚ̄_ℓ`).
-* P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `CyclotomicLocal`, `FiniteUnipotentTrivial`,
-  `LocalMult` (split case only).
+* P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `LocalTrivialCondZero`, `CyclotomicLocal`,
+  `FiniteUnipotentTrivial`, `LocalMult` (split case only).
 * P-Coef: `CoefOfPrimeAgreement`.
 * P-Asm (hosted): `NewformOfBCDT` (from `BCDTThmAPrinted` and
   `NewformGlueG0.exists_newform_almost_all_prime_coeff`) and `CarayolAbstract` (from
   `carayolThmAFrob`, over `K'`).
-* Open (source being located): `NewformCoeffAlgebraic`, the coefficients of a weight-2 newform
-  of trivial character are algebraic. R4 needs algebraic `α_n` for all `n`; the hosted
-  `carayolThmAFrob` also takes `[NumberField (coeffField f)]` as an instance argument, which
-  `CarayolAbstract`'s hosted proof must supply.
+* `NewformCoeffAlgebraic` (algebraic coefficients, needed for R4's `α_n`) is proved in
+  `Skeleton.lean` from Tau Ceti's `Newform.isIntegral_qExpansion_coeff`; it is no longer an open
+  input.
 
 Conventions: `ℚ̄ = PkgI4.Qbar`, `G_ℚ = PkgI4.GQ`, `G_{ℚ_p} = PkgI4.GQp p` mapped to `G_ℚ` by
 `PkgI4.decomp p`, `ℓ`-adic representations are `PkgI4.GaloisRep ℓ 2` (continuous, entries in
@@ -100,6 +100,20 @@ def G1LocalGood : Prop :=
       E.LFunction p = (p : ℤ) + 1 -
         (Nat.card (⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).toAffine.Point : ℤ)
 
+open Classical in
+/-- **P-E (G2).** The Euler-product structure of Mathlib's `L(E, s)` for `E/ℚ` with a minimal
+equation at every prime: the coefficients are multiplicative and satisfy the prime-power
+recursion `a_{p^{r+2}} = a_p·a_{p^{r+1}} − p·a_{p^r}` at good `p`, `a_{p^{r+2}} = a_p·a_{p^{r+1}}`
+at bad `p`. (`open Classical` supplies the decidability of `HasGoodReduction` for the `if`.) -/
+def LFunctionEulerQ : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+    E.LFunction.IsMultiplicative ∧
+    ∀ (p : ℕ) [Fact p.Prime] (r : ℕ),
+      E.LFunction (p ^ (r + 2)) = E.LFunction p * E.LFunction (p ^ (r + 1)) -
+        (if (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] then (p : ℤ) else 0) *
+          E.LFunction (p ^ r)
+
 /-! ## The `ℓ`-adic representation of an elliptic curve (P-Gal) -/
 
 open Classical in
@@ -149,6 +163,14 @@ def CompletionEmbedding : Prop :=
 def LocalFrobeniusExists : Prop :=
   ∀ (p : ℕ) [Fact p.Prime], ∃ σ : GQp p, IsLocalArithFrob p σ
 
+/-- **P-Gal (core transport).** Local inertia maps into Mathlib's inertia: there is a place `v` of
+`ℚ̄` above `p` such that `decomp p` sends every element of LadicCond's `inertiaSet` into the
+inertia subgroup of `v` (the place induced by `ℚ̄ → ℚ̄_p`). -/
+def LocalInertiaMaps : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime], ∃ v : ValuationSubring Qbar, LiesOver v p ∧
+    ∀ σ ∈ (inertiaSet : Set (GQp p)), ∃ τ ∈ v.inertiaSubgroup ℚ,
+      ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = decomp p σ
+
 /-- **P-Gal.** Unramified at `p` (Mathlib's inertia at every place of `ℚ̄` above `p` acts
 trivially) gives triviality on LadicCond's local inertia: `decomp p` maps `inertiaSet` into the
 inertia subgroup of the place of `ℚ̄` induced by `ℚ̄ → ℚ̄_p`. -/
@@ -156,13 +178,14 @@ def UnramifiedLocal : Prop :=
   ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2) (p : ℕ) [Fact p.Prime], ρ.UnramifiedAt p →
     ∀ σ ∈ (inertiaSet : Set (GQp p)), ρ.restrictLocal p σ = 1
 
-/-- **P-Gal.** R3 transported to `ρ_{E,ℓ}` on local inertia: at an additive prime `p` with `j`
-integral and `ℓ ≠ p`, every element of `ρ_{E,ℓ}(I_p)` has finite order (R3's normal subgroup `N`
-of finite index acts trivially on every `E[ℓ^k]`, hence on `T_ℓ`) and some element is
-nontrivial (R3: `I_v/N` acts faithfully on `E[ℓ^k]` for `ℓ^k ≥ 3`, and `T_ℓ → E[ℓ^k]` is onto),
-read through the place of `ℚ̄` induced by `ℚ̄ → ℚ̄_p`. -/
+/-- **P-Gal.** R3 transported to `ρ_{E,ℓ}`: at an additive prime `p` with `j` integral and
+`ℓ ≠ p`, every element of `ρ_{E,ℓ}(I_p)` (LadicCond's local inertia) has finite order (R3's
+normal subgroup `N` of finite index acts trivially on every `E[ℓ^k]`, hence on `T_ℓ`; local
+inertia lands in Mathlib's inertia by `LocalInertiaMaps`), and at every place `v` of `ℚ̄` above
+`p` some element of Mathlib's inertia subgroup acts nontrivially (R3: `I_v/N` acts faithfully on
+`E[ℓ^k]` for `ℓ^k ≥ 3`, and `T_ℓ → E[ℓ^k]` is onto). -/
 def SerreToTate : Prop :=
-  Serre1972Sec56a →
+  LocalInertiaMaps → Serre1972Sec56a →
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
     (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
@@ -172,7 +195,8 @@ def SerreToTate : Prop :=
       0 ≤ padicValRat p E.j →
       ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ →
         (∀ σ ∈ (inertiaSet : Set (GQp p)), IsOfFinOrder (ρ.restrictLocal p σ)) ∧
-        ∃ σ ∈ (inertiaSet : Set (GQp p)), ρ.restrictLocal p σ ≠ 1
+        ∀ v : ValuationSubring Qbar, LiesOver v p → ∃ τ ∈ v.inertiaSubgroup ℚ,
+          ρ.toHom ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) ≠ 1
 
 /-! ## P-Tr: the trace dictionary at good primes -/
 
@@ -253,10 +277,9 @@ def localCond {p : ℕ} [Fact p.Prime] {k : Type} [Field k] (ρ : GQp p →* GL 
   (codimInv ρ (inertiaSet : Set (GQp p)) : ℝ) +
     ∫ u in Set.Ioi (0 : ℝ), (codimInv ρ (upperAbs p u) : ℝ)
 
-/-- **Open (source being located).** The coefficients of a newform of weight 2 and trivial
-character are algebraic numbers (Shimura; Darmon–Diamond–Taylor, pp. 29, 32: eigenvalues of
-`T_n` on a `ℤ`-lattice stable under the Hecke algebra are algebraic integers). Needed for R4's
-`α`; not in the tree. -/
+/-- The coefficients of a newform of weight 2 and trivial character are algebraic numbers.
+Needed for R4's `α`. Proved in `Skeleton.lean` (`newformCoeffAlgebraic`) from Tau Ceti's
+`HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff` (algebraic integers, weight `≥ 2`). -/
 def NewformCoeffAlgebraic : Prop :=
   ∀ (M : ℕ) [NeZero M] (g : Newform M 2), g.χ = 1 → ∀ n : ℕ, IsAlgebraic ℚ (coeffN g n)
 
@@ -279,7 +302,9 @@ representation over `K'`, irreducible over `K'` (transported from irreducibility
 not absolute). From the live row through `CompletionEmbedding` (`K_λ` is the closure of
 `ιL(K_f)`) and LadicCond's conductor in the row's own form
 (`codimInv (ρ.comp (decomp p)) inertiaSet + ∫ upperAbs = N.factorization p`); the hosted proof
-must also supply the row's `[NumberField (coeffField g)]` argument. -/
+must also supply the row's `[NumberField (DSCoeffExt.coeffField g)]` argument, P-Asm's bridge
+from Tau Ceti's `numberField_CoefficientField` (`NumberField (TauCeti.CoefficientField g)`,
+weight `≥ 2`). -/
 def CarayolAbstract : Prop :=
   ∀ (M : ℕ) [NeZero M] (g : Newform M 2) (ℓ : ℕ) [Fact ℓ.Prime] (ιC : Qbar →ₐ[ℚ] ℂ)
     (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
@@ -302,6 +327,14 @@ def UnramifiedCondZero : Prop :=
   ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2) (p : ℕ) [Fact p.Prime], p ≠ ℓ →
     ρ.UnramifiedAt p → localCond (ρ.restrictLocal p) = 0
 
+/-- **P-Loc.** A representation trivial on LadicCond's local inertia at `p` has local conductor 0
+there (`upperAbs p u ⊆ inertiaSet` for `u > 0`). With `LocalInertiaMaps` it gives
+`UnramifiedLocal` and `UnramifiedCondZero`. -/
+def LocalTrivialCondZero : Prop :=
+  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2) (p : ℕ) [Fact p.Prime],
+    (∀ σ ∈ (inertiaSet : Set (GQp p)), ρ.restrictLocal p σ = 1) →
+    localCond (ρ.restrictLocal p) = 0
+
 /-- **P-Loc (`p`-adic).** The `ℓ`-adic cyclotomic character at `p ≠ ℓ`: (i) trivial on
 inertia; (ii) `ε(σ) = p` at every local arithmetic Frobenius. (The `ℓ^k`-th roots of unity are
 distinct modulo the maximal ideal of `ℚ̄_p`, as `X^{ℓ^k} − 1` is separable mod `p`; `σζ` is again
@@ -323,9 +356,11 @@ conductor of `ρ_{E,ℓ}` at `p` is 1, and if a representation `ρ` conjugate to
 local form `(χε ∗; 0 χ)` of R4 (e) with `χ` unramified and `χ(Frob_p) = c`, then `c = 1`. From
 R2 (shape `(ε ∗; 0 1)`, conductor 1), one local arithmetic Frobenius σ, `ε(σ) = p`
 (`CyclotomicLocal` (ii)) and the comparison of the characteristic polynomials
-`(X − p)(X − 1) = (X − pc)(X − c)` (`c = p` would force `p² = 1`). -/
+`(X − p)(X − 1) = (X − pc)(X − c)` (`c = p` would force `p² = 1`); R2 is stated on the
+`ℚ_ℓ`-forms of `TateRepExists`, and the base change of `localCond` from `ℚ_ℓ` to `ℚ̄_ℓ` is part of
+the proof. -/
 def LocalMult : Prop :=
-  DDTProp212a → CyclotomicLocal → LocalFrobeniusExists →
+  DDTProp212a → CyclotomicLocal → LocalFrobeniusExists → TateRepExists →
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) [Fact p.Prime],
     (E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] →
     ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρE : GaloisRep ℓ 2, IsTateRep E ℓ ρE →
@@ -344,14 +379,18 @@ def LocalMult : Prop :=
 
 /-! ## P-Coef: coefficients from primes -/
 
-/-- **P-Coef.** A newform of weight 2 and trivial character with `a_p(g) = a_p(E)` at every
-prime, for `E/ℚ` with a minimal equation at every prime, has `a_n(g) = a_n(E)` for every
-`n ≥ 1` (Hecke recursion at `p ∤ M`, the `U_p`-eigenvalue at `p ∣ M` (R5 (ii)′ or the tree),
-Mathlib's Euler factors of `E`). -/
+/-- **P-Coef.** A newform `g` of weight 2, level `M` and trivial character with `a_p(g) = a_p(E)`
+at every prime, for `E/ℚ` with a minimal equation at every prime whose bad primes are exactly the
+primes dividing `M`, has `a_n(g) = a_n(E)` for every `n ≥ 1`: both sides are multiplicative with
+the same prime-power recursion (R5 (i)′/(ii)′ for `g`; `LFunctionEulerQ` for `E`). The
+level/reduction hypothesis is needed: for `p ∤ M` with `E` bad at `p`,
+`a_{p²}(g) = a_p² − p` but `a_{p²}(E) = a_p²`. -/
 def CoefOfPrimeAgreement : Prop :=
+  ALThm3 →
   ∀ (M : ℕ) [NeZero M] (g : Newform M 2), g.χ = 1 →
     ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
       (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+      (∀ (q : ℕ) (_ : Fact q.Prime), q ∣ M ↔ ¬ (E.baseChange ℚ_[q]).HasGoodReduction ℤ_[q]) →
       (∀ p : ℕ, p.Prime → coeffN g p = ((E.LFunction p : ℤ) : ℂ)) →
       ∀ n : ℕ, 0 < n → coeffN g n = ((E.LFunction n : ℤ) : ℂ)
 
