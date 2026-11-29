@@ -1,0 +1,444 @@
+import ZInQKernel.HDecomp.Conductor.LadicCond
+import ZInQKernel.Contrib.TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
+import ZInQKernel.Contrib.TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois
+import ZInQKernel.Contrib.TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Inertia
+import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.Newforms.Newform
+import ZInQKernel.Contrib.OneProof.HRankTwist.Prints
+
+/-!
+# Local print rows for the twist route to `hRank` (Phase 0, rows R2–R6)
+
+Single-print rows, stated as propositions over existing objects. Nothing here asserts them and
+nothing here is proved. Each docstring quotes the print with its locator and lists the reading
+steps (dictionary items) a reader has to accept.
+
+* `DDTProp212a`: Darmon–Diamond–Taylor, *Fermat's Last Theorem* (2007 revision), Prop. 2.12 (a),
+  p. 57.
+* `Serre1972Sec56a`: Serre, Invent. Math. 15 (1972), §5.6 a), pp. 311–312 (setting §5.1, p. 303);
+  `Serre1972Sec56a3` adds the sub-case a₃) (`p = 2`), as a separate optional row.
+* `DDTThm31ae`: Darmon–Diamond–Taylor, Thm 3.1 (a) and (e), pp. 85–86.
+* `ALThm3`: Atkin–Lehner, Math. Ann. 185 (1970), Thm 3, p. 147.
+* `TateThm2`: Tate, Invent. Math. 23 (1974), Thm 2 and display (28), p. 187.
+* `TateThm4`: Tate, Invent. Math. 23 (1974), Thm 4, p. 190 (setting §6, pp. 188–189).
+
+## Objects used (all existing unless marked added)
+
+* `G_ℚ = Gal(ℚ̄/ℚ)` is `PkgI4.GQ`; `G_{ℚ_p} = Gal(ℚ̄_p/ℚ_p)` is `PkgI4.GQp p`, mapped to `G_ℚ` by
+  `PkgI4.decomp p` (restriction along an embedding `ℚ̄ → ℚ̄_p`; its image is a decomposition group,
+  defined up to conjugation). Inertia `I_p ⊂ G_{ℚ_p}` is `LadicCond.inertiaSet`, the absolute upper
+  filtration `I_p^u` is `LadicCond.upperAbs p u`, and `codim ρ^S` is `LadicCond.codimInv ρ S`.
+  Places of `ℚ̄` above `p`, their inertia subgroups and arithmetic Frobenius elements are
+  `PkgI4.LiesOver`, Mathlib's `ValuationSubring.inertiaSubgroup` and `PkgI4.IsArithFrob`.
+* The `ℓ`-adic representation of an elliptic curve is Tau Ceti's
+  `WeierstrassCurve.tateModuleGaloisRepresentation` on `T_ℓ E = lim E[ℓⁿ]` (the homological Tate
+  module); the action on `E_n = E[n]` is `WeierstrassCurve.torsionGaloisAction`.
+* Reduction types are Mathlib's `HasGoodReduction`, `HasMultiplicativeReduction`,
+  `HasSplitMultiplicativeReduction` and `IsMinimal` over `ℤ_p` (for `E/ℚ`, after base change to
+  `ℚ_p`) or over a discrete valuation ring `R`.
+* The cyclotomic character is Mathlib's `cyclotomicCharacter`; newforms are Tau Ceti's
+  `HeckeRing.GL2.Newform`; `T_p`, `U_q` are `heckeTCuspNat`, `heckeUCuspNat`; the Atkin–Lehner
+  matrices are `IsALWMatrix` (edition 1).
+* Added: `IsLocalArithFrob` (an arithmetic Frobenius in `G_{ℚ_p}`), `epsLocal` (the `ℓ`-adic
+  cyclotomic character of `G_{ℚ_p}`, as a `ℚ_ℓ`-valued function) and `IsTateMatrixRep` (a matrix
+  form of `ρ_{E,ℓ}|_{G_p}` in a `ℤ_ℓ`-basis of `T_ℓ E`).
+-/
+
+noncomputable section
+
+namespace ZInQ.Manuscript.PoleS12.HRankTwist.Local
+
+open PkgI4 LadicCond HeckeRing.GL2 UpperHalfPlane MeasureTheory Polynomial
+open scoped WeierstrassCurve ModularForm MatrixGroups
+
+/-- **DEFINITION (added)**, an arithmetic Frobenius in `G_{ℚ_p}`: `σ` induces `x ↦ x^p` on the
+residue field `𝔽̄_p` of `ℚ̄_p`, i.e. `|σx − x^p| < 1` for every `|x| ≤ 1`. This is the local
+counterpart of `PkgI4.IsArithFrob`; Darmon–Diamond–Taylor, p. 50: "the Frobenius element
+`Frob_p`, the automorphism of `𝔽̄_p` which raises elements of `𝔽̄_p` to their `p`th power", lifted
+along `G_{ℚ_p} → G_{𝔽_p}`. -/
+def IsLocalArithFrob (p : ℕ) [Fact p.Prime] (σ : GQp p) : Prop :=
+  ∀ x : PadicAlgCl p, ‖x‖ ≤ 1 → ‖σ x - x ^ p‖ < 1
+
+/-- **DEFINITION (added, an abbreviation)**, the `ℓ`-adic cyclotomic character of `G_{ℚ_p}`, read
+in `ℚ_ℓ`: Mathlib's `cyclotomicCharacter` of `ℚ̄_p` at `ℓ`, applied to `σ`. Darmon–Diamond–Taylor,
+p. 50: "`ε_ℓ : G_F → ℤ_ℓ^×` denote the `ℓ`-adic cyclotomic character, i.e. if `ζ` is an `ℓ`-power
+root of unity in `F̄` then `σ(ζ) = ζ^{ε_ℓ(σ)}`" (`cyclotomicCharacter.spec`). -/
+def epsLocal (p ℓ : ℕ) [Fact p.Prime] [Fact ℓ.Prime] (σ : GQp p) : ℚ_[ℓ] :=
+  ((cyclotomicCharacter (PadicAlgCl p) ℓ σ.toRingEquiv : ℤ_[ℓ]) : ℚ_[ℓ])
+
+open Classical in
+/-- **DEFINITION (added)**, a matrix form of `ρ_{E,ℓ}|_{G_p}` over `ℚ_ℓ`: `ρ'` sends `σ ∈ G_{ℚ_p}`
+to the matrix of `ρ_{E,ℓ}(decomp σ)` on `T_ℓ E` in some `ℤ_ℓ`-basis `b`, read in `ℚ_ℓ`. This is
+the representation on `V_ℓ E = T_ℓ E ⊗ ℚ_ℓ` in the basis `b ⊗ 1`. Two such forms differ by
+conjugation in `GL₂(ℤ_ℓ)` (change of `b`). -/
+def IsTateMatrixRep (E : WeierstrassCurve ℚ) (ℓ p : ℕ) [Fact ℓ.Prime] [Fact p.Prime]
+    (ρ' : GQp p →* GL (Fin 2) ℚ_[ℓ]) : Prop :=
+  ∃ b : Module.Basis (Fin 2) ℤ_[ℓ] (TauCeti.TateModule ℓ (E⁄Qbar).toAffine.Point),
+    ∀ σ : GQp p, ((ρ' σ : GL (Fin 2) ℚ_[ℓ]) : Matrix (Fin 2) (Fin 2) ℚ_[ℓ]) =
+      (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ (decomp p σ))).map
+        (algebraMap ℤ_[ℓ] ℚ_[ℓ])
+
+/-- **PRINT (R2)**, Darmon–Diamond–Taylor, *Fermat's Last Theorem*, in *Elliptic curves, modular
+forms and Fermat's Last Theorem* (2nd ed.), 2007 revision of the 1995 text, Prop. 2.12 (a),
+p. 57 (printed page = PDF page). This is a proposition; nothing here asserts it.
+
+Verbatim printed text, p. 57, ll. 22–31: "**Proposition 2.12** *Suppose that `E` has
+multiplicative reduction at `p`. Let `q = q_{E,p} ∈ pℤ_p` be the multiplicative Tate period
+attached to `E`, defined as in section 1.1. Let `δ : G_p/I_p → {±1}` be the unique non-trivial
+unramified quadratic character of `G_p` if `E` has non-split multiplicative reduction, and let `δ`
+be the trivial character if `E` has split multiplicative reduction. Then (a)
+`ρ_{E,ℓ}|_{G_p} ∼ (ε_ℓ ∗; 0 1) ⊗ δ`, and if `ℓ ≠ p` then `m_p(ρ_{E,ℓ}) = 1`.* [(b) omitted]"
+Conventions: p. 50 (`ε_ℓ`, `Frob_p` arithmetic, `I_p`, the upper filtration `I_p^u`); p. 54:
+"`m_p(ρ) = ∫_{−1}^∞ codim ρ^{I_p^u} du = codim ρ^{I_p} + ∫_0^∞ codim ρ^{I_p^u} du`"; p. 56:
+"`T_ℓ E = lim E[ℓⁿ](ℚ̄)` […] so we get a representation (defined up to conjugation)
+`ρ_{E,ℓ} : G_ℚ → GL₂(ℤ_ℓ)`".
+
+Formalized: clause (a), both parts; clause (b) (the mod `ℓ` statement with the Tate period) is
+dropped as a stated reading step (R1 precedent); `q` enters only (b). Reading steps: (i) `E/ℚ`
+is a Weierstrass equation that is minimal at `p` (Mathlib's `HasMultiplicativeReduction` over
+`ℤ_p` includes `IsMinimal`); the print speaks of the curve, and `ρ_{E,ℓ}` does not depend on the
+model; (ii) "split" is Mathlib's `HasSplitMultiplicativeReduction`; (iii) "the unique non-trivial
+unramified quadratic character" is read as every continuous `δ : G_{ℚ_p} → {±1}` trivial on
+`I_p` and non-trivial (unique, since `G_{ℚ_p}/I_p ≅ Ẑ`); in the split case `δ = 1`; (iv)
+`ρ_{E,ℓ}|_{G_p}` is read through any matrix form `ρ'` (`IsTateMatrixRep`; such forms exist once
+`T_ℓ E` is free of rank 2, `WeierstrassCurve.finrank_tateModule`); "`∼`" is conjugation in
+`GL₂(ℚ_ℓ)` (equivalence of the representations on `V_ℓ E`), "`∗`" is some entry depending on `σ`,
+and `⊗ δ` multiplies by `δ(σ)`; (v) `ε_ℓ` is `epsLocal`; (vi) `m_p` is `LadicCond`'s
+`codimInv ρ' I_p + ∫_0^∞ codimInv ρ' I_p^u du`, the second printed form; it is invariant under
+conjugation, so the choice of `ρ'` does not matter; (vii) `ℓ` ranges over all primes,
+`ℓ = p` included, as printed. -/
+def DDTProp212a : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) [Fact p.Prime],
+    (E.baseChange ℚ_[p]).HasMultiplicativeReduction ℤ_[p] →
+    ∀ δ : GQp p →* ℤˣ, Continuous δ → (∀ σ ∈ (inertiaSet : Set (GQp p)), δ σ = 1) →
+      ((E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] → δ = 1) →
+      (¬ (E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] → δ ≠ 1) →
+    ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ' : GQp p →* GL (Fin 2) ℚ_[ℓ]), IsTateMatrixRep E ℓ p ρ' →
+      (∃ g : GL (Fin 2) ℚ_[ℓ], ∀ σ : GQp p, ∃ c : ℚ_[ℓ],
+        ((g * ρ' σ * g⁻¹ : GL (Fin 2) ℚ_[ℓ]) : Matrix (Fin 2) (Fin 2) ℚ_[ℓ]) =
+          (((δ σ : ℤ) : ℚ_[ℓ])) • !![epsLocal p ℓ σ, c; 0, 1]) ∧
+      (ℓ ≠ p →
+        (codimInv ρ' (inertiaSet : Set (GQp p)) : ℝ) +
+            ∫ u in Set.Ioi (0 : ℝ), (codimInv ρ' (upperAbs p u) : ℝ) = 1)
+
+open Classical in
+/-- **PRINT (R3)**, Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
+elliptiques*, Invent. Math. 15 (1972), 259–331, §5.6 a), pp. 311–312, with the setting of §5.1,
+p. 303, and the definition of semi-stability, §5.4, pp. 305–306 (printed page = PDF page + 257).
+This is a proposition; nothing here asserts it.
+
+Verbatim printed text. §5.1, p. 303: "Dans tout le § (n° 5.10 excepté), *le corps de base est le
+corps* **Q** *des nombres rationnels*, et l'équation (∗) est choisie de manière à donner un
+*modèle standard* de `E`, au sens de Néron [16]. En particulier, les coefficients `a₁, …, c₆`
+sont *entiers*." §5.4, pp. 305–306: "le modèle de Néron de `E` est *semi-stable*. Cela signifie
+(cf. n° 4.2) que, si `E` a mauvaise réduction en un nombre premier `p` (i.e. si `p ∈ S_E`),
+cette mauvaise réduction est *de type multiplicatif*". §5.6, p. 311: "Lorsque `E` n'est pas
+semi-stable en un nombre premier `p`, il y a lieu d'introduire un certain groupe fini
+`Φ_p ≠ {1}` qui mesure le défaut de semi-stabilité en `p`; […] On le définit de façon différente
+suivant que `j` est, ou non, entier en `p`. *a) Définition de `Φ_p` lorsque `j` est entier en
+`p`.* Il y a «potentiellement bonne réduction» en `p`, et l'on peut appliquer les résultats de
+Serre-Tate [30], § 2. Notons `I_p` le sous-groupe d'inertie de `G` en `p` (défini à conjugaison
+près). D'après [30], *loc. cit.*, l'action de `I_p` sur les `E_n` (avec `n` non divisible par `p`)
+se fait par l'intermédiaire d'un certain quotient fini `Φ_p` de `I_p`: `I_p → Φ_p → Aut(E_n)`,"
+p. 312: "et `Φ_p → Aut(E_n)` est injectif si `n ≥ 3`."
+
+Formalized, exactly as printed (the integrator's condition): for `E/ℚ` with integral coefficients,
+minimal at every prime (Néron's standard model), not semi-stable at `p` (neither good nor
+multiplicative reduction at `p`) and with `j` integral at `p`, and for the inertia group `I_p` at
+any place `v` of `ℚ̄` above `p`: there is a normal subgroup `N` of `I_p` of finite index with
+`I_p/N ≠ {1}` (`Φ_p = I_p/N ≠ {1}`, p. 311, l. 21), acting trivially on every `E_n` with
+`p ∤ n` (the action factors through `Φ_p`), such that `I_p/N` acts faithfully on `E_n` for
+`n ≥ 3`, `p ∤ n`. Reading steps: (i) "modèle standard au sens de Néron" is integral coefficients
+and minimality at every prime (Mathlib's `IsMinimal` over every `ℤ_q`); (ii) `I_p` "défini à
+conjugaison près" is read at every place `v` above `p` (`PkgI4.LiesOver`), the inertia subgroup
+of Mathlib's decomposition subgroup; (iii) `E_n` is `E(ℚ̄)[n]` with `torsionGaloisAction`;
+(iv) "`j` entier en `p`" is `v_p(j) ≥ 0`; (v) the sub-cases a₁)–a₃) and the interpretation
+`Φ_p ≅ Gal(L/ℚ_{p,nr})` on p. 312 are not stated here (a₃) is `Serre1972Sec56a3`). -/
+def Serre1972Sec56a : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
+    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+    ∀ (p : ℕ) [Fact p.Prime],
+      ¬ ((E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] ∨
+        (E.baseChange ℚ_[p]).HasMultiplicativeReduction ℤ_[p]) →
+      0 ≤ padicValRat p E.j →
+      ∀ v : ValuationSubring Qbar, LiesOver v p →
+        ∃ N : Subgroup (v.inertiaSubgroup ℚ), N.Normal ∧ N.FiniteIndex ∧ N ≠ ⊤ ∧
+          (∀ n : ℕ, ¬ p ∣ n → ∀ τ ∈ N,
+            E.torsionGaloisAction (K := Qbar) (n : ℤ)
+              ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = 1) ∧
+          (∀ n : ℕ, ¬ p ∣ n → 3 ≤ n → ∀ τ : v.inertiaSubgroup ℚ,
+            E.torsionGaloisAction (K := Qbar) (n : ℤ)
+              ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = 1 → τ ∈ N)
+
+open Classical in
+/-- **PRINT (R3, optional sub-case a₃))**, Serre, Invent. Math. 15 (1972), §5.6 a₃), p. 312:
+"a₃) `p = 2`. Le groupe `Φ_p` est isomorphe à un sous-groupe de **SL**₂(**F**₃). Son ordre est 2,
+3, 4, 6, 8 ou 24." This is a proposition; nothing here asserts it.
+
+Formalized: the conclusion of `Serre1972Sec56a` at `p = 2`, with the same `N`, together with an
+injective homomorphism `Φ_2 = I_2/N → SL₂(𝔽₃)` and `|Φ_2| ∈ {2, 3, 4, 6, 8, 24}`. Same
+hypotheses and reading steps as `Serre1972Sec56a`. -/
+def Serre1972Sec56a3 : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
+    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+    ∀ [Fact (Nat.Prime 2)],
+      ¬ ((E.baseChange ℚ_[2]).HasGoodReduction ℤ_[2] ∨
+        (E.baseChange ℚ_[2]).HasMultiplicativeReduction ℤ_[2]) →
+      0 ≤ padicValRat 2 E.j →
+      ∀ v : ValuationSubring Qbar, LiesOver v 2 →
+        ∃ (N : Subgroup (v.inertiaSubgroup ℚ)) (_ : N.Normal), N.FiniteIndex ∧ N ≠ ⊤ ∧
+          (∀ n : ℕ, ¬ 2 ∣ n → ∀ τ ∈ N,
+            E.torsionGaloisAction (K := Qbar) (n : ℤ)
+              ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = 1) ∧
+          (∀ n : ℕ, ¬ 2 ∣ n → 3 ≤ n → ∀ τ : v.inertiaSubgroup ℚ,
+            E.torsionGaloisAction (K := Qbar) (n : ℤ)
+              ((τ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = 1 → τ ∈ N) ∧
+          (∃ φ : (v.inertiaSubgroup ℚ) ⧸ N →* Matrix.SpecialLinearGroup (Fin 2) (ZMod 3),
+            Function.Injective φ) ∧
+          Nat.card ((v.inertiaSubgroup ℚ) ⧸ N) ∈ ({2, 3, 4, 6, 8, 24} : Finset ℕ)
+
+/-- **PRINT (R4)**, Darmon–Diamond–Taylor, *Fermat's Last Theorem* (2007 revision), Theorem 3.1,
+clauses (a) and (e), pp. 85–86 (page image of p. 86 read). This is a proposition; nothing here
+asserts it.
+
+Verbatim printed text. Setting, p. 85: "We regard `K` as a subfield of `ℚ̄_ℓ` and fix embeddings
+`ℚ̄ ↪ ℚ̄_ℓ` and `ℚ̄ ↪ ℂ̄`. […] Let `K'_f` denote the `K`-algebra in `ℚ̄_ℓ` generated by the Fourier
+coefficients of `f`. […] We define `ρ_f : G_ℚ → GL₂(K'_f)` as the pushforward of (3.1.1) […] We
+also let `ψ'_f` denote the finite order `ℓ`-adic character `G_ℚ ↠ Gal(ℚ(ζ_{N_f})/ℚ) → (K'_f)^×`
+obtained from `ψ_f`. […] In the statement we fix `f` as above and write simply `N`, `a_n`, `ρ`,
+`ψ`, `ψ'` and `K'` for `N_f`, `a_n(f)`, `ρ_f`, `ψ_f`, `ψ'_f` and `K'_f` respectively.
+**Theorem 3.1** *The `ℓ`-adic representation `ρ : G_ℚ → GL₂(K')` has the following
+properties.*" p. 86: "*(a) If `p ∤ Nℓ` then `ρ` is unramified at `p` and `ρ(Frob_p)` has
+characteristic polynomial `X² − a_pX + pψ(p)`.* […] *(e) Suppose that `p ≠ ℓ` and `p ∥ N`. Let
+`χ` denote the unramified character `G_p → (K')^×` satisfying `χ(Frob_p) = a_p`. If `p` does not
+divide the conductor of `ψ`, then `ρ|_{G_p}` is of the form `(χε ∗; 0 χ)`. If `p` divides the
+conductor of `ψ`, then `ρ|_{G_p}` is of the form `χ^{−1}εψ'|_{G_p} ⊕ χ`.*"
+
+Formalized, in the printed existence form (no "for every `ρ` satisfying (a)"): for a newform `f`
+of weight 2, level `N` and nebentypus `ψ` (Tau Ceti `Newform N 2`, `ψ = f.χ`), a prime `ℓ`,
+embeddings `ιC : ℚ̄ → ℂ`, `ιL : ℚ̄ → ℚ̄_ℓ`, the algebraic numbers `α_n` (`ιC(α_n) = a_n`) and
+`β_n` (`ιC(β_n) = ψ(n)`), and a finite extension `K` of `ℚ_ℓ` in `ℚ̄_ℓ`, there is a continuous
+`ρ : G_ℚ → GL₂(ℚ̄_ℓ)` with entries in `K' = K(ιL(α_n) : n)` satisfying (a) and both sentences of
+(e). Clauses (b), (c), (d), (f), (g) are dropped as a stated reading step (R1 precedent).
+Reading steps: (i) **coefficients**: the print's `K` is a finite extension of `ℚ_ℓ` inside `ℚ̄_ℓ`
+and `K' = K'_f` is the `K`-algebra generated by the coefficients, so `ρ` is stated with values in
+`GL₂(ℚ̄_ℓ)` and entries in `K'` (the printed setting, `ℚ̄_ℓ = PadicAlgCl ℓ` with the fixed
+embeddings), rather than over a number-field completion `K_λ`: Mathlib has no `ℚ_ℓ`-algebra
+structure on `adicCompletion`, which the cyclotomic character `ε` needs; (ii) the coefficients
+`a_n` and the values `ψ(n)` enter through algebraic `α_n`, `β_n` (the print's `K_f` is a number
+field; `ψ(n)` is a root of unity or `0`); `a_p` and `ψ(p)` in `ℚ̄_ℓ` are `ιL(α_p)`, `ιL(β_p)`;
+(iii) "unramified at `p`" is `PkgI4.GaloisRep.UnramifiedAt`; `ρ(Frob_p)` is `ρ(σ)` for every
+arithmetic Frobenius `σ` at every place above `p` (`PkgI4.IsArithFrob`); (iv) `ρ|_{G_p}` is
+`ρ ∘ decomp p`; "of the form `M`" is conjugation by some `g ∈ GL₂` with entries in `K'`; "`∗`" is
+an entry depending on `σ`; (v) `χ` is every continuous character of `G_{ℚ_p}` trivial on `I_p`
+with `χ(σ) = ιL(α_p)` at every arithmetic Frobenius `σ` of `G_{ℚ_p}` (`IsLocalArithFrob`); it is
+unique, and its values then lie in `K'`; (vi) `ε` is the `ℓ`-adic cyclotomic character of
+`G_{ℚ_p}` (`epsLocal`), read in `ℚ̄_ℓ`; (vii) `ψ'` is `ψ` composed with Mathlib's
+`modularCyclotomicCharacter` (`G_ℚ → (ℤ/N)^×`, `σ(ζ) = ζ^{a(σ)}`), read through `β`; its
+`Nat.card (rootsOfUnity N ℚ̄) = N` argument is a binder (true for `ℚ̄`); (viii) "the conductor
+of `ψ`" is Mathlib's `DirichletCharacter.conductor` of `f.dirichletLift`; `p ∥ N` is `p ∣ N`,
+`p² ∤ N`. -/
+def DDTThm31ae : Prop :=
+  ∀ (N : ℕ) [NeZero N] (f : Newform N 2) (ℓ : ℕ) [Fact ℓ.Prime]
+    (ιC : Qbar →ₐ[ℚ] ℂ) (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
+    (∀ n : ℕ, ιC (α n) = (qExpansion 1 f.toCuspForm).coeff n) →
+    (∀ n : ℕ, ιC (β n) = f.dirichletLift n) →
+    ∀ K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ), FiniteDimensional ℚ_[ℓ] K →
+    ∃ ρ : GaloisRep ℓ 2,
+      (∀ (σ : GQ) (i j : Fin 2), ρ.mat σ i j ∈
+        IntermediateField.adjoin ℚ_[ℓ] ((K : Set (PadicAlgCl ℓ)) ∪ Set.range (fun n ↦ ιL (α n)))) ∧
+      -- (a)
+      (∀ p : ℕ, p.Prime → ¬ p ∣ N * ℓ →
+        ρ.UnramifiedAt p ∧
+          ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
+            (ρ.mat σ).charpoly =
+              X ^ 2 - C (ιL (α p)) * X + C ((p : PadicAlgCl ℓ) * ιL (β p))) ∧
+      -- (e)
+      (∀ (p : ℕ) [Fact p.Prime], p ≠ ℓ → p ∣ N → ¬ p ^ 2 ∣ N →
+        ∀ χ : GQp p →* (PadicAlgCl ℓ)ˣ, Continuous χ →
+          (∀ σ ∈ (inertiaSet : Set (GQp p)), χ σ = 1) →
+          (∀ σ : GQp p, IsLocalArithFrob p σ → (χ σ : PadicAlgCl ℓ) = ιL (α p)) →
+          (¬ p ∣ f.dirichletLift.conductor →
+            ∃ g : GL (Fin 2) (PadicAlgCl ℓ),
+              (∀ i j : Fin 2, (g : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) i j ∈
+                IntermediateField.adjoin ℚ_[ℓ]
+                  ((K : Set (PadicAlgCl ℓ)) ∪ Set.range (fun n ↦ ιL (α n)))) ∧
+              ∀ σ : GQp p, ∃ c : PadicAlgCl ℓ,
+                ((g * ρ.restrictLocal p σ * g⁻¹ : GL (Fin 2) (PadicAlgCl ℓ)) :
+                    Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) =
+                  !![(χ σ : PadicAlgCl ℓ) * algebraMap ℚ_[ℓ] (PadicAlgCl ℓ) (epsLocal p ℓ σ), c;
+                    0, (χ σ : PadicAlgCl ℓ)]) ∧
+          (p ∣ f.dirichletLift.conductor → ∀ hN : Nat.card (rootsOfUnity N Qbar) = N,
+            ∃ g : GL (Fin 2) (PadicAlgCl ℓ),
+              (∀ i j : Fin 2, (g : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) i j ∈
+                IntermediateField.adjoin ℚ_[ℓ]
+                  ((K : Set (PadicAlgCl ℓ)) ∪ Set.range (fun n ↦ ιL (α n)))) ∧
+              ∀ σ : GQp p,
+                ((g * ρ.restrictLocal p σ * g⁻¹ : GL (Fin 2) (PadicAlgCl ℓ)) :
+                    Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) =
+                  !![((χ σ)⁻¹ : (PadicAlgCl ℓ)ˣ) *
+                      algebraMap ℚ_[ℓ] (PadicAlgCl ℓ) (epsLocal p ℓ σ) *
+                      ιL (β ((modularCyclotomicCharacter Qbar hN
+                        (decomp p σ).toRingEquiv : ZMod N)).val), 0;
+                    0, (χ σ : PadicAlgCl ℓ)]))
+
+/-- **PRINT (R5)**, Atkin–Lehner, *Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), 134–160,
+Theorem 3, p. 147 (page image read; printed page = PDF page + 132). This is a proposition;
+nothing here asserts it.
+
+Verbatim printed text, p. 147: "**Theorem 3.** *Suppose that `F(τ)` is a newform on `Γ₀(m)`,
+and that `p` is any prime with `(p, m) = 1`, and `q` is any prime dividing `m` such that
+`q^α ∥ m`. Then if `F(τ) = x + ∑_{n=2}^∞ a(n)xⁿ` we have (i) `F | T_p = a(p)·F(τ)`, (ii)
+`F | U_q = a(q)·F(τ)`, (iii) `F | W_q = λ(q)·F(τ)`, where `λ(q) = ±1`. Further, if `α ≥ 2`, then
+`a(q) = 0`, while if `α = 1` we have `a(q) = −q^{k−1}λ(q)`. In terms of the Fourier
+coefficients, (i) and (ii) become (i)' `a(np) − a(n)a(p) + p^{2k−1}a(n/p) = 0` (`n ≥ 1`), (ii)'
+`a(nq) − a(n)a(q) = 0` (`n ≥ 1`).*"
+
+Formalized: every clause, for every Atkin–Lehner weight `k ≥ 1` (classical weight `2k`, p. 135;
+weight 2 is `k = 1`) and trivial character, with the two quantifiers kept apart: (i) and (i)' for
+every prime `p ∤ m`; (ii), (iii), the two "Further" clauses and (ii)' for every prime `q ∣ m`.
+Reading steps: (i) newform on `Γ₀(m)` = Tau Ceti `Newform m (2 * k)` with `χ = 1`, normalised
+`a(1) = 1` as printed; (ii) `T_p`, `U_q` are `heckeTCuspNat`, `heckeUCuspNat` (printed (3.1)); (iii)
+`W_q` is the slash by any printed matrix `W_{q^α}` (`IsALWMatrix m (q^α)`); A–L's slash is
+`det^k (cτ+d)^{−2k}` and Mathlib's weight-`2k` slash is `det^{2k−1} (cτ+d)^{−2k}`, so the printed
+eigenvalue `λ(q)` is the Mathlib eigenvalue divided by `(q^α)^{k−1}`; the same `λ` appears in
+the `α = 1` clause; (iv) `a(n/p) = 0` when `p ∤ n` (A–L's convention, p. 141: "With `a(κ) = 0`
+when `κ` is non-integral"); (v) `α = v_q(m)`. -/
+def ALThm3 : Prop :=
+  ∀ (k : ℤ), 1 ≤ k → ∀ (m : ℕ) [NeZero m] (F : Newform m (2 * k)), F.χ = 1 →
+    (∀ (p : ℕ) (hp : p.Prime), p.Coprime m →
+      heckeTCuspNat (2 * k) p (_hn := ⟨hp.ne_zero⟩) F.toCuspForm =
+          (qExpansion 1 F.toCuspForm).coeff p • F.toCuspForm ∧
+      ∀ n : ℕ, 1 ≤ n →
+        (qExpansion 1 F.toCuspForm).coeff (n * p) -
+            (qExpansion 1 F.toCuspForm).coeff n * (qExpansion 1 F.toCuspForm).coeff p +
+            (p : ℂ) ^ (2 * k - 1) *
+              (if p ∣ n then (qExpansion 1 F.toCuspForm).coeff (n / p) else 0) = 0) ∧
+    (∀ (q : ℕ) (hq : q.Prime) (hqm : q ∣ m),
+      heckeUCuspNat (2 * k) q hq hqm F.toCuspForm =
+          (qExpansion 1 F.toCuspForm).coeff q • F.toCuspForm ∧
+      (∃ lam : ℂ, (lam = 1 ∨ lam = -1) ∧
+        (∀ γ : GL (Fin 2) ℝ, IsALWMatrix m (q ^ m.factorization q) γ →
+          ⇑F.toCuspForm ∣[2 * k] γ =
+            ((((q ^ m.factorization q : ℕ) : ℂ) ^ (k - 1)) * lam) • ⇑F.toCuspForm) ∧
+        (m.factorization q = 1 →
+          (qExpansion 1 F.toCuspForm).coeff q = -((q : ℂ) ^ (k - 1)) * lam)) ∧
+      (2 ≤ m.factorization q → (qExpansion 1 F.toCuspForm).coeff q = 0) ∧
+      ∀ n : ℕ, 1 ≤ n →
+        (qExpansion 1 F.toCuspForm).coeff (n * q) -
+            (qExpansion 1 F.toCuspForm).coeff n * (qExpansion 1 F.toCuspForm).coeff q = 0)
+
+open Classical in
+/-- **PRINT (R6a)**, Tate, *The arithmetic of elliptic curves*, Invent. Math. 23 (1974),
+179–206, §5, Theorem 2 and display (28), p. 187, with the definition of `Tr` on p. 186 (printed
+page = PDF page + 177). This is a proposition; nothing here asserts it.
+
+Verbatim printed text, p. 186: "An endomorphism `φ : E → E` induces an endomorphism `φ_l` of
+`T_l(E)` which can be represented by a `2 × 2` `l`-adic matrix, once a base for `T_l` is chosen,
+and which has a determinant, trace, and characteristic polynomial independent of that choice.
+[…] where `f_l(X) = det(X − φ_l)` is the characteristic polynomial of `φ_l`. *Hence
+`f_l(X) = X² − (Tr φ)X + (deg φ)` has coefficients in* **Z**, *independent of `l`.*" p. 187: "Let
+`k` be a finite field of characteristic `p` with `q = p^a` elements. […] the map
+`(x₁, …, x_n) ↦ (x₁^q, …, x_n^q)` induces a rational map `π_{V/k}` of `V` into itself, called the
+*Frobenius endomorphism of `V` relative to `k`* […] Let `E` be an elliptic curve over `k`. Then
+`π = π_{E/k}` is a purely inseparable isogeny of degree `q` of `E`. **Theorem 2.** *The order of
+the group `E(k)` is `|E(k)| = 1 − Tr π + q`. (26) It differs from `1 + q` by at most `2√q`.* […]
+where `f_{E/k}(X) = det(1 − πX) = 1 − (Tr π)X + qX² = (1 − πX)(1 − π̄X)`, (28)".
+
+Formalized: both clauses of Theorem 2 and the identity `det(1 − πX) = 1 − (Tr π)X + qX²` of
+(28) (a display in the text after the theorem, not part of it). Reading steps: (i) **`π` on
+`T_l`**: the endomorphism `π_l` of `T_l(E)` is the action of the arithmetic Frobenius
+`σ_q ∈ Gal(k̄/k)`, `σ_q(x) = x^q` (Tate, Invent. Math. 2 (1966), p. 138: "The effect of `π` on
+`A(k̄)`, and therefore on `V_l(A)`, is the same as that of the Frobenius automorphism of `k̄/k`"),
+through Tau Ceti's `tateModuleGaloisRepresentation`; (ii) `T_l(E) = lim E_{lⁿ}(k_s)` is taken
+over `k̄ = AlgebraicClosure k` (`k` finite, so `k_s = k̄`), for `l ≠ char k` (`(l : k) ≠ 0`);
+(iii) trace and `det(1 − πX)` are those of the matrix of `π_l` in any `ℤ_l`-basis (as printed,
+independent of the basis), `det(1 − πX)` being Mathlib's `Matrix.charpolyRev`; (iv) (26) is read
+in `ℤ_l`; the bound as `||E(k)| − (1 + q)| ≤ 2√q` in `ℝ`; (v) `E(k)` is Mathlib's
+`E.toAffine.Point` (with the point at infinity). -/
+def TateThm2 : Prop :=
+  ∀ (k : Type) [Field k] [Fintype k] (E : WeierstrassCurve k) [E.IsElliptic]
+    (l : ℕ) [Fact l.Prime], (l : k) ≠ 0 →
+    ∀ σ : AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k,
+      (∀ x : AlgebraicClosure k, σ x = x ^ Fintype.card k) →
+    ∀ b : Module.Basis (Fin 2) ℤ_[l]
+        (TauCeti.TateModule l (E⁄(AlgebraicClosure k)).toAffine.Point),
+      ((Nat.card E.toAffine.Point : ℤ_[l]) =
+          1 - (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation l σ)).trace +
+            (Fintype.card k : ℤ_[l])) ∧
+      |(Nat.card E.toAffine.Point : ℝ) - (1 + Fintype.card k)| ≤
+          2 * Real.sqrt (Fintype.card k) ∧
+      (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation l σ)).charpolyRev =
+        1 - C (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation l σ)).trace * X +
+          C (Fintype.card k : ℤ_[l]) * X ^ 2
+
+open Classical in
+/-- **PRINT (R6b)**, Tate, Invent. Math. 23 (1974), §6, Theorem 4, p. 190, with the setting of
+§6, pp. 188–189 (page images read). This is a proposition; nothing here asserts it.
+
+Verbatim printed text. p. 188: "Suppose now that `K` is a field complete with respect to a
+discrete valuation, `v`. Let `R` denote the ring of integers in `K`, `ρ` a prime element in `R`,
+and `k = R/ρR` the residue field. […] Let `E` be an elliptic curve over `K`. There exist
+Weierstrass Eqs. (1) for `E` with coefficients `a_i ∈ R`. Among all such, choose one for which
+`v(Δ)` is minimal. We call such an equation a *minimal Weierstrass equation* for `E`." p. 189:
+"We say `E` has *good*, or *stable*, *reduction at `v`*, if `Ẽ` is an elliptic curve, i.e., if
+`Δ̃ ≠ 0`, i.e., if `v(Δ) = 0`. […] Let `K_unr` and `K_s` denote the maximal unramified extension
+of `K` and the separable closure of `K`, respectively. […] where `G_v = Gal(K_s/K)` is the Galois
+group of `K_s` over `K` and `I_v = Gal(K_s/K_unr)` its inertia subgroup. If `G_v` acts on a set
+`T` we say `T` is *unramified at `v`* if `I_v` acts trivially on it." p. 190: "**Theorem 4.**
+*The following conditions are equivalent (a) `E` has good reduction at `v`, (b) `E_m(K_s)`
+unramified at `v` for all `m` not divisible by `char(k)`, (c) `T_l(E)` is unramified at `v` for
+some prime `l ≠ char(k)`. When these conditions hold, the reduction homomorphism induces an
+isomorphism `E_m(K_unr) ≃ Ẽ_m(k_s)` for all `m` not divisible by `char(k)`.* For the proof, see
+[45] and [56]."
+
+Formalized: every clause ((a) ⇔ (b), (a) ⇔ (c), and the reduction isomorphism under (a)).
+Reading steps: (i) "complete with respect to a discrete valuation" is a complete discrete
+valuation ring `R` (`IsAdicComplete` for its maximal ideal) with fraction field `K`; (ii) `E` is
+given by a minimal equation (`IsMinimal R E`), and "good reduction" is Mathlib's
+`HasGoodReduction R E` (`v(Δ) = 0`); (iii) `G_v` is read as `Aut(K̄/K)` with `K̄ =
+AlgebraicClosure K` (restriction to `K_s` is an isomorphism), the extension of `v` to `K̄` as a
+valuation subring `A` of `K̄` with `A ∩ K = R` (unique, `R` being complete), and `I_v` as
+Mathlib's `A.inertiaSubgroup K`; (iv) `E_m(K_s)` is `E(K̄)[m]` (for `char(k) ∤ m` its points are
+separable) with `torsionGaloisAction`, and `T_l(E)` is Tau Ceti's Tate module over `K̄` with
+`tateModuleGaloisRepresentation`; "unramified" is "`I_v` acts trivially"; (v) `E_m(K_unr)` is the
+set of `m`-torsion points of `E(K̄)` fixed by `I_v` (`K_unr = K_s^{I_v}`), `Ẽ_m(k_s)` the
+`m`-torsion of the reduced curve over the residue field of `A` (an algebraic closure of `k`; its
+`m`-torsion is separable), "the reduction homomorphism" is Tau Ceti's `reductionHom` for the
+valuation of `A`, and "induces an isomorphism" is bijectivity between these sets (it is a group
+homomorphism); the instance binders `IsIntegral`, `IsElliptic` of the integral model are
+consequences of (ii) and good reduction; (vi) "`m` not divisible by `char(k)`" is
+`¬ ringChar k ∣ m` (this excludes `m = 0`); "`l ≠ char(k)`" is `l ≠ ringChar k`. Galois
+equivariance of the isomorphism is not printed and not stated. -/
+def TateThm4 : Prop :=
+  ∀ (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R],
+    IsAdicComplete (IsLocalRing.maximalIdeal R) R →
+  ∀ (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
+    (E : WeierstrassCurve K) [E.IsElliptic] [E.IsMinimal R]
+    (A : ValuationSubring (AlgebraicClosure K)),
+    (∀ x : K, algebraMap K (AlgebraicClosure K) x ∈ A ↔ x ∈ (algebraMap R K).range) →
+    (E.HasGoodReduction R ↔
+      ∀ m : ℕ, ¬ ringChar (IsLocalRing.ResidueField R) ∣ m → ∀ σ ∈ A.inertiaSubgroup K,
+        E.torsionGaloisAction (K := AlgebraicClosure K) (m : ℤ)
+          ((σ : A.decompositionSubgroup K) : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) = 1) ∧
+    (E.HasGoodReduction R ↔
+      ∃ (l : ℕ) (_ : Fact l.Prime), l ≠ ringChar (IsLocalRing.ResidueField R) ∧
+        ∀ σ ∈ A.inertiaSubgroup K,
+          E.tateModuleGaloisRepresentation (K := AlgebraicClosure K) l
+            ((σ : A.decompositionSubgroup K) : AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K) =
+            1) ∧
+    (E.HasGoodReduction R →
+      ∀ [WeierstrassCurve.IsIntegral A.valuation.valuationSubring (E⁄(AlgebraicClosure K))]
+        [(WeierstrassCurve.integralModel A.valuation.valuationSubring
+          (E⁄(AlgebraicClosure K))).IsElliptic],
+      ∀ m : ℕ, ¬ ringChar (IsLocalRing.ResidueField R) ∣ m →
+        Set.BijOn (WeierstrassCurve.Affine.Point.reductionHom A.valuation)
+          {P : (E⁄(AlgebraicClosure K)).toAffine.Point | m • P = 0 ∧
+            ∀ σ ∈ A.inertiaSubgroup K,
+              WeierstrassCurve.Affine.Point.map
+                ((σ : A.decompositionSubgroup K) :
+                  AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K).toAlgHom P = P}
+          {Q | m • Q = 0})
+
+end ZInQ.Manuscript.PoleS12.HRankTwist.Local
