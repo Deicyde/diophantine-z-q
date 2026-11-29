@@ -129,7 +129,7 @@ theorem conj_tate (hTr : GoodTraceDictionary) (hBN : TraceConjOfIrreducible)
   obtain ⟨hCu, hCt⟩ := hC.2.2.1 p hp hpMℓ
   obtain ⟨hEu, hEt⟩ := hTr E a₁ a₂ a₃ a₄ a₆ hcoef hmin p (hgood p ‹_› hpB') ℓ hℓp ρE hρE
   refine ⟨hCu, hEu, fun v σ hv hσ => ?_⟩
-  rw [(hCt v σ hv hσ).1, hEt v σ hv hσ, hαS p hp hpS, map_intCast]
+  rw [hCt v σ hv hσ, hEt v σ hv hσ, hαS p hp hpS, map_intCast]
 
 /-- R4's `ρ_4` is conjugate to `ρ_C` over `K'` (P-BN with `F = K'`; traces from R4 (a)). -/
 theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) [Fact ℓ.Prime]
@@ -149,7 +149,7 @@ theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) 
   obtain ⟨hCu, hCt⟩ := hC.2.2.1 p hp hpMℓ
   obtain ⟨h4u, h4t⟩ := ha p hp hpMℓ
   refine ⟨hCu, h4u, fun v σ hv hσ => ?_⟩
-  rw [(hCt v σ hv hσ).1, trace_of_charpoly _ _ _ (h4t v σ hv hσ)]
+  rw [hCt v σ hv hσ, trace_of_charpoly _ _ _ (h4t v σ hv hσ)]
 
 /-! ## The skeleton -/
 
@@ -210,7 +210,7 @@ theorem hRankV1Target_of_interfaces
       · exact ⟨2, Nat.prime_two, fun h => h2 h.symm⟩
     have : Fact ℓ.Prime := ⟨hℓ⟩
     let ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ := IsAlgClosed.lift
-    obtain ⟨ρC, hC⟩ := hCar M g ℓ ιC ιL α β hα hβ ⊥ inferInstance
+    obtain ⟨ρC, hC⟩ := hCar M g ℓ ιC ιL α β hχ hα hβ
     obtain ⟨ρE, hρE⟩ := (hTate (curve (l : ℚ)) ℓ).1
     have hentE := (hTate (curve (l : ℚ)) ℓ).2.1 ρE hρE
     obtain ⟨hE', hconjE⟩ := conj_tate hTr hBN (curve (l : ℚ)) a₁ a₂ a₃ a₄ a₆ hcoef hmin (6 * l) h6l
@@ -325,7 +325,7 @@ theorem hRankV1Target_of_interfaces
         · exact hpM h
         · exact hℓp ((Nat.prime_dvd_prime_iff_eq hp hℓ).mp h).symm
       obtain ⟨v, σ, hv, hσ⟩ := hFrob p hp
-      have htC := ((hC.2.2.1 p hp hpMℓ).2 v σ hv hσ).1
+      have htC := (hC.2.2.1 p hp hpMℓ).2 v σ hv hσ
       have htE := hEtr v σ hv hσ
       have hιL : ιL (α p) = (((curve (l : ℚ)).LFunction p : ℤ) : PadicAlgCl ℓ) := by
         rw [← htC, ← htE]
