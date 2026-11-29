@@ -1,0 +1,3 @@
+ℹ [11043/11043] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.AlgClosure (6.1s)
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/AlgClosure.lean:31:0: 'ZInQ.Manuscript.RC.SamePlace.isAlgClosure_residueAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11043 jobs).

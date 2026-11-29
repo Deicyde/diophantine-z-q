@@ -50,3 +50,8 @@ rawSection_stagePoint (rawSection (stageRow..S).point x = Spec (Y0LevelPoints.sy
 proof: change to (S.point x).left ≫ pullback.fst, spec_pointForm, pointForm_point), sourceResidue_iff (for all dat, w, r,
 xInt, c), sourceResidue_iff_stageSamePlace (S := stageSamePlace, hS := rfl). resAlgebra local instance.
 Pair-class form (needs over-R side condition): not attempted (optional). Build OK; axioms propext, Classical.choice, Quot.sound.
+
+## Item 7, R-C cheap part — RC/SamePlace/AlgClosure.lean
+isAlgClosure_residueAt v : IsAlgClosure (ZMod ell) (ResidueAt v), from RC53Assist
+GlobalTrace.isAlgClosure_residueField_place at v.valuationRing.valuation.valuationSubring (Qbar = AlgebraicClosure ℚ).
+Theorem, not a global instance. Build OK.
