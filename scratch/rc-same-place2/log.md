@@ -44,3 +44,9 @@ samePlaceData (general K; point := SamePlace.point, point_W := hW : ModelGeneric
 point_frob := point_frob (D3), frobenius_sq := frobenius_involutive rfl J O), stageSamePlace s hN hB i hW J O :
 GoodRowWire.StageSamePlace s hN hB (stageX s hN hB i) i, stageSamePlace_point (rfl).
 point_W stays the hypothesis hW. Build OK; axioms propext, Classical.choice, Quot.sound.
+
+## Item 7 (D8) — RC/SamePlace/CMResidue.lean
+rawSection_stagePoint (rawSection (stageRow..S).point x = Spec (Y0LevelPoints.symm x.val), for S.point = stagePoint;
+proof: change to (S.point x).left ≫ pullback.fst, spec_pointForm, pointForm_point), sourceResidue_iff (for all dat, w, r,
+xInt, c), sourceResidue_iff_stageSamePlace (S := stageSamePlace, hS := rfl). resAlgebra local instance.
+Pair-class form (needs over-R side condition): not attempted (optional). Build OK; axioms propext, Classical.choice, Quot.sound.
