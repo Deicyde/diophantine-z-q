@@ -33,3 +33,8 @@ atkinW (sigmaQSS on q prime ∧ 0 < N.factorization q, else id), coarseFibre K e
 coarseFibre_W, coarseFibre_T (unfolding on constrained ranges), stageX s hN hB i (at ResidueAt (place s i),
 with stageNk, stage2k), stageX_Point, stageX_ss (rfl). DecidableEq: classical (open scoped Classical).
 Build OK; axioms propext, Classical.choice, Quot.sound.
+
+## Item 4 (D3) — RC/SamePlace/PointFrob.lean
+frobTwist_eq_pairClassesMap (Quot.ind; rfl — works), point_frob (pointForm injective, pointForm_residueFrob,
+pointForm_point, Y0LevelPoints injective, ModelGeneric7.Y0LevelPoints_comp at frobAlg p K, frobAlg_toRingHom).
+resAlgebra local instance. No GLUE/ELLIOT. Build OK; axioms propext, Classical.choice, Quot.sound.

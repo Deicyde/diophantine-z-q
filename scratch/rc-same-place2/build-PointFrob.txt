@@ -1,0 +1,4 @@
+ℹ [13600/13600] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.PointFrob (6.9s)
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/PointFrob.lean:72:0: 'ZInQ.Manuscript.RC.SamePlace.frobTwist_eq_pairClassesMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/PointFrob.lean:73:0: 'ZInQ.Manuscript.RC.SamePlace.point_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13600 jobs).
