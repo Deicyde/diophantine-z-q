@@ -130,15 +130,16 @@ end Restriction
 end Thm11
 
 -- copied from ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean:406
--- (adapted: the hypothesis is `CasselsIVThm11 E`; the helpers are the copies in `Thm11`;
--- (a) lines 424–425 (`hδ0`) are proved from torsion and biadditivity: with `n • z = 0`,
--- `divInc e d = n • divInc e (d / n)`; (b) lines 461–463 apply the `m`-criterion at
--- `m = 2 ^ K` after alternation; docstring rewritten; lines 451, 457–458 and 465 re-wrapped to
--- 100 columns)
+-- (adapted: the hypothesis is `CasselsIVThm11 E`, destructured as `⟨b, halt, hcrit⟩` (`hker`
+-- renamed `hcrit`); the helpers are the copies in `Thm11`, called with the prefix `Thm11.`;
+-- (a) lines 424–425 (`hδ0`) are proved from torsion and biadditivity: for any `n ≠ 0` with
+-- `n • z = 0`, `divInc e d = n • divInc e (d / n)`; (b) lines 461–463 apply the `m`-criterion at
+-- `m = 2 ^ K` after alternation; the step comments before `hδ0` and before the `m`-criterion step
+-- are rewritten; docstring rewritten; lines 451, 457–458 and 465 re-wrapped to 100 columns)
 /-- **Cassels IV, Theorem 1.1, as printed, gives the Cassels–Tate square property.** The proof of
 `casselsTateSquare_of_pairing`: for a decomposition `Ш(E/ℚ)[2^∞] ≅ (ℚ₂/ℤ₂)^t × F` with `F`
-finite, every class of the divisible factor is `n` times a class of the divisible factor for the
-order `n` of any given `z`, so it pairs to zero with `z`, and the pairing descends to `F`; an
+finite, every class of the divisible factor is `n` times a class of the divisible factor for any
+`n ≠ 0` with `n • z = 0`, so it pairs to zero with `z`, and the pairing descends to `F`; an
 element `x` of `F` that pairs to zero with `F` pairs to zero with all of `Ш(E/ℚ)`, so by
 alternation every `ξ` with `2 ^ K • ξ = 0` has `l ξ x = 0`, the `m`-criterion at `m = 2 ^ K`
 makes `x` divisible by `2 ^ K`, and `x = 0`; and the order of `F[2]` is a square
