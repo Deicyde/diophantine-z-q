@@ -535,8 +535,9 @@ for every place `v` of `ℚ̄` above `p`, Mathlib's inertia subgroup at `v` acts
 Tau Ceti's `T_ℓ`; (ii) for every such `v`, every arithmetic Frobenius `σ` at `v` and every
 `ℤ_ℓ`-basis `b` of `T_ℓ`, the matrix `A` of `ρ_ℓ(σ)` satisfies
 `det(1 − TA) = 1 − Tr(A)·T + p·T²` (Mathlib's `charpolyRev`) and `Card Ẽ_p(𝔽_p) = 1 + p − Tr(A)`
-in `ℤ_ℓ`. Reading steps: (a) `K = ℚ`, `Σ` its finite places, `S_E` the primes of bad reduction,
-`p_v = p`, `Nv = p`, `k_v = 𝔽_p`; `v ∉ S_E` is good reduction of the minimal equation at `p`
+in `ℤ_ℓ`, with `Ẽ_p` the reduction mod `p` of the integral coefficients `a₁, …, a₆` of `E`.
+Reading steps: (a) `K = ℚ`, `Σ` its finite places, `S_E` the primes of bad reduction, `p_v = p`,
+`Nv = p`, `k_v = 𝔽_p`; `v ∉ S_E` is good reduction of the minimal equation at `p`
 (Mathlib's `HasGoodReduction` over `ℤ_[p]` after base change to `ℚ_[p]`); (b) **Frobenius
 convention**: `F_v` is read as the arithmetic Frobenius element (`PkgI4.IsArithFrob`: induces
 `x ↦ x^p` on the residue field of the place) acting on the homological `T_ℓ = lim← E_{ℓⁿ}`.
@@ -550,15 +551,17 @@ sentence states "arithmetic" or "geometric", and the rest of §§1–4 and the I
 read; the explicit convention is MG's, p. I−7, a named strictest residual;
 (c) "non ramifiée en `v`" is triviality of every inertia subgroup at a place above `p` on `T_ℓ`
 (as in `TateThm4` (c)); (d) `P_{v,ρ_l}(T) = det(1 − T·ρ_l(F_v))` is `charpolyRev` of the matrix in
-any `ℤ_ℓ`-basis (independent of the basis and of the place `w` above `v`); (e) `Ẽ_v` is
-Mathlib's reduction of the chosen minimal model,
-`((E.baseChange ℚ_[p]).minimal ℤ_[p]).reduction ℤ_[p]`, the object Mathlib's `localPolynomial`
-uses (there over the adic completion of `ℚ` at `p`; relating `E.LFunction p` to this card is one
-transport lemma, `ℚ_[p] ≅` the adic completion, plus the Euler-product coefficient at `p`); its
-points include the point at infinity. -/
+any `ℤ_ℓ`-basis (independent of the basis and of the place `w` above `v`); (e) `Ẽ_v` is the
+reduction mod `p` of the integral coefficients `a₁, …, a₆` of the given equation, the
+`WeierstrassCurve (ZMod p)` with coefficients `aᵢ mod p`; as the equation is minimal at `p`
+(hypothesis), this is the reduction of a minimal model, Serre's `Ẽ(p)` of §5.1; `Card` counts
+`𝔽_p`-points including the point at infinity. The bridge to Mathlib's
+`a_p = E.LFunction p` (computed from a chosen minimal model over the adic completion of `ℚ` at
+`p`) is P-E's lemma G1, `E.LFunction p = p + 1 − Card Ẽ_p` for this `Ẽ_p`; (f) the integral
+coefficients are given explicitly (`E.aᵢ = aᵢ`), the explicit form of R3's existential. -/
 def Serre1972Sec41Rem2 : Prop :=
-  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
-    (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (a₁ a₂ a₃ a₄ a₆ : ℤ),
+    E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆ →
     (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
     ∀ (p : ℕ) [Fact p.Prime], (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] →
     ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p →
@@ -570,8 +573,7 @@ def Serre1972Sec41Rem2 : Prop :=
           (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).charpolyRev =
               1 - C (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).trace * X +
                 C (p : ℤ_[ℓ]) * X ^ 2 ∧
-            (Nat.card (((E.baseChange ℚ_[p]).minimal ℤ_[p]).reduction ℤ_[p]).toAffine.Point :
-                ℤ_[ℓ]) =
+            (Nat.card (⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).toAffine.Point : ℤ_[ℓ]) =
               1 + p - (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).trace
 
 end ZInQ.Manuscript.PoleS12.HRankTwist.Local
