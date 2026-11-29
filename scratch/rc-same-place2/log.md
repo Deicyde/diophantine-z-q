@@ -26,3 +26,10 @@ finite_cyclicSubgroups (piece 1: via vendored card_torsionBy_eq_sq_of_isAlgClose
 heckeSeam (SepSeam.choose q at D), heckeEnhanced, heckeEnhanced_isSupersingular (piece 3),
 heckeTerm, heckeSum (Finset.univ of Fintype.ofFinite; multiplicities kept), heckeT (dite on q.Prime ∧ ¬ q ∣ N*ell, else 0),
 heckeT_of_good, heckeT_of_not_good. Build OK; axioms propext, Classical.choice, Quot.sound. No fallback (R-H) needed.
+
+## Item 3 (b) (D2) — RC/SamePlace/CoarseFibre.lean
+atkinW (sigmaQSS on q prime ∧ 0 < N.factorization q, else id), coarseFibre K ell N hNk h2k
+(Point ssPoint, ss univ, T heckeT, W atkinW, frobenius frobTwistSS), coarseFibre_Point/_ss/_frobenius (rfl),
+coarseFibre_W, coarseFibre_T (unfolding on constrained ranges), stageX s hN hB i (at ResidueAt (place s i),
+with stageNk, stage2k), stageX_Point, stageX_ss (rfl). DecidableEq: classical (open scoped Classical).
+Build OK; axioms propext, Classical.choice, Quot.sound.
