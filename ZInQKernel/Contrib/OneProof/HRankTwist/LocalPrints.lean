@@ -87,14 +87,18 @@ multiplicative reduction at `p`. Let `q = q_{E,p} ∈ pℤ_p` be the multiplicat
 attached to `E`, defined as in section 1.1. Let `δ : G_p/I_p → {±1}` be the unique non-trivial
 unramified quadratic character of `G_p` if `E` has non-split multiplicative reduction, and let `δ`
 be the trivial character if `E` has split multiplicative reduction. Then (a)
-`ρ_{E,ℓ}|_{G_p} ∼ (ε_ℓ ∗; 0 1) ⊗ δ`, and if `ℓ ≠ p` then `m_p(ρ_{E,ℓ}) = 1`.* [(b) omitted]"
+`ρ_{E,ℓ}|_{G_p} ∼ (ε_ℓ ∗; 0 1) ⊗ δ`, and if `ℓ ≠ p` then `m_p(ρ_{E,ℓ}) = 1`.* [(b) on p. 57 and
+(c), (d) on p. 58 omitted]"
 Conventions: p. 50 (`ε_ℓ`, `Frob_p` arithmetic, `I_p`, the upper filtration `I_p^u`); p. 54:
-"`m_p(ρ) = ∫_{−1}^∞ codim ρ^{I_p^u} du = codim ρ^{I_p} + ∫_0^∞ codim ρ^{I_p^u} du`"; p. 56:
+"If `p ≠ ℓ` then we define the conductor, `m_p(ρ)`, of `ρ` at `p` by
+`m_p(ρ) = ∫_{−1}^∞ codim ρ^{I_p^u} du = codim ρ^{I_p} + ∫_0^∞ codim ρ^{I_p^u} du`"; p. 56:
 "`T_ℓ E = lim E[ℓⁿ](ℚ̄)` […] so we get a representation (defined up to conjugation)
 `ρ_{E,ℓ} : G_ℚ → GL₂(ℤ_ℓ)`".
 
-Formalized: clause (a), both parts; clause (b) (the mod `ℓ` statement with the Tate period) is
-dropped as a stated reading step (R1 precedent); `q` enters only (b). Reading steps: (i) `E/ℚ`
+Formalized: clause (a), both parts; clauses (b), (c), (d) (the mod `ℓ` statement with the Tate
+period on p. 57, and the unramifiedness criterion for `ρ̄_{E,ℓ}` and the finite flat group scheme
+on p. 58) are dropped as a stated reading step (R1 precedent); `q` enters only (b). Reading
+steps: (i) `E/ℚ`
 is a Weierstrass equation that is minimal at `p` (Mathlib's `HasMultiplicativeReduction` over
 `ℤ_p` includes `IsMinimal`); the print speaks of the curve, and `ρ_{E,ℓ}` does not depend on the
 model; (ii) "split" is Mathlib's `HasSplitMultiplicativeReduction`; (iii) "the unique non-trivial
@@ -123,37 +127,45 @@ def DDTProp212a : Prop :=
 
 open Classical in
 /-- **PRINT (R3)**, Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
-elliptiques*, Invent. Math. 15 (1972), 259–331, §5.6 a), pp. 311–312, with the setting of §5.1,
-p. 303, and the definition of semi-stability, §5.4, pp. 305–306 (printed page = PDF page + 257).
+elliptiques*, Invent. Math. 15 (1972), 259–331, §5.6 a), pp. 311–312, with the setting of §5.1
+(which begins on p. 302), p. 303, and the definition of semi-stability, §5.4, pp. 305–306 (printed
+page = PDF page + 257).
 This is a proposition; nothing here asserts it.
 
-Verbatim printed text. §5.1, p. 303: "Dans tout le § (n° 5.10 excepté), *le corps de base est le
-corps* **Q** *des nombres rationnels*, et l'équation (∗) est choisie de manière à donner un
-*modèle standard* de `E`, au sens de Néron [16]. En particulier, les coefficients `a₁, …, c₆`
-sont *entiers*." §5.4, pp. 305–306: "le modèle de Néron de `E` est *semi-stable*. Cela signifie
-(cf. n° 4.2) que, si `E` a mauvaise réduction en un nombre premier `p` (i.e. si `p ∈ S_E`),
-cette mauvaise réduction est *de type multiplicatif*". §5.6, p. 311: "Lorsque `E` n'est pas
-semi-stable en un nombre premier `p`, il y a lieu d'introduire un certain groupe fini
-`Φ_p ≠ {1}` qui mesure le défaut de semi-stabilité en `p`; […] On le définit de façon différente
-suivant que `j` est, ou non, entier en `p`. *a) Définition de `Φ_p` lorsque `j` est entier en
-`p`.* Il y a «potentiellement bonne réduction» en `p`, et l'on peut appliquer les résultats de
-Serre-Tate [30], § 2. Notons `I_p` le sous-groupe d'inertie de `G` en `p` (défini à conjugaison
-près). D'après [30], *loc. cit.*, l'action de `I_p` sur les `E_n` (avec `n` non divisible par `p`)
-se fait par l'intermédiaire d'un certain quotient fini `Φ_p` de `I_p`: `I_p → Φ_p → Aut(E_n)`,"
-p. 312: "et `Φ_p → Aut(E_n)` est injectif si `n ≥ 3`."
+Verbatim printed text. §5.1 (begins p. 302), p. 303: "Dans tout le § (n° 5.10 excepté), *le
+corps de base est le corps* **Q** *des nombres rationnels*, et l'équation (∗) est choisie de
+manière à donner un *modèle standard* de `E`, au sens de Néron [16]. En particulier, les
+coefficients `a₁, …, c₆` sont *entiers*." §5.4, pp. 305–306: "le modèle de Néron de `E` est
+*semi-stable*. Cela signifie (cf. n° 4.2) que, si `E` a mauvaise réduction en un nombre premier
+`p` (i.e. si `p ∈ S_E`), cette mauvaise réduction est *de type multiplicatif*". §5.6, p. 311:
+"Lorsque `E` n'est pas semi-stable en un nombre premier `p`, il y a lieu d'introduire un certain
+groupe fini `Φ_p ≠ {1}` qui mesure le défaut de semi-stabilité en `p`; […] On le définit de façon
+différente suivant que `j` est, ou non, entier en `p`. *a) Définition de `Φ_p` lorsque `j` est
+entier en `p`* Il y a «potentiellement bonne réduction» en `p`, et l'on peut appliquer les
+résultats de Serre-Tate [30], § 2. Notons `I_p` le sous-groupe d'inertie de `G` en `p` (défini à
+conjugaison près). D'après [30], *loc. cit.*, l'action de `I_p` sur les `E_n` (avec `n` non
+divisible par `p`) se fait par l'intermédiaire d'un certain quotient fini `Φ_p` de `I_p`:
+`I_p → Φ_p → Aut(E_n)`," p. 312: "et `Φ_p → Aut(E_n)` est injectif si `n ≥ 3`."
 
-Formalized, exactly as printed (the integrator's condition): for `E/ℚ` with integral coefficients,
-minimal at every prime (Néron's standard model), not semi-stable at `p` (neither good nor
-multiplicative reduction at `p`) and with `j` integral at `p`, and for the inertia group `I_p` at
-any place `v` of `ℚ̄` above `p`: there is a normal subgroup `N` of `I_p` of finite index with
-`I_p/N ≠ {1}` (`Φ_p = I_p/N ≠ {1}`, p. 311, l. 21), acting trivially on every `E_n` with
+Formalized, exactly as printed (the integrator's condition): for `E/ℚ` with integral
+coefficients, minimal at every prime, not semi-stable at `p` (neither good nor multiplicative
+reduction at `p`) and with `j` integral at `p`, and for the inertia group `I_p` at any place `v`
+of `ℚ̄` above `p`: there is a normal subgroup `N` of `I_p` of finite index with `I_p/N ≠ {1}`
+(`Φ_p = I_p/N ≠ {1}`, p. 311, first paragraph of §5.6), acting trivially on every `E_n` with
 `p ∤ n` (the action factors through `Φ_p`), such that `I_p/N` acts faithfully on `E_n` for
-`n ≥ 3`, `p ∤ n`. Reading steps: (i) "modèle standard au sens de Néron" is integral coefficients
-and minimality at every prime (Mathlib's `IsMinimal` over every `ℤ_q`); (ii) `I_p` "défini à
-conjugaison près" is read at every place `v` above `p` (`PkgI4.LiesOver`), the inertia subgroup
-of Mathlib's decomposition subgroup; (iii) `E_n` is `E(ℚ̄)[n]` with `torsionGaloisAction`;
-(iv) "`j` entier en `p`" is `v_p(j) ≥ 0`; (v) the sub-cases a₁)–a₃) and the interpretation
-`Φ_p ≅ Gal(L/ℚ_{p,nr})` on p. 312 are not stated here (a₃) is `Serre1972Sec56a3`). -/
+`n ≥ 3`, `p ∤ n`. Reading steps: (i) **transport to Serre's model** (not a synonym): the row
+quantifies over Weierstrass equations over `ℚ` with integral coefficients that are minimal at
+every prime (Mathlib's `IsMinimal` over every `ℤ_q`); any such equation is `ℚ`-isomorphic to
+Serre's "modèle standard au sens de Néron" (both are global minimal integral equations, related
+by a change of variables), and `j`, the reduction types at every `p` and the Galois modules
+`E_n` with their action carry over along that isomorphism, so the row states Serre's assertion
+transported to the given equation; (ii) `I_p` "défini à conjugaison près" is read at every
+place `v` above `p` (`PkgI4.LiesOver`), the inertia subgroup of Mathlib's decomposition
+subgroup; (iii) `E_n` is `E(ℚ̄)[n]` with `torsionGaloisAction`; (iv) "`j` entier en `p`" is
+`v_p(j) ≥ 0`; (v) not stated here, all on p. 312: the sub-cases a₁)–a₃) (a₃) is
+`Serre1972Sec56a3`), the interpretation `Φ_p ≅ Gal(L/ℚ_{p,nr})` ([30], p. 498, cor. 3), the
+embedding of `Φ_p` into the automorphism group of the reduction `Ẽ` over `𝔽̄_p` ([30], p. 497,
+dém. du th. 2), and the congruence `Card(Φ_p) · v_p(Δ) ≡ 0 (mod. 12)`. -/
 def Serre1972Sec56a : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
@@ -178,7 +190,9 @@ open Classical in
 
 Formalized: the conclusion of `Serre1972Sec56a` at `p = 2`, with the same `N`, together with an
 injective homomorphism `Φ_2 = I_2/N → SL₂(𝔽₃)` and `|Φ_2| ∈ {2, 3, 4, 6, 8, 24}`. Same
-hypotheses and reading steps as `Serre1972Sec56a`. -/
+hypotheses and reading steps as `Serre1972Sec56a`, including reading step (i), the transport of
+the statement from Serre's standard model (setting §5.1, which begins on p. 302) to any integral,
+everywhere-minimal equation. -/
 def Serre1972Sec56a3 : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
@@ -220,10 +234,14 @@ Formalized, in the printed existence form (no "for every `ρ` satisfying (a)"): 
 of weight 2, level `N` and nebentypus `ψ` (Tau Ceti `Newform N 2`, `ψ = f.χ`), a prime `ℓ`,
 embeddings `ιC : ℚ̄ → ℂ`, `ιL : ℚ̄ → ℚ̄_ℓ`, the algebraic numbers `α_n` (`ιC(α_n) = a_n`) and
 `β_n` (`ιC(β_n) = ψ(n)`), and a finite extension `K` of `ℚ_ℓ` in `ℚ̄_ℓ`, there is a continuous
-`ρ : G_ℚ → GL₂(ℚ̄_ℓ)` with entries in `K' = K(ιL(α_n) : n)` satisfying (a) and both sentences of
-(e). Clauses (b), (c), (d), (f), (g) are dropped as a stated reading step (R1 precedent).
-Reading steps: (i) **coefficients**: the print's `K` is a finite extension of `ℚ_ℓ` inside `ℚ̄_ℓ`
-and `K' = K'_f` is the `K`-algebra generated by the coefficients, so `ρ` is stated with values in
+`ρ : G_ℚ → GL₂(ℚ̄_ℓ)` with entries in `K' = ℚ_ℓ(K ∪ {ιL(α_n)})` satisfying (a) and (e); in (e),
+for `p ≠ ℓ`, `p ∥ N`, an unramified continuous `χ` with `χ(Frob_p) = a_p` exists, and both form
+sentences hold for every such `χ`. Clauses (b), (c), (d), (f), (g) are dropped as a stated
+reading step (R1 precedent).
+Reading steps: (i) **coefficients**: the print's `K` is any finite extension of `ℚ_ℓ` inside
+`ℚ̄_ℓ` (p. 85, unconditioned) and `K' = K'_f` is the `K`-algebra generated by the coefficients,
+i.e. the compositum of `K` with the closure of `ιL` of the coefficient field (a finite extension
+of `ℚ_ℓ`, so the `K`-algebra is the field `ℚ_ℓ(K ∪ {ιL(α_n)})`); `ρ` is stated with values in
 `GL₂(ℚ̄_ℓ)` and entries in `K'` (the printed setting, `ℚ̄_ℓ = PadicAlgCl ℓ` with the fixed
 embeddings), rather than over a number-field completion `K_λ`: Mathlib has no `ℚ_ℓ`-algebra
 structure on `adicCompletion`, which the cyclotomic character `ε` needs; (ii) the coefficients
@@ -232,14 +250,30 @@ field; `ψ(n)` is a root of unity or `0`); `a_p` and `ψ(p)` in `ℚ̄_ℓ` are 
 (iii) "unramified at `p`" is `PkgI4.GaloisRep.UnramifiedAt`; `ρ(Frob_p)` is `ρ(σ)` for every
 arithmetic Frobenius `σ` at every place above `p` (`PkgI4.IsArithFrob`); (iv) `ρ|_{G_p}` is
 `ρ ∘ decomp p`; "of the form `M`" is conjugation by some `g ∈ GL₂` with entries in `K'`; "`∗`" is
-an entry depending on `σ`; (v) `χ` is every continuous character of `G_{ℚ_p}` trivial on `I_p`
-with `χ(σ) = ιL(α_p)` at every arithmetic Frobenius `σ` of `G_{ℚ_p}` (`IsLocalArithFrob`); it is
-unique, and its values then lie in `K'`; (vi) `ε` is the `ℓ`-adic cyclotomic character of
+an entry depending on `σ`; (v) "the unramified character `χ` satisfying `χ(Frob_p) = a_p`" is
+read as: a continuous character of `G_{ℚ_p}` trivial on `I_p` with `χ(σ) = ιL(α_p)` at every
+arithmetic Frobenius `σ` of `G_{ℚ_p}` (`IsLocalArithFrob`); such `χ` exist, and the form sentences
+are stated for every one of them; `χ` is unique (`G_{ℚ_p}/I_p` is topologically generated by
+Frobenius), and its values lie in `K'` because `K'` is complete; (v′) **existence of `χ`** is read
+from the definite description on p. 86, "Let `χ` denote the unramified character
+`G_p → (K')^×` satisfying `χ(Frob_p) = a_p`", which presupposes that such a `χ` exists.
+Mathematically, `a_p` is an `ℓ`-adic unit for `p ∥ N`, `p ≠ ℓ` (a root of unity if `p ∤ cond ψ`,
+and `a_p · ā_p = p` otherwise), and `G_{ℚ_p}/I_p ≅ Ẑ` is procyclic, generated by Frobenius, so an
+unramified continuous character with that value exists and is unique. That justification is not
+proved in Lean here; if readings do not accept existence read from the presupposition, it is a
+strictest residual; (vi) `ε` is the `ℓ`-adic cyclotomic character of
 `G_{ℚ_p}` (`epsLocal`), read in `ℚ̄_ℓ`; (vii) `ψ'` is `ψ` composed with Mathlib's
 `modularCyclotomicCharacter` (`G_ℚ → (ℤ/N)^×`, `σ(ζ) = ζ^{a(σ)}`), read through `β`; its
 `Nat.card (rootsOfUnity N ℚ̄) = N` argument is a binder (true for `ℚ̄`); (viii) "the conductor
 of `ψ`" is Mathlib's `DirichletCharacter.conductor` of `f.dirichletLift`; `p ∥ N` is `p ∣ N`,
-`p² ∤ N`. -/
+`p² ∤ N`; (ix) **character convention**: DDT, p. 84: "Let `ψ_f` denote the character of `f`,
+i.e., the homomorphism `(ℤ/N_fℤ)^× → K_f^×` defined by mapping `d` to the eigenvalue of `⟨d⟩` on
+`f`". Tau Ceti's `f.χ` is that eigenvalue, not its inverse: `f ∈ cuspFormCharSpace 2 f.χ`, and
+`mem_cuspFormCharSpace_iff` reads `⟨d⟩ f = χ(d) • f` for the diamond operator `diamondOpCuspHom`,
+which by `mem_cuspFormCharSpace_iff_nebentypus` and `Gamma0Map_toHomUnits_gamma0Twist` is the
+slash by any `γ ∈ Γ₀(N)` whose lower-right entry is `d` mod `N`; `f.dirichletLift` is `f.χ`
+extended by zero. So no `ψ ↦ ψ⁻¹` is applied. DDT's own definition of `⟨d⟩` (§1) was not read
+here; that `⟨d⟩` is the slash by a matrix with lower-right entry `d` is a reading item. -/
 def DDTThm31ae : Prop :=
   ∀ (N : ℕ) [NeZero N] (f : Newform N 2) (ℓ : ℕ) [Fact ℓ.Prime]
     (ιC : Qbar →ₐ[ℚ] ℂ) (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
@@ -257,6 +291,9 @@ def DDTThm31ae : Prop :=
               X ^ 2 - C (ιL (α p)) * X + C ((p : PadicAlgCl ℓ) * ιL (β p))) ∧
       -- (e)
       (∀ (p : ℕ) [Fact p.Prime], p ≠ ℓ → p ∣ N → ¬ p ^ 2 ∣ N →
+        (∃ χ : GQp p →* (PadicAlgCl ℓ)ˣ, Continuous χ ∧
+          (∀ σ ∈ (inertiaSet : Set (GQp p)), χ σ = 1) ∧
+          ∀ σ : GQp p, IsLocalArithFrob p σ → (χ σ : PadicAlgCl ℓ) = ιL (α p)) ∧
         ∀ χ : GQp p →* (PadicAlgCl ℓ)ˣ, Continuous χ →
           (∀ σ ∈ (inertiaSet : Set (GQp p)), χ σ = 1) →
           (∀ σ : GQp p, IsLocalArithFrob p σ → (χ σ : PadicAlgCl ℓ) = ιL (α p)) →
@@ -299,13 +336,22 @@ coefficients, (i) and (ii) become (i)' `a(np) − a(n)a(p) + p^{2k−1}a(n/p) = 
 Formalized: every clause, for every Atkin–Lehner weight `k ≥ 1` (classical weight `2k`, p. 135;
 weight 2 is `k = 1`) and trivial character, with the two quantifiers kept apart: (i) and (i)' for
 every prime `p ∤ m`; (ii), (iii), the two "Further" clauses and (ii)' for every prime `q ∣ m`.
-Reading steps: (i) newform on `Γ₀(m)` = Tau Ceti `Newform m (2 * k)` with `χ = 1`, normalised
-`a(1) = 1` as printed; (ii) `T_p`, `U_q` are `heckeTCuspNat`, `heckeUCuspNat` (printed (3.1)); (iii)
+Reading steps: (i) **`Γ₀` ↔ `Γ₁`**: a newform on `Γ₀(m)` in A–L's sense (an element of an
+eigenbasis of `C⁺(m)` ⊂ `S_{2k}(Γ₀(m))`, p. 145, normalised `a(1) = 1` by (4.1), p. 146) is read
+as a Tau Ceti `Newform m (2 * k)` with trivial character `χ = 1`: a cusp form on `Γ₁(m)` that is
+invariant under every diamond operator (hence a form on `Γ₀(m)`), lies in the Petersson
+complement of the `Γ₁(m)` old space, is a Hecke eigenvector away from `m` and has `a(1) = 1`;
+the reader must accept that `C⁺(m)` is the trivial-character part of the `Γ₁(m)` new space
+(Atkin–Lehner–Li), as for edition 1's A–L rows; (ii) **operators**: under that match `T_p` and
+`U_q` are `heckeTCuspNat` and `heckeUCuspNat`, whose actions on `q`-expansions are A–L's (3.1),
+p. 141 (`f | T_p = ∑ {a(np) + p^{2k−1} a(n/p)} xⁿ`, `f | U_q = ∑ a(nq) xⁿ`), through
+`heckeTCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul` (trivial character) and
+`heckeUCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul`; (iii)
 `W_q` is the slash by any printed matrix `W_{q^α}` (`IsALWMatrix m (q^α)`); A–L's slash is
 `det^k (cτ+d)^{−2k}` and Mathlib's weight-`2k` slash is `det^{2k−1} (cτ+d)^{−2k}`, so the printed
 eigenvalue `λ(q)` is the Mathlib eigenvalue divided by `(q^α)^{k−1}`; the same `λ` appears in
-the `α = 1` clause; (iv) `a(n/p) = 0` when `p ∤ n` (A–L's convention, p. 141: "With `a(κ) = 0`
-when `κ` is non-integral"); (v) `α = v_q(m)`. -/
+the `α = 1` clause; (iv) `a(n/p) = 0` when `p ∤ n` (A–L's convention, p. 141: "With `a(α) = 0`
+when `α` is non-integral"); (v) `α = v_q(m)`. -/
 def ALThm3 : Prop :=
   ∀ (k : ℤ), 1 ≤ k → ∀ (m : ℕ) [NeZero m] (F : Newform m (2 * k)), F.χ = 1 →
     (∀ (p : ℕ) (hp : p.Prime), p.Coprime m →
