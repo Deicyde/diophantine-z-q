@@ -78,3 +78,5 @@ STOP (stop rule 1): N34 missing. Proposed Prop (N34, place form):
   restrictAlong_vcFunHom for the point formula.
   With N34: D5 core S₁.g P = changePoints E' E' v h (S₂.g P) from exists_algEquiv_sepSeam_points + pointPlace_injective.
 D5 (b) sigmaAt_eq_of_sepSeam: open (needs the core). Item 8 (representative independence): not attempted (needs D5 core).
+
+## Item 10 — report docs/research/rc-same-place2.md written.
