@@ -72,7 +72,7 @@ Verbatim printed text, pp. 230–231: "Let `E` be an elliptic curve over `ℚ`. 
 the number of points on `E` (mod `p`) for all primes `p` [35]. This product converges in the half
 plane `Re(s) > 3/2`, but it is generally conjectured that the function
 `f(z) = ∑_{n≥1} a_n e^{2πinz}` is a newform of weight 2 and level equal to the conductor `N` of
-`E` [35, 38]. In this case, the function `L*(E, s) = … = N^{s/2} (2π)^{−s} Γ(s) L(E, s)` is
+`E` [35, 38]. In this case, the function `L*(E, s) = [...] = N^{s/2} (2π)^{−s} Γ(s) L(E, s)` is
 entire and satisfies a functional equation (7.1) `L*(E, s) = ±L*(E, 2 − s)`. This conjecture may
 be verified for a given curve by a finite computation, and *we will assume it is true for all of
 the elliptic curves considered below.*" Theorem (7.3), p. 231: "(7.3) **Theorem.** *Assume that

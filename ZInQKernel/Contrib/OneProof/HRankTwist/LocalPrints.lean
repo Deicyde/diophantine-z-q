@@ -20,6 +20,8 @@ steps (dictionary items) a reader has to accept.
 * `ALThm3`: Atkin–Lehner, Math. Ann. 185 (1970), Thm 3, p. 147.
 * `TateThm2`: Tate, Invent. Math. 23 (1974), Thm 2 and display (28), p. 187.
 * `TateThm4`: Tate, Invent. Math. 23 (1974), Thm 4, p. 190 (setting §6, pp. 188–189).
+* `Serre1972Sec41Rem2` (R6S′): Serre, Invent. Math. 15 (1972), §4.1, Remarques 2), p. 294
+  (notation §4.1, p. 293; §3.6, pp. 290–291; §5.1, p. 303).
 
 ## Objects used (all existing unless marked added)
 
@@ -37,7 +39,7 @@ steps (dictionary items) a reader has to accept.
   `ℚ_p`) or over a discrete valuation ring `R`.
 * The cyclotomic character is Mathlib's `cyclotomicCharacter`; newforms are Tau Ceti's
   `HeckeRing.GL2.Newform`; `T_p`, `U_q` are `heckeTCuspNat`, `heckeUCuspNat`; the Atkin–Lehner
-  matrices are `IsALWMatrix` (edition 1).
+  matrices are `IsALWMatrix` (`HRankTwist.Prints`).
 * Added: `IsLocalArithFrob` (an arithmetic Frobenius in `G_{ℚ_p}`), `epsLocal` (the `ℓ`-adic
   cyclotomic character of `G_{ℚ_p}`, as a `ℚ_ℓ`-valued function) and `IsTateMatrixRep` (a matrix
   form of `ρ_{E,ℓ}|_{G_p}` in a `ℤ_ℓ`-basis of `T_ℓ E`).
@@ -58,7 +60,7 @@ along `G_{ℚ_p} → G_{𝔽_p}`. -/
 def IsLocalArithFrob (p : ℕ) [Fact p.Prime] (σ : GQp p) : Prop :=
   ∀ x : PadicAlgCl p, ‖x‖ ≤ 1 → ‖σ x - x ^ p‖ < 1
 
-/-- **DEFINITION (added, an abbreviation)**, the `ℓ`-adic cyclotomic character of `G_{ℚ_p}`, read
+/-- **DEFINITION (added)**, the `ℓ`-adic cyclotomic character of `G_{ℚ_p}`, read
 in `ℚ_ℓ`: Mathlib's `cyclotomicCharacter` of `ℚ̄_p` at `ℓ`, applied to `σ`. Darmon–Diamond–Taylor,
 p. 50: "`ε_ℓ : G_F → ℤ_ℓ^×` denote the `ℓ`-adic cyclotomic character, i.e. if `ζ` is an `ℓ`-power
 root of unity in `F̄` then `σ(ζ) = ζ^{ε_ℓ(σ)}`" (`cyclotomicCharacter.spec`). -/
@@ -97,7 +99,7 @@ Conventions: p. 50 (`ε_ℓ`, `Frob_p` arithmetic, `I_p`, the upper filtration `
 
 Formalized: clause (a), both parts; clauses (b), (c), (d) (the mod `ℓ` statement with the Tate
 period on p. 57, and the unramifiedness criterion for `ρ̄_{E,ℓ}` and the finite flat group scheme
-on p. 58) are dropped as a stated reading step (R1 precedent); `q` enters only (b). Reading
+on p. 58) are dropped as a stated reading step (as for R1); `q` enters only (b). Reading
 steps: (i) `E/ℚ`
 is a Weierstrass equation that is minimal at `p` (Mathlib's `HasMultiplicativeReduction` over
 `ℤ_p` includes `IsMinimal`); the print speaks of the curve, and `ρ_{E,ℓ}` does not depend on the
@@ -147,7 +149,7 @@ conjugaison près). D'après [30], *loc. cit.*, l'action de `I_p` sur les `E_n` 
 divisible par `p`) se fait par l'intermédiaire d'un certain quotient fini `Φ_p` de `I_p`:
 `I_p → Φ_p → Aut(E_n)`," p. 312: "et `Φ_p → Aut(E_n)` est injectif si `n ≥ 3`."
 
-Formalized, exactly as printed (the integrator's condition): for `E/ℚ` with integral
+Formalized, exactly as printed: for `E/ℚ` with integral
 coefficients, minimal at every prime, not semi-stable at `p` (neither good nor multiplicative
 reduction at `p`) and with `j` integral at `p`, and for the inertia group `I_p` at any place `v`
 of `ℚ̄` above `p`: there is a normal subgroup `N` of `I_p` of finite index with `I_p/N ≠ {1}`
@@ -156,16 +158,16 @@ of `ℚ̄` above `p`: there is a normal subgroup `N` of `I_p` of finite index wi
 `n ≥ 3`, `p ∤ n`. Reading steps: (i) **transport to Serre's model** (not a synonym): the row
 quantifies over Weierstrass equations over `ℚ` with integral coefficients that are minimal at
 every prime (Mathlib's `IsMinimal` over every `ℤ_q`); any such equation is `ℚ`-isomorphic to
-Serre's "modèle standard au sens de Néron" (both are global minimal integral equations, related
-by a change of variables), and `j`, the reduction types at every `p` and the Galois modules
-`E_n` with their action carry over along that isomorphism, so the row states Serre's assertion
-transported to the given equation; (ii) `I_p` "défini à conjugaison près" is read at every
-place `v` above `p` (`PkgI4.LiesOver`), the inertia subgroup of Mathlib's decomposition
-subgroup; (iii) `E_n` is `E(ℚ̄)[n]` with `torsionGaloisAction`; (iv) "`j` entier en `p`" is
-`v_p(j) ≥ 0`; (v) not stated here, all on p. 312: the sub-cases a₁)–a₃) (a₃) is
-`Serre1972Sec56a3`), the interpretation `Φ_p ≅ Gal(L/ℚ_{p,nr})` ([30], p. 498, cor. 3), the
-embedding of `Φ_p` into the automorphism group of the reduction `Ẽ` over `𝔽̄_p` ([30], p. 497,
-dém. du th. 2), and the congruence `Card(Φ_p) · v_p(Δ) ≡ 0 (mod. 12)`. -/
+Serre's "*modèle standard* de `E`, au sens de Néron" (p. 303) (both are global minimal integral
+equations, related by a change of variables), and `j`, the reduction types at every `p` and the
+Galois modules `E_n` with their action carry over along that isomorphism, so the row states
+Serre's assertion transported to the given equation; (ii) `I_p` "défini à conjugaison près" is read
+at every place `v` above `p` (`PkgI4.LiesOver`), the inertia subgroup of Mathlib's decomposition
+subgroup; (iii) `E_n` is `E(ℚ̄)[n]` with `torsionGaloisAction`; (iv) "`j` est entier en `p`" (p.
+311, heading of §5.6 a)) is `v_p(j) ≥ 0`; (v) not stated here, all on p. 312: the sub-cases a₁)–a₃)
+(a₃) is `Serre1972Sec56a3`), the interpretation `Φ_p ≅ Gal(L/ℚ_{p,nr})` ([30], p. 498, cor. 3), the
+embedding of `Φ_p` into the automorphism group of the reduction `Ẽ` over `𝔽̄_p` ([30], p. 497, dém.
+du th. 2), and the congruence `Card(Φ_p) · v_p(Δ) ≡ 0 (mod. 12)`. -/
 def Serre1972Sec56a : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
@@ -237,7 +239,7 @@ embeddings `ιC : ℚ̄ → ℂ`, `ιL : ℚ̄ → ℚ̄_ℓ`, the algebraic num
 `ρ : G_ℚ → GL₂(ℚ̄_ℓ)` with entries in `K' = ℚ_ℓ(K ∪ {ιL(α_n)})` satisfying (a) and (e); in (e),
 for `p ≠ ℓ`, `p ∥ N`, an unramified continuous `χ` with `χ(Frob_p) = a_p` exists, and both form
 sentences hold for every such `χ`. Clauses (b), (c), (d), (f), (g) are dropped as a stated
-reading step (R1 precedent).
+reading step (as for R1).
 Reading steps: (i) **coefficients**: the print's `K` is any finite extension of `ℚ_ℓ` inside
 `ℚ̄_ℓ` (p. 85, unconditioned) and `K' = K'_f` is the `K`-algebra generated by the coefficients,
 i.e. the compositum of `K` with the closure of `ιL` of the coefficient field (a finite extension
@@ -268,23 +270,22 @@ element `Frob_p`". From these, for `p ∥ N`, `p ≠ ℓ`, `a_p` is an `ℓ`-adi
 if `p ∤ cond ψ`; of absolute value `√p` at every complex place, an algebraic integer dividing a
 power of `p`, otherwise), and `G_{ℚ_p}/I_p ≅ G_{𝔽_p} ≅ Ẑ`, so an unramified continuous character
 with that value exists and is unique. The step from "`a_p` is an `ℓ`-adic unit" to "such a
-character exists" is not printed in DDT and is not proved in Lean here; by the ruling it is the
-strictest residual of this row if readings do not accept existence read from the
-presupposition; (vi) `ε` is the `ℓ`-adic cyclotomic character of
-`G_{ℚ_p}` (`epsLocal`), read in `ℚ̄_ℓ`; (vii) `ψ'` is `ψ` composed with Mathlib's
-`modularCyclotomicCharacter` (`G_ℚ → (ℤ/N)^×`, `σ(ζ) = ζ^{a(σ)}`), read through `β`; its
-`Nat.card (rootsOfUnity N ℚ̄) = N` argument is a binder (true for `ℚ̄`); (viii) "the conductor
-of `ψ`" is Mathlib's `DirichletCharacter.conductor` of `f.dirichletLift`; `p ∥ N` is `p ∣ N`,
-`p² ∤ N`; (ix) **character convention**: DDT, p. 84: "Let `ψ_f` denote the character of `f`,
-i.e., the homomorphism `(ℤ/N_fℤ)^× → K_f^×` defined by mapping `d` to the eigenvalue of `⟨d⟩` on
-`f`". DDT pp. 26–27 define `⟨d⟩` on `S₂(Γ₁(N))` by "`⟨d⟩f(τ) = (cτ + d)^{−2} f((aτ + b)/(cτ +
-d))`" for `(a b; c d) ∈ Γ₀(N)`, and the `χ`-eigenspace `S₂(N, χ)` by "`f((aτ + b)/(cτ + d)) =
-χ(d)(cτ + d)² f(τ)`, for all `(a b; c d) ∈ Γ₀(N)`" (`χ`, not `χ⁻¹`). Tau Ceti's `f.χ` is the
-same eigenvalue: `f ∈ cuspFormCharSpace 2 f.χ`, and `mem_cuspFormCharSpace_iff` reads
-`⟨d⟩ f = χ(d) • f` for the diamond operator `diamondOpCuspHom`, which by
-`mem_cuspFormCharSpace_iff_nebentypus` and `Gamma0Map_toHomUnits_gamma0Twist` is the weight-2
-slash by any `γ ∈ Γ₀(N)` whose lower-right entry is `d` mod `N`, i.e. DDT's `⟨d⟩`;
-`f.dirichletLift` is `f.χ` extended by zero. So no `ψ ↦ ψ⁻¹` is applied. -/
+character exists" is not printed in DDT and is not proved in Lean here; a reader who does not
+accept existence read from the presupposition must supply it; (vi) `ε` is the `ℓ`-adic
+cyclotomic character of `G_{ℚ_p}` (`epsLocal`), read in `ℚ̄_ℓ`; (vii) `ψ'` is `ψ` composed with
+Mathlib's `modularCyclotomicCharacter` (`G_ℚ → (ℤ/N)^×`, `σ(ζ) = ζ^{a(σ)}`), read through `β`; its
+`Nat.card (rootsOfUnity N ℚ̄) = N` argument is a binder (true for `ℚ̄`); (viii) "the conductor of
+`ψ`" is Mathlib's `DirichletCharacter.conductor` of `f.dirichletLift`; `p ∥ N` is `p ∣ N`, `p² ∤ N`;
+(ix) **character convention**: DDT, p. 84: "Let `ψ_f` denote the character of `f`, i.e., the
+homomorphism `(ℤ/N_fℤ)^× → K_f^×` defined by mapping `d` to the eigenvalue of `⟨d⟩` on `f`". DDT pp.
+26–27 define `⟨d⟩` on `S₂(Γ₁(N))` by "`⟨d⟩f(τ) = (cτ + d)^{−2} f((aτ + b)/(cτ + d))`" for `(a b; c
+d) ∈ Γ₀(N)`, and the `χ`-eigenspace `S₂(N, χ)` by "`f((aτ + b)/(cτ + d)) = χ(d)(cτ + d)² f(τ)`, for
+all `(a b; c d) ∈ Γ₀(N)`" (`χ`, not `χ⁻¹`). Tau Ceti's `f.χ` is the same eigenvalue: `f ∈
+cuspFormCharSpace 2 f.χ`, and `mem_cuspFormCharSpace_iff` reads `⟨d⟩ f = χ(d) • f` for the diamond
+operator `diamondOpCuspHom`, which by `mem_cuspFormCharSpace_iff_nebentypus` and
+`Gamma0Map_toHomUnits_gamma0Twist` is the weight-2 slash by any `γ ∈ Γ₀(N)` whose lower-right entry
+is `d` mod `N`, i.e. DDT's `⟨d⟩`; `f.dirichletLift` is `f.χ` extended by zero. So no `ψ ↦ ψ⁻¹` is
+applied. -/
 def DDTThm31ae : Prop :=
   ∀ (N : ℕ) [NeZero N] (f : Newform N 2) (ℓ : ℕ) [Fact ℓ.Prime]
     (ιC : Qbar →ₐ[ℚ] ℂ) (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
@@ -353,16 +354,16 @@ as a Tau Ceti `Newform m (2 * k)` with trivial character `χ = 1`: a cusp form o
 invariant under every diamond operator (hence a form on `Γ₀(m)`), lies in the Petersson
 complement of the `Γ₁(m)` old space, is a Hecke eigenvector away from `m` and has `a(1) = 1`;
 the reader must accept that `C⁺(m)` is the trivial-character part of the `Γ₁(m)` new space
-(Atkin–Lehner–Li), as for edition 1's A–L rows; (ii) **operators**: under that match `T_p` and
-`U_q` are `heckeTCuspNat` and `heckeUCuspNat`, whose actions on `q`-expansions are A–L's (3.1),
-p. 141 (`f | T_p = ∑ {a(np) + p^{2k−1} a(n/p)} xⁿ`, `f | U_q = ∑ a(nq) xⁿ`), through
+(Atkin–Lehner–Li), as for the A–L rows of `HRankTwist.Prints`; (ii) **operators**: under that
+match `T_p` and `U_q` are `heckeTCuspNat` and `heckeUCuspNat`, whose actions on `q`-expansions are
+A–L's (3.1), p. 141 (`f | T_p = ∑ {a(np) + p^{2k−1} a(n/p)} xⁿ`, `f | U_q = ∑ a(nq) xⁿ`), through
 `heckeTCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul` (trivial character) and
-`heckeUCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul`; (iii)
-`W_q` is the slash by any printed matrix `W_{q^α}` (`IsALWMatrix m (q^α)`); A–L's slash is
-`det^k (cτ+d)^{−2k}` and Mathlib's weight-`2k` slash is `det^{2k−1} (cτ+d)^{−2k}`, so the printed
-eigenvalue `λ(q)` is the Mathlib eigenvalue divided by `(q^α)^{k−1}`; the same `λ` appears in
-the `α = 1` clause; (iv) `a(n/p) = 0` when `p ∤ n` (A–L's convention, p. 141: "With `a(α) = 0`
-when `α` is non-integral"); (v) `α = v_q(m)`. -/
+`heckeUCuspNat_eq_smul_iff_forall_qExpansion_coeff_prime_mul`; (iii) `W_q` is the slash by any
+printed matrix `W_{q^α}` (`IsALWMatrix m (q^α)`); A–L's slash is `det^k (cτ+d)^{−2k}` and Mathlib's
+weight-`2k` slash is `det^{2k−1} (cτ+d)^{−2k}`, so the printed eigenvalue `λ(q)` is the Mathlib
+eigenvalue divided by `(q^α)^{k−1}`; the same `λ` appears in the `α = 1` clause; (iv) `a(n/p) = 0`
+when `p ∤ n` (A–L's convention, p. 141: "With `a(α) = 0` when `α` is non-integral"); (v) `α =
+v_q(m)`. -/
 def ALThm3 : Prop :=
   ∀ (k : ℤ), 1 ≤ k → ∀ (m : ℕ) [NeZero m] (F : Newform m (2 * k)), F.χ = 1 →
     (∀ (p : ℕ) (hp : p.Prime), p.Coprime m →
@@ -562,25 +563,24 @@ racines `d`-ièmes de l'unité dans `k_s`"; p. 291, `P_{v,ρ_l}(t) = det(1 − t
 `det F_{w,ρ_l} = det ρ_l(σ_w) = χ_l(σ_w) = Nv` for `σ_w` a Frobenius element at `w` with
 `F_{w,ρ_l} = ρ_l(σ_w)`, true for the arithmetic Frobenius (acting on roots of unity as
 `ζ ↦ ζ^{Nv}`) and false for the geometric one (`Nv⁻¹`). The literal definition of
-`F_{w,ρ_l}` is MG, p. I−7, not read here; it is named in the strictest residual "cited MG and
-Serre–Tate material unread"; (c) **`Tr(F_v)`**, in three steps. D1: p. 294's `F_v`, the
-Frobenius endomorphism of `Ẽ_v`, is Tate's `π_{Ẽ_v/k_v}`, the Frobenius endomorphism relative
-to `k_v`, `q = Nv = p` (Tate 1974, p. 187); Serre keeps it apart from the Frobenius element `π_w`
-of `φ_l(G)` (p. 296: "Rappelons que `F_v` désigne l'endomorphisme de Frobenius de `Ẽ_v` sur le
-corps fini `k_v`"). D2: Serre's "trace de `F_v`" is the trace of `φ_l` on `T_l(Ẽ_v)` for
-`φ = F_v` (Tate 1974, p. 186, the definition of `Tr` via `φ_l`, as in `TateThm2`). D3: `π_l` acts
-on `T_l(Ẽ_v)` as the arithmetic Frobenius automorphism `σ_q`, here `σ_p` (Tate 1966, p. 138), as
-in `TateThm2` reading step (i), through Tau Ceti's `tateModuleGaloisRepresentation` over
-`AlgebraicClosure (ZMod p)`; (d) `Ẽ_v` is `⟨a₁, …, a₆⟩` over `ZMod p`, the reduction of an
-integral equation with `Δ` a unit (p. 273: "Si `ã_i` désigne l'image de `a_i` dans `k`,
-l'équation […] définit une courbe elliptique `Ẽ` sur `k`, appelée la *réduction de `E`* mod.
-`𝔪`"); as the equation is minimal at `p`, its reduction is isomorphic to Serre's model `Ẽ(p)` of
-§5.1 (the reduction of a minimal equation does not depend on the choice of minimal equation, up
-to isomorphism: Tate 1974, p. 188); its ellipticity is an instance binder, which follows from
-good reduction; (e) "non ramifiée en `v`"
-is triviality of every inertia subgroup at a place above `p` on `T_ℓ` (as in `TateThm4` (c));
-(f) `P_{v,ρ_l}(T) = det(1 − T·F_{w,ρ_l})` is `charpolyRev` of the matrix in any `ℤ_ℓ`-basis
-(independent of the basis and of the place `w` above `v`). -/
+`F_{w,ρ_l}` is MG, p. I−7, not read here, and neither is the cited Serre–Tate material;
+(c) **`Tr(F_v)`**, in three steps. D1: p. 294's `F_v`, the Frobenius endomorphism of `Ẽ_v`, is
+Tate's `π_{Ẽ_v/k_v}`, the Frobenius endomorphism relative to `k_v`, `q = Nv = p` (Tate 1974, p.
+187); Serre keeps it apart from the Frobenius element `π_w` of `φ_l(G)` (p. 296: "Rappelons que
+`F_v` désigne l'endomorphisme de Frobenius de `Ẽ_v` sur le corps fini `k_v`"). D2: Serre's "trace de
+`F_v`" is the trace of `φ_l` on `T_l(Ẽ_v)` for `φ = F_v` (Tate 1974, p. 186, the definition of `Tr`
+via `φ_l`, as in `TateThm2`). D3: `π_l` acts on `T_l(Ẽ_v)` as the arithmetic Frobenius automorphism
+`σ_q`, here `σ_p` (Tate 1966, p. 138), as in `TateThm2` reading step (i), through Tau Ceti's
+`tateModuleGaloisRepresentation` over `AlgebraicClosure (ZMod p)`; (d) `Ẽ_v` is `⟨a₁, …, a₆⟩` over
+`ZMod p`, the reduction of an integral equation with `Δ` a unit (p. 273: "Si `ã_i` désigne l'image
+de `a_i` dans `k`, l'équation […] définit une courbe elliptique `Ẽ` sur `k`, appelée la *réduction
+de `E`* mod. `𝔪`"); as the equation is minimal at `p`, its reduction is isomorphic to Serre's model
+`Ẽ(p)` of §5.1 (the reduction of a minimal equation does not depend on the choice of minimal
+equation, up to isomorphism: Tate 1974, p. 188); its ellipticity is an instance binder, which
+follows from good reduction; (e) "non ramifiée en `v`" is triviality of every inertia subgroup at a
+place above `p` on `T_ℓ` (as in `TateThm4` (c)); (f) `P_{v,ρ_l}(T) = det(1 − T·F_{w,ρ_l})` is
+`charpolyRev` of the matrix in any `ℤ_ℓ`-basis (independent of the basis and of the place `w` above
+`v`). -/
 def Serre1972Sec41Rem2 : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (a₁ a₂ a₃ a₄ a₆ : ℤ),
     E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆ →
