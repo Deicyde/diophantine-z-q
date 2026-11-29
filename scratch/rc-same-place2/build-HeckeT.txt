@@ -1,0 +1,11 @@
+ℹ [9725/9725] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.HeckeT (5.3s)
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:238:0: 'ZInQ.Manuscript.RC.SamePlace.cyclic_map_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:239:0: 'ZInQ.Manuscript.RC.SamePlace.finite_cyclicSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:240:0: 'ZInQ.Manuscript.RC.SamePlace.heckeEnhanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:241:0: 'ZInQ.Manuscript.RC.SamePlace.heckeEnhanced_isSupersingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:242:0: 'ZInQ.Manuscript.RC.SamePlace.heckeTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:243:0: 'ZInQ.Manuscript.RC.SamePlace.heckeSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:244:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:245:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/HeckeT.lean:246:0: 'ZInQ.Manuscript.RC.SamePlace.heckeT_of_not_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9725 jobs).

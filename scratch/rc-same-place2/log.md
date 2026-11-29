@@ -19,3 +19,10 @@ stageNk (generic8 residueAt_natCast_ne_zero at place s i, htame), stage2k (resid
 stagePoint (SamePlace.point), stageFrob (frobTwistSS p), stageSigma (sigmaQSS p with stageNk, stage2k).
 PerfectRing (ResidueAt v) p: found by instance search (inferInstance), Mathlib IsAlgClosed.perfectRing.
 DecidableEq: open scoped Classical (as GoodRowWire.Row). Build OK; axioms propext, Classical.choice, Quot.sound.
+
+## Item 3 (a) (D6 pieces 1-3) — RC/SamePlace/HeckeT.lean
+cyclic_map_of_coprime (piece 2: g with #ker = q coprime to N maps cyclic C of order N to cyclic of order N),
+finite_cyclicSubgroups (piece 1: via vendored card_torsionBy_eq_sq_of_isAlgClosed; injection D ↦ D ∩ E[n] into Set E[n]),
+heckeSeam (SepSeam.choose q at D), heckeEnhanced, heckeEnhanced_isSupersingular (piece 3),
+heckeTerm, heckeSum (Finset.univ of Fintype.ofFinite; multiplicities kept), heckeT (dite on q.Prime ∧ ¬ q ∣ N*ell, else 0),
+heckeT_of_good, heckeT_of_not_good. Build OK; axioms propext, Classical.choice, Quot.sound. No fallback (R-H) needed.
