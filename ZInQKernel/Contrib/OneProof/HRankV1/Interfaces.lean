@@ -6,10 +6,11 @@ import ZInQKernel.Hypotheses.PoleManuscript
 
 Prop-valued statements of every package output of the Phase 1 split for the hRank twist route,
 plus the curve `curveL` and the target `HRankV1Target`. Nothing here is proved; `Skeleton.lean`
-proves `HRankV1Target` from the print rows R1–R5 (`HRankTwist.Prints`, `HRankTwist.LocalPrints`),
-the live-row abstractions and the package Props below, as the check that the contract composes.
+proves `HRankV1Target` from the print rows R1–R5, R6S′ and R6a (`HRankTwist.Prints`,
+`HRankTwist.LocalPrints`), the live-row abstractions and the package Props below, as the check
+that the contract composes.
 
-Package owners (design note, row owner, 2026-11-29; interim 2):
+Package owners:
 
 * P-E: `CurveLFacts`, `G1LocalGood` (Mathlib's `a_p` from the reduction mod `p`),
   `LFunctionEulerQ` (G2, the Euler-product structure of Mathlib's `L(E, s)`).
@@ -91,7 +92,7 @@ def CurveLFacts : Prop :=
 
 /-- **P-E (G1).** Mathlib's `a_p` from the reduction mod `p`: for `E/ℚ` with integral
 coefficients `a₁, …, a₆` and good reduction of this (minimal) equation at `p`,
-`E.LFunction p = p + 1 − #Ẽ_p(𝔽_p)`, where `Ẽ_p` is the `WeierstrassCurve (ZMod p)` with
+`E.LFunction p = p + 1 − |Ẽ_p(𝔽_p)|`, where `Ẽ_p` is the `WeierstrassCurve (ZMod p)` with
 coefficients `aᵢ mod p` (the object of R6S). Mathlib computes `a_p` from a chosen minimal model
 over the adic completion of `ℚ` at `p`; this is P-E's bridge. -/
 def G1LocalGood : Prop :=
@@ -268,9 +269,11 @@ abbrev coeffN {M : ℕ} [NeZero M] (g : Newform M 2) (n : ℕ) : ℂ :=
 
 /-- **P-Asm (hosted).** Modularity in newform form: for `E/ℚ` elliptic there is a newform `g` of
 weight 2, some level `M`, trivial character, with `a_p(g) = a_p(E)` outside a finite set. From
-`BCDTPrint.BCDTThmAPrinted` and the proved `NewformGlueG0.exists_newform_almost_all_prime_coeff`
-(as in PR #218's `exists_newform_lseries_eq`, steps 1–2); `BCDTPrint.Statement` imports the held
-`PoleS12.Leaves`, so the step is stated here and proved on the hosted side. -/
+`BCDTThmAPrinted` (the clean copy `HRankTwist.BCDT.BCDTThmAPrinted`) and the proved
+`NewformGlueG0.exists_newform_almost_all_prime_coeff` (as in `exists_newform_lseries_eq` of pull
+request 218, steps 1–2); the bridge uses modules outside this file's closure (the original
+statement in `RC53Assist/BCDTPrint`, and `NewformGlueG0`), so the step is stated here and proved
+on the hosted side. -/
 def NewformOfBCDT : Prop :=
   ∀ (E : WeierstrassCurve ℚ), E.IsElliptic →
     ∃ (M : ℕ) (_ : NeZero M) (g : Newform M 2), g.χ = 1 ∧

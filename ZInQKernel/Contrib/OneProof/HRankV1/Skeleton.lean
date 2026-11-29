@@ -5,7 +5,7 @@ import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 # hRank V1, Phase 1: the skeleton (P-If)
 
 `hRankV1Target_of_interfaces` proves `HRankV1Target` from the print rows R1–R5, R6S′, R6a, the
-live-row abstractions and the package statements of `Interfaces.lean` (interim 3). It is the
+live-row abstractions and the package statements of `Interfaces.lean`. It is the
 check that the package contract composes; nothing here proves a package, except
 `NewformCoeffAlgebraic`, which follows from Tau Ceti (`newformCoeffAlgebraic`).
 
@@ -155,7 +155,7 @@ theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) 
 
 /-- **The skeleton.** `HRankV1Target` from R1 (`GZThm73NonTorsionAtLevel`), R2–R5, R6S′ and
 R6a (`LocalPrints`), the hosted live-row abstractions (`NewformOfBCDT`, `CarayolAbstract`) and the
-package statements of interim 3. -/
+package statements of `Interfaces.lean`. -/
 theorem hRankV1Target_of_interfaces
     (hR1 : HRankTwist.GZThm73NonTorsionAtLevel) (hR2 : DDTProp212a) (hR3 : Serre1972Sec56a)
     (hR4 : DDTThm31ae) (hR5 : ALThm3) (hR6 : Serre1972Sec41Rem2) (hR6a : TateThm2)
