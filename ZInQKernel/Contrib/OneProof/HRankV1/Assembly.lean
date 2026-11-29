@@ -9,6 +9,7 @@ import ZInQKernel.Contrib.OneProof.HRankV1.Frobenius
 import ZInQKernel.Contrib.OneProof.HRankV1.TateRep
 import ZInQKernel.Contrib.OneProof.HRankV1.TraceConj
 import ZInQKernel.Contrib.OneProof.HRankV1.Coef
+import ZInQKernel.Contrib.OneProof.HRankV1.LocalMult
 import ZInQKernel.Contrib.OneProof.SilvermanPointHyp
 
 set_option autoImplicit false
@@ -24,9 +25,6 @@ set_option autoImplicit false
 * `poleCompleteness_of_rows`: the pole construction from the same rows and the two remaining
   inputs of the frozen target (Theorem 5.3 and the Cassels–Tate pairing), through
   `PoleRC.poleRCPointHyp_of_hRankV1Target` and `SilvermanRank.poleCompleteness_of_pointHyp`.
-
-The package statement `LocalMult` (split multiplicative reduction) is not yet proved; both
-theorems take it as their last hypothesis, to be removed when its proof is available.
 -/
 
 namespace ZInQ.Manuscript.PoleS12.HRankV1
@@ -38,31 +36,31 @@ their proofs: P-E (`curve_facts`, `g1LocalGood_holds`, `lFunctionEulerQ_holds`),
 (`tateRepExists_holds`, `frobeniusExists_holds`, `localFrobeniusExists_holds`,
 `localInertiaMaps_holds`, `serreToTate_holds`), P-Tr (`goodTraceOfSerre_holds`), P-BN
 (`traceConjOfIrreducible_holds`), P-Loc (`condConjInvariant_holds`, `unramifiedCondZero_holds`,
-`localTrivialCondZero_holds`, `cyclotomicLocal_holds`, `finiteUnipotentTrivial_holds`), P-Coef
-(`coefOfPrimeAgreement_holds`) and P-Asm (`newformOfBCDT_holds`, `carayolAbstract_holds`).
-`LocalMult` is still a hypothesis. -/
+`localTrivialCondZero_holds`, `cyclotomicLocal_holds`, `finiteUnipotentTrivial_holds`,
+`localMult_holds`), P-Coef (`coefOfPrimeAgreement_holds`) and P-Asm (`newformOfBCDT_holds`,
+`carayolAbstract_holds`). -/
 theorem hRankV1Target_of_rows
     (bcdtThmAPrinted : HRankTwist.BCDT.BCDTThmAPrinted)
     (gzThm73NonTorsionAtLevel : HRankTwist.GZThm73NonTorsionAtLevel)
     (ddtProp212a : DDTProp212a) (serre1972Sec56a : Serre1972Sec56a)
     (ddtThm31ae : DDTThm31ae) (alThm3 : ALThm3)
     (serre1972Sec41Rem2Trace : Serre1972Sec41Rem2) (tate1974Thm2 : TateThm2)
-    (carayolThmAFrob : CarayolRefold.CarayolThmAFrob)
-    (hLocalMult : LocalMult) : HRankV1Target :=
+    (carayolThmAFrob : CarayolRefold.CarayolThmAFrob) : HRankV1Target :=
   hRankV1Target_of_interfaces gzThm73NonTorsionAtLevel ddtProp212a serre1972Sec56a ddtThm31ae
     alThm3 serre1972Sec41Rem2Trace tate1974Thm2 (newformOfBCDT_holds bcdtThmAPrinted)
     (carayolAbstract_holds carayolThmAFrob) curve_facts g1LocalGood_holds tateRepExists_holds
     frobeniusExists_holds localFrobeniusExists_holds localInertiaMaps_holds serreToTate_holds
     goodTraceOfSerre_holds traceConjOfIrreducible_holds condConjInvariant_holds
     unramifiedCondZero_holds localTrivialCondZero_holds cyclotomicLocal_holds
-    finiteUnipotentTrivial_holds hLocalMult (coefOfPrimeAgreement_holds lFunctionEulerQ_holds)
+    finiteUnipotentTrivial_holds localMult_holds
+    (coefOfPrimeAgreement_holds lFunctionEulerQ_holds)
 
 /-- **The pole construction from the rows.** `PoleCompleteness` from Theorem A of
 Breuil–Conrad–Diamond–Taylor, R1–R5, R6S′, R6a, `carayolThmAFrob`, Theorem 5.3
 (`RestrictedConverseGenuine`) and the Cassels–Tate pairing (`CasselsTatePairingCurves`):
 `hRankV1Target_of_rows` gives the point of infinite order on each `E_l`, which is what the
 consumer reads (`PoleRC.poleRCPointHyp_of_hRankV1Target`,
-`SilvermanRank.poleCompleteness_of_pointHyp`). `LocalMult` is still a hypothesis. -/
+`SilvermanRank.poleCompleteness_of_pointHyp`). -/
 theorem poleCompleteness_of_rows
     (bcdtThmAPrinted : HRankTwist.BCDT.BCDTThmAPrinted)
     (gzThm73NonTorsionAtLevel : HRankTwist.GZThm73NonTorsionAtLevel)
@@ -71,12 +69,12 @@ theorem poleCompleteness_of_rows
     (serre1972Sec41Rem2Trace : Serre1972Sec41Rem2) (tate1974Thm2 : TateThm2)
     (carayolThmAFrob : CarayolRefold.CarayolThmAFrob)
     (hRC : ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine)
-    (hCT : ZInQ.Manuscript.PoleS12.CasselsTatePairingCurves)
-    (hLocalMult : LocalMult) : ZInQ.Manuscript.PoleCompleteness :=
+    (hCT : ZInQ.Manuscript.PoleS12.CasselsTatePairingCurves) :
+    ZInQ.Manuscript.PoleCompleteness :=
   ZInQ.Manuscript.PoleS12.SilvermanRank.poleCompleteness_of_pointHyp hRC hCT
     (ZInQ.Manuscript.PoleRC.poleRCPointHyp_of_hRankV1Target
       (hRankV1Target_of_rows bcdtThmAPrinted gzThm73NonTorsionAtLevel ddtProp212a
         serre1972Sec56a ddtThm31ae alThm3 serre1972Sec41Rem2Trace tate1974Thm2
-        carayolThmAFrob hLocalMult))
+        carayolThmAFrob))
 
 end ZInQ.Manuscript.PoleS12.HRankV1

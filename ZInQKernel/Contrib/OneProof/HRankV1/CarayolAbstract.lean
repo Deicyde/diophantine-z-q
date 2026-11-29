@@ -400,7 +400,8 @@ theorem emb_coeffN (g : Newform M 2)
     (hα : ∀ n, ιC (α n) = coeffN g n) (n : ℕ) :
     DSCoeffExt.emb ιC (DSCoeffExt.coeffField (g.toCuspForm : CF M 2)) ιL
       ⟨coeffN g n, DSCoeffExt.coeff_mem_coeffField _ n⟩ = ιL (α n) := by
-  rw [DSCoeffExt.emb_apply, DSCoeffExt.pre_eq ιC _ (hα n)]
+  rw [DSCoeffExt.emb_apply,
+    DSCoeffExt.pre_eq ιC _ (x := ⟨coeffN g n, DSCoeffExt.coeff_mem_coeffField _ n⟩) (hα n)]
 
 /-- `τ(K_f) ⊆ K' = Kprime ⊥ ιL α`: the preimage of `K'` is a subfield of `K_f` containing the
 generators `a_n(g)`. -/
@@ -420,9 +421,8 @@ theorem emb_mem_Kprime (g : Newform M 2)
     rintro _ ⟨n, rfl⟩
     rw [SetLike.mem_coe, IntermediateField.mem_map]
     refine ⟨⟨coeffN g n, DSCoeffExt.coeff_mem_coeffField _ n⟩, ?_, rfl⟩
-    show τ _ ∈ Kprime ⊥ ιL α
-    rw [emb_coeffN ιC ιL g hα n]
-    exact IntermediateField.subset_adjoin _ _ (Or.inr ⟨n, rfl⟩)
+    exact (congrArg (· ∈ Kprime ⊥ ιL α) (emb_coeffN ιC ιL g hα n)).mpr
+      (IntermediateField.subset_adjoin _ _ (Or.inr ⟨n, rfl⟩))
   have h1 := hle x.2
   rw [IntermediateField.mem_map] at h1
   obtain ⟨y, hy, hyx⟩ := h1
@@ -484,12 +484,13 @@ theorem carayolAbstract_holds (hCar : CarayolRefold.CarayolThmAFrob) : CarayolAb
         rw [RingHom.mem_fieldRange]
         refine ⟨algebraMap K ((L6.embPlace τ).adicCompletion K)
           ⟨coeffN g n, DSCoeffExt.coeff_mem_coeffField _ n⟩, ?_⟩
-        rw [hcoe]
-        exact emb_coeffN ιC ιL g hα n
+        exact (hcoe _).trans (emb_coeffN ιC ιL g hα n)
     intro y hy
     have h := hle hy
     exact RingHom.mem_fieldRange.mp h
-  refine ⟨mapRep (L6.emb τ) (L6.continuous_emb τ) ρ hρc, ?_, ?_, ?_, ?_⟩
+  refine ⟨mapRep (L6.emb τ) (L6.continuous_emb τ) ρ hρc, ?_⟩
+  unfold IsCarayolRep
+  refine ⟨?_, ?_, ?_, ?_⟩
   · -- entries in `K'`
     intro σ i j
     rw [mapRep_mat, Matrix.map_apply]
@@ -502,12 +503,13 @@ theorem carayolAbstract_holds (hCar : CarayolRefold.CarayolThmAFrob) : CarayolAb
   · -- unramified at `p ∤ Mℓ`, trace `ιL(α_p)` at Frobenius
     intro p hp hpN
     obtain ⟨hun, htr⟩ := hatt p hp hpN
-    refine ⟨fun v hv σ hσ => ?_, fun v σ hv hσ => ?_⟩
-    · show mapGL (L6.emb τ) ρ ((σ : v.decompositionSubgroup ℚ) : GQ) = 1
-      rw [MonoidHom.comp_apply, hun v hv σ hσ, map_one]
+    refine ⟨?_, fun v σ hv hσ => ?_⟩
+    · intro v hv σ hσ
+      show Units.map _ (ρ ((σ : v.decompositionSubgroup ℚ) : GQ)) = 1
+      rw [hun v hv σ hσ, map_one]
     · rw [mapRep_mat, Matrix.trace_fin_two, Matrix.map_apply, Matrix.map_apply, ← map_add,
-        ← Matrix.trace_fin_two, (htr v σ hv hσ).1, hcoe]
-      exact emb_coeffN ιC ιL g hα p
+        ← Matrix.trace_fin_two, (htr v σ hv hσ).1]
+      exact (hcoe _).trans (emb_coeffN ιC ιL g hα p)
   · -- local conductor `v_p(M)` at `p ≠ ℓ`
     intro p _ hpℓ
     unfold localCond
