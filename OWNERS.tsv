@@ -7,6 +7,7 @@ docs/one-proof/reviews.tsv	integrator	statement-check ledger
 docs/one-proof/credits.tsv	integrator	credit ledger
 docs/one-proof/fold-queue.tsv	integrator	what is about to land
 docs/one-proof/volatile.tsv	integrator	rows a queued fold will remove or rename
+docs/one-proof/rc-steps.tsv	integrator	what Lean has reduced hRC to; changed with the fields of PreLeaves, PostLeaves, RCLeaves and Prints
 docs/one-proof/claims.tsv	claims-sync	written only by the claims sync from the public claim lines
 ZInQKernel/OneProof/	integrator	the one proof; outside contributions go in new files under ZInQKernel/Contrib/OneProof/
 STATUS.md	status	regenerated after each landing

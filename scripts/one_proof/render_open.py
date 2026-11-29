@@ -18,6 +18,10 @@ Inputs (run from the repository root):
   needs no Lean build);
 * docs/one-proof/issues.json, the claim issue, the statement-checks issue, the packet issues and the issue that
   logs folds and landings;
+* docs/one-proof/rc-steps.tsv (optional: structure, field, kind, status, conclusion_shaped, covers, proved_by),
+  what Lean has reduced `hRC` to: the fields of the structures that `restrictedConverseGenuine_of_leaves` takes.
+  They are not hypotheses of frozenTarget and enter no count. The table is compared with the structures in the
+  Lean source, so a field that is proved, added or renamed there is a problem until the table follows;
 * scratch/contrib-kit/DischargesTest-output.txt, the saved output of scratch/contrib-kit/DischargesTest.lean.
 
 Outputs: docs/one-proof/OPEN.md, docs/one-proof/pages-wanted.md, the worked example in
@@ -115,7 +119,15 @@ if os.environ.get('ONE_PROOF_HYGIENE_FILE'):
             HYGIENE.append((re.compile(rx), what))
 PUBLIC_DOCS = ['CONTRIBUTING.md', D + 'CONTRIBUTING.md', D + 'STATEMENT-CHECKS.md']
 TABLES = [D + 'kinds.tsv', D + 'claims.tsv', D + 'reviews.tsv', D + 'credits.tsv', D + 'fold-queue.tsv',
-          D + 'volatile.tsv']
+          D + 'volatile.tsv', D + 'rc-steps.tsv']
+# rc-steps.tsv, what Lean has reduced hRC to: the structures whose fields it lists, the files that declare them,
+# and the fields that are not rows (the interface data and the two bundles of steps)
+RC_LEAVES = 'ZInQKernel/Contrib/OneProof/RC/Wiring/Leaves.lean'
+RC_SOURCES = {'PreLeaves': RC_LEAVES, 'PostLeaves': RC_LEAVES, 'RCLeaves': RC_LEAVES,
+              'Prints': 'ZInQKernel/Contrib/CloudB3RC53/Prints.lean'}
+RC_NOT_ROWS = {'RCLeaves': {'data', 'pre', 'post'}}
+RC_KINDS = {'step', 'cited', 'reading'}
+RC_STATUS = {'open', 'proved'}
 
 
 def read_tsv(path, required=True, quoting=csv.QUOTE_NONE):
@@ -155,6 +167,132 @@ def issue_link(ref):
     return f'[{repo.split("/")[0]} #{num}]({issue_url(ref)})'
 
 
+def lean_structure_fields(text, name):
+    """The field names of `structure <name>` in Lean source text, in order; None if it is not declared there.
+    Comments are skipped, and the structure ends at the next line that starts in column one."""
+    lines = text.split('\n')
+    start = next((i for i, l in enumerate(lines) if re.match(rf'structure\s+{re.escape(name)}\b', l)), None)
+    if start is None:
+        return None
+    fields, depth = [], 0
+    for l in lines[start + 1:]:
+        if depth == 0 and l[:1].strip():
+            break
+        was = depth
+        depth += l.count('/-') - l.count('-/')
+        if was == 0 and '/-' not in l:
+            got = re.match(r"  ([A-Za-z_][A-Za-z0-9_']*)\s*:", l)
+            if got:
+                fields.append(got.group(1))
+    return fields
+
+
+def rc_steps_problems(rows, read=None):
+    """Problems of rc-steps.tsv: its vocabulary, duplicate rows, and its agreement with the Lean structures. An
+    open row is a field of its structure, every other field of the structure has an open row, and a proved row is
+    no longer a field and names a theorem of the same file. `read` maps a path to its text, or to None (by
+    default the repository's files)."""
+    if not rows:
+        return []
+    read = read or (lambda p: open(p).read() if os.path.exists(p) else None)
+    problems = []
+    dup = sorted(f'{s}.{f}' for (s, f), c in Counter((r['structure'], r['field']) for r in rows).items() if c > 1)
+    if dup:
+        problems.append(f'rc-steps.tsv has more than one row for {dup}')
+    for r in rows:
+        f = f"rc-steps.tsv: {r['structure']}.{r['field']}"
+        if r['structure'] not in RC_SOURCES:
+            problems.append(f'{f}: unknown structure (one of {sorted(RC_SOURCES)})')
+        if r['kind'] not in RC_KINDS:
+            problems.append(f"{f}: unknown kind {r['kind']!r} (one of {sorted(RC_KINDS)})")
+        if r['status'] not in RC_STATUS:
+            problems.append(f"{f}: unknown status {r['status']!r} (one of {sorted(RC_STATUS)})")
+        if r['kind'] == 'step' and r['status'] == 'open' and r['conclusion_shaped'] not in ('yes', 'no'):
+            problems.append(f'{f}: conclusion_shaped is yes or no for an open step')
+        if not r['covers'].strip():
+            problems.append(f'{f}: covers must say what the row covers')
+        if (r['status'] == 'proved') != bool(r['proved_by'].strip()):
+            problems.append(f'{f}: proved_by names the theorem of a proved row, and is empty otherwise')
+    for s, path in RC_SOURCES.items():
+        text = read(path)
+        fields = lean_structure_fields(text, s) if text is not None else None
+        if fields is None:
+            problems.append(f'rc-steps.tsv: structure {s} was not found in {path}')
+            continue
+        mine = [r for r in rows if r['structure'] == s]
+        want = [x for x in fields if x not in RC_NOT_ROWS.get(s, ())]
+        have = [r['field'] for r in mine if r['status'] == 'open']
+        missing, gone = sorted(set(want) - set(have)), sorted(set(have) - set(want))
+        if missing:
+            problems.append(f'rc-steps.tsv has no open row for the fields {missing} of {s} ({path})')
+        if gone:
+            problems.append(f'rc-steps.tsv: {gone} are no longer fields of {s} ({path}): mark each proved, with '
+                            'the theorem that proves it, or remove its row')
+        for r in mine:
+            if r['status'] != 'proved':
+                continue
+            if r['field'] in fields:
+                problems.append(f"rc-steps.tsv: {s}.{r['field']} is marked proved but is still a field of {s}")
+            by = r['proved_by'].strip()
+            if by and not re.search(rf'^theorem\s+{re.escape(by)}(?![\w.\'])', text, re.M):
+                problems.append(f"rc-steps.tsv: {s}.{r['field']}: no theorem {by} in {path}")
+    return problems
+
+
+def rc_steps_section(rows):
+    """The lines of OPEN.md's section on what Lean has reduced hRC to; none without rc-steps.tsv."""
+    if not rows:
+        return []
+    steps = [r for r in rows if r['status'] == 'open' and r['kind'] == 'step']
+    cited = [r for r in rows if r['status'] == 'open' and r['kind'] != 'step']
+    proved = [r for r in rows if r['status'] == 'proved']
+    shaped = sum(1 for r in steps if r['conclusion_shaped'] == 'yes')
+    out = [
+        '## Inside `hRC`: the reduction of Theorem 5.3',
+        '',
+        '`hRC` is one argument of `frozenTarget`. The rows of this section are not arguments of `frozenTarget` and',
+        'are in none of the counts above. `ZInQ.Manuscript.RC.Wiring.restrictedConverseGenuine_of_leaves`',
+        f'(`{RC_LEAVES}`) proves Theorem 5.3 in Lean from the fields of two structures,',
+        '`Prints` and `RCLeaves`, and from interface data that those fields constrain. The fields are listed here',
+        'so that progress on Theorem 5.3 can be read off this page: a row leaves the first two tables when Lean',
+        'proves it. A step found only in the manuscript is proved in Lean and is not added as a row of',
+        '`frozenTarget` ([DECISIONS.md](../DECISIONS.md), 2026-11-28). The roadmap chapter is',
+        '[blueprint/roadmap/restricted-converse](../../blueprint/roadmap/restricted-converse/README.md).',
+        '',
+        f'* **{len(steps)} step{"s" if len(steps) != 1 else ""} of the manuscript {"are" if len(steps) != 1 else "is"} '
+        f'open.** {shaped} of them {"are" if shaped != 1 else "is"} conclusion-shaped:',
+        "  the module header of `Leaves.lean` lists them as stating their step's conclusion, or close to it, over",
+        '  data that whoever discharges the structure chooses.',
+        f'* **{len(cited)} cited result{"s" if len(cited) != 1 else ""} or reading{"s" if len(cited) != 1 else ""} '
+        f'{"are" if len(cited) != 1 else "is"} open.** A reading joins or restates printed sources and is not a '
+        'print.',
+        f'* {len(proved)} former step{"s" if len(proved) != 1 else ""} '
+        f'{"are" if len(proved) != 1 else "is"} now derived in Lean from the others.',
+        '',
+    ]
+    if steps:
+        out += ['### Steps of the manuscript', '',
+                '| field | structure | covers | conclusion-shaped |', '| --- | --- | --- | --- |']
+        out += [f"| `{r['field']}` | `{r['structure']}` | {cell(r['covers'])} | {r['conclusion_shaped']} |"
+                for r in steps]
+        out.append('')
+    if cited:
+        out += ['### Cited results and readings', '',
+                '| field | structure | kind | source |', '| --- | --- | --- | --- |']
+        out += [f"| `{r['field']}` | `{r['structure']}` | {r['kind']} | {cell(r['covers'])} |" for r in cited]
+        out.append('')
+    if proved:
+        out += ['### Former steps, now derived in Lean', '',
+                '| former field | structure | covers | theorem |', '| --- | --- | --- | --- |']
+        out += [f"| `{r['field']}` | `{r['structure']}` | {cell(r['covers'])} | `{r['proved_by']}` |"
+                for r in proved]
+        out.append('')
+    out += ['Generated from `docs/one-proof/rc-steps.tsv`. `render_open.py --check` compares that table with the',
+            'structures in the Lean source, so it fails when a field is proved, added or renamed until the table',
+            'follows.', '']
+    return out
+
+
 def load():
     data = json.load(open(D + 'open-statements.json'))
     # kinds.tsv keeps csv quoting: autofold.py writes it with csv.DictWriter, which quotes a cell holding a double
@@ -172,6 +310,7 @@ def load():
         reviews=read_tsv(D + 'reviews.tsv', required=False),
         credits=read_tsv(D + 'credits.tsv', required=False),
         volatile={r['field']: r for r in read_tsv(D + 'volatile.tsv', required=False)},
+        rc_steps=read_tsv(D + 'rc-steps.tsv', required=False),
         issues=issues,
     )
 
@@ -285,6 +424,7 @@ def validate(m):
     for p in iss.get('packet_issues', {}):
         if p not in PACKETS:
             problems.append(f'issues.json: unknown packet {p!r}')
+    problems += rc_steps_problems(m.get('rc_steps', []))
     return problems
 
 
@@ -555,9 +695,14 @@ def render(m):
     w('(`ZInQKernel/Contrib/OneProof/CasselsTatePairing.lean`). Only `hRC`, the restricted converse (Theorem 5.3), is')
     w('the manuscript\'s own theorem; each entry\'s kind says what the others are. The former Route K inputs')
     w('(Tian–Yuan–Zhang and Gross–Zagier) are no longer hypotheses.')
+    if m.get('rc_steps'):
+        w('What Lean has reduced `hRC` to is listed after these entries, under')
+        w('[Inside `hRC`](#inside-hrc-the-reduction-of-theorem-53).')
     w('')
     for f in tops:
         section(f, top=True)
+    for line in rc_steps_section(m.get('rc_steps', [])):
+        w(line)
     if m['credits']:
         w('## Credits')
         w('')
