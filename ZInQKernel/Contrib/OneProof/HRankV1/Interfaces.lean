@@ -15,7 +15,8 @@ Package owners (design note, row owner, 2026-11-29; interim 2):
   `LFunctionEulerQ` (G2, the Euler-product structure of Mathlib's `L(E, s)`).
 * P-Gal: `TateRepExists`, `FrobeniusExists`, `LocalFrobeniusExists`, `LocalInertiaMaps`,
   `UnramifiedLocal`, `SerreToTate`, `CompletionEmbedding` (each a separate transport).
-* P-Tr: `GoodTraceOfSerre` (R6S `Serre1972Sec41Rem2` + G1 ⇒ `GoodTraceDictionary`).
+* P-Tr: `GoodTraceOfSerre` (R6S′ `Serre1972Sec41Rem2` + R6a `TateThm2` + G1 ⇒
+  `GoodTraceDictionary`).
 * P-BN: `TraceConjOfIrreducible` (over a subfield `F` of `ℚ̄_ℓ`).
 * P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `LocalTrivialCondZero`, `CyclotomicLocal`,
   `FiniteUnipotentTrivial`, `LocalMult` (split case only).
@@ -214,11 +215,14 @@ def GoodTraceDictionary : Prop :=
         ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
           (ρ.mat σ).trace = ((E.LFunction p : ℤ) : PadicAlgCl ℓ)
 
-/-- **P-Tr.** The adapter: R6S (`Serre1972Sec41Rem2`: unramified, `Card Ẽ_p = 1 + p − Tr`) and
-G1 (`E.LFunction p = p + 1 − Card Ẽ_p`) give the trace dictionary (`IsTateRep` moves the
-`ℤ_ℓ`-matrix statements to `ρ.mat`). -/
+/-- **P-Tr.** The adapter: R6S′ (`Serre1972Sec41Rem2`: unramified, and
+`tr ρ_ℓ(Frob) = tr(σ_p | T_ℓ(Ẽ_p))` through `det(1 − Tρ_ℓ(Frob))`), R6a (`TateThm2`:
+`Card Ẽ_p = 1 − tr(σ_p | T_ℓ(Ẽ_p)) + p`) and G1 (`E.LFunction p = p + 1 − Card Ẽ_p`) give the
+trace dictionary. The adapter supplies `Ẽ_p`'s ellipticity (from good reduction), a Frobenius
+automorphism `σ_p` of `𝔽̄_p` and a `ℤ_ℓ`-basis of `T_ℓ(Ẽ_p)`; `IsTateRep` moves the
+`ℤ_ℓ`-matrix statements to `ρ.mat`. -/
 def GoodTraceOfSerre : Prop :=
-  Serre1972Sec41Rem2 → G1LocalGood → GoodTraceDictionary
+  Serre1972Sec41Rem2 → TateThm2 → G1LocalGood → GoodTraceDictionary
 
 /-! ## Coefficient fields and P-BN: Chebotarev and Brauer–Nesbitt -/
 
@@ -285,22 +289,24 @@ def NewformCoeffAlgebraic : Prop :=
 
 /-- `ρ` is a Carayol representation of `g` at `ℓ` over `K' = Kprime K ιL α`, in the shape of
 `carayolThmAFrob` read in `ℚ̄_ℓ`: entries in `K'`, irreducible over `K'`, unramified at
-`p ∤ Mℓ` with trace `ιL(α_p)` and determinant `p·ιL(β_p)` at every arithmetic Frobenius, and
-local conductor `v_p(M)` at every `p ≠ ℓ`. -/
+`p ∤ Mℓ` with trace `ιL(α_p)` at every arithmetic Frobenius, and local conductor `v_p(M)` at
+every `p ≠ ℓ`. (The row's determinant clause is not carried: nothing downstream reads it; the
+character argument `_β` is kept so the signature is unchanged.) -/
 def IsCarayolRep {M : ℕ} [NeZero M] (ℓ : ℕ) [Fact ℓ.Prime] (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ)
-    (α β : ℕ → Qbar) (K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ)) (ρ : GaloisRep ℓ 2) : Prop :=
+    (α _β : ℕ → Qbar) (K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ)) (ρ : GaloisRep ℓ 2) : Prop :=
   EntriesIn (Kprime K ιL α) ρ ∧ IrreducibleOver (Kprime K ιL α) ρ ∧
     (∀ p : ℕ, p.Prime → ¬ p ∣ M * ℓ → ρ.UnramifiedAt p ∧
       ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
-        (ρ.mat σ).trace = ιL (α p) ∧ (ρ.mat σ).det = (p : PadicAlgCl ℓ) * ιL (β p)) ∧
+        (ρ.mat σ).trace = ιL (α p)) ∧
     ∀ (p : ℕ) [Fact p.Prime], p ≠ ℓ → localCond (ρ.restrictLocal p) = (M.factorization p : ℝ)
 
-/-- **P-Asm (hosted).** `carayolThmAFrob`, read in `ℚ̄_ℓ`: for a newform `g` of weight 2 and
-level `M`, embeddings `ιC`, `ιL`, algebraic `α_n` (`ιC(α_n) = a_n(g)`) and `β_n`
-(`ιC(β_n) = χ(n)`, zero-extended), and every finite `K/ℚ_ℓ` in `ℚ̄_ℓ`, there is a Carayol
-representation over `K'`, irreducible over `K'` (transported from irreducibility over `K_{f,λ}`,
-not absolute). From the live row through `CompletionEmbedding` (`K_λ` is the closure of
-`ιL(K_f)`) and LadicCond's conductor in the row's own form
+/-- **P-Asm (hosted).** `carayolThmAFrob`, read in `ℚ̄_ℓ`: for a newform `g` of weight 2, level
+`M` and trivial character, embeddings `ιC`, `ιL`, algebraic `α_n` (`ιC(α_n) = a_n(g)`) and `β_n`
+(`ιC(β_n) = χ(n)`, zero-extended), there is a Carayol representation over
+`K' = Kprime ⊥ ιL α = ℚ_ℓ(ιL(α_n))`. At `K = ⊥`, `Kprime ⊥ ιL α` is the closure of `ιL(K_f)`, the
+image of the completion `K_λ`, so the row's irreducibility over `K_λ` is `IrreducibleOver` there.
+From the live row through `CompletionEmbedding` (`K_λ` is the closure of `ιL(K_f)`) and
+LadicCond's conductor in the row's own form
 (`codimInv (ρ.comp (decomp p)) inertiaSet + ∫ upperAbs = N.factorization p`); the hosted proof
 must also supply the row's `[NumberField (DSCoeffExt.coeffField g)]` argument, P-Asm's bridge
 from Tau Ceti's `numberField_CoefficientField` (`NumberField (TauCeti.CoefficientField g)`,
@@ -308,9 +314,8 @@ weight `≥ 2`). -/
 def CarayolAbstract : Prop :=
   ∀ (M : ℕ) [NeZero M] (g : Newform M 2) (ℓ : ℕ) [Fact ℓ.Prime] (ιC : Qbar →ₐ[ℚ] ℂ)
     (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
-    (∀ n : ℕ, ιC (α n) = coeffN g n) → (∀ n : ℕ, ιC (β n) = g.dirichletLift n) →
-    ∀ K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ), FiniteDimensional ℚ_[ℓ] K →
-      ∃ ρ : GaloisRep ℓ 2, IsCarayolRep (M := M) ℓ ιL α β K ρ
+    g.χ = 1 → (∀ n : ℕ, ιC (α n) = coeffN g n) → (∀ n : ℕ, ιC (β n) = g.dirichletLift n) →
+      ∃ ρ : GaloisRep ℓ 2, IsCarayolRep (M := M) ℓ ιL α β ⊥ ρ
 
 /-! ## P-Loc: local comparisons -/
 
@@ -381,9 +386,9 @@ def LocalMult : Prop :=
 
 /-- **P-Coef.** A newform `g` of weight 2, level `M` and trivial character with `a_p(g) = a_p(E)`
 at every prime, for `E/ℚ` with a minimal equation at every prime whose bad primes are exactly the
-primes dividing `M`, has `a_n(g) = a_n(E)` for every `n ≥ 1`: both sides are multiplicative with
-the same prime-power recursion (R5 (i)′/(ii)′ for `g`; `LFunctionEulerQ` for `E`). The
-level/reduction hypothesis is needed: for `p ∤ M` with `E` bad at `p`,
+primes dividing `M`, has `a_n(g) = a_n(E)` for every `n ≥ 1`. Proved (by package P-Coef) from
+`LFunctionEulerQ`, the Euler structure of Mathlib's L-function (package P-E), together with R5.
+The level/reduction hypothesis is needed: for `p ∤ M` with `E` bad at `p`,
 `a_{p²}(g) = a_p² − p` but `a_{p²}(E) = a_p²`. -/
 def CoefOfPrimeAgreement : Prop :=
   ALThm3 →

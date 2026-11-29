@@ -258,10 +258,11 @@ Frobenius), and its values lie in `K'` because `K'` is complete; (v′) **existe
 from the definite description on p. 86, "Let `χ` denote the unramified character
 `G_p → (K')^×` satisfying `χ(Frob_p) = a_p`", which presupposes that such a `χ` exists.
 Supporting prints: `a_p` is an algebraic integer (p. 32: "the sublattice `Λ` of `V` is stable
-under the action of all the Hecke operators `T_n`"; p. 29, Definition 1.16: "`a_n(f) =
-a_1(f)λ(T_n)`"); Theorem 1.27, p. 34 (citing [Hi2], Lemma 3.2): "(b) If `p||N_f` and `p` does not
-divide `N_χ` then `a_p² = χ₀(p)` where `χ₀` is the primitive character associated to `χ`. (c) If
-`p` divides `N_f` and `p` does not divide `N_f/N_χ` then `|a_p| = √p`."; and p. 50: "The group
+under the action of all the Hecke operators `T_n`"; p. 29, after Definition 1.16:
+"`a_n(f) = a_1(f)λ(T_n)`"); Theorem 1.27, p. 34 (citing [Hi2], Lemma 3.2): "(b) If `p||N_f`
+and `p` does not divide `N_χ` then `a_p² = χ₀(p)` where `χ₀` is the primitive character
+associated to `χ`. (c) If `p` divides `N_f` and `p` does not divide `N_f/N_χ` then
+`|a_p| = √p`."; and p. 50: "The group
 `G_{𝔽_p}` is isomorphic to `Ẑ` […] A natural topological generator is provided by the Frobenius
 element `Frob_p`". From these, for `p ∥ N`, `p ≠ ℓ`, `a_p` is an `ℓ`-adic unit (a root of unity
 if `p ∤ cond ψ`; of absolute value `√p` at every complex place, an algebraic integer dividing a
@@ -499,81 +500,98 @@ def TateThm4 : Prop :=
           {Q | m • Q = 0})
 
 open Classical in
-/-- **PRINT (R6S)**, Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
+/-- **PRINT (R6S′)**, Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
 elliptiques*, Invent. Math. 15 (1972), 259–331, §4.1, Remarques 2), p. 294, with the notation of
-§4.1, p. 293, and the restatement over `ℚ` in §5.1, p. 303 (printed page = PDF page + 257; page
-images read). It replaces R6a/R6b (`TateThm2`, `TateThm4`) as the trace dictionary at good
-primes. This is a proposition; nothing here asserts it.
+§4.1, p. 293, the definition of `P_{v,ρ_l}` in §3.6, pp. 290–291, and the restatement over `ℚ` in
+§5.1, p. 303 (printed page = PDF page + 257; page images read). With R6a (`TateThm2`) it replaces
+the Tate pair (`TateThm2`, `TateThm4`) as the trace dictionary at good primes: R6S′ gives the
+characteristic polynomial of Frobenius, `TateThm2` the point count. This is a proposition;
+nothing here asserts it.
 
 Verbatim printed text. §4.1, p. 293: "Dans ce §, `K` est un corps de nombres algébriques, et `E`
 une courbe elliptique sur `K`, munie d'un point rationnel, pris comme origine; […] Pour tout ce
 qui est relatif à `K` (resp. à `E`), on conserve les notations du § 3 (resp. celles de
 l'*Introduction*). En particulier, si `n` est un entier `≥ 1`, `E_n` désigne le noyau de la
 multiplication par `n` dans `E(K̄)`, et on note `φ_n : G → Aut(E_n)` l'homomorphisme qui donne
-l'action de `G = Gal(K̄/K)` sur `E_n`. […] `T_l = lim← E_{l^n}` et `V_l = T_l[1/l] = T_l ⊗ ℚ_l`
-[…] Les `φ_{l^n}` définissent un homomorphisme continu `ρ_l : G → GL(T_l) ⊂ GL(V_l)`." §4.1,
-Remarques 2), p. 294: "On sait (MG, p. I−11, IV−5) que les représentations `l`-adiques `ρ_l` sont
-*rationnelles* et forment un système *strictement compatible*; l'ensemble exceptionnel
-correspondant est l'ensemble `S_E` des places de `K` où `E` a *mauvaise réduction* (cf. [30],
-ainsi que MG, p. IV−5). Plus précisément, si `v ∈ Σ − S_E`, et si `l ≠ p_v`, la représentation
-`ρ_l` est non ramifiée en `v`, et le polynôme `P_{v,ρ_l}(T)` correspondant est donné par
-`P_{v,ρ_l}(T) = 1 − Tr(F_v) T + Nv T²`; dans cette formule, `F_v` désigne *l'endomorphisme de
-Frobenius* de la courbe elliptique `Ẽ_v` déduite de `E` par réduction en `v`, et `Tr(F_v)` est la
-*trace* de `F_v`. Le nombre de points de `Ẽ_v` sur le corps fini `k_v` est lié à `Tr(F_v)` par la
-formule: `Card Ẽ_v(k_v) = 1 + Nv − Tr(F_v)`." The polynomial `P_{v,ρ}` is defined in §3.6,
+l'action de `G = Gal(K̄/K)` sur `E_n`. […] `T_l = lim.← E_{l^n}` et
+`V_l = T_l[1/l] = T_l ⊗_{Z_l} Q_l` […] Les `φ_{l^n}` définissent un homomorphisme continu
+`ρ_l : G → GL(T_l) ⊂ GL(V_l)`." §4.1, Remarques 2), p. 294: "On sait (MG, p. I−11, IV−5) que les
+représentations `l`-adiques `ρ_l` sont *rationnelles* et forment un système *strictement
+compatible*; l'ensemble exceptionnel correspondant est l'ensemble `S_E` des places de `K` où `E`
+a *mauvaise réduction* (cf. [30], ainsi que MG, p. IV−5). Plus précisément, si `v ∈ Σ − S_E`, et
+si `l ≠ p_v`, la représentation `ρ_l` est non ramifiée en `v`, et le polynôme `P_{v,ρ_l}(T)`
+correspondant est donné par `P_{v,ρ_l}(T) = 1 − Tr(F_v) T + Nv T²`; dans cette formule, `F_v`
+désigne *l'endomorphisme de Frobenius* de la courbe elliptique `Ẽ_v` déduite de `E` par
+réduction en `v`, et `Tr(F_v)` est la *trace* de `F_v`. Le nombre de points de `Ẽ_v` sur le corps
+fini `k_v` est lié à `Tr(F_v)` par la formule: `Card Ẽ_v(k_v) = 1 + Nv − Tr(F_v)`." §3.6,
 pp. 290–291: "On peut alors parler de *l'élément de Frobenius* `F_{w,ρ_l}` de `Im(ρ_l)` attaché
 à un prolongement `w` de `v` à `K̄` (MG, p. I−7). Sa classe de conjugaison ne dépend que de `v`;
 en particulier, si `t` est une indéterminée, le polynôme `P_{v,ρ_l}(t) = det(1 − t F_{w,ρ_l})` ne
-dépend que de `v` et `l`." §5.1, p. 303 (over `ℚ`, Néron standard model): "Si `p ∉ S_E`, on note
-`Ẽ(p)` la réduction de `E (mod. p)`, et `t_p` la trace de son endomorphisme de Frobenius. On a
-`t_p = 1 + p − A_p`, où `A_p` est le nombre de points de `Ẽ(p)` sur `𝔽_p`."
+dépend que de `v` et `l`." §5.1, p. 303 (over `ℚ`): "Si `p ∉ S_E`, on note `Ẽ(p)` la réduction de
+`E (mod. p)`, et `t_p` la trace de son endomorphisme de Frobenius. On a `t_p = 1 + p − A_p`, où
+`A_p` est le nombre de points de `Ẽ(p)` sur `𝔽_p`."
 
-Formalized, at `K = ℚ`: for `E/ℚ` with integral coefficients and a minimal equation at every
-prime (Serre's standard model, §5.1, through the same transport as `Serre1972Sec56a` reading
-step (i)), a prime `p` of good reduction and a prime `ℓ ≠ p`: (i) `ρ_ℓ` is unramified at `p`:
-for every place `v` of `ℚ̄` above `p`, Mathlib's inertia subgroup at `v` acts trivially on
-Tau Ceti's `T_ℓ`; (ii) for every such `v`, every arithmetic Frobenius `σ` at `v` and every
-`ℤ_ℓ`-basis `b` of `T_ℓ`, the matrix `A` of `ρ_ℓ(σ)` satisfies
-`det(1 − TA) = 1 − Tr(A)·T + p·T²` (Mathlib's `charpolyRev`) and `Card Ẽ_p(𝔽_p) = 1 + p − Tr(A)`
-in `ℤ_ℓ`, with `Ẽ_p` the reduction mod `p` of the integral coefficients `a₁, …, a₆` of `E`.
+Formalized, at `K = ℚ`: for `E/ℚ` with integral coefficients `a₁, …, a₆` (`E.aᵢ = aᵢ`), a
+minimal equation at every prime, a prime `p` of good reduction, `Ẽ_p = ⟨a₁, …, a₆⟩` over `ZMod p`
+(elliptic, an instance binder) and a prime `ℓ ≠ p`: (i) `ρ_ℓ` is unramified at `p`: for every
+place `v` of `ℚ̄` above `p`, Mathlib's inertia subgroup at `v` acts trivially on Tau Ceti's
+`T_ℓ`; (ii) for every such `v`, every arithmetic Frobenius `σ` at `v`, every Frobenius
+automorphism `σ_p` of `𝔽̄_p` (`σ_p x = x^p`) and all `ℤ_ℓ`-bases `b` of `T_ℓ(E)` and `b′` of
+`T_ℓ(Ẽ_p)`: `det(1 − T·ρ_ℓ(σ))` in `b` (Mathlib's `charpolyRev`) equals
+`1 − Tr(σ_p | T_ℓ(Ẽ_p))·T + p·T²` with the trace taken in `b′`, which is the printed
+`P_{v,ρ_l}(T) = 1 − Tr(F_v) T + Nv T²`.
+
+Not stated: the point count `Card Ẽ_v(k_v) = 1 + Nv − Tr(F_v)` (p. 294; `t_p = 1 + p − A_p`,
+p. 303), stated in `TateThm2` instead; rationality; strict compatibility; `S_E` being exactly the
+exceptional set.
+
 Reading steps: (a) `K = ℚ`, `Σ` its finite places, `S_E` the primes of bad reduction, `p_v = p`,
-`Nv = p`, `k_v = 𝔽_p`; `v ∉ S_E` is good reduction of the minimal equation at `p`
+`Nv = p`, `k_v = 𝔽_p`; `v ∉ S_E` is good reduction of the given minimal equation at `p`
 (Mathlib's `HasGoodReduction` over `ℤ_[p]` after base change to `ℚ_[p]`); (b) **Frobenius
-convention**: `F_v` is read as the arithmetic Frobenius element (`PkgI4.IsArithFrob`: induces
-`x ↦ x^p` on the residue field of the place) acting on the homological `T_ℓ = lim← E_{ℓⁿ}`.
-What the paper prints about it: §3.6 defines `F_{w,ρ_l}` by reference to MG, p. I−7 only (MG,
-Serre's *Abelian l-adic representations*, not read here); p. 294 identifies `F_v` with "the
-Frobenius endomorphism of `Ẽ_v`", which acts on the reduced torsion points as `x ↦ x^{Nv}`, i.e.
-as the arithmetic Frobenius element acts on `E_n` through reduction; and the printed polynomial
-`1 − Tr(F_v)T + Nv T²` forces `det ρ_l(F_v) = Nv`, true for the arithmetic Frobenius on `T_l` and
-false for the geometric one (`det = Nv⁻¹`). In the pages read (pp. 289–291, 293–294, 303) no
-sentence states "arithmetic" or "geometric", and the rest of §§1–4 and the Introduction were not
-read; the explicit convention is MG's, p. I−7, a named strictest residual;
-(c) "non ramifiée en `v`" is triviality of every inertia subgroup at a place above `p` on `T_ℓ`
-(as in `TateThm4` (c)); (d) `P_{v,ρ_l}(T) = det(1 − T·ρ_l(F_v))` is `charpolyRev` of the matrix in
-any `ℤ_ℓ`-basis (independent of the basis and of the place `w` above `v`); (e) `Ẽ_v` is the
-reduction mod `p` of the integral coefficients `a₁, …, a₆` of the given equation, the
-`WeierstrassCurve (ZMod p)` with coefficients `aᵢ mod p`; as the equation is minimal at `p`
-(hypothesis), this is the reduction of a minimal model, Serre's `Ẽ(p)` of §5.1; `Card` counts
-`𝔽_p`-points including the point at infinity. The bridge to Mathlib's
-`a_p = E.LFunction p` (computed from a chosen minimal model over the adic completion of `ℚ` at
-`p`) is P-E's lemma G1, `E.LFunction p = p + 1 − Card Ẽ_p` for this `Ẽ_p`; (f) the integral
-coefficients are given explicitly (`E.aᵢ = aᵢ`), the explicit form of R3's existential. -/
+convention**: `F_{w,ρ_l}` (§3.6) is read as the arithmetic Frobenius (`PkgI4.IsArithFrob`)
+acting on the homological `T_l`. The sign is fixed by Serre's printed pages: p. 300, "le composé
+des applications `ρ_l : G → GL(T_l)` et `det : GL(T_l) → Z_l^*` est le caractère `l`-adique
+`χ_l : G → Z_l^*` qui donne l'action de `G` sur les racines `l^n`-ièmes de l'unité (MG, p. I−3 et
+I−4)"; p. 263 (§1.3), `μ_d` "s'identifie (par réduction modulo l'idéal maximal) au groupe des
+racines `d`-ièmes de l'unité dans `k_s`"; p. 291, `P_{v,ρ_l}(t) = det(1 − t F_{w,ρ_l})`; p. 293,
+`T_l = lim.← E_{l^n}` (homological); p. 294, the coefficient `Nv` of `T²`. Together they give
+`det ρ_l(F_{w,ρ_l}) = Nv = χ_l(F_{w,ρ_l})`, true for the arithmetic Frobenius (acting on roots of
+unity as `ζ ↦ ζ^{Nv}`) and false for the geometric one (`Nv⁻¹`). The literal definition of
+`F_{w,ρ_l}` is MG, p. I−7, not read here; it is named in the strictest residual "cited MG and
+Serre–Tate material unread"; (c) **`Tr(F_v)`**: p. 294's `F_v` is the Frobenius endomorphism of
+`Ẽ_v`, which Serre keeps apart from the Frobenius element `π_w` of `φ_l(G)` (p. 296: "Rappelons
+que `F_v` désigne l'endomorphisme de Frobenius de `Ẽ_v` sur le corps fini `k_v`"); its trace is
+the trace of its action on `T_ℓ(Ẽ_v)` (Tate 1974, p. 186, the definition of `Tr` via `φ_l`, as
+in `TateThm2`), and that action is the action of the Frobenius automorphism `σ_p` (Tate 1966,
+p. 138; `TateThm2` reading step (i)), through Tau Ceti's `tateModuleGaloisRepresentation` over
+`AlgebraicClosure (ZMod p)`; (d) `Ẽ_v` is `⟨a₁, …, a₆⟩` over `ZMod p`, the reduction of an
+integral equation with `Δ` a unit (p. 273: "Si `ã_i` désigne l'image de `a_i` dans `k`,
+l'équation […] définit une courbe elliptique `Ẽ` sur `k`, appelée la *réduction de `E` mod.
+`m`*"); as the equation is minimal at `p` it is isomorphic to Serre's model `Ẽ(p)` of §5.1; its
+ellipticity is an instance binder, which follows from good reduction; (e) "non ramifiée en `v`"
+is triviality of every inertia subgroup at a place above `p` on `T_ℓ` (as in `TateThm4` (c));
+(f) `P_{v,ρ_l}(T) = det(1 − T·F_{w,ρ_l})` is `charpolyRev` of the matrix in any `ℤ_ℓ`-basis
+(independent of the basis and of the place `w` above `v`). -/
 def Serre1972Sec41Rem2 : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (a₁ a₂ a₃ a₄ a₆ : ℤ),
     E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆ →
     (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
     ∀ (p : ℕ) [Fact p.Prime], (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] →
+    ∀ [(⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).IsElliptic],
     ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p →
       (∀ v : ValuationSubring Qbar, LiesOver v p → ∀ σ ∈ v.inertiaSubgroup ℚ,
         E.tateModuleGaloisRepresentation (K := Qbar) ℓ
           ((σ : v.decompositionSubgroup ℚ) : Qbar ≃ₐ[ℚ] Qbar) = 1) ∧
       ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
-        ∀ b : Module.Basis (Fin 2) ℤ_[ℓ] (TauCeti.TateModule ℓ (E⁄Qbar).toAffine.Point),
+        ∀ σp : AlgebraicClosure (ZMod p) ≃ₐ[ZMod p] AlgebraicClosure (ZMod p),
+          (∀ x : AlgebraicClosure (ZMod p), σp x = x ^ p) →
+        ∀ (b : Module.Basis (Fin 2) ℤ_[ℓ] (TauCeti.TateModule ℓ (E⁄Qbar).toAffine.Point))
+          (b' : Module.Basis (Fin 2) ℤ_[ℓ] (TauCeti.TateModule ℓ
+            ((⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p))⁄(AlgebraicClosure (ZMod p))
+              ).toAffine.Point)),
           (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).charpolyRev =
-              1 - C (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).trace * X +
-                C (p : ℤ_[ℓ]) * X ^ 2 ∧
-            (Nat.card (⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).toAffine.Point : ℤ_[ℓ]) =
-              1 + p - (LinearMap.toMatrix b b (E.tateModuleGaloisRepresentation ℓ σ)).trace
+            1 - C (LinearMap.toMatrix b' b'
+              ((⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).tateModuleGaloisRepresentation
+                ℓ σp)).trace * X + C (p : ℤ_[ℓ]) * X ^ 2
 
 end ZInQ.Manuscript.PoleS12.HRankTwist.Local

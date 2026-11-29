@@ -1,26 +1,30 @@
 import ZInQKernel.Contrib.OneProof.HRankV1.Interfaces
+import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 
 /-!
 # hRank V1, Phase 1: the skeleton (P-If)
 
-`hRankV1Target_of_interfaces` proves `HRankV1Target` from the print rows R1–R6S, the hosted
-live-row abstractions and the package statements of `Interfaces.lean`. It is the check that the
-package contract composes; nothing here proves a package.
+`hRankV1Target_of_interfaces` proves `HRankV1Target` from the print rows R1–R5, R6S′, R6a, the
+live-row abstractions and the package statements of `Interfaces.lean` (interim 3). It is the
+check that the package contract composes; nothing here proves a package, except
+`NewformCoeffAlgebraic`, which follows from Tau Ceti (`newformCoeffAlgebraic`).
 
 Route, for `E = E_l` and a newform `g` of trivial character with `a_p(g) = a_p(E)` outside a
 finite set (`NewformOfBCDT`), at every prime `p`, with an auxiliary prime `ℓ ≠ p`:
 
 * `ρ_C` (Carayol, over `K' = ℚ_ℓ(ιL(α_n))`), `ρ_E` (Tate module) and `ρ_4` (R4 with `K = ℚ_ℓ`)
   are conjugate (`TraceConjOfIrreducible` over `K'`, twice, with `ρ_C` irreducible over `K'`);
-* `p ∤ 6l`: `ρ_E` unramified (`GoodTraceOfSerre`), so `v_p(M) = 0` (conductor clauses) and the
-  traces at a Frobenius give `a_p(g) = a_p(E)`;
-* `p = 2` or `p ∣ l` (additive): `ρ_E(I_p)` is finite and nontrivial (`SerreToTate`);
-  `v_p(M) = 0` contradicts this through `ρ_C` (unramified), `v_p(M) = 1` through R4 (e)
-  (unipotent on inertia, `CyclotomicLocal` (i), `FiniteUnipotentTrivial`); so `v_p(M) ≥ 2` and
-  R5 gives `a_p(g) = 0 = a_p(E)`;
+* `p ∤ 6l`: `ρ_E` unramified (`GoodTraceOfSerre`, from R6S′, R6a and G1), so `v_p(M) = 0`
+  (conductor clauses) and the traces at a Frobenius give `a_p(g) = a_p(E)`;
+* `p = 2` or `p ∣ l` (additive): `SerreToTate` gives finite order on local inertia and a
+  nontrivial element of Mathlib's inertia at every place above `p`; `v_p(M) = 0` contradicts the
+  latter through `ρ_C` (unramified); `v_p(M) = 1` makes `ρ_4`, hence `ρ_E`, unipotent on local
+  inertia (R4 (e), `CyclotomicLocal` (i)), so trivial there (`FiniteUnipotentTrivial`), so
+  `localCond = 0 ≠ 1` (`LocalTrivialCondZero`); so `v_p(M) ≥ 2` and R5 gives
+  `a_p(g) = 0 = a_p(E)`;
 * `p = 3` (split multiplicative): `v₃(M) = 1` (`LocalMult`, conductor clauses), R4 (e) and
-  `LocalMult` give `a₃(g) = 1 = a₃(E)`;
-* then `CoefOfPrimeAgreement` and R1.
+  `LocalMult` give `a₃(g) = 1 = a₃(E)`; `E` is not good at 3 (else `localCond = 0`);
+* so `p ∣ M` exactly at the bad primes, and `CoefOfPrimeAgreement` (with R5) and R1 finish.
 
 No determinant statement is used anywhere.
 -/
@@ -84,6 +88,12 @@ theorem eq_intCast_of_map {K : Type*} [Field K] [CharZero K] (ι : Qbar →ₐ[�
     {z : ℤ} (h : ι a = (z : K)) : a = (z : Qbar) :=
   ι.toRingHom.injective (by simpa using h)
 
+/-- **`NewformCoeffAlgebraic` holds**: Tau Ceti's coefficients of a newform of weight `≥ 2` are
+algebraic integers (`HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff`). -/
+theorem newformCoeffAlgebraic : NewformCoeffAlgebraic := by
+  intro M _ g _ n
+  exact ((g.isIntegral_qExpansion_coeff (by norm_num) n).tower_top (A := ℚ)).isAlgebraic
+
 /-! ## The two conjugacies -/
 
 /-- `ρ_E` is conjugate to the Carayol representation `ρ_C` over `K'` (P-BN with `F = K'`). -/
@@ -119,7 +129,7 @@ theorem conj_tate (hTr : GoodTraceDictionary) (hBN : TraceConjOfIrreducible)
   obtain ⟨hCu, hCt⟩ := hC.2.2.1 p hp hpMℓ
   obtain ⟨hEu, hEt⟩ := hTr E a₁ a₂ a₃ a₄ a₆ hcoef hmin p (hgood p ‹_› hpB') ℓ hℓp ρE hρE
   refine ⟨hCu, hEu, fun v σ hv hσ => ?_⟩
-  rw [(hCt v σ hv hσ).1, hEt v σ hv hσ, hαS p hp hpS, map_intCast]
+  rw [hCt v σ hv hσ, hEt v σ hv hσ, hαS p hp hpS, map_intCast]
 
 /-- R4's `ρ_4` is conjugate to `ρ_C` over `K'` (P-BN with `F = K'`; traces from R4 (a)). -/
 theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) [Fact ℓ.Prime]
@@ -139,25 +149,25 @@ theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) 
   obtain ⟨hCu, hCt⟩ := hC.2.2.1 p hp hpMℓ
   obtain ⟨h4u, h4t⟩ := ha p hp hpMℓ
   refine ⟨hCu, h4u, fun v σ hv hσ => ?_⟩
-  rw [(hCt v σ hv hσ).1, trace_of_charpoly _ _ _ (h4t v σ hv hσ)]
+  rw [hCt v σ hv hσ, trace_of_charpoly _ _ _ (h4t v σ hv hσ)]
 
 /-! ## The skeleton -/
 
-/-- **The skeleton.** `HRankV1Target` from R1 (`GZThm73NonTorsionAtLevel`), R2–R5 and R6S
-(`LocalPrints`), the hosted live-row abstractions (`NewformOfBCDT`, `CarayolAbstract`), the open
-`NewformCoeffAlgebraic`, and the package statements. -/
+/-- **The skeleton.** `HRankV1Target` from R1 (`GZThm73NonTorsionAtLevel`), R2–R5, R6S′ and
+R6a (`LocalPrints`), the hosted live-row abstractions (`NewformOfBCDT`, `CarayolAbstract`) and the
+package statements of interim 3. -/
 theorem hRankV1Target_of_interfaces
     (hR1 : HRankTwist.GZThm73NonTorsionAtLevel) (hR2 : DDTProp212a) (hR3 : Serre1972Sec56a)
-    (hR4 : DDTThm31ae) (hR5 : ALThm3) (hR6 : Serre1972Sec41Rem2)
-    (hNew : NewformOfBCDT) (hCar : CarayolAbstract) (hAlg : NewformCoeffAlgebraic)
+    (hR4 : DDTThm31ae) (hR5 : ALThm3) (hR6 : Serre1972Sec41Rem2) (hR6a : TateThm2)
+    (hNew : NewformOfBCDT) (hCar : CarayolAbstract)
     (hE : CurveLFacts) (hG1 : G1LocalGood)
     (hTate : TateRepExists) (hFrob : FrobeniusExists) (hLFrob : LocalFrobeniusExists)
-    (hUL : UnramifiedLocal) (hST : SerreToTate)
+    (hLIM : LocalInertiaMaps) (hST : SerreToTate)
     (hTrS : GoodTraceOfSerre) (hBN : TraceConjOfIrreducible)
-    (hCC : CondConjInvariant) (hCZ : UnramifiedCondZero) (hCyc : CyclotomicLocal)
-    (hFU : FiniteUnipotentTrivial) (hMult : LocalMult)
+    (hCC : CondConjInvariant) (hCZ : UnramifiedCondZero) (hLTC : LocalTrivialCondZero)
+    (hCyc : CyclotomicLocal) (hFU : FiniteUnipotentTrivial) (hMult : LocalMult)
     (hCoef : CoefOfPrimeAgreement) : HRankV1Target := by
-  have hTr : GoodTraceDictionary := hTrS hR6 hG1
+  have hTr : GoodTraceDictionary := hTrS hR6 hR6a hG1
   intro l hl hsf h12 hA
   obtain ⟨F, hF, hL, h1, hd⟩ := value_deriv_of_analyticRankOne hA
   obtain ⟨-, -, hunit, hrest⟩ := hE l hl hsf h12
@@ -169,7 +179,7 @@ theorem hRankV1Target_of_interfaces
   obtain ⟨M, hM, g, hχ, S, hS⟩ := hNew _ hEll
   let ιC : Qbar →ₐ[ℚ] ℂ := IsAlgClosed.lift
   have hαex : ∀ n, ∃ y : Qbar, ιC y = coeffN g n :=
-    fun n => exists_preimage_of_isAlgebraic ιC (hAlg M g hχ n)
+    fun n => exists_preimage_of_isAlgebraic ιC (newformCoeffAlgebraic M g hχ n)
   choose α hα using hαex
   have hlift : g.dirichletLift = 1 := by
     rw [Newform.dirichletLift_def, hχ]; rfl
@@ -189,17 +199,18 @@ theorem hRankV1Target_of_interfaces
   have hαS : ∀ p : ℕ, p.Prime → p ∉ S → α p = (((curve (l : ℚ)).LFunction p : ℤ) : Qbar) :=
     fun p hp hpS => eq_intCast_of_map ιC (by rw [hα p, hS p hp hpS])
   have h6l : 6 * l ≠ 0 := by omega
-  have hprime : ∀ p : ℕ, p.Prime →
-      coeffN g p = (((curve (l : ℚ)).LFunction p : ℤ) : ℂ) := by
-    intro p hp
-    have : Fact p.Prime := ⟨hp⟩
+  have hprime : ∀ (p : ℕ) [Fact p.Prime],
+      coeffN g p = (((curve (l : ℚ)).LFunction p : ℤ) : ℂ) ∧
+        (p ∣ M ↔ ¬ ((curve (l : ℚ)).baseChange ℚ_[p]).HasGoodReduction ℤ_[p]) := by
+    intro p hpF
+    have hp : p.Prime := hpF.out
     obtain ⟨ℓ, hℓ, hℓp⟩ : ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ≠ p := by
       by_cases h2 : p = 2
       · exact ⟨3, Nat.prime_three, by omega⟩
       · exact ⟨2, Nat.prime_two, fun h => h2 h.symm⟩
     have : Fact ℓ.Prime := ⟨hℓ⟩
     let ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ := IsAlgClosed.lift
-    obtain ⟨ρC, hC⟩ := hCar M g ℓ ιC ιL α β hα hβ ⊥ inferInstance
+    obtain ⟨ρC, hC⟩ := hCar M g ℓ ιC ιL α β hχ hα hβ
     obtain ⟨ρE, hρE⟩ := (hTate (curve (l : ℚ)) ℓ).1
     have hentE := (hTate (curve (l : ℚ)) ℓ).2.1 ρE hρE
     obtain ⟨hE', hconjE⟩ := conj_tate hTr hBN (curve (l : ℚ)) a₁ a₂ a₃ a₄ a₆ hcoef hmin (6 * l) h6l
@@ -225,7 +236,8 @@ theorem hRankV1Target_of_interfaces
         · exact Or.inr (Or.inr h)
       rcases hcases with rfl | hpadd
       · -- `p = 3`: split multiplicative reduction
-        obtain ⟨hcE, hcomp⟩ := hMult hR2 hCyc hLFrob (curve (l : ℚ)) 3 (hsplit3 ‹_›) ℓ hℓp ρE hρE
+        obtain ⟨hcE, hcomp⟩ := hMult hR2 hCyc hLFrob hTate (curve (l : ℚ)) 3 (hsplit3 ‹_›) ℓ hℓp ρE
+          hρE
         have hfac : M.factorization 3 = 1 := by
           have h' : ((M.factorization 3 : ℕ) : ℝ) = 1 := by rw [← hcondC, ← hcondEq, hcE]
           exact_mod_cast h'
@@ -237,15 +249,18 @@ theorem hRankV1Target_of_interfaces
         obtain ⟨g', -, hg'⟩ := (hform χ hχc hχI hχF).1 (by rw [hcond]; norm_num)
         have hc1 := hcomp ρ4 (h4 * hE'⁻¹) hconj4E (ιL (α 3)) χ hχc hχI hχF ⟨g', hg'⟩
         have hα3 : α 3 = ((1 : ℤ) : Qbar) := eq_intCast_of_map ιL (by rw [hc1]; simp)
-        rw [← hα 3, hα3, ha3]
-        simp
+        refine ⟨by rw [← hα 3, hα3, ha3]; simp, ⟨fun _ hg3 => ?_, fun _ => h3M⟩⟩
+        obtain ⟨hEu, -⟩ := hTr (curve (l : ℚ)) a₁ a₂ a₃ a₄ a₆ hcoef hmin 3 hg3 ℓ hℓp ρE hρE
+        have h0 := hCZ ℓ ρE 3 (Ne.symm hℓp) hEu
+        rw [hcE] at h0
+        norm_num at h0
       · -- `p = 2` or `p ∣ l`: additive reduction with `j` integral
         have hp3 : p ≠ 3 := by
           rintro rfl
           rcases hpadd with h | h
           · omega
           · omega
-        obtain ⟨hfin, σ0, hσ0I, hσ0⟩ := hST hR3 (curve (l : ℚ))
+        obtain ⟨hfin, hnontriv⟩ := hST hLIM hR3 (curve (l : ℚ))
           ⟨a₁, a₂, a₃, a₄, a₆, e₁, e₂, e₃, e₄, e₆⟩ hmin p (hadd p ‹_› hpadd) (hjint p ‹_› hp3)
           ℓ hℓp ρE hρE
         have h2 : 2 ≤ M.factorization p := by
@@ -261,8 +276,10 @@ theorem hRankV1Target_of_interfaces
               · exact hpM h
               · exact hℓp ((Nat.prime_dvd_prime_iff_eq hp hℓ).mp h).symm
             have hEu := unramifiedAt_of_conj hconjE (hC.2.2.1 p hp hpMℓ).1
-            exact hσ0 (hUL ℓ ρE p hEu σ0 hσ0I)
-          · -- `v_p(M) = 1`: R4 (e) makes `ρ_E(I_p)` unipotent
+            obtain ⟨v, hv, -⟩ := hLIM p
+            obtain ⟨τ, hτ, hne⟩ := hnontriv v hv
+            exact hne (hEu v hv τ hτ)
+          · -- `v_p(M) = 1`: R4 (e) makes `ρ_E` trivial on local inertia, so `localCond = 0`
             have hpM : p ∣ M := (Nat.Prime.dvd_iff_one_le_factorization hp hM0).mpr (by omega)
             have hp2M : ¬ p ^ 2 ∣ M := fun h => by
               have := (Nat.Prime.pow_dvd_iff_le_factorization hp hM0).mp h
@@ -270,20 +287,26 @@ theorem hRankV1Target_of_interfaces
             obtain ⟨⟨χ, hχc, hχI, hχF⟩, hform⟩ := h4e p (Ne.symm hℓp) hpM hp2M
             obtain ⟨g', -, hg'⟩ := (hform χ hχc hχI hχF).1 (by rw [hcond]; exact hp.one_lt.ne' ∘
               Nat.dvd_one.mp)
-            obtain ⟨c', hc'⟩ := hg' σ0
-            have hε := (hCyc p ℓ (Ne.symm hℓp)).1 σ0 hσ0I
-            have h4σ : ρ4.restrictLocal p σ0 =
-                (h4 * hE'⁻¹) * ρE.restrictLocal p σ0 * (h4 * hE'⁻¹)⁻¹ := hconj4E _
-            rw [hχI σ0 hσ0I, hε, map_one, Units.val_one, one_mul, h4σ] at hc'
-            apply hσ0
-            refine hFU (PadicAlgCl ℓ) _ (g' * (h4 * hE'⁻¹)) (hfin σ0 hσ0I) ⟨c', ?_⟩
-            have hgrp : g' * ((h4 * hE'⁻¹) * ρE.restrictLocal p σ0 * (h4 * hE'⁻¹)⁻¹) * g'⁻¹ =
-                (g' * (h4 * hE'⁻¹)) * ρE.restrictLocal p σ0 * (g' * (h4 * hE'⁻¹))⁻¹ := by
-              group
-            rw [← hgrp]
-            exact hc'
+            have htriv : ∀ σ ∈ (inertiaSet : Set (GQp p)), ρE.restrictLocal p σ = 1 := by
+              intro σ hσI
+              obtain ⟨c', hc'⟩ := hg' σ
+              have hε := (hCyc p ℓ (Ne.symm hℓp)).1 σ hσI
+              have h4σ : ρ4.restrictLocal p σ =
+                  (h4 * hE'⁻¹) * ρE.restrictLocal p σ * (h4 * hE'⁻¹)⁻¹ := hconj4E _
+              rw [hχI σ hσI, hε, map_one, Units.val_one, one_mul, h4σ] at hc'
+              refine hFU (PadicAlgCl ℓ) _ (g' * (h4 * hE'⁻¹)) (hfin σ hσI) ⟨c', ?_⟩
+              have hgrp : g' * ((h4 * hE'⁻¹) * ρE.restrictLocal p σ * (h4 * hE'⁻¹)⁻¹) * g'⁻¹ =
+                  (g' * (h4 * hE'⁻¹)) * ρE.restrictLocal p σ * (g' * (h4 * hE'⁻¹))⁻¹ := by
+                group
+              rw [← hgrp]
+              exact hc'
+            have h0 := hLTC ℓ ρE p htriv
+            have h' : ((M.factorization p : ℕ) : ℝ) = 0 := by rw [← hcondC, ← hcondEq, h0]
+            have h'' : M.factorization p = 0 := by exact_mod_cast h'
+            omega
         have hpM : p ∣ M := (Nat.Prime.dvd_iff_one_le_factorization hp hM0).mpr (by omega)
         have h0 := ((hR5 1 le_rfl M g hχ).2 p hp hpM).2.2.1 h2
+        refine ⟨?_, ⟨fun _ hgp => hadd p ‹_› hpadd (Or.inl hgp), fun _ => hpM⟩⟩
         rw [ha0 p hp hpadd]
         simpa using h0
     · -- `p ∤ 6l`: good reduction
@@ -302,14 +325,16 @@ theorem hRankV1Target_of_interfaces
         · exact hpM h
         · exact hℓp ((Nat.prime_dvd_prime_iff_eq hp hℓ).mp h).symm
       obtain ⟨v, σ, hv, hσ⟩ := hFrob p hp
-      have htC := ((hC.2.2.1 p hp hpMℓ).2 v σ hv hσ).1
+      have htC := (hC.2.2.1 p hp hpMℓ).2 v σ hv hσ
       have htE := hEtr v σ hv hσ
       have hιL : ιL (α p) = (((curve (l : ℚ)).LFunction p : ℤ) : PadicAlgCl ℓ) := by
         rw [← htC, ← htE]
         simp only [GaloisRep.mat, hconjE σ]
         exact (trace_conj _ _).symm
-      rw [← hα p, eq_intCast_of_map ιL hιL, map_intCast]
-  have hall := hCoef M g hχ (curve (l : ℚ)) hmin hprime
+      refine ⟨by rw [← hα p, eq_intCast_of_map ιL hιL, map_intCast], ⟨fun h => absurd h hpM,
+        fun h => absurd hgp h⟩⟩
+  have hall := hCoef hR5 M g hχ (curve (l : ℚ)) hmin (fun q hq => (@hprime q hq).2)
+    (fun p hp => (@hprime p ⟨hp⟩).1)
   exact hR1 _ hEll M g hχ hall F hF hL h1 hd
 
 /-! ## Inhabitant checks at `l = 11` -/
