@@ -38,3 +38,9 @@ Build OK; axioms propext, Classical.choice, Quot.sound.
 frobTwist_eq_pairClassesMap (Quot.ind; rfl — works), point_frob (pointForm injective, pointForm_residueFrob,
 pointForm_point, Y0LevelPoints injective, ModelGeneric7.Y0LevelPoints_comp at frobAlg p K, frobAlg_toRingHom).
 resAlgebra local instance. No GLUE/ELLIOT. Build OK; axioms propext, Classical.choice, Quot.sound.
+
+## Item 5 (D4) — RC/SamePlace/Assembly.lean
+samePlaceData (general K; point := SamePlace.point, point_W := hW : ModelGeneric7.PointW (X := coarseFibre ..) point,
+point_frob := point_frob (D3), frobenius_sq := frobenius_involutive rfl J O), stageSamePlace s hN hB i hW J O :
+GoodRowWire.StageSamePlace s hN hB (stageX s hN hB i) i, stageSamePlace_point (rfl).
+point_W stays the hypothesis hW. Build OK; axioms propext, Classical.choice, Quot.sound.
