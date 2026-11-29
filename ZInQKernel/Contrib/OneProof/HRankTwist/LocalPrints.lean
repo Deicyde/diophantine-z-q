@@ -503,10 +503,10 @@ open Classical in
 /-- **PRINT (R6S′)**, Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
 elliptiques*, Invent. Math. 15 (1972), 259–331, §4.1, Remarques 2), p. 294, with the notation of
 §4.1, p. 293, the definition of `P_{v,ρ_l}` in §3.6, pp. 290–291, and the restatement over `ℚ` in
-§5.1, p. 303 (printed page = PDF page + 257; page images read). With R6a (`TateThm2`) it replaces
-the Tate pair (`TateThm2`, `TateThm4`) as the trace dictionary at good primes: R6S′ gives the
-characteristic polynomial of Frobenius, `TateThm2` the point count. This is a proposition;
-nothing here asserts it.
+§5.1, p. 303 (printed page = PDF page + 257; page images read). Together with R6a, R6S′ replaces
+R6b (`TateThm4`) as the trace dictionary at good primes: R6S′ gives the characteristic
+polynomial of Frobenius, R6a (`TateThm2`) the point count. This is a proposition; nothing here
+asserts it.
 
 Verbatim printed text. §4.1, p. 293: "Dans ce §, `K` est un corps de nombres algébriques, et `E`
 une courbe elliptique sur `K`, munie d'un point rationnel, pris comme origine; […] Pour tout ce
@@ -546,29 +546,38 @@ p. 303), stated in `TateThm2` instead; rationality; strict compatibility; `S_E` 
 exceptional set.
 
 Reading steps: (a) `K = ℚ`, `Σ` its finite places, `S_E` the primes of bad reduction, `p_v = p`,
-`Nv = p`, `k_v = 𝔽_p`; `v ∉ S_E` is good reduction of the given minimal equation at `p`
-(Mathlib's `HasGoodReduction` over `ℤ_[p]` after base change to `ℚ_[p]`); (b) **Frobenius
+`Nv = p`, `k_v = 𝔽_p`; the given equation is integral and minimal at every prime, as Serre's
+standard model over `ℚ` (p. 303: "l'équation (∗) est choisie de manière à donner un *modèle
+standard* de `E`, au sens de Néron [16]. En particulier, les coefficients `a₁, …, c₆` sont
+*entiers*."); `v ∉ S_E` is good reduction of the given minimal equation at `p` (Mathlib's
+`HasGoodReduction` over `ℤ_[p]` after base change to `ℚ_[p]`); (b) **Frobenius
 convention**: `F_{w,ρ_l}` (§3.6) is read as the arithmetic Frobenius (`PkgI4.IsArithFrob`)
-acting on the homological `T_l`. The sign is fixed by Serre's printed pages: p. 300, "le composé
+acting on the homological `T_l`. The sign is fixed by Serre's printed pages: p. 300 (§4.4,
+heading on p. 299), "le composé
 des applications `ρ_l : G → GL(T_l)` et `det : GL(T_l) → Z_l^*` est le caractère `l`-adique
 `χ_l : G → Z_l^*` qui donne l'action de `G` sur les racines `l^n`-ièmes de l'unité (MG, p. I−3 et
 I−4)"; p. 263 (§1.3), `μ_d` "s'identifie (par réduction modulo l'idéal maximal) au groupe des
 racines `d`-ièmes de l'unité dans `k_s`"; p. 291, `P_{v,ρ_l}(t) = det(1 − t F_{w,ρ_l})`; p. 293,
 `T_l = lim.← E_{l^n}` (homological); p. 294, the coefficient `Nv` of `T²`. Together they give
-`det ρ_l(F_{w,ρ_l}) = Nv = χ_l(F_{w,ρ_l})`, true for the arithmetic Frobenius (acting on roots of
-unity as `ζ ↦ ζ^{Nv}`) and false for the geometric one (`Nv⁻¹`). The literal definition of
+`det F_{w,ρ_l} = det ρ_l(σ_w) = χ_l(σ_w) = Nv` for `σ_w` a Frobenius element at `w` with
+`F_{w,ρ_l} = ρ_l(σ_w)`, true for the arithmetic Frobenius (acting on roots of unity as
+`ζ ↦ ζ^{Nv}`) and false for the geometric one (`Nv⁻¹`). The literal definition of
 `F_{w,ρ_l}` is MG, p. I−7, not read here; it is named in the strictest residual "cited MG and
-Serre–Tate material unread"; (c) **`Tr(F_v)`**: p. 294's `F_v` is the Frobenius endomorphism of
-`Ẽ_v`, which Serre keeps apart from the Frobenius element `π_w` of `φ_l(G)` (p. 296: "Rappelons
-que `F_v` désigne l'endomorphisme de Frobenius de `Ẽ_v` sur le corps fini `k_v`"); its trace is
-the trace of its action on `T_ℓ(Ẽ_v)` (Tate 1974, p. 186, the definition of `Tr` via `φ_l`, as
-in `TateThm2`), and that action is the action of the Frobenius automorphism `σ_p` (Tate 1966,
-p. 138; `TateThm2` reading step (i)), through Tau Ceti's `tateModuleGaloisRepresentation` over
+Serre–Tate material unread"; (c) **`Tr(F_v)`**, in three steps. D1: p. 294's `F_v`, the
+Frobenius endomorphism of `Ẽ_v`, is Tate's `π_{Ẽ_v/k_v}`, the Frobenius endomorphism relative
+to `k_v`, `q = Nv = p` (Tate 1974, p. 187); Serre keeps it apart from the Frobenius element `π_w`
+of `φ_l(G)` (p. 296: "Rappelons que `F_v` désigne l'endomorphisme de Frobenius de `Ẽ_v` sur le
+corps fini `k_v`"). D2: Serre's "trace de `F_v`" is the trace of `φ_l` on `T_l(Ẽ_v)` for
+`φ = F_v` (Tate 1974, p. 186, the definition of `Tr` via `φ_l`, as in `TateThm2`). D3: `π_l` acts
+on `T_l(Ẽ_v)` as the arithmetic Frobenius automorphism `σ_q`, here `σ_p` (Tate 1966, p. 138), as
+in `TateThm2` reading step (i), through Tau Ceti's `tateModuleGaloisRepresentation` over
 `AlgebraicClosure (ZMod p)`; (d) `Ẽ_v` is `⟨a₁, …, a₆⟩` over `ZMod p`, the reduction of an
 integral equation with `Δ` a unit (p. 273: "Si `ã_i` désigne l'image de `a_i` dans `k`,
-l'équation […] définit une courbe elliptique `Ẽ` sur `k`, appelée la *réduction de `E` mod.
-`m`*"); as the equation is minimal at `p` it is isomorphic to Serre's model `Ẽ(p)` of §5.1; its
-ellipticity is an instance binder, which follows from good reduction; (e) "non ramifiée en `v`"
+l'équation […] définit une courbe elliptique `Ẽ` sur `k`, appelée la *réduction de `E`* mod.
+`𝔪`"); as the equation is minimal at `p`, its reduction is isomorphic to Serre's model `Ẽ(p)` of
+§5.1 (the reduction of a minimal equation does not depend on the choice of minimal equation, up
+to isomorphism: Tate 1974, p. 188); its ellipticity is an instance binder, which follows from
+good reduction; (e) "non ramifiée en `v`"
 is triviality of every inertia subgroup at a place above `p` on `T_ℓ` (as in `TateThm4` (c));
 (f) `P_{v,ρ_l}(T) = det(1 − T·F_{w,ρ_l})` is `charpolyRev` of the matrix in any `ℤ_ℓ`-basis
 (independent of the basis and of the place `w` above `v`). -/
