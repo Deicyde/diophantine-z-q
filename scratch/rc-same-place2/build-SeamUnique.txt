@@ -1,0 +1,20 @@
+⚠ [9725/9725] Built ZInQKernel.Contrib.OneProof.RC.SamePlace.SeamUnique (7.6s)
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:460:0: 'ZInQ.Manuscript.RC.SamePlace.finite_ord_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:461:0: 'ZInQ.Manuscript.RC.SamePlace.infinite_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:462:0: 'ZInQ.Manuscript.RC.SamePlace.algHom_ext_charFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:463:0: 'ZInQ.Manuscript.RC.SamePlace.isRational_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:464:0: 'ZInQ.Manuscript.RC.SamePlace.transl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:465:0: 'ZInQ.Manuscript.RC.SamePlace.transl_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:466:0: 'ZInQ.Manuscript.RC.SamePlace.transl_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:467:0: 'ZInQ.Manuscript.RC.SamePlace.transl_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:468:0: 'ZInQ.Manuscript.RC.SamePlace.transl_eq_one_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:469:0: 'ZInQ.Manuscript.RC.SamePlace.translHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:470:0: 'ZInQ.Manuscript.RC.SamePlace.translHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:471:0: 'ZInQ.Manuscript.RC.SamePlace.transl_comp_sepSeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:472:0: 'ZInQ.Manuscript.RC.SamePlace.fieldRange_eq_fixedPoints_transl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:473:0: 'ZInQ.Manuscript.RC.SamePlace.range_le_of_sepSeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:474:0: 'ZInQ.Manuscript.RC.SamePlace.exists_algEquiv_of_sepSeam' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZInQKernel/Contrib/OneProof/RC/SamePlace/SeamUnique.lean:475:0: 'ZInQ.Manuscript.RC.SamePlace.exists_algEquiv_sepSeam_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9725 jobs).

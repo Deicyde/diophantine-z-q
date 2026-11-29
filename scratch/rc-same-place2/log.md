@@ -55,3 +55,26 @@ Pair-class form (needs over-R side condition): not attempted (optional). Build O
 isAlgClosure_residueAt v : IsAlgClosure (ZMod ell) (ResidueAt v), from RC53Assist
 GlobalTrace.isAlgClosure_residueField_place at v.valuationRing.valuation.valuationSubring (Qbar = AlgebraicClosure ℚ).
 Theorem, not a global instance. Build OK.
+
+## Item 6 (D5) — RC/SamePlace/SeamUnique.lean (scoped stop at N34)
+Proved in every characteristic (K alg closed): finite_ord_ne_zero, infinite_point (x-coordinates), algHom_ext_charFree
+(char-free restatement of vendored algHom_ext_of_forall_restrictAlong_placeOfPoint_eq at the fixed gate),
+isRational_place, transl (vendored Point.translateFF at ModelGeneric6.gate), transl_seam (kw_..._charFree; R=0 via
+S13CIII.restrictAlong_algHomId), transl_add (group law), transl_zero, transl_eq_one_imp (faithful), translHom,
+translHom_injective, translAction, translFaithful, transl_comp_sepSeam (seam/translation compatibility),
+fieldRange_eq_fixedPoints_transl (Artin + degree), range_le_of_sepSeam, exists_algEquiv_of_sepSeam (S₂.ι ∘ σ = S₁.ι),
+exists_algEquiv_sepSeam_points (restrict_σ (place (S₂.g P)) = place (S₁.g P)).
+Build OK; axioms propext, Classical.choice, Quot.sound.
+STOP (stop rule 1): N34 missing. Proposed Prop (N34, place form):
+  ∀ {K} [Field K] [DecidableEq K] [IsAlgClosed K] (W : WeierstrassCurve K) [W.IsElliptic]
+    (σ : W.toAffine.FunctionField ≃ₐ[K] W.toAffine.FunctionField),
+    (ModelGeneric6.pointPlace W 0).restrictAlong σ.toAlgHom _ = ModelGeneric6.pointPlace W 0 →
+    ∃ (v : VariableChange K) (h : v • W = W), ∀ R, (ModelGeneric6.pointPlace W R).restrictAlong σ.toAlgHom _ =
+      ModelGeneric6.pointPlace W (changePoints W W v h R)
+  Print: Silverman, The Arithmetic of Elliptic Curves, III.3.1(b) with II.2.4 (UNVERIFIED); textbook route only.
+  Missing inputs: L(2O) = span{1,x}, L(3O) = span{1,x,y} for Affine.FunctionField at the gate's infinite place
+  (functions regular at all finite places lie in the coordinate ring; pole orders of x^i, x^i y at O); then
+  CMHeight62Full.exists_variableChange_of_poleSpaces; then the function-field map of v vs σ (ext) and
+  restrictAlong_vcFunHom for the point formula.
+  With N34: D5 core S₁.g P = changePoints E' E' v h (S₂.g P) from exists_algEquiv_sepSeam_points + pointPlace_injective.
+D5 (b) sigmaAt_eq_of_sepSeam: open (needs the core). Item 8 (representative independence): not attempted (needs D5 core).
