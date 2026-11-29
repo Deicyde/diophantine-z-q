@@ -1,4 +1,5 @@
 import ZInQKernel.Contrib.OneProof.HRankTwist.LocalPrints
+import ZInQKernel.Hypotheses.PoleManuscript
 
 /-!
 # hRank V1, Phase 1: the package interfaces (P-If)
@@ -8,19 +9,23 @@ plus the curve `curveL` and the target `HRankV1Target`. Nothing here is proved; 
 proves `HRankV1Target` from the print rows R1–R5 (`HRankTwist.Prints`, `HRankTwist.LocalPrints`),
 the live-row abstractions and the package Props below, as the check that the contract composes.
 
-Package owners (design note, row owner, 2026-11-29):
+Package owners (design note, row owner, 2026-11-29; interim 2):
 
-* P-E: `CurveLFacts`.
-* P-Gal: `TateRepExists`, `FrobeniusExists`, `CompletionEmbedding`.
-* P-Tr: `GoodTraceDictionary`.
-* P-BN: `TraceConjOfIrreducible`.
-* P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `LocalAdditive`, `LocalMult`.
-* P-Coef: `CoefIntOfPrimeInt`, `CoefOfPrimeAgreement`.
+* P-E: `CurveLFacts`, `G1LocalGood` (Mathlib's `a_p` from the reduction mod `p`).
+* P-Gal: `TateRepExists`, `FrobeniusExists`, `LocalFrobeniusExists`, `UnramifiedLocal`,
+  `SerreToTate`, `CompletionEmbedding` (each a separate transport).
+* P-Tr: `GoodTraceOfSerre` (R6S `Serre1972Sec41Rem2` + G1 ⇒ `GoodTraceDictionary`).
+* P-BN: `TraceConjOfIrreducible` (over a subfield `F` of `ℚ̄_ℓ`).
+* P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `CyclotomicLocal`, `FiniteUnipotentTrivial`,
+  `LocalMult` (split case only).
+* P-Coef: `CoefOfPrimeAgreement`.
 * P-Asm (hosted): `NewformOfBCDT` (from `BCDTThmAPrinted` and
   `NewformGlueG0.exists_newform_almost_all_prime_coeff`) and `CarayolAbstract` (from
-  `carayolThmAFrob`).
-* Open (no owner yet): `TateDetCyclotomic`, `det ρ_{E,ℓ} = ε_ℓ`. It needs the Weil pairing,
-  which the tree lacks; it is printed as Darmon–Diamond–Taylor, Prop. 2.8 (a), p. 56.
+  `carayolThmAFrob`, over `K'`).
+* Open (source being located): `NewformCoeffAlgebraic`, the coefficients of a weight-2 newform
+  of trivial character are algebraic. R4 needs algebraic `α_n` for all `n`; the hosted
+  `carayolThmAFrob` also takes `[NumberField (coeffField f)]` as an instance argument, which
+  `CarayolAbstract`'s hosted proof must supply.
 
 Conventions: `ℚ̄ = PkgI4.Qbar`, `G_ℚ = PkgI4.GQ`, `G_{ℚ_p} = PkgI4.GQp p` mapped to `G_ℚ` by
 `PkgI4.decomp p`, `ℓ`-adic representations are `PkgI4.GaloisRep ℓ 2` (continuous, entries in
@@ -38,17 +43,17 @@ open scoped WeierstrassCurve
 
 /-! ## The curve and the target -/
 
-/-- `E_l : y² = x(x − l)(x + 3l) = x³ + 2l·x² − 3l²·x`, the consumer's curve. -/
-def curveL (l : ℕ) : WeierstrassCurve ℚ := ⟨0, 2 * (l : ℚ), 0, -3 * (l : ℚ) ^ 2, 0⟩
+/-- `E_l = ZInQ.Manuscript.curve (l : ℚ)`, the consumer's curve
+`y² = x(x − l)(x + 3l) = x³ + 2l·x² − 3l²·x`, for a natural number `l`. -/
+abbrev curveL (l : ℕ) : WeierstrassCurve ℚ := ZInQ.Manuscript.curve (l : ℚ)
 
 /-- **The target.** For `l > 0` squarefree with `l ≡ 11 (mod 12)`, analytic rank one of `E_l`
-(read through an entire `F` equal to `L(E_l, s)` on `Re s > 3/2`, with `F(1) = 0`,
-`F'(1) ≠ 0`, exactly as in R1 `GZThm73NonTorsionAtLevel`) gives a point of infinite order on
-`E_l(ℚ)`. Proved in `Skeleton.lean` from the rows and the packages. -/
+(`AnalyticRankOne`: an entire function equal to `L(E_l, s)` on `Re s > 3/2`
+with a simple zero at `s = 1`) gives a point of infinite order on `E_l(ℚ)`, the consumer's input.
+Proved in `Skeleton.lean` from the rows and the packages. -/
 def HRankV1Target : Prop :=
-  ∀ l : ℕ, 0 < l → Squarefree l → l % 12 = 11 →
-    ∀ F : ℂ → ℂ, Differentiable ℂ F → (∀ s : ℂ, 3 / 2 < s.re → F s = (curveL l).LSeries s) →
-      F 1 = 0 → deriv F 1 ≠ 0 → ∃ P : (curveL l).toAffine.Point, ¬ IsOfFinAddOrder P
+  ∀ l : ℕ, 0 < l → Squarefree l → l % 12 = 11 → AnalyticRankOne (curve (l : ℚ)) →
+    ∃ P : (curve (l : ℚ)).toAffine.Point, ¬ IsOfFinAddOrder P
 
 /-! ## P-E: the arithmetic of `E_l` -/
 
@@ -62,24 +67,38 @@ tangents `y² = 2l·x² = x²` as `l ≡ 2 (mod 3)`), Mathlib's `a₃(E_l) = 1`,
 Provable from the definitions (Mathlib's reduction classes, `WeierstrassCurve.LFunction`). -/
 def CurveLFacts : Prop :=
   ∀ l : ℕ, 0 < l → Squarefree l → l % 12 = 11 →
-    (curveL l).Δ = 2 ^ 8 * 3 ^ 2 * (l : ℚ) ^ 6 ∧ (curveL l).c₄ = 2 ^ 4 * 13 * (l : ℚ) ^ 2 ∧
-    IsUnit (curveL l).Δ ∧
-    ∀ [(curveL l).IsElliptic],
-      (curveL l).j = 2 ^ 4 * 13 ^ 3 / 3 ^ 2 ∧
-      (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, (curveL l).a₁ = a₁ ∧ (curveL l).a₂ = a₂ ∧ (curveL l).a₃ = a₃ ∧
-        (curveL l).a₄ = a₄ ∧ (curveL l).a₆ = a₆) ∧
-      (∀ (q : ℕ) (_ : Fact q.Prime), ((curveL l).baseChange ℚ_[q]).IsMinimal ℤ_[q]) ∧
+    (curve (l : ℚ)).Δ = 2 ^ 8 * 3 ^ 2 * (l : ℚ) ^ 6 ∧
+    (curve (l : ℚ)).c₄ = 2 ^ 4 * 13 * (l : ℚ) ^ 2 ∧
+    IsUnit (curve (l : ℚ)).Δ ∧
+    ∀ [(curve (l : ℚ)).IsElliptic],
+      (curve (l : ℚ)).j = 2 ^ 4 * 13 ^ 3 / 3 ^ 2 ∧
+      (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, (curve (l : ℚ)).a₁ = a₁ ∧ (curve (l : ℚ)).a₂ = a₂ ∧
+        (curve (l : ℚ)).a₃ = a₃ ∧ (curve (l : ℚ)).a₄ = a₄ ∧ (curve (l : ℚ)).a₆ = a₆) ∧
+      (∀ (q : ℕ) (_ : Fact q.Prime), ((curve (l : ℚ)).baseChange ℚ_[q]).IsMinimal ℤ_[q]) ∧
       (∀ (q : ℕ) (_ : Fact q.Prime), ¬ q ∣ 6 * l →
-        ((curveL l).baseChange ℚ_[q]).HasGoodReduction ℤ_[q]) ∧
-      (∀ _ : Fact (Nat.Prime 3), ((curveL l).baseChange ℚ_[3]).HasMultiplicativeReduction ℤ_[3]) ∧
+        ((curve (l : ℚ)).baseChange ℚ_[q]).HasGoodReduction ℤ_[q]) ∧
       (∀ _ : Fact (Nat.Prime 3),
-        ((curveL l).baseChange ℚ_[3]).HasSplitMultiplicativeReduction ℤ_[3]) ∧
-      (curveL l).LFunction 3 = 1 ∧
+        ((curve (l : ℚ)).baseChange ℚ_[3]).HasMultiplicativeReduction ℤ_[3]) ∧
+      (∀ _ : Fact (Nat.Prime 3),
+        ((curve (l : ℚ)).baseChange ℚ_[3]).HasSplitMultiplicativeReduction ℤ_[3]) ∧
+      (curve (l : ℚ)).LFunction 3 = 1 ∧
       (∀ (q : ℕ) (_ : Fact q.Prime), (q = 2 ∨ q ∣ l) →
-        ¬ (((curveL l).baseChange ℚ_[q]).HasGoodReduction ℤ_[q] ∨
-          ((curveL l).baseChange ℚ_[q]).HasMultiplicativeReduction ℤ_[q])) ∧
-      (∀ q : ℕ, q.Prime → (q = 2 ∨ q ∣ l) → (curveL l).LFunction q = 0) ∧
-      (∀ (q : ℕ) (_ : Fact q.Prime), q ≠ 3 → 0 ≤ padicValRat q (curveL l).j)
+        ¬ (((curve (l : ℚ)).baseChange ℚ_[q]).HasGoodReduction ℤ_[q] ∨
+          ((curve (l : ℚ)).baseChange ℚ_[q]).HasMultiplicativeReduction ℤ_[q])) ∧
+      (∀ q : ℕ, q.Prime → (q = 2 ∨ q ∣ l) → (curve (l : ℚ)).LFunction q = 0) ∧
+      (∀ (q : ℕ) (_ : Fact q.Prime), q ≠ 3 → 0 ≤ padicValRat q (curve (l : ℚ)).j)
+
+/-- **P-E (G1).** Mathlib's `a_p` from the reduction mod `p`: for `E/ℚ` with integral
+coefficients `a₁, …, a₆` and good reduction of this (minimal) equation at `p`,
+`E.LFunction p = p + 1 − #Ẽ_p(𝔽_p)`, where `Ẽ_p` is the `WeierstrassCurve (ZMod p)` with
+coefficients `aᵢ mod p` (the object of R6S). Mathlib computes `a_p` from a chosen minimal model
+over the adic completion of `ℚ` at `p`; this is P-E's bridge. -/
+def G1LocalGood : Prop :=
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (a₁ a₂ a₃ a₄ a₆ : ℤ),
+    E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆ →
+    ∀ (p : ℕ) [Fact p.Prime], (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] →
+      E.LFunction p = (p : ℤ) + 1 -
+        (Nat.card (⟨a₁, a₂, a₃, a₄, a₆⟩ : WeierstrassCurve (ZMod p)).toAffine.Point : ℤ)
 
 /-! ## The `ℓ`-adic representation of an elliptic curve (P-Gal) -/
 
@@ -95,10 +114,13 @@ def IsTateRep (E : WeierstrassCurve ℚ) (ℓ : ℕ) [Fact ℓ.Prime] (ρ : Galo
 /-- **P-Gal.** `ρ_{E,ℓ}` as a continuous `GaloisRep ℓ 2`: it exists (`T_ℓ E` is free of rank 2,
 the action is continuous, `WeierstrassCurve.finrank_tateModule`,
 `continuous_tateModuleGaloisRepresentation_apply`), and every such `ρ` restricts at every `p`
-to a matrix form `ρ'` of R2's `IsTateMatrixRep` with entries in `ℚ_ℓ`. -/
+to a matrix form `ρ'` of R2's `IsTateMatrixRep` with entries in `ℚ_ℓ`; the entries of every
+such `ρ` lie in `ℚ_ℓ` (they come from `ℤ_ℓ`). -/
 def TateRepExists : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime],
     (∃ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ) ∧
+    (∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ → ∀ (σ : GQ) (i j : Fin 2),
+      ρ.mat σ i j ∈ (⊥ : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ))) ∧
     ∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ → ∀ (p : ℕ) [Fact p.Prime],
       ∃ ρ' : GQp p →* GL (Fin 2) ℚ_[ℓ], IsTateMatrixRep E ℓ p ρ' ∧
         ∀ σ : GQp p, ((ρ.restrictLocal p σ : GL (Fin 2) (PadicAlgCl ℓ)) :
@@ -123,43 +145,92 @@ def CompletionEmbedding : Prop :=
       Continuous e ∧ (∀ x : K, e (x : v.adicCompletion K) = ιL x) ∧
       Set.range e = closure (Set.range ιL)
 
-/-- **P-Gal (open, Weil pairing).** `det ρ_{E,ℓ} = ε_ℓ` on every decomposition group:
-Darmon–Diamond–Taylor, Prop. 2.8 (a), p. 56 ("The determinant of `ρ_{E,ℓ}` is `ε_ℓ`"), proved
-there by the Weil pairing, which the tree does not have. Needed by `LocalAdditive` (the inertia
-image is in `SL₂`). -/
-def TateDetCyclotomic : Prop :=
-  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2),
-    IsTateRep E ℓ ρ → ∀ (p : ℕ) [Fact p.Prime] (σ : GQp p),
-      ((ρ.restrictLocal p σ : GL (Fin 2) (PadicAlgCl ℓ)) :
-          Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)).det =
-        algebraMap ℚ_[ℓ] (PadicAlgCl ℓ) (epsLocal p ℓ σ)
+/-- **P-Gal.** Every `G_{ℚ_p}` contains an arithmetic Frobenius (`IsLocalArithFrob`). -/
+def LocalFrobeniusExists : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime], ∃ σ : GQp p, IsLocalArithFrob p σ
+
+/-- **P-Gal.** Unramified at `p` (Mathlib's inertia at every place of `ℚ̄` above `p` acts
+trivially) gives triviality on LadicCond's local inertia: `decomp p` maps `inertiaSet` into the
+inertia subgroup of the place of `ℚ̄` induced by `ℚ̄ → ℚ̄_p`. -/
+def UnramifiedLocal : Prop :=
+  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2) (p : ℕ) [Fact p.Prime], ρ.UnramifiedAt p →
+    ∀ σ ∈ (inertiaSet : Set (GQp p)), ρ.restrictLocal p σ = 1
+
+/-- **P-Gal.** R3 transported to `ρ_{E,ℓ}` on local inertia: at an additive prime `p` with `j`
+integral and `ℓ ≠ p`, every element of `ρ_{E,ℓ}(I_p)` has finite order (R3's normal subgroup `N`
+of finite index acts trivially on every `E[ℓ^k]`, hence on `T_ℓ`) and some element is
+nontrivial (R3: `I_v/N` acts faithfully on `E[ℓ^k]` for `ℓ^k ≥ 3`, and `T_ℓ → E[ℓ^k]` is onto),
+read through the place of `ℚ̄` induced by `ℚ̄ → ℚ̄_p`. -/
+def SerreToTate : Prop :=
+  Serre1972Sec56a →
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
+    (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
+    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+    ∀ (p : ℕ) [Fact p.Prime],
+      ¬ ((E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] ∨
+        (E.baseChange ℚ_[p]).HasMultiplicativeReduction ℤ_[p]) →
+      0 ≤ padicValRat p E.j →
+      ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ →
+        (∀ σ ∈ (inertiaSet : Set (GQp p)), IsOfFinOrder (ρ.restrictLocal p σ)) ∧
+        ∃ σ ∈ (inertiaSet : Set (GQp p)), ρ.restrictLocal p σ ≠ 1
 
 /-! ## P-Tr: the trace dictionary at good primes -/
 
-/-- **P-Tr.** For `E/ℚ` with a minimal equation of good reduction at `p` and `ℓ ≠ p`, `ρ_{E,ℓ}`
-is unramified at `p` and its trace at every arithmetic Frobenius above `p` is Mathlib's
-`a_p(E) = E.LFunction p` (from Tate 1974, Thm 2 and Thm 4, rows R6a/R6b, plus the
-Galois-equivariance of reduction). -/
+/-- The trace dictionary at good primes, in the shape the skeleton uses: for `E/ℚ` with integral
+coefficients, a minimal equation at every prime, good reduction at `p` and `ℓ ≠ p`, `ρ_{E,ℓ}` is
+unramified at `p` and its trace at every arithmetic Frobenius above `p` is Mathlib's
+`a_p(E) = E.LFunction p`. -/
 def GoodTraceDictionary : Prop :=
-  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) [Fact p.Prime],
-    (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] →
+  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (a₁ a₂ a₃ a₄ a₆ : ℤ),
+    E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆ →
+    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
+    ∀ (p : ℕ) [Fact p.Prime], (E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] →
     ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ →
       ρ.UnramifiedAt p ∧
         ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
           (ρ.mat σ).trace = ((E.LFunction p : ℤ) : PadicAlgCl ℓ)
 
-/-! ## P-BN: Chebotarev and Brauer–Nesbitt -/
+/-- **P-Tr.** The adapter: R6S (`Serre1972Sec41Rem2`: unramified, `Card Ẽ_p = 1 + p − Tr`) and
+G1 (`E.LFunction p = p + 1 − Card Ẽ_p`) give the trace dictionary (`IsTateRep` moves the
+`ℤ_ℓ`-matrix statements to `ρ.mat`). -/
+def GoodTraceOfSerre : Prop :=
+  Serre1972Sec41Rem2 → G1LocalGood → GoodTraceDictionary
 
-/-- **P-BN.** Two continuous representations `G_ℚ → GL₂(ℚ̄_ℓ)`, both unramified outside a
-finite set `S` with equal traces at every arithmetic Frobenius outside `S`, the first
-irreducible (over `ℚ̄_ℓ`, `PkgI4.GaloisRep.IsIrreducible`), are conjugate in `GL₂(ℚ̄_ℓ)`. From
-the tree's Chebotarev (`chebotarevExists`) and Brauer–Nesbitt (`brauerNesbittChar0`). -/
+/-! ## Coefficient fields and P-BN: Chebotarev and Brauer–Nesbitt -/
+
+/-- The entries of `ρ` lie in the subfield `F` of `ℚ̄_ℓ`. -/
+def EntriesIn {ℓ : ℕ} [Fact ℓ.Prime] (F : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ))
+    (ρ : GaloisRep ℓ 2) : Prop :=
+  ∀ (σ : GQ) (i j : Fin 2), ρ.mat σ i j ∈ F
+
+/-- `ρ` (with entries in `F`) is irreducible over `F`: no line of `F²` is stable under every
+`ρ(σ)`; for `2 × 2` matrices with entries in `F` this is the absence of invariant
+`F`-subspaces other than `0` and `F²`, the form of `carayolThmAFrob`'s irreducibility clause. -/
+def IrreducibleOver {ℓ : ℕ} [Fact ℓ.Prime] (F : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ))
+    (ρ : GaloisRep ℓ 2) : Prop :=
+  ∀ w : Fin 2 → PadicAlgCl ℓ, w ≠ 0 → (∀ i, w i ∈ F) →
+    ∃ σ : GQ, ∀ c : PadicAlgCl ℓ, (ρ.mat σ).mulVec w ≠ c • w
+
+/-- R4's field `K' = ℚ_ℓ(K ∪ {ιL(α_n)})`, the `K`-algebra in `ℚ̄_ℓ` generated by the
+coefficients (Darmon–Diamond–Taylor, p. 85). -/
+abbrev Kprime {ℓ : ℕ} [Fact ℓ.Prime] (K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ))
+    (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α : ℕ → Qbar) : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ) :=
+  IntermediateField.adjoin ℚ_[ℓ] ((K : Set (PadicAlgCl ℓ)) ∪ Set.range (fun n ↦ ιL (α n)))
+
+/-- **P-BN.** Two continuous representations `G_ℚ → GL₂(F)`, `F` a subfield of `ℚ̄_ℓ`, both
+unramified outside a finite set `S` with equal traces at every arithmetic Frobenius outside `S`,
+the first irreducible over `F`, are conjugate in `GL₂(F)`. From the tree's Chebotarev
+(`PkgI6.ChebotarevExists`, dense Frobenius) and Brauer–Nesbitt (`PkgI6.BrauerNesbittChar0`). -/
 def TraceConjOfIrreducible : Prop :=
-  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ₁ ρ₂ : GaloisRep ℓ 2) (S : Finset ℕ), ρ₁.IsIrreducible →
+  ∀ (ℓ : ℕ) [Fact ℓ.Prime] (F : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ)) (ρ₁ ρ₂ : GaloisRep ℓ 2)
+    (S : Finset ℕ), EntriesIn F ρ₁ → EntriesIn F ρ₂ → IrreducibleOver F ρ₁ →
     (∀ p : ℕ, p.Prime → p ∉ S → ρ₁.UnramifiedAt p ∧ ρ₂.UnramifiedAt p ∧
       ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
         (ρ₁.mat σ).trace = (ρ₂.mat σ).trace) →
-    ∃ h : GL (Fin 2) (PadicAlgCl ℓ), ∀ σ : GQ, ρ₂.toHom σ = h * ρ₁.toHom σ * h⁻¹
+    ∃ h : GL (Fin 2) (PadicAlgCl ℓ),
+      (∀ i j : Fin 2, (h : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) i j ∈ F ∧
+        ((h⁻¹ : GL (Fin 2) (PadicAlgCl ℓ)) : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) i j ∈ F) ∧
+      ∀ σ : GQ, ρ₂.toHom σ = h * ρ₁.toHom σ * h⁻¹
 
 /-! ## The live-row abstractions (P-Asm, hosted) -/
 
@@ -182,26 +253,39 @@ def localCond {p : ℕ} [Fact p.Prime] {k : Type} [Field k] (ρ : GQp p →* GL 
   (codimInv ρ (inertiaSet : Set (GQp p)) : ℝ) +
     ∫ u in Set.Ioi (0 : ℝ), (codimInv ρ (upperAbs p u) : ℝ)
 
-/-- `ρ` is a Carayol representation of `g` at `ℓ` (through `ιC`, `ιL`): irreducible over `ℚ̄_ℓ`,
-unramified at `p ∤ Mℓ` with trace `ιL(α)` at every arithmetic Frobenius, `ιC(α) = a_p(g)`, and
+/-- **Open (source being located).** The coefficients of a newform of weight 2 and trivial
+character are algebraic numbers (Shimura; Darmon–Diamond–Taylor, pp. 29, 32: eigenvalues of
+`T_n` on a `ℤ`-lattice stable under the Hecke algebra are algebraic integers). Needed for R4's
+`α`; not in the tree. -/
+def NewformCoeffAlgebraic : Prop :=
+  ∀ (M : ℕ) [NeZero M] (g : Newform M 2), g.χ = 1 → ∀ n : ℕ, IsAlgebraic ℚ (coeffN g n)
+
+/-- `ρ` is a Carayol representation of `g` at `ℓ` over `K' = Kprime K ιL α`, in the shape of
+`carayolThmAFrob` read in `ℚ̄_ℓ`: entries in `K'`, irreducible over `K'`, unramified at
+`p ∤ Mℓ` with trace `ιL(α_p)` and determinant `p·ιL(β_p)` at every arithmetic Frobenius, and
 local conductor `v_p(M)` at every `p ≠ ℓ`. -/
-def IsCarayolRep {M : ℕ} [NeZero M] (g : Newform M 2) (ℓ : ℕ) [Fact ℓ.Prime]
-    (ιC : Qbar →ₐ[ℚ] ℂ) (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (ρ : GaloisRep ℓ 2) : Prop :=
-  ρ.IsIrreducible ∧
+def IsCarayolRep {M : ℕ} [NeZero M] (ℓ : ℕ) [Fact ℓ.Prime] (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ)
+    (α β : ℕ → Qbar) (K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ)) (ρ : GaloisRep ℓ 2) : Prop :=
+  EntriesIn (Kprime K ιL α) ρ ∧ IrreducibleOver (Kprime K ιL α) ρ ∧
     (∀ p : ℕ, p.Prime → ¬ p ∣ M * ℓ → ρ.UnramifiedAt p ∧
-      ∃ α : Qbar, ιC α = coeffN g p ∧
-        ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
-          (ρ.mat σ).trace = ιL α) ∧
+      ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
+        (ρ.mat σ).trace = ιL (α p) ∧ (ρ.mat σ).det = (p : PadicAlgCl ℓ) * ιL (β p)) ∧
     ∀ (p : ℕ) [Fact p.Prime], p ≠ ℓ → localCond (ρ.restrictLocal p) = (M.factorization p : ℝ)
 
-/-- **P-Asm (hosted).** Carayol's theorem, abstracted: every newform of weight 2 with trivial
-character has a Carayol representation at every `ℓ` for every pair of embeddings. From the live
-row `carayolThmAFrob` through `CompletionEmbedding` and LadicCond's `SwanIntegral` glue (the
-conductor there is `condExp`). -/
+/-- **P-Asm (hosted).** `carayolThmAFrob`, read in `ℚ̄_ℓ`: for a newform `g` of weight 2 and
+level `M`, embeddings `ιC`, `ιL`, algebraic `α_n` (`ιC(α_n) = a_n(g)`) and `β_n`
+(`ιC(β_n) = χ(n)`, zero-extended), and every finite `K/ℚ_ℓ` in `ℚ̄_ℓ`, there is a Carayol
+representation over `K'`, irreducible over `K'` (transported from irreducibility over `K_{f,λ}`,
+not absolute). From the live row through `CompletionEmbedding` (`K_λ` is the closure of
+`ιL(K_f)`) and LadicCond's conductor in the row's own form
+(`codimInv (ρ.comp (decomp p)) inertiaSet + ∫ upperAbs = N.factorization p`); the hosted proof
+must also supply the row's `[NumberField (coeffField g)]` argument. -/
 def CarayolAbstract : Prop :=
-  ∀ (M : ℕ) [NeZero M] (g : Newform M 2), g.χ = 1 →
-    ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ιC : Qbar →ₐ[ℚ] ℂ) (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ),
-      ∃ ρ : GaloisRep ℓ 2, IsCarayolRep g ℓ ιC ιL ρ
+  ∀ (M : ℕ) [NeZero M] (g : Newform M 2) (ℓ : ℕ) [Fact ℓ.Prime] (ιC : Qbar →ₐ[ℚ] ℂ)
+    (ιL : Qbar →ₐ[ℚ] PadicAlgCl ℓ) (α β : ℕ → Qbar),
+    (∀ n : ℕ, ιC (α n) = coeffN g n) → (∀ n : ℕ, ιC (β n) = g.dirichletLift n) →
+    ∀ K : IntermediateField ℚ_[ℓ] (PadicAlgCl ℓ), FiniteDimensional ℚ_[ℓ] K →
+      ∃ ρ : GaloisRep ℓ 2, IsCarayolRep (M := M) ℓ ιL α β K ρ
 
 /-! ## P-Loc: local comparisons -/
 
@@ -218,34 +302,32 @@ def UnramifiedCondZero : Prop :=
   ∀ (ℓ : ℕ) [Fact ℓ.Prime] (ρ : GaloisRep ℓ 2) (p : ℕ) [Fact p.Prime], p ≠ ℓ →
     ρ.UnramifiedAt p → localCond (ρ.restrictLocal p) = 0
 
-/-- **P-Loc.** Additive reduction with `j` integral (R3's case): the local conductor of
-`ρ_{E,ℓ}` at `p ≠ ℓ` is at least 2. From R3 (finite inertia image, faithful on `E[ℓ^k]`,
-`ℓ^k ≥ 3`, nontrivial), `TateDetCyclotomic` (the image lies in `SL₂`, `ε` being unramified at
-`p ≠ ℓ`) and the fact that a finite subgroup of `SL₂` in characteristic 0 fixing a nonzero vector
-is trivial, so `V^{I_p} = 0`. -/
-def LocalAdditive : Prop :=
-  Serre1972Sec56a → TateDetCyclotomic →
-  ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
-    (∃ a₁ a₂ a₃ a₄ a₆ : ℤ, E.a₁ = a₁ ∧ E.a₂ = a₂ ∧ E.a₃ = a₃ ∧ E.a₄ = a₄ ∧ E.a₆ = a₆) →
-    (∀ (q : ℕ) (_ : Fact q.Prime), (E.baseChange ℚ_[q]).IsMinimal ℤ_[q]) →
-    ∀ (p : ℕ) [Fact p.Prime],
-      ¬ ((E.baseChange ℚ_[p]).HasGoodReduction ℤ_[p] ∨
-        (E.baseChange ℚ_[p]).HasMultiplicativeReduction ℤ_[p]) →
-      0 ≤ padicValRat p E.j →
-      ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρ : GaloisRep ℓ 2, IsTateRep E ℓ ρ →
-        2 ≤ localCond (ρ.restrictLocal p)
+/-- **P-Loc (`p`-adic).** The `ℓ`-adic cyclotomic character at `p ≠ ℓ`: (i) trivial on
+inertia; (ii) `ε(σ) = p` at every local arithmetic Frobenius. (The `ℓ^k`-th roots of unity are
+distinct modulo the maximal ideal of `ℚ̄_p`, as `X^{ℓ^k} − 1` is separable mod `p`; `σζ` is again
+such a root, `≡ ζ`, resp. `≡ ζ^p`, modulo the maximal ideal.) -/
+def CyclotomicLocal : Prop :=
+  ∀ (p ℓ : ℕ) [Fact p.Prime] [Fact ℓ.Prime], p ≠ ℓ →
+    (∀ σ ∈ (inertiaSet : Set (GQp p)), epsLocal p ℓ σ = 1) ∧
+    ∀ σ : GQp p, IsLocalArithFrob p σ → epsLocal p ℓ σ = p
 
-/-- **P-Loc.** Multiplicative reduction at `p ≠ ℓ` (R2's case): the local conductor of
-`ρ_{E,ℓ}` at `p` is 1, and if a representation `ρ` conjugate to `ρ_{E,ℓ}` has the local form
-`(χε ∗; 0 χ)` of R4 (e) with `χ` unramified and `χ(Frob_p) = c`, then `c = 1` for split and
-`c = −1` for non-split reduction. From R2 (shape `(ε ∗; 0 1) ⊗ δ`, conductor 1), the existence
-of the unramified quadratic character `δ` and of a local arithmetic Frobenius, `ε(Frob_p) = p`
-on `ℓ`-power roots of unity, and the comparison of characteristic polynomials
-(`{εδ, δ} = {χε, χ}`, `p² ≠ 1`). -/
+/-- **P-Loc (algebra).** In characteristic 0, an element of finite order of `GL₂(F)` that is
+conjugate to a unipotent upper-triangular matrix `(1 c; 0 1)` is trivial. -/
+def FiniteUnipotentTrivial : Prop :=
+  ∀ (F : Type) [Field F] [CharZero F] (u h : GL (Fin 2) F), IsOfFinOrder u →
+    (∃ c : F, ((h * u * h⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, c; 0, 1]) →
+    u = 1
+
+/-- **P-Loc.** Split multiplicative reduction at `p ≠ ℓ` (R2's case with `δ = 1`): the local
+conductor of `ρ_{E,ℓ}` at `p` is 1, and if a representation `ρ` conjugate to `ρ_{E,ℓ}` has the
+local form `(χε ∗; 0 χ)` of R4 (e) with `χ` unramified and `χ(Frob_p) = c`, then `c = 1`. From
+R2 (shape `(ε ∗; 0 1)`, conductor 1), one local arithmetic Frobenius σ, `ε(σ) = p`
+(`CyclotomicLocal` (ii)) and the comparison of the characteristic polynomials
+`(X − p)(X − 1) = (X − pc)(X − c)` (`c = p` would force `p² = 1`). -/
 def LocalMult : Prop :=
-  DDTProp212a →
+  DDTProp212a → CyclotomicLocal → LocalFrobeniusExists →
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic] (p : ℕ) [Fact p.Prime],
-    (E.baseChange ℚ_[p]).HasMultiplicativeReduction ℤ_[p] →
+    (E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] →
     ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ p → ∀ ρE : GaloisRep ℓ 2, IsTateRep E ℓ ρE →
       localCond (ρE.restrictLocal p) = 1 ∧
       ∀ (ρ : GaloisRep ℓ 2) (h : GL (Fin 2) (PadicAlgCl ℓ)),
@@ -258,17 +340,9 @@ def LocalMult : Prop :=
                 Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) =
               !![(χ σ : PadicAlgCl ℓ) * algebraMap ℚ_[ℓ] (PadicAlgCl ℓ) (epsLocal p ℓ σ), c';
                 0, (χ σ : PadicAlgCl ℓ)]) →
-          ((E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] → c = 1) ∧
-          (¬ (E.baseChange ℚ_[p]).HasSplitMultiplicativeReduction ℤ_[p] → c = -1)
+          c = 1
 
 /-! ## P-Coef: coefficients from primes -/
-
-/-- **P-Coef.** A newform of weight 2 and trivial character whose prime coefficients are
-integers has all coefficients integers (multiplicativity and the prime-power recursions,
-`newform_prime_pow_recurrence`; `a₀ = 0`). -/
-def CoefIntOfPrimeInt : Prop :=
-  ∀ (M : ℕ) [NeZero M] (g : Newform M 2), g.χ = 1 →
-    (∀ p : ℕ, p.Prime → ∃ z : ℤ, coeffN g p = z) → ∀ n : ℕ, ∃ z : ℤ, coeffN g n = z
 
 /-- **P-Coef.** A newform of weight 2 and trivial character with `a_p(g) = a_p(E)` at every
 prime, for `E/ℚ` with a minimal equation at every prime, has `a_n(g) = a_n(E)` for every
