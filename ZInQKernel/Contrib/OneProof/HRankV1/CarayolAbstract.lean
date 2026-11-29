@@ -1,4 +1,5 @@
 import ZInQKernel.Contrib.OneProof.HRankV1.CompletionEmbedding
+import ZInQKernel.Contrib.OneProof.HRankV1.LocalMult
 import ZInQKernel.Contrib.OneProof.CarayolRefold
 import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 
@@ -25,7 +26,8 @@ Route, for `g`, `ℓ`, embeddings `ιC : ℚ̄ → ℂ`, `ιL : ℚ̄ → ℚ̄_
 4. `ρ' = e ∘ ρ` has entries in `K'`; irreducibility over `K_{f,λ}` becomes irreducibility over
    `K' = e(K_{f,λ})`; the inertia and Frobenius-trace clauses transport along `e`; the local
    conductor is unchanged, because the dimension of a space of fixed vectors of `2 × 2` matrices
-   does not change under an embedding of the coefficient field (`finrank_invariants_map`).
+   does not change under an embedding of the coefficient field (package L7,
+   `LocalMult.localCond_map_eq`).
 
 The row's determinant clause is not used. The file also gives `isIntegral_of_eq_coeffN`: an
 algebraic `a` with `ιC(a) = a_n(g)` is an algebraic integer (Tau Ceti's
@@ -52,22 +54,6 @@ abbrev mapGL {k k' : Type*} [CommRing k] [CommRing k'] (φ : k →+* k') (ψ : G
   (Units.map (φ.mapMatrix : Matrix (Fin 2) (Fin 2) k →+*
     Matrix (Fin 2) (Fin 2) k').toMonoidHom).comp ψ
 
-theorem coe_mapGL {k k' : Type*} [CommRing k] [CommRing k'] (φ : k →+* k')
-    (ψ : G →* GL (Fin 2) k) (σ : G) :
-    ((mapGL φ ψ σ : GL (Fin 2) k') : Matrix (Fin 2) (Fin 2) k') =
-      (ψ σ : Matrix (Fin 2) (Fin 2) k).map φ :=
-  rfl
-
-theorem map_eq_one_iff {k k' : Type*} [Field k] [Field k'] (φ : k →+* k')
-    (M : Matrix (Fin 2) (Fin 2) k) : M.map φ = 1 ↔ M = 1 := by
-  constructor
-  · intro h
-    apply Matrix.map_injective φ.injective
-    show M.map φ = (1 : Matrix (Fin 2) (Fin 2) k).map φ
-    rw [h, Matrix.map_one φ (map_zero φ) (map_one φ)]
-  · intro h
-    rw [h, Matrix.map_one φ (map_zero φ) (map_one φ)]
-
 end MapGL
 
 /-- `ψ : G_ℚ → GL₂(A)` with entries extended along a continuous `φ : A → ℚ̄_ℓ`. -/
@@ -81,203 +67,6 @@ theorem mapRep_mat {ℓ : ℕ} [Fact ℓ.Prime] {A : Type*} [CommRing A] [Topolo
     (φ : A →+* PadicAlgCl ℓ) (hφ : Continuous φ) (ψ : GQ →* GL (Fin 2) A) (hψ : Continuous ψ)
     (σ : GQ) : (mapRep φ hφ ψ hψ).mat σ = (ψ σ : Matrix (Fin 2) (Fin 2) A).map φ :=
   rfl
-
-theorem mapRep_restrictLocal {ℓ : ℕ} [Fact ℓ.Prime] {A : Type*} [CommRing A]
-    [TopologicalSpace A] (φ : A →+* PadicAlgCl ℓ) (hφ : Continuous φ) (ψ : GQ →* GL (Fin 2) A)
-    (hψ : Continuous ψ) (p : ℕ) [Fact p.Prime] :
-    (mapRep φ hφ ψ hψ).restrictLocal p = mapGL φ (ψ.comp (decomp p)) :=
-  rfl
-
-/-! ## Fixed vectors under an embedding of the coefficient field -/
-
-section Invariants
-
-variable {p : ℕ} [Fact p.Prime]
-
-theorem mem_invariants_iff {k : Type*} [Field k] {ψ : GQp p →* GL (Fin 2) k}
-    {S : Set (GQp p)} {v : Fin 2 → k} :
-    v ∈ invariants ψ S ↔ ∀ σ ∈ S, (ψ σ : Matrix (Fin 2) (Fin 2) k).mulVec v = v :=
-  Iff.rfl
-
-theorem invariants_eq_top_iff {k : Type*} [Field k] (ψ : GQp p →* GL (Fin 2) k)
-    (S : Set (GQp p)) : invariants ψ S = ⊤ ↔ ∀ σ ∈ S, (ψ σ : Matrix (Fin 2) (Fin 2) k) = 1 := by
-  constructor
-  · intro h σ hσ
-    apply Matrix.toLin'.injective
-    apply LinearMap.ext
-    intro v
-    have hv : v ∈ invariants ψ S := by rw [h]; exact Submodule.mem_top
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.one_mulVec]
-    exact (mem_invariants_iff.mp hv) σ hσ
-  · intro h
-    rw [eq_top_iff]
-    intro v _
-    exact mem_invariants_iff.mpr fun σ hσ => by rw [h σ hσ, Matrix.one_mulVec]
-
-theorem map_mem_invariants {k k' : Type*} [Field k] [Field k'] (φ : k →+* k')
-    (ψ : GQp p →* GL (Fin 2) k) (S : Set (GQp p)) {v : Fin 2 → k} (hv : v ∈ invariants ψ S) :
-    (φ ∘ v) ∈ invariants (mapGL φ ψ) S := by
-  refine mem_invariants_iff.mpr fun σ hσ => ?_
-  funext i
-  rw [coe_mapGL, ← RingHom.map_mulVec, (mem_invariants_iff.mp hv) σ hσ]
-  rfl
-
-/-- A nonzero vector of `k'²` fixed by the matrices `φ(ψ(σ))`, `σ ∈ S`, gives a nonzero vector
-of `k²` fixed by the `ψ(σ)`: if some `ψ(σ₀) − 1` has a nonzero row `(b₀, b₁)`, every fixed
-vector is a multiple of `(−b₁, b₀)`. -/
-theorem invariants_ne_bot_of_map {k k' : Type*} [Field k] [Field k'] (φ : k →+* k')
-    (ψ : GQp p →* GL (Fin 2) k) (S : Set (GQp p)) (h : invariants (mapGL φ ψ) S ≠ ⊥) :
-    invariants ψ S ≠ ⊥ := by
-  obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-  by_cases hall : ∀ σ ∈ S, (ψ σ : Matrix (Fin 2) (Fin 2) k) = 1
-  · rw [(invariants_eq_top_iff ψ S).mpr hall]
-    exact top_ne_bot
-  push Not at hall
-  obtain ⟨σ₀, hσ₀, hne⟩ := hall
-  set B : Matrix (Fin 2) (Fin 2) k := (ψ σ₀ : Matrix (Fin 2) (Fin 2) k) - 1 with hBdef
-  have hB : B ≠ 0 := sub_ne_zero.mpr hne
-  obtain ⟨i, hi⟩ : ∃ i, B i 0 ≠ 0 ∨ B i 1 ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    apply hB
-    ext a b
-    fin_cases b
-    · exact (hcon a).1
-    · exact (hcon a).2
-  set u : Fin 2 → k := ![-(B i 1), B i 0] with hudef
-  have hu0 : u ≠ 0 := by
-    intro hu
-    have h0 := congrFun hu 0
-    have h1 := congrFun hu 1
-    simp only [hudef, Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply,
-      neg_eq_zero] at h0 h1
-    rcases hi with h | h
-    · exact h h1
-    · exact h h0
-  have hwB : ∀ σ ∈ S, ((ψ σ : Matrix (Fin 2) (Fin 2) k).map φ).mulVec w = w :=
-    fun σ hσ => (mem_invariants_iff.mp hw) σ hσ
-  have hrow : φ (B i 0) * w 0 + φ (B i 1) * w 1 = 0 := by
-    have h1 := congrFun (hwB σ₀ hσ₀) i
-    simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.map_apply] at h1
-    have hB0 : φ (B i 0) = φ ((ψ σ₀ : Matrix (Fin 2) (Fin 2) k) i 0) - φ ((1 : Matrix
-        (Fin 2) (Fin 2) k) i 0) := by rw [hBdef, Matrix.sub_apply, map_sub]
-    have hB1 : φ (B i 1) = φ ((ψ σ₀ : Matrix (Fin 2) (Fin 2) k) i 1) - φ ((1 : Matrix
-        (Fin 2) (Fin 2) k) i 1) := by rw [hBdef, Matrix.sub_apply, map_sub]
-    rw [hB0, hB1]
-    fin_cases i <;> simp [Matrix.one_apply] at h1 ⊢ <;> linear_combination h1
-  obtain ⟨c, hc0, hc⟩ : ∃ c : k', c ≠ 0 ∧ w = c • (φ ∘ u) := by
-    by_cases hb0 : φ (B i 0) = 0
-    · have hb1 : φ (B i 1) ≠ 0 := by
-        intro hb1
-        rcases hi with h | h
-        · exact h ((map_eq_zero φ).mp hb0)
-        · exact h ((map_eq_zero φ).mp hb1)
-      have hw1 : w 1 = 0 := by
-        rw [hb0, zero_mul, zero_add] at hrow
-        exact (mul_eq_zero.mp hrow).resolve_left hb1
-      refine ⟨-(w 0) / φ (B i 1), ?_, ?_⟩
-      · intro h
-        have hw0' : w 0 = 0 := by
-          rw [div_eq_zero_iff, neg_eq_zero] at h
-          exact h.resolve_right hb1
-        apply hw0
-        funext j
-        fin_cases j
-        · exact hw0'
-        · exact hw1
-      · funext j
-        fin_cases j
-        · simp [hudef]
-          field_simp
-        · simp [hudef, hb0, hw1]
-    · refine ⟨w 1 / φ (B i 0), ?_, ?_⟩
-      · intro h
-        have hw1 : w 1 = 0 := (div_eq_zero_iff.mp h).resolve_right hb0
-        have hw0' : w 0 = 0 := by
-          rw [hw1, mul_zero, add_zero] at hrow
-          exact (mul_eq_zero.mp hrow).resolve_left hb0
-        apply hw0
-        funext j
-        fin_cases j
-        · exact hw0'
-        · exact hw1
-      · funext j
-        fin_cases j
-        · simp [hudef]
-          field_simp
-          linear_combination hrow
-        · simp [hudef]
-          field_simp
-  refine fun hbot => hu0 ?_
-  have hu : u ∈ invariants ψ S := by
-    refine mem_invariants_iff.mpr fun σ hσ => ?_
-    have h1 := hwB σ hσ
-    rw [hc, Matrix.mulVec_smul] at h1
-    have h2 : ((ψ σ : Matrix (Fin 2) (Fin 2) k).map φ).mulVec (φ ∘ u) = φ ∘ u :=
-      smul_right_injective _ hc0 h1
-    funext j
-    apply φ.injective
-    have h3 := congrFun h2 j
-    rw [← RingHom.map_mulVec] at h3
-    exact h3
-  rw [hbot] at hu
-  exact (Submodule.mem_bot k).mp hu
-
-theorem finrank_eq_two_iff {k : Type*} [Field k] (W : Submodule k (Fin 2 → k)) :
-    finrank k W = 2 ↔ W = ⊤ :=
-  ⟨fun h => Submodule.eq_top_of_finrank_eq (by rw [h, Module.finrank_fin_fun]),
-    fun h => by rw [h, finrank_top, Module.finrank_fin_fun]⟩
-
-theorem finrank_le_two {k : Type*} [Field k] (W : Submodule k (Fin 2 → k)) :
-    finrank k W ≤ 2 :=
-  (Submodule.finrank_le W).trans (Module.finrank_fin_fun k).le
-
-/-- The dimension of the space of vectors fixed by `ψ(S)` does not change when the entries are
-read through a field embedding `φ`. -/
-theorem finrank_invariants_map {k k' : Type*} [Field k] [Field k'] (φ : k →+* k')
-    (ψ : GQp p →* GL (Fin 2) k) (S : Set (GQp p)) :
-    finrank k' (invariants (mapGL φ ψ) S) = finrank k (invariants ψ S) := by
-  have hT : invariants ψ S = ⊤ ↔ invariants (mapGL φ ψ) S = ⊤ := by
-    rw [invariants_eq_top_iff, invariants_eq_top_iff]
-    refine forall₂_congr fun σ _ => ?_
-    rw [coe_mapGL, map_eq_one_iff]
-  have hB : invariants ψ S = ⊥ ↔ invariants (mapGL φ ψ) S = ⊥ := by
-    constructor
-    · intro h
-      by_contra h'
-      exact invariants_ne_bot_of_map φ ψ S h' h
-    · intro h
-      by_contra h'
-      obtain ⟨v, hv, hv0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h'
-      have hm := map_mem_invariants φ ψ S hv
-      rw [h] at hm
-      apply hv0
-      funext j
-      apply φ.injective
-      simpa using congrFun ((Submodule.mem_bot k').mp hm) j
-  have hd := finrank_le_two (invariants ψ S)
-  have hd' := finrank_le_two (invariants (mapGL φ ψ) S)
-  rcases (by omega : finrank k (invariants ψ S) = 0 ∨ finrank k (invariants ψ S) = 1 ∨
-      finrank k (invariants ψ S) = 2) with h | h | h
-  · rw [h, Submodule.finrank_eq_zero]
-    exact hB.mp (Submodule.finrank_eq_zero.mp h)
-  · have hn0 : finrank k' (invariants (mapGL φ ψ) S) ≠ 0 := fun h' => by
-      have := Submodule.finrank_eq_zero.mpr (hB.mpr (Submodule.finrank_eq_zero.mp h'))
-      omega
-    have hn2 : finrank k' (invariants (mapGL φ ψ) S) ≠ 2 := fun h' => by
-      have := (finrank_eq_two_iff _).mpr (hT.mpr ((finrank_eq_two_iff _).mp h'))
-      omega
-    omega
-  · rw [h]
-    exact (finrank_eq_two_iff _).mpr (hT.mp ((finrank_eq_two_iff _).mp h))
-
-theorem codimInv_map {k k' : Type*} [Field k] [Field k'] (φ : k →+* k')
-    (ψ : GQp p →* GL (Fin 2) k) (S : Set (GQp p)) :
-    codimInv (mapGL φ ψ) S = codimInv ψ S := by
-  unfold codimInv
-  rw [finrank_invariants_map]
-
-end Invariants
 
 /-! ## Irreducibility over the image of the coefficient field -/
 
@@ -510,11 +299,10 @@ theorem carayolAbstract_holds (hCar : CarayolRefold.CarayolThmAFrob) : CarayolAb
     · rw [mapRep_mat, Matrix.trace_fin_two, Matrix.map_apply, Matrix.map_apply, ← map_add,
         ← Matrix.trace_fin_two, (htr v σ hv hσ).1]
       exact (hcoe _).trans (emb_coeffN ιC ιL g hα p)
-  · -- local conductor `v_p(M)` at `p ≠ ℓ`
+  · -- local conductor `v_p(M)` at `p ≠ ℓ` (package L7: `localCond` is unchanged by `e`)
     intro p _ hpℓ
-    unfold localCond
-    rw [mapRep_restrictLocal]
-    simp only [codimInv_map]
-    exact hcond p hpℓ
+    exact (LocalMult.localCond_map_eq (L6.emb τ) (ρ.comp (decomp p))
+      ((mapRep (L6.emb τ) (L6.continuous_emb τ) ρ hρc).restrictLocal p) (fun _ => rfl)).trans
+      (hcond p hpℓ)
 
 end ZInQ.Manuscript.PoleS12.HRankV1
