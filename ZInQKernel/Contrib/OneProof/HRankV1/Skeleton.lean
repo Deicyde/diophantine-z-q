@@ -4,7 +4,7 @@ import ZInQKernel.Contrib.TauCeti.NumberTheory.ModularForms.Newforms.NumberField
 /-!
 # hRank V1, Phase 1: the skeleton (P-If)
 
-`hRankV1Target_of_interfaces` proves `HRankV1Target` from the print rows R1–R6S, the hosted
+`hRankV1Target_of_interfaces` proves `HRankV1Target` from the print rows R1–R5, R6S′, R6a, the
 live-row abstractions and the package statements of `Interfaces.lean` (interim 3). It is the
 check that the package contract composes; nothing here proves a package, except
 `NewformCoeffAlgebraic`, which follows from Tau Ceti (`newformCoeffAlgebraic`).
@@ -14,8 +14,8 @@ finite set (`NewformOfBCDT`), at every prime `p`, with an auxiliary prime `ℓ �
 
 * `ρ_C` (Carayol, over `K' = ℚ_ℓ(ιL(α_n))`), `ρ_E` (Tate module) and `ρ_4` (R4 with `K = ℚ_ℓ`)
   are conjugate (`TraceConjOfIrreducible` over `K'`, twice, with `ρ_C` irreducible over `K'`);
-* `p ∤ 6l`: `ρ_E` unramified (`GoodTraceOfSerre`), so `v_p(M) = 0` (conductor clauses) and the
-  traces at a Frobenius give `a_p(g) = a_p(E)`;
+* `p ∤ 6l`: `ρ_E` unramified (`GoodTraceOfSerre`, from R6S′, R6a and G1), so `v_p(M) = 0`
+  (conductor clauses) and the traces at a Frobenius give `a_p(g) = a_p(E)`;
 * `p = 2` or `p ∣ l` (additive): `SerreToTate` gives finite order on local inertia and a
   nontrivial element of Mathlib's inertia at every place above `p`; `v_p(M) = 0` contradicts the
   latter through `ρ_C` (unramified); `v_p(M) = 1` makes `ρ_4`, hence `ρ_E`, unipotent on local
@@ -153,12 +153,12 @@ theorem conj_r4 (hBN : TraceConjOfIrreducible) {M : ℕ} [NeZero M] (ℓ : ℕ) 
 
 /-! ## The skeleton -/
 
-/-- **The skeleton.** `HRankV1Target` from R1 (`GZThm73NonTorsionAtLevel`), R2–R5 and R6S
-(`LocalPrints`), the hosted live-row abstractions (`NewformOfBCDT`, `CarayolAbstract`) and the
+/-- **The skeleton.** `HRankV1Target` from R1 (`GZThm73NonTorsionAtLevel`), R2–R5, R6S′ and
+R6a (`LocalPrints`), the hosted live-row abstractions (`NewformOfBCDT`, `CarayolAbstract`) and the
 package statements of interim 3. -/
 theorem hRankV1Target_of_interfaces
     (hR1 : HRankTwist.GZThm73NonTorsionAtLevel) (hR2 : DDTProp212a) (hR3 : Serre1972Sec56a)
-    (hR4 : DDTThm31ae) (hR5 : ALThm3) (hR6 : Serre1972Sec41Rem2)
+    (hR4 : DDTThm31ae) (hR5 : ALThm3) (hR6 : Serre1972Sec41Rem2) (hR6a : TateThm2)
     (hNew : NewformOfBCDT) (hCar : CarayolAbstract)
     (hE : CurveLFacts) (hG1 : G1LocalGood)
     (hTate : TateRepExists) (hFrob : FrobeniusExists) (hLFrob : LocalFrobeniusExists)
@@ -167,7 +167,7 @@ theorem hRankV1Target_of_interfaces
     (hCC : CondConjInvariant) (hCZ : UnramifiedCondZero) (hLTC : LocalTrivialCondZero)
     (hCyc : CyclotomicLocal) (hFU : FiniteUnipotentTrivial) (hMult : LocalMult)
     (hCoef : CoefOfPrimeAgreement) : HRankV1Target := by
-  have hTr : GoodTraceDictionary := hTrS hR6 hG1
+  have hTr : GoodTraceDictionary := hTrS hR6 hR6a hG1
   intro l hl hsf h12 hA
   obtain ⟨F, hF, hL, h1, hd⟩ := value_deriv_of_analyticRankOne hA
   obtain ⟨-, -, hunit, hrest⟩ := hE l hl hsf h12

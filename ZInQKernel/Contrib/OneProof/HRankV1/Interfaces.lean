@@ -15,7 +15,8 @@ Package owners (design note, row owner, 2026-11-29; interim 2):
   `LFunctionEulerQ` (G2, the Euler-product structure of Mathlib's `L(E, s)`).
 * P-Gal: `TateRepExists`, `FrobeniusExists`, `LocalFrobeniusExists`, `LocalInertiaMaps`,
   `UnramifiedLocal`, `SerreToTate`, `CompletionEmbedding` (each a separate transport).
-* P-Tr: `GoodTraceOfSerre` (R6S `Serre1972Sec41Rem2` + G1 ⇒ `GoodTraceDictionary`).
+* P-Tr: `GoodTraceOfSerre` (R6S′ `Serre1972Sec41Rem2` + R6a `TateThm2` + G1 ⇒
+  `GoodTraceDictionary`).
 * P-BN: `TraceConjOfIrreducible` (over a subfield `F` of `ℚ̄_ℓ`).
 * P-Loc: `CondConjInvariant`, `UnramifiedCondZero`, `LocalTrivialCondZero`, `CyclotomicLocal`,
   `FiniteUnipotentTrivial`, `LocalMult` (split case only).
@@ -214,11 +215,14 @@ def GoodTraceDictionary : Prop :=
         ∀ (v : ValuationSubring Qbar) (σ : GQ), LiesOver v p → IsArithFrob σ v p →
           (ρ.mat σ).trace = ((E.LFunction p : ℤ) : PadicAlgCl ℓ)
 
-/-- **P-Tr.** The adapter: R6S (`Serre1972Sec41Rem2`: unramified, `Card Ẽ_p = 1 + p − Tr`) and
-G1 (`E.LFunction p = p + 1 − Card Ẽ_p`) give the trace dictionary (`IsTateRep` moves the
-`ℤ_ℓ`-matrix statements to `ρ.mat`). -/
+/-- **P-Tr.** The adapter: R6S′ (`Serre1972Sec41Rem2`: unramified, and
+`tr ρ_ℓ(Frob) = tr(σ_p | T_ℓ(Ẽ_p))` through `det(1 − Tρ_ℓ(Frob))`), R6a (`TateThm2`:
+`Card Ẽ_p = 1 − tr(σ_p | T_ℓ(Ẽ_p)) + p`) and G1 (`E.LFunction p = p + 1 − Card Ẽ_p`) give the
+trace dictionary. The adapter supplies `Ẽ_p`'s ellipticity (from good reduction), a Frobenius
+automorphism `σ_p` of `𝔽̄_p` and a `ℤ_ℓ`-basis of `T_ℓ(Ẽ_p)`; `IsTateRep` moves the
+`ℤ_ℓ`-matrix statements to `ρ.mat`. -/
 def GoodTraceOfSerre : Prop :=
-  Serre1972Sec41Rem2 → G1LocalGood → GoodTraceDictionary
+  Serre1972Sec41Rem2 → TateThm2 → G1LocalGood → GoodTraceDictionary
 
 /-! ## Coefficient fields and P-BN: Chebotarev and Brauer–Nesbitt -/
 
