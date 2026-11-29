@@ -45,6 +45,10 @@ cd "$C" || exit 1
 for d in site-src site; do test -e "$d" && mv "$d" "$D/$d.old.$(date +%s)"; done
 git checkout -q -f --detach "$SHA" || { note "checkout failed"; exit 1; }
 git status --porcelain > "$D/dirty-at-start.txt"
+# Blueprint Pages autoform pin: AUTOFORM_REF of the checked-out ref's workflow (main moved it on 11-29), else the old pin.
+AFREF=$(sed -n 's/^ *AUTOFORM_REF: *"\([0-9a-f]\{40\}\)".*/\1/p' .github/workflows/blueprint-pages.yml 2> /dev/null | head -1)
+AF="git+https://github.com/facebookresearch/autoform-bot.git@${AFREF:-46b46d6defaa19c618341e05c4cc0d819072a03d}"
+note "autoform pin ${AF##*@}"
 note "checked out $(git log --oneline -1 | cut -c1-90)"
 
 # 1. lake build ZInQKernel
@@ -167,6 +171,7 @@ FROZEN=$(tr '\n' ' ' < "$D/frozen-target-axioms.txt" | tr -s ' ' | grep -o "'ZIn
   echo "MKDOCS-PARTS: mkdocs-strict=$(sv MKDOCS) manuscript=$(sv MANUSCRIPT)"
   echo "SITECHECK-EXIT=$(max "$(sv SITECHECK)")"
   echo "${SITELINE:-site: line missing}"
+  echo "autoform pin (report only): ${AF##*@}"
   echo "audit (report only): exit $(sv AUDIT)"
   echo "CONTRIB-BUILD-EXIT=$(max "$E_CB")"
   echo "CONTRIB-BUILD-INFO: $(sed -n 's/^modules /modules /p' "$D/contrib-build.log"); $(grep -E 'Build completed|jobs' "$D/contrib-build.log" | tail -1)"
