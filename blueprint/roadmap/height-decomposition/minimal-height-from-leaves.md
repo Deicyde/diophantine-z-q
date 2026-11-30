@@ -14,7 +14,8 @@ The project's reading standard counts a published statement only when it is prin
 refereed published work read in a lawful copy, an author's copy included, whose cited results are
 read one level down or proved in Lean, standard textbook facts counting as known; it counts ten of
 the twenty-nine as published (twenty when a precise citation of a refereed source meets the proof
-condition). None of the twenty-nine is proved here.
+condition). The depth (one level, textbook facts known) is the coordinating AI agent's reading of
+the ruling, pending the maintainer's confirmation. None of the twenty-nine is proved here.
 
 The proof follows the manuscript's proof of its Theorem 4.1 at the one instance the main theorem
 uses, which the project has split into named steps, each proved from these statements and the steps
