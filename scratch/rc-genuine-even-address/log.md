@@ -44,3 +44,15 @@
   - ZInQKernel.Contrib.OneProof.RC.HalfIntegral.Twist rc=0 :: Build completed successfully (9475 jobs). 
   - ZInQKernel.Contrib.OneProof.RC.PrintsAnalytic.Waldspurger rc=0 :: Build completed successfully (9429 jobs). 
 - (3) lake build ZInQKernel.Contrib.OneProof.RC.GenuineEvenAddress.Receiver: rc=0, '✔ [11577/11577] Built ZInQKernel.Contrib.OneProof.RC.GenuineEvenAddress.Receiver (5.4s)', 'Build completed successfully (11577 jobs).' No warning in the new module; all five declarations elaborate as stated.
+
+## Axioms (scratch/rc-genuine-even-address/Discharges.lean, lake env lean)
+```
+'ZInQ.Manuscript.RC.Wiring.PostLeavesGenuineEven.toPostLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ZInQ.Manuscript.RC.Wiring.RCLeavesGenuineEven.toRCLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Manuscript.RC.Wiring.restrictedConverseGenuine_of_genuineEvenLeaves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```
+No sorryAx.
