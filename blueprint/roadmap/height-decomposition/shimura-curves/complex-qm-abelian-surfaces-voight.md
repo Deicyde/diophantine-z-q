@@ -12,12 +12,14 @@ $\tau'=\gamma\tau$ for some $\gamma\in\mathcal O$ of reduced norm $1$, acting by
 transformations through $\iota$.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-It is Voight's construction 43.6.12, Main Theorem 43.6.14 and Proposition 43.6.28, with the
-polarization kept only as the hypothesis of (ii) and dropped from the conclusions. A complex abelian
-surface is read as an algebraic one through Riemann's theorem (43.4.6) and GAGA. The proof of
-43.6.28 cites Lemma 43.4.17 to put $\tau$ in the upper half-plane, which that lemma does not give; a
-unit of norm $-1$ (43.7.1) repairs the step, and the statement is unaffected. The author's corrected
-edition was read; the quotations agree with the printed book. It is a hypothesis, not proved here.
+Its reading against the print or its review is not complete, and until both are the project's strict
+count does not count it as published. It is Voight's construction 43.6.12, Main Theorem 43.6.14 and
+Proposition 43.6.28, with the polarization kept only as the hypothesis of (ii) and dropped from the
+conclusions. A complex abelian surface is read as an algebraic one through Riemann's theorem
+(43.4.6) and GAGA. The proof of 43.6.28 cites Lemma 43.4.17 to put $\tau$ in the upper half-plane,
+which that lemma does not give; a unit of norm $-1$ (43.7.1) repairs the step, and the statement is
+unaffected. The author's corrected edition was read; the quotations agree with the printed book. It
+is a hypothesis, not proved here.
 
 ## Depends on
 
