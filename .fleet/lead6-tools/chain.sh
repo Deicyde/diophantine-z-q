@@ -47,7 +47,7 @@ git checkout -q -f --detach "$SHA" || { note "checkout failed"; exit 1; }
 git status --porcelain > "$D/dirty-at-start.txt"
 # Blueprint Pages autoform pin: AUTOFORM_REF of the checked-out ref's workflow (main moved it on 11-29), else the old pin.
 AFREF=$(sed -n 's/^ *AUTOFORM_REF: *"\([0-9a-f]\{40\}\)".*/\1/p' .github/workflows/blueprint-pages.yml 2> /dev/null | head -1)
-AF="git+https://github.com/facebookresearch/autoform-bot.git@${AFREF:-46b46d6defaa19c618341e05c4cc0d819072a03d}"
+AF="git+https://github.com/facebookresearch/autoform-bot.git@${AFREF:-312ea6fc4f96e53a84da5e0565debd85a64b623e}"
 note "autoform pin ${AF##*@}"
 note "checked out $(git log --oneline -1 | cut -c1-90)"
 

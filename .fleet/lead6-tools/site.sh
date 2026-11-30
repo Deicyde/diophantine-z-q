@@ -1,8 +1,10 @@
 #!/bin/bash
 # usage: site.sh DIR OUT   (Blueprint Pages' build steps at DIR's checkout, autoform at the CI pin)
 export PATH="$HOME/bin:$HOME/.elan/bin:$HOME/.local/bin:$PATH"
-AF="git+https://github.com/facebookresearch/autoform-bot.git@46b46d6defaa19c618341e05c4cc0d819072a03d"
 cd "$1" || exit 1
+# autoform pin: AUTOFORM_REF of DIR's .github/workflows/blueprint-pages.yml, else 312ea6fc.
+AFREF=$(sed -n 's/^ *AUTOFORM_REF: *"\([0-9a-f]\{40\}\)".*/\1/p' .github/workflows/blueprint-pages.yml 2> /dev/null | head -1)
+AF="git+https://github.com/facebookresearch/autoform-bot.git@${AFREF:-312ea6fc4f96e53a84da5e0565debd85a64b623e}"
 for d in site-src site; do test -e "$d" && mv "$d" "$d.old.$(date +%s)"; done
 {
 git rev-parse HEAD
