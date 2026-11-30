@@ -11,13 +11,13 @@ a decomposition group, $\operatorname{codim}V^{I_p}+\int_0^\infty\operatorname{c
 in the upper numbering, equals $v_p(N)$.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. Darmon, Diamond and Taylor print the package as Theorem 3.1
-(a)–(d) of their survey of Fermat's Last Theorem, with absolute irreducibility; an AI reading found
-every clause printed there, the conductor as clause (d). The Frobenius clause is in the
-normalization that the manuscript reads off Carayol's theorem, and oddness is proved here from the
-determinant. Carayol's own statement, compatibility with the local Langlands correspondence, has no
-Lean form; his §0.8 states the conductor only for newforms with rational coefficients on
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. Darmon, Diamond and Taylor print the package as
+Theorem 3.1 (a)–(d) of their survey of Fermat's Last Theorem, with absolute irreducibility; an AI
+reading found every clause printed there, the conductor as clause (d). The Frobenius clause is in
+the normalization that the manuscript reads off Carayol's theorem, and oddness is proved here from
+the determinant. Carayol's own statement, compatibility with the local Langlands correspondence, has
+no Lean form; his §0.8 states the conductor only for newforms with rational coefficients on
 $\Gamma_0(N)$. It is a hypothesis, not proved here.
 
 ## Depends on

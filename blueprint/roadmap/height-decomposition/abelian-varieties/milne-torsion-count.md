@@ -6,14 +6,14 @@ geometric point $s:\operatorname{Spec}k\to S$ and every positive integer $n$ not
 characteristic of $k$, exactly $n^4$ points of $\mathcal A_s(k)$ are killed by $n$.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Milne's Remark 8.4 at $g=2$: over a separably closed
-field whose characteristic does not divide $n$, the $n$-torsion of an abelian variety of dimension
-$g$ has $n^{2g}$ elements. The fibre $\mathcal A_s$ is an abelian surface over $k$ (Milne, §20, and
-the relative dimension). The action of $\mathcal O$ plays no part. The counts at $n=3$ and $n=5$ are
-proved from it here, and with Milne's Proposition 20.7 at $n=5$ they give the representability of
-full level-$5$ structures by an étale torsor, which Buzzard prints without proof. It is a
-hypothesis, not proved here.
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Milne's Remark 8.4 at $g=2$: over a
+separably closed field whose characteristic does not divide $n$, the $n$-torsion of an abelian
+variety of dimension $g$ has $n^{2g}$ elements. The fibre $\mathcal A_s$ is an abelian surface over
+$k$ (Milne, §20, and the relative dimension). The action of $\mathcal O$ plays no part. The counts
+at $n=3$ and $n=5$ are proved from it here, and with Milne's Proposition 20.7 at $n=5$ they give the
+representability of full level-$5$ structures by an étale torsor, which Buzzard prints without
+proof. It is a hypothesis, not proved here.
 
 ## Depends on
 

@@ -19,11 +19,11 @@ over which $(\mathcal A',\iota')$ maps to $(\mathcal A,\iota)$ (a cartesian squa
 $\mathcal O$ and carrying the one level structure to the other), and that map is unique.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Buzzard's Theorem 2.1 with Corollary 2.3 at the level
-$U=V_1(5)$, for which $\mathbb Z[1/M_Ud]=\mathbb Z[1/30]$, with his own definitions of level
-structures (Definitions 1.1 and 1.2) and of the morphisms of $X^D(U)$. Buzzard fixes $\kappa$ once
-and for all; every isomorphism $\mathcal O/5\mathcal O\cong\mathrm M_2(\mathbb F_5)$ is the
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Buzzard's Theorem 2.1 with Corollary 2.3 at
+the level $U=V_1(5)$, for which $\mathbb Z[1/M_Ud]=\mathbb Z[1/30]$, with his own definitions of
+level structures (Definitions 1.1 and 1.2) and of the morphisms of $X^D(U)$. Buzzard fixes $\kappa$
+once and for all; every isomorphism $\mathcal O/5\mathcal O\cong\mathrm M_2(\mathbb F_5)$ is the
 reduction of an admissible one, so his results hold for the $\kappa$ above. "Algebraic stack" and
 "regular" are dropped, and projectivity over the affine base is stated as the closed immersion (EGA
 II (5.5.4)(ii)). Buzzard asks that $\mathcal A'\to\mathcal A_S$ be an isomorphism compatible with

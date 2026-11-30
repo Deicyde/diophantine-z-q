@@ -62,7 +62,8 @@ assert count['project glue'] == sum(1 for f in fields if LEAVES[f]['group'] is N
 for f in fields:
     if kind[f] != 'published':
         assert kinds[f]['strict'] != 'LEAF', (f, kinds[f]['strict'])
-# the strict count is the strictest flagged reading, as in OPEN.md; strict_loose leaves out the strictest-reading flags
+# the count is kinds.tsv's strictest column, OPEN.md's headline count under the reading standard of 2026-11-30
+# (docs/DECISIONS.md); strict_loose is its strict column, where a precise citation of a refereed source suffices
 strict = sum(1 for f in fields if kinds[f]['strictest'] == 'LEAF')
 strict_loose = sum(1 for f in fields if kinds[f]['strict'] == 'LEAF')
 pending = [f for f in fields if kind[f] == 'published' and kinds[f]['strictest'] != 'LEAF']
@@ -265,8 +266,8 @@ for f in fields:
         tail = ("It is a published theorem, but a review rated the form stated here glue rather than the printed "
                 "form, so the project's strict count does not count it as published.")
     elif f in pending:
-        tail += (" Its reading against the print or its review is not complete, and until both are the project's "
-                 "strict count does not count it as published.")
+        tail += (" The project's reading standard does not count it as published yet; the list of open statements "
+                 "(docs/one-proof/OPEN.md) records what is missing.")
     if L['caveat'].strip():
         tail += ' ' + L['caveat'].strip()
     tail += ' It is a hypothesis, not proved here.'
@@ -301,10 +302,12 @@ for g in groups:
 # ---- top theorem ----
 glue = [f for f in fields if LEAVES[f]['group'] is None]
 assert len(glue) <= 1, glue
-strict_sentence = (f"The project's strict convention, which counts a published statement only once its reading "
-                   f"against the print and its review are complete and find it in its printed form, counts {w(strict)} of the {w(len(fields))} as "
-                   f"published" + (f" ({w(strict_loose)} without the strictest reading of {w(strict_loose - strict)} flagged "
-                                   f"statement{'s' if strict_loose - strict != 1 else ''})" if strict_loose != strict else '')
+strict_sentence = (f"The project's reading standard counts a published statement only when it is printed with proof "
+                   f"in a refereed published work read in a lawful copy, an author's copy included, whose cited "
+                   f"results are read one level down or proved in Lean, standard textbook facts counting as known; "
+                   f"it counts {w(strict)} of the {w(len(fields))} as published"
+                   + (f" ({w(strict_loose)} when a precise citation of a refereed source meets the proof condition)"
+                      if strict_loose != strict else '')
                    + "." if pending else '')
 
 

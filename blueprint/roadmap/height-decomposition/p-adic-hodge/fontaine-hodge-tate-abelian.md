@@ -12,10 +12,10 @@ for all $\sigma\in G_F$ and $v\in V_pA$, that is, of the $G_F$-equivariant maps
 $V_pA\to\mathbb C_p(i)$. Then $\dim_FW_1=\dim_FW_0=g$.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Théorème 2 of Fontaine, which he credits to Tate and
-Raynaud and proves anew, for $K=F$ finite over $\mathbb Q_p$, in dimension form. Fontaine gives
-canonical $F$-linear bijections from $H^1(A,\mathcal O_A)$ onto
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Théorème 2 of Fontaine, which he credits to
+Tate and Raynaud and proves anew, for $K=F$ finite over $\mathbb Q_p$, in dimension form. Fontaine
+gives canonical $F$-linear bijections from $H^1(A,\mathcal O_A)$ onto
 $\operatorname{Hom}_{\mathbb Z_p[G_F]}(T_pA,\mathbb C_p)$ and from $H^0(A,\Omega^1_A)$ onto
 $\operatorname{Hom}_{\mathbb Z_p[G_F]}(T_pA,\mathbb C_p(1))$, and the equality of both dimensions
 with $g$ is printed in the proof on the same page; the statement keeps only the two dimensions. A

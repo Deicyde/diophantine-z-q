@@ -9,8 +9,8 @@ special fibre over the residue field whose identity component is an extension of
 by a torus, not necessarily split.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Théorème 3.6 of SGA 7 IX for
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Théorème 3.6 of SGA 7 IX for
 $S=\operatorname{Spec}\mathcal O$, with semistable reduction as in its Définition 3.4 and
 Proposition 3.2(i), read on the Néron model over each localization of the normalization of
 $\mathcal O$ in $E$ (§3.2.1, §3.4.0); Silverberg and Zarhin restate it as their Theorem 3.4. The

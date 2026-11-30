@@ -20,9 +20,9 @@ and every arithmetic Frobenius at $p$ acts on $V_\ell(A)$ with characteristic po
 $X^2-(1\otimes a_p(f))X+1\otimes p\,\chi(p)$ over $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Theorem 5.14 (Shimura) of Conrad's appendix to Ribet and
-Stein's lectures, without its first clause $\dim A_f=[K_f:\mathbb Q]$, asked of every
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Theorem 5.14 (Shimura) of Conrad's appendix
+to Ribet and Stein's lectures, without its first clause $\dim A_f=[K_f:\mathbb Q]$, asked of every
 $(A,\pi,\theta)$ with these properties of $A_f$. That $K_f$ is a number field is an input, which
 Conrad asserts, and his standing $N\ge5$ is no restriction, since $S_2(\Gamma_1(N))=0$ for $N<5$.
 Through the decomposition of $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$ over the places of $K_f$ above
