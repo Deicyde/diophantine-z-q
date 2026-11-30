@@ -13,9 +13,9 @@ Of the twenty-nine statements from the literature, twenty-six are published stat
 theorem, or a direct instance of it that needs no argument. Three are consequences of published
 theorems, which take further theorems to reach from the print. The project's strict convention,
 which counts a published statement only once its reading against the print and its review are
-complete and find it in its printed form, counts twenty-one of the twenty-nine as published
-(twenty-five without the strictest reading of four flagged statements). None of the twenty-nine is
-proved here, and every step from them to the minimal height hypothesis is.
+complete and find it in its printed form, counts five of the twenty-nine as published (twenty
+without the strictest reading of fifteen flagged statements). None of the twenty-nine is proved
+here, and every step from them to the minimal height hypothesis is.
 
 ## The theorem
 
