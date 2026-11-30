@@ -12,7 +12,7 @@ from the literature, twenty-six are published statements, some of them specializ
 three are consequences of published theorems, which take further theorems to reach from the print.
 The project's reading standard counts a published statement only when it is printed with proof in a
 refereed published work read in a lawful copy, an author's copy included, whose cited results are
-read one level down or proved in Lean, standard textbook facts counting as known; it counts five of
+read one level down or proved in Lean, standard textbook facts counting as known; it counts ten of
 the twenty-nine as published (twenty when a precise citation of a refereed source meets the proof
 condition). None of the twenty-nine is proved here.
 

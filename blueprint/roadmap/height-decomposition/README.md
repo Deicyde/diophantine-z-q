@@ -14,7 +14,7 @@ theorem, or a direct instance of it that needs no argument. Three are consequenc
 theorems, which take further theorems to reach from the print. The project's reading standard counts
 a published statement only when it is printed with proof in a refereed published work read in a
 lawful copy, an author's copy included, whose cited results are read one level down or proved in
-Lean, standard textbook facts counting as known; it counts five of the twenty-nine as published
+Lean, standard textbook facts counting as known; it counts ten of the twenty-nine as published
 (twenty when a precise citation of a refereed source meets the proof condition). None of the
 twenty-nine is proved here, and every step from them to the minimal height hypothesis is.
 
