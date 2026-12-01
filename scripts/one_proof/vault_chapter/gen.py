@@ -308,8 +308,7 @@ strict_sentence = (f"The project's reading standard counts a published statement
                    f"it counts {w(strict)} of the {w(len(fields))} as published"
                    + (f" ({w(strict_loose)} when a precise citation of a refereed source meets the proof condition)"
                       if strict_loose != strict else '')
-                   + ". The depth (one level, textbook facts known) is the coordinating AI agent's reading of the "
-                     "ruling, pending the maintainer's confirmation." if pending else '')
+                   + "." if pending else '')
 
 
 def kinds_list(published, consequence, composite):
