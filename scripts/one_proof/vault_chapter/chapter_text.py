@@ -276,34 +276,6 @@ It is Milne's Corollary 20.2(a), which is stated for abelian schemes over any ba
 J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 20.2(a) and Proposition 20.1, read in the author's retyped edition (p. 43 there); K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard thesis (2008), Corollary 1.3.1.6. The pages of the 1986 printing are unverified, and Mumford's corollary was not read.
 """,
     ),
-    'egaIV1757SmoothNormal': dict(
-        group='shimura-curves', slug='smooth-over-normal-is-normal',
-        title="A scheme smooth over a normal base is normal",
-        anchor='EGA IV 17.5.7',
-        statement=r"""
-For every smooth morphism of schemes $f:X\to Y$ and every point $x$ of $X$, if the local ring of $Y$ at $f(x)$ is an integrally closed domain, then so is the local ring of $X$ at $x$.
-""",
-        caveat=r"""
-It is Grothendieck's Proposition (17.5.7) of EGA IV, in its "intégralement clos" case, in the direction from the base to the source, for a morphism smooth at every point. A smooth morphism is locally of finite presentation and formally smooth, which are EGA's hypotheses: formal smoothness in EGA's sense is the lifting property along nilpotent ideals, which smooth ring maps have. In EGA's usage "intégralement clos" for a local ring includes "intègre". It shows that the moduli curve at level $V_1(5)$, smooth over $\mathbb Z[1/30]$, has integrally closed local rings, which the projectivity statement below needs.
-""",
-        src=r"""
-A. Grothendieck, *Éléments de géométrie algébrique IV, Étude locale des schémas et des morphismes de schémas (quatrième partie)*, Publ. Math. IHÉS 32 (1967), Proposition (17.5.7), p. 70, with (17.1.1), (17.1.2), (17.1.6), (17.3.1) and (17.3.7), pp. 56–62; EGA I, Publ. Math. IHÉS 4 (1960), (4.1.4), p. 37; EGA IV₂, Publ. Math. IHÉS 24 (1965), (5.8.6) and (5.13.5), pp. 108 and 133.
-""",
-    ),
-    'raynaudLNM119Normal': dict(
-        group='abelian-varieties', slug='abelian-schemes-over-normal-bases-are-projective',
-        title="Abelian schemes over a normal base are projective",
-        anchor='Raynaud LNM 119 XI 1.4',
-        statement=r"""
-For every noetherian ring $R$ all of whose localizations at primes are integrally closed domains, and every abelian scheme $\mathcal A$ of relative dimension $2$ over $\operatorname{Spec}R$ with a ring homomorphism $\iota:\mathcal O\to\operatorname{End}(\mathcal A)$, there is a closed immersion of $\mathcal A$ into some $\mathbb P^N_R$ over $R$.
-""",
-        caveat=r"""
-The project cites it to Théorème XI 1.4 of Raynaud's Lecture Notes, for abelian schemes over a normal base. No lawful copy of the volume has been read: the pages read earlier came from a copy that has been withdrawn. "Projectif" is read in the sense of EGA II (5.5.2); over the affine base it gives the closed immersion into $\mathbb P^N_R$ (EGA II (5.5.4)(ii)), and the other usual readings give the same (EGA II (5.5.3)(ii) and (5.5.4)(i)). The action of $\mathcal O$ plays no part. Restricted to affine opens of the moduli curve, it gives the projectivity of the universal false elliptic curve that the level-three construction uses, in place of the earlier argument through Buzzard's polarization.
-""",
-        src=r"""
-M. Raynaud, *Faisceaux amples sur les schémas en groupes et les espaces homogènes*, Lecture Notes in Mathematics 119, Springer (1970), Chapter XI, §1, p. 159, and Chapter XII, p. 185, not read in a lawful copy (the publisher's preview read on 2026-11-27 is withdrawn); A. Grothendieck, EGA II, Publ. Math. IHÉS 8 (1961), (4.1.1), (5.1.1)–(5.1.2) and (5.5.1)–(5.5.6), pp. 71, 94 and 103–105; EGA IV₂, Publ. Math. IHÉS 24 (1965), (5.13.5), p. 133.
-""",
-    ),
     'milneProp207At5': dict(
         group='abelian-varieties', slug='milne-multiplication-by-5',
         title="Multiplication by 5 on an abelian scheme is finite étale",
