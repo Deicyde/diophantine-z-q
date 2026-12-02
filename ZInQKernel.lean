@@ -58,3 +58,7 @@ import ZInQKernel.DensityCM
 import ZInQKernel.DensitySieve
 import ZInQKernel.Hypotheses.JHeight
 import ZInQKernel.HDecomp
+import ZInQKernel.Contrib.OneProof.HeckeCM.Witness
+import ZInQKernel.Contrib.TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
+import ZInQKernel.Contrib.TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import ZInQKernel.Contrib.OneProof.VonKanelJ1.Check
