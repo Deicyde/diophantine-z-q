@@ -15,11 +15,11 @@ $h\le17\cdot10^3N^{12}$ for a model of $X_1(N)$, and $h\le17\cdot10^3N^{18}$ for
 where $\log$ is the natural logarithm.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-Its reading against the print or its review is not complete, and until both are the project's strict
-count does not count it as published. It is Lemma 4.1 of von Känel's paper, all three bounds, with
-the stable height $h_F$ of its §2.1, built from the Néron model over a field where the abelian
-variety has semistable reduction, with the metric $(i/2)^g\int\alpha\wedge\overline\alpha$ and
-$h_F(0)=0$. The paper takes the curves over $\overline{\mathbb Q}$ and
+The project's reading standard does not count it as published yet; the list of open statements
+(docs/one-proof/OPEN.md) records what is missing. It is Lemma 4.1 of von Känel's paper, all three
+bounds, with the stable height $h_F$ of its §2.1, built from the Néron model over a field where the
+abelian variety has semistable reduction, with the metric $(i/2)^g\int\alpha\wedge\overline\alpha$
+and $h_F(0)=0$. The paper takes the curves over $\overline{\mathbb Q}$ and
 $J(\Gamma)=\operatorname{Pic}^0(X(\Gamma))$, and notes that the stable height makes
 $h_F(\operatorname{Pic}^0(X))$ well defined; the statement takes models over $\mathbb Q$, or over a
 number field for $X(N)$, characterized by their function fields, with the Albanese form of the

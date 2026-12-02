@@ -10,10 +10,11 @@ theory they come from ([Shimura curves of discriminant 6](shimura-curves/README.
 [Galois representations of modular forms](modular-galois/README.md)). Of the twenty-seven statements
 from the literature, twenty-four are published statements, some of them specialized or weakened; and
 three are consequences of published theorems, which take further theorems to reach from the print.
-The project's strict convention, which counts a published statement only once its reading against
-the print and its review are complete and find it in its printed form, counts twelve of the
-twenty-seven as published (twenty without the strictest reading of eight flagged statements). None
-of the twenty-seven is proved here.
+The project's reading standard counts a published statement only when it is printed with proof in a
+refereed published work read in a lawful copy, an author's copy included, whose cited results are
+read one level down or proved in Lean, standard textbook facts counting as known; it counts twelve
+of the twenty-seven as published (twenty when a precise citation of a refereed source meets the
+proof condition). None of the twenty-seven is proved here.
 
 The proof follows the manuscript's proof of its Theorem 4.1 at the one instance the main theorem
 uses, which the project has split into named steps, each proved from these statements and the steps
