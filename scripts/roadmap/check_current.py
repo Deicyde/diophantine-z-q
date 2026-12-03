@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the roadmap (blueprint/roadmap/) agrees with the Lean and the records in this checkout.
 
-Three checks, each read-only unless --fix is given:
+Four checks, each read-only unless --fix is given:
 
 1. Every Lean name in a page's annotation (blueprint/links/roadmap/<page>.jsonl, where autoform-bot reads a page's
    facts since 0.8.0) is a declaration or a structure field in a Lean file of the repository. Pages that say their
@@ -11,6 +11,8 @@ Three checks, each read-only unless --fix is given:
    Lean and docs/one-proof/ records. The generator runs on a scratch copy; --fix runs it on this checkout.
 3. Every `RCLeaves.x`, `PreLeaves.x` or `PostLeaves.x` in a page names a field of that structure or a theorem
    `RCLeaves.x` (the fields of Theorem 5.3's remaining hypotheses, in RC/Wiring/Leaves.lean).
+4. The restricted-converse chapter's page of remaining hypotheses is what scripts/roadmap/rc_reduction.py writes
+   for the headline theorem the records count (docs/research/hrc-one-level-ratings.md); --fix runs it.
 
 Exit status 1 when any check finds drift. Usage: python3 scripts/roadmap/check_current.py [--fix]
 """
@@ -164,20 +166,32 @@ def check_leaf_fields():
     return bad
 
 
+def check_rc_reduction(fix):
+    gen = os.path.join('scripts', 'roadmap', 'rc_reduction.py')
+    run = subprocess.run([sys.executable, gen] + ([] if fix else ['--check']), cwd=ROOT, capture_output=True,
+                         text=True)
+    if run.returncode == 0:
+        return []
+    out = (run.stdout + run.stderr).strip().splitlines()
+    return out or [f'{gen}: exit status {run.returncode}']
+
+
 def main():
     fix = '--fix' in sys.argv[1:]
     checked, read, names = check_lean_names()
     chapter = check_generated_chapter(fix)
     leaves = check_leaf_fields()
+    reduction = check_rc_reduction(fix)
     print(f'lean names: {checked} checked from {read} annotations, {len(names)} findings')
     print(f'height-decomposition chapter: {"regenerated" if fix else f"{len(chapter)} files differ"}')
     print(f'leaf-field references: {len(leaves)} unknown')
-    for found in (names, chapter, leaves):
+    print(f'restricted-converse remaining hypotheses: {"regenerated" if fix else f"{len(reduction)} differences"}')
+    for found in (names, chapter, leaves, reduction):
         for line in found[:25]:
             print('  ' + line)
         if len(found) > 25:
             print(f'  ... and {len(found) - 25} more')
-    return 1 if names or chapter or leaves else 0
+    return 1 if names or chapter or leaves or reduction else 0
 
 
 if __name__ == '__main__':
