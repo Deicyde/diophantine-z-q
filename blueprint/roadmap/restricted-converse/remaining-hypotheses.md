@@ -2,12 +2,9 @@
 
 The Lean proof of [Theorem 5.3](restricted-converse.md) is one theorem whose hypotheses are the steps not yet
 proved in Lean. This page lists them for the theorem the project's records count
-(`docs/research/hrc-one-level-ratings.md`), with the rating the records give each printed input (they count 44
-printed inputs: 24 LEAF and 20 GLUE). None of them is proved here, and `ZInQ.OneProof.frozenTarget` still
+(`docs/research/hrc-one-level-ratings.md`), with the rating the records give each printed input (they count 43
+printed inputs: 25 LEAF and 18 GLUE). None of them is proved here, and `ZInQ.OneProof.frozenTarget` still
 takes Theorem 5.3 itself as the hypothesis `hRC`.
-
-Main also has a later edition, `restrictedConverseGenuine_of_leavesMS78N5Q`, which the records do not count
-yet.
 
 ## Depends on
 
@@ -15,13 +12,13 @@ yet.
 
 ## Lean
 
-The theorem is `ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N4Q`
-(`ZInQKernel/Contrib/OneProof/Ms78Final/FitN4.lean`). A rating of "-" marks a hypothesis the records list
+The theorem is `ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N5Q`
+(`ZInQKernel/Contrib/OneProof/Ms78Final/FitN5.lean`). A rating of "-" marks a hypothesis the records list
 elsewhere (a manuscript step, an interface or data) or do not rate.
 
 | # | Hypothesis | Type | Rating |
 | --- | --- | --- | --- |
-| 1 | `Lv` | `GenusLeaves77G4` | - |
+| 1 | `Lv` | `GenusLeaves77NB` | - |
 | 2 | `hWN` | `Ms7Mx.WaldNV.WaldspurgerNonvanishingAt` | GLUE |
 | 3 | `hW` | `PrintsAnalytic.WaldspurgerCor2` | GLUE |
 | 4 | `hR` | `AppE.RamseyAlgebraicModel` | GLUE |
@@ -41,21 +38,21 @@ elsewhere (a manuscript step, an interface or data) or do not rate.
 | 18 | `hPT` | `Ms7Mx.E6.PoitouTateH2Tail` | LEAF |
 | 19 | `hD` | `ZInQ.Manuscript.PoleS12.HRankTwist.Local.DDTThm31ae` | - |
 | 20 | `hDT` | `∀ (ℓ : ℕ) (hadm : Adm ℓ), letI := pre2_isElliptic hadm ∀ (K : Type) [Field K] [NumberField K], Ms...` | - |
-| 21 | `Kq` | `CoreInputsMS77GQG4 D₀ (kSelectionG C₀ Ms7Mx.MQ.torsionExclusion) serre Lv.toGenusLeaves.cmJ (Ms7E...` | - |
+| 21 | `Kq` | `CoreInputsMS77GQNB D₀ (kSelectionG C₀ Ms7Mx.MQ.torsionExclusion) serre Lv.toGenusLeaves.cmJ (Ms7E...` | - |
 | 22 | `Θ` | `∀ ℓ : ℕ, ∀ h : ℤ, Adm ℓ → SelmerCorankOne (Ecurve ℓ) → IsGenusPartner ℓ h → ThetaSetup ((dataMG (...` | - |
-| 23 | `hP` | `PrimRegularFinalG4 Lv.toGenusLeaves (coreMS77G4 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77G) Θ` | - |
-| 24 | `hε` | `UnitFinalG4 Lv.toGenusLeaves (coreMS77G4 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77G) Θ` | - |
-| 25 | `pins` | `SetupPins74G4 Lv.toGenusLeaves (EmptyChain.coordBase6G4 (coreMS77G4 (Ms7E23.iwasawa_of_JW jw nsw)...` | - |
-| 26 | `L` | `RCLeavesMS78N4 Lv.toGenusLeaves hWN hW hR (EmptyChain.coordBase6G4 (coreMS77G4 (Ms7E23.iwasawa_of...` | - |
+| 23 | `hP` | `PrimRegularFinalNB Lv.toGenusLeaves (coreMS77NB (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77G) Θ` | - |
+| 24 | `hε` | `UnitFinalNB Lv.toGenusLeaves (coreMS77NB (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77G) Θ` | - |
+| 25 | `pins` | `SetupPins74NB Lv.toGenusLeaves (EmptyChain.coordBase6NB (coreMS77NB (Ms7E23.iwasawa_of_JW jw nsw)...` | - |
+| 26 | `L` | `RCLeavesMS78N5 Lv.toGenusLeaves hWN hW hR (EmptyChain.coordBase6NB (coreMS77NB (Ms7E23.iwasawa_of...` | - |
 
-### `Lv` : `GenusLeaves77G4`, 10 fields
+### `Lv` : `GenusLeaves77NB`, 10 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
-| `P` | `ZInQ.Contrib.CloudB3RC53.Prints` | - | - |
+| `P` | `ZInQ.Contrib.OneProof.Ms7Mx.BCNB.PrintsNB` | - | - |
 | `shimuraEmbeddings` | `ZInQ.Contrib.OneProof.Ms7Mx.G3a.ShimuraMatchingRational` | - | GLUE |
 | `carayolEulerFactors` | `ZInQ.Contrib.RC53Assist.NewformGlueG0.Descent.Carayol1986RationalNewformEuler...` | - | GLUE |
-| `faltingsRigidity` | `ZInQ.Contrib.RC53Assist.NewformGlueG0.Descent.Faltings1983EulerFactorRigidityQ` | - | GLUE |
+| `rigidityRow` | `ZInQ.Contrib.OneProof.Ms77Final.IsogenyLocalPolynomialQ` | LEAF | LEAF |
 | `shimuraRational` | `ZInQ.Contrib.OneProof.Ms7Mx.G3a.ShimuraThm1AtCurve` | - | GLUE |
 | `faltingsKor2` | `Ms7Mx.R3.Faltings1983Kor2SchemeQAll` | PRINT | GLUE |
 | `tate1974Thm2` | `ZInQ.Manuscript.PoleS12.HRankTwist.Local.TateThm2` | PRINT | LEAF |
@@ -80,46 +77,46 @@ elsewhere (a manuscript step, an interface or data) or do not rate.
 | `milneGlobalDimensionTwo` | `ZInQ.Contrib.RC53Assist.CalibrationShape.MilneGlobalDimensionTwo` | - | LEAF |
 | `nekovarGlobalDuality` | `ZInQ.Contrib.RC53Assist.IntegralDuality.NekovarIntegralGlobalDuality` | - | - |
 
-### `Kq` : `CoreInputsMS77GQG4`, 3 fields
+### `Kq` : `CoreInputsMS77GQNB`, 3 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
 | `ccl` | `CCLG D₀ kSel` | PRINT | GLUE |
-| `EM` | `Ms7Mx.EmptyModelsE10G4 milne (h410OfGD hGD) h51 h23 hlcd hloc hglob (producer...` | MANUSCRIPT | - |
+| `EM` | `Ms7Mx.EmptyModelsE10NB milne (h410OfGD hGD) h51 h23 hlcd hloc hglob (producer...` | MANUSCRIPT | - |
 | `pins` | `∀ (ℓ : ℕ) (h : ℤ) (hadm : Adm ℓ) (hcf : CompanionFact (idxDataK D₀ kSel ℓ h)....` | MANUSCRIPT | - |
 
-### `pins` : `SetupPins74G4`, 2 fields
+### `pins` : `SetupPins74NB`, 2 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
 | `hI` | `∀ (ℓ : ℕ) (h : ℤ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (hG : Is...` | - | - |
 | `hB` | `∀ (ℓ : ℕ) (h : ℤ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (hG : Is...` | - | - |
 
-### `L` : `RCLeavesMS78N4`, 12 fields
+### `L` : `RCLeavesMS78N5`, 12 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
-| `hlPrint` (from `RCLeavesMS78N4Core`) | `PrintsAnalytic.HoffsteinLuoTheorem` | PRINT | GLUE |
-| `hWeil` (from `RCLeavesMS78N4Core`) | `Ms7MW.WeilBaseFinie` | PRINT | LEAF |
-| `mglR` (from `RCLeavesMS78N4Core`) | `ModularGaloisLeavesER78` | PRINT | - |
-| `miyake` (from `RCLeavesMS78N4Core`) | `MiyakeThm4617` | PRINT | LEAF |
-| `h3` (from `RCLeavesMS78N4Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ), Even.EvenScalar32 (Ecurve ℓ) (3 * ℓ) (C₀ ℓ hadm.1)` | - | - |
-| `p38` (from `RCLeavesMS78N4Core`) | `Ms7E24.MilneADT_I_3_8_GoodReduction_Kv` | PRINT | LEAF |
-| `milne65` (from `RCLeavesMS78N4Core`) | `∀ (k : ℤ) S t, MilneADT_I_6_5_FixedLevelReading k S (curve t)` | READING | LEAF |
-| `hIn` (from `RCLeavesMS78N4Core`) | `TateInertiaTrivialPrint` | PRINT | LEAF |
-| `rows` (from `RCLeavesMS78N4Core`) | `∀ ℓ : ℕ, ∀ hadm : Adm ℓ, ∀ hSel : SelmerCorankOne (Ecurve ℓ), ∀ h : ℤ, ∀ hG :...` | - | GLUE |
-| `eq35` (from `RCLeavesMS78N4Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (h : ℤ) (hG : Is...` | - | - |
-| `eq35I` (from `RCLeavesMS78N4Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (h : ℤ) (hG : Is...` | - | - |
+| `hlPrint` (from `RCLeavesMS78N5Core`) | `PrintsAnalytic.HoffsteinLuoTheorem` | PRINT | GLUE |
+| `hWeil` (from `RCLeavesMS78N5Core`) | `Ms7MW.WeilBaseFinie` | PRINT | LEAF |
+| `mglR` (from `RCLeavesMS78N5Core`) | `ModularGaloisLeavesER78` | PRINT | - |
+| `miyake` (from `RCLeavesMS78N5Core`) | `MiyakeThm4617` | PRINT | LEAF |
+| `h3` (from `RCLeavesMS78N5Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ), Even.EvenScalar32 (Ecurve ℓ) (3 * ℓ) (C₀ ℓ hadm.1)` | - | - |
+| `p38` (from `RCLeavesMS78N5Core`) | `Ms7E24.MilneADT_I_3_8_GoodReduction_Kv` | PRINT | LEAF |
+| `milne65` (from `RCLeavesMS78N5Core`) | `∀ (k : ℤ) S t, MilneADT_I_6_5_FixedLevelReading k S (curve t)` | READING | LEAF |
+| `hIn` (from `RCLeavesMS78N5Core`) | `TateInertiaTrivialPrint` | PRINT | LEAF |
+| `rows` (from `RCLeavesMS78N5Core`) | `∀ ℓ : ℕ, ∀ hadm : Adm ℓ, ∀ hSel : SelmerCorankOne (Ecurve ℓ), ∀ h : ℤ, ∀ hG :...` | - | GLUE |
+| `eq35` (from `RCLeavesMS78N5Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (h : ℤ) (hG : Is...` | - | - |
+| `eq35I` (from `RCLeavesMS78N5Core`) | `∀ (ℓ : ℕ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (h : ℤ) (hG : Is...` | - | - |
 | `post` | `∀ (ℓ : ℕ) (hadm : Adm ℓ) (hSel : SelmerCorankOne (Ecurve ℓ)) (h : ℤ) (hG : Is...` | - | - |
 
-### `Lv.P` : `ZInQ.Contrib.CloudB3RC53.Prints`, 4 fields
+### `Lv.P` : `ZInQ.Contrib.OneProof.Ms7Mx.BCNB.PrintsNB`, 4 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
-| `bcdt` | `BCDTThmA` | - | GLUE |
-| `kolyvagin` | `KolyvaginThm1Printed` | - | GLUE |
-| `dd` | `DokchitserThm18` | - | GLUE |
-| `cst` | `CST.CSTThm11Split` | - | GLUE |
+| `kolyvagin` | `ZInQ.Contrib.CloudB3RC53.KolyvaginThm1Printed` | - | GLUE |
+| `dd` | `ZInQ.Contrib.CloudB3RC53.DokchitserThm18` | - | GLUE |
+| `cst` | `ZInQ.Contrib.CloudB3RC53.CST.CSTThm11Split` | - | GLUE |
+| `es24` | `ZInQ.Manuscript.PoleS12.HRankV1.ES24` | - | - |
 
 ### `L.mglR` : `ModularGaloisLeavesER78`, 1 fields
 
@@ -127,18 +124,18 @@ elsewhere (a manuscript step, an interface or data) or do not rate.
 | --- | --- | --- | --- |
 | `eisensteinBasis` | `EisensteinBasisWt2` | - | GLUE |
 
-### `L.rows` : `OddRowLeaves74`, 2 fields
+### `L.rows` : `OddRowLeaves74NB`, 2 fields
 
 | Field | Type | Kind | Rating |
 | --- | --- | --- | --- |
-| `R` | `@ThetaRowLeaves74 P hM ℓ hadm W Θ.I Θ.L Θ.s (neZero_newformLevel P hadm.1) (n...` | - | - |
+| `R` | `@ThetaRowLeaves74NB P hM ℓ hadm W Θ.I Θ.L Θ.s (neZero_newformLevelNB P hadm) ...` | - | - |
 | `hL` | `MultiplierKillsNativeTorsion (Ecurve ℓ) Θ.I.f Θ.I.Lat Θ.I.κ W.hstar Θ.L` | - | - |
 
 Rated inputs not found above as a hypothesis or a field (inside ∀-formula or `def` hypotheses, or named
 otherwise in the records): `MilneIsogenyInvariance` (LEAF), `NSWLocalInvariantMod2` (LEAF),
 `NSWPoitouTateMod2` (LEAF), `ddtThm31ae` (GLUE), `rep.gross` (GLUE), `rep.hleaf` (LEAF).
 
-Generated by `scripts/roadmap/rc_reduction.py` at commit `9b5a86056398`.
+Generated by `scripts/roadmap/rc_reduction.py` at commit `bcface79ffcc`.
 
 ## Sources
 
