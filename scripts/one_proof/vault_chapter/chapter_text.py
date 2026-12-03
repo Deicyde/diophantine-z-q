@@ -158,10 +158,10 @@ J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2
 Every abelian surface over $\mathbb C$ with an action of $\mathcal O$ and a full level-$3$ structure has a principal polarization whose Rosati involution induces $x\mapsto\mu^{-1}\bar x\mu$ on $\mathcal O$, with $\mu=2j+ij$.
 """,
         caveat=r"""
-It is Boutot and Carayol's Proposition (1.5) over $\mathbb C$, at the level $U(3)$ and for their choice $t=\mu$ (III.0.5). A polarization is read as a principal Riemann form on the period lattice (Appell–Humbert). The article cites the existence of a polarization up to a rational multiple and sketches the proof that it can be taken principal; uniqueness, which it also states, is not used.
+It is Boutot and Carayol's Proposition (1.5) over $\mathbb C$, at the level $U(3)$ and for their choice $t=\mu$ (III.0.5). A polarization is read as a principal Riemann form on the period lattice (Appell–Humbert). Their article cites the existence of a polarization up to a rational multiple and only sketches the proof that it can be taken principal, so the statement is now read instead in Voight's *Quaternion Algebras*, where it is printed with proof: Proposition 43.6.28, with Remark 43.6.27 and Lemmas 43.6.16, 43.6.22 and 43.6.23, up to one routine rescaling by a unit of norm $-1$ (Exercise 28.6.5). Uniqueness, which Boutot and Carayol also state, is not used.
 """,
         src=r"""
-J.-F. Boutot, H. Carayol, *Uniformisation $p$-adique des courbes de Shimura : les théorèmes de Čerednik et de Drinfeld*, Astérisque 196–197 (1991), 45–158, Ch. III, 0.5 (p. 127) and 1.5 (p. 129).
+J.-F. Boutot, H. Carayol, *Uniformisation $p$-adique des courbes de Shimura : les théorèmes de Čerednik et de Drinfeld*, Astérisque 196–197 (1991), 45–158, Ch. III, 0.5 (p. 127) and 1.5 (p. 129). The statement as now read: J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2021), Proposition 43.6.28, Remark 43.6.27 and Lemmas 43.6.16, 43.6.22 and 43.6.23, read in the author's corrected edition (pp. 806–808 there), with Exercise 28.6.5 (p. 477 there).
 """,
     ),
     'moduliMapHolomorphic': dict(
@@ -228,10 +228,10 @@ K. Buzzard, *Integral models of certain Shimura curves*, Duke Math. J. 87 (1997)
 Let $k$ be an algebraically closed field, $\mathcal A$ an abelian surface over $k$ with a ring homomorphism $\iota:\mathcal O\to\operatorname{End}(\mathcal A)$, and $\ell$ a prime different from the characteristic of $k$. If two endomorphisms of $\mathcal A$ agree on every point of $\mathcal A(k)$ of $\ell$-power order, they are equal.
 """,
         caveat=r"""
-It follows from Milne's Theorem 12.5 by the printed parts only: if $f$ and $g$ agree on every $\mathcal A_{\ell^n}(k)$, then $T_\ell(f-g)=0$ (Remark 8.4 describes $T_\ell\mathcal A$ as the limit of the $\mathcal A_{\ell^n}(k)$); the map $\mathbb Z_\ell\otimes\operatorname{End}(\mathcal A)\to\operatorname{End}(T_\ell\mathcal A)$ is injective, so $1\otimes(f-g)=0$; and $\operatorname{End}(\mathcal A)$ is a free $\mathbb Z$-module, so $f=g$. The difference is taken in the commutative group $\operatorname{End}(\mathcal A)$ (Corollary 2.4). The action of $\mathcal O$ plays no part.
+It follows from Milne's Lemma 12.2, that $\operatorname{Hom}(A,B)\to\operatorname{Hom}_{\mathbb Z_\ell}(T_\ell A,T_\ell B)$ is injective for every prime $\ell$ different from the characteristic: if $f$ and $g$ agree on every $\mathcal A_{\ell^n}(k)$, then $T_\ell(f-g)=0$ (Remark 8.4 describes $T_\ell\mathcal A$ as the limit of the $\mathcal A_{\ell^n}(k)$), so $f=g$. Lemma 12.2 is proved without the finite generation of Theorem 12.5. The difference is taken in the commutative group $\operatorname{End}(\mathcal A)$ (Corollary 2.4). The action of $\mathcal O$ plays no part.
 """,
         src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 2.4, Remark 8.4 and Theorem 12.5, read in the author's retyped edition (pp. 3, 14 and 21 there). The pages of the 1986 printing are unverified.
+J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 2.4, Remark 8.4 and Lemma 12.2, read in the author's retyped edition (pp. 3, 14 and 20 there); the 1986 printing was checked on the author's scan (pp. 105, 116 and 122). Theorem 12.5 is on p. 21 there and p. 123 of the printing.
 """,
     ),
     'milneProp207At3': dict(
@@ -245,7 +245,7 @@ For every scheme $S$ over $\mathbb Z[1/30]$ and every abelian scheme $\mathcal A
 It is the case $g=2$, $n=3$ of Milne's Proposition 20.7, which states for an abelian scheme of relative dimension $g$ that multiplication by $n$ is flat, surjective and finite, and étale exactly when $n$ is divisible by no residue characteristic of the base; no residue characteristic of a $\mathbb Z[1/30]$-scheme divides $3$. That $\iota(3)$ is multiplication by $3$ is proved here, and the action of $\mathcal O$ plays no other part.
 """,
         src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian schemes are defined on p. 42). The pages of the 1986 printing are unverified.
+J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian schemes are defined on p. 42); the 1986 printing was checked on the author's scan (p. 147).
 """,
     ),
     'milneTorsionCount': dict(
@@ -259,7 +259,7 @@ For every scheme $S$ over $\mathbb Z[1/30]$, every abelian scheme $\mathcal A$ o
 It is Milne's Remark 8.4 at $g=2$: over a separably closed field whose characteristic does not divide $n$, the $n$-torsion of an abelian variety of dimension $g$ has $n^{2g}$ elements. The fibre $\mathcal A_s$ is an abelian surface over $k$ (Milne, §20, and the relative dimension). The action of $\mathcal O$ plays no part. The counts at $n=3$ and $n=5$ are proved from it here, and with Milne's Proposition 20.7 at $n=5$ they give the representability of full level-$5$ structures by an étale torsor, which Buzzard prints without proof.
 """,
         src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Theorem 8.2, Remark 8.4 and §20, read in the author's retyped edition (pp. 13, 14 and 42 there); the same statement is Remark 7.3 of Milne's course notes *Abelian varieties*, v2.0 (2008). The pages of the 1986 printing are unverified.
+J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Theorem 8.2, Remark 8.4 and §20, read in the author's retyped edition (pp. 13, 14 and 42 there); the 1986 printing was checked on the author's scan (pp. 115 and 116); the same statement is Remark 7.3 of Milne's course notes *Abelian varieties*, v2.0 (2008).
 """,
     ),
     'milneZeroPreservingHomLN': dict(
@@ -273,7 +273,7 @@ For every locally noetherian scheme $S$, abelian schemes $\mathcal A$ and $\math
 It is Milne's Corollary 20.2(a), which is stated for abelian schemes over any base, restricted to locally noetherian bases and relative dimension $2$; the actions of $\mathcal O$ play no part. Milne's proof applies his rigidity lemma, Proposition 20.1, which is stated for a connected base. Lan states the corollary over any base, citing Mumford's *Geometric invariant theory*, Corollary 6.4.
 """,
         src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 20.2(a) and Proposition 20.1, read in the author's retyped edition (p. 43 there); K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard thesis (2008), Corollary 1.3.1.6. The pages of the 1986 printing are unverified, and Mumford's corollary was not read.
+J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 20.2(a) and Proposition 20.1, read in the author's retyped edition (p. 43 there); K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard thesis (2008), Corollary 1.3.1.6. In the 1986 printing, checked on the author's scan, they are on pp. 145–146; Mumford's corollary was not read.
 """,
     ),
     'milneProp207At5': dict(
@@ -287,7 +287,7 @@ For every scheme $S$ over $\mathbb Z[1/30]$ and every abelian scheme $\mathcal A
 It is the case $g=2$, $n=5$ of Milne's Proposition 20.7, which states for an abelian scheme of relative dimension $g$ that multiplication by $n$ is flat, surjective and finite, and étale exactly when $n$ is divisible by no residue characteristic of the base; no residue characteristic of a $\mathbb Z[1/30]$-scheme divides $5$. That $\iota(5)$ is multiplication by $5$ is proved here, and the action of $\mathcal O$ plays no other part.
 """,
         src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian schemes are defined on p. 42). The pages of the 1986 printing are unverified.
+J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian schemes are defined on p. 42); the 1986 printing was checked on the author's scan (p. 147).
 """,
     ),
     'fowlerProp27PrintCanonical': dict(
@@ -299,10 +299,10 @@ The *Fowler statement* is the following assertion. Let $\Delta<0$ be an integer 
 $$\sqrt{|\Delta|}\le2n^2\exp\bigl(21000\,n^2\bigr).$$
 """,
         caveat=r"""
-This is Fowler's Proposition 2.7 as printed: the print takes $h(\Delta)$ to be the class number of the imaginary quadratic order of discriminant $\Delta$, which it calls unique. Lean proves that uniqueness, up to ring isomorphism, and that every order of an imaginary quadratic field with discriminant $\Delta$ has class number $h(\Delta)$, so the statement gives the form the height argument uses: $\sqrt{|\Delta_R|}\le2n^2\exp(21000n^2)$ for every order $R$ with $\#\operatorname{Pic}(R)\le n$. The manuscript cites the proposition and applies it at $n=D$. A reviewer and a two-lens re-check rated it published against the printed page; no reading by a person is recorded.
+This is Fowler's Proposition 2.7 as printed: the print takes $h(\Delta)$ to be the class number of the imaginary quadratic order of discriminant $\Delta$, which it calls unique. Lean proves that uniqueness, up to ring isomorphism, and that every order of an imaginary quadratic field with discriminant $\Delta$ has class number $h(\Delta)$, so the statement gives the form the height argument uses: $\sqrt{|\Delta_R|}\le2n^2\exp(21000n^2)$ for every order $R$ with $\#\operatorname{Pic}(R)\le n$. The manuscript cites the proposition and applies it at $n=D$. Three AI lenses read it in the author's copy, arXiv:2405.06456v2, which the journal published; a contributor's reading is recorded. The constant $21000$ comes from the constant $7000$ of Fowler's Proposition 2.6, which Oesterlé announces in Séminaire Bourbaki exp. 631 with its proof referred to a work then forthcoming.
 """,
         src=r"""
-G. Fowler, *Some uniform effective results on André–Oort for sums of powers in $\mathbb C^n$*, Math. Proc. Cambridge Philos. Soc. 180 (2026), 607–641, Proposition 2.7, p. 615, with the class number defined on p. 613; the manuscript's citation (`diophantine_zq.tex`, lines 588–593).
+G. Fowler, *Some uniform effective results on André–Oort for sums of powers in $\mathbb C^n$*, Math. Proc. Cambridge Philos. Soc. 180 (2026), 607–641, Proposition 2.7, p. 615, with the class number defined on p. 613 (pp. 9 and 6 of the author's copy, arXiv:2405.06456v2, the version read); the manuscript's citation (`diophantine_zq.tex`, lines 588–593).
 """,
     ),
     'silverbergZarhinThm34Printed': dict(
@@ -334,9 +334,7 @@ A. Grothendieck, *Modèles de Néron et monodromie*, SGA 7 I, Exposé IX, Lectur
 (1972), Théorème 3.6, p. 351, with Définition 3.4, p. 349, Proposition 3.2(i), p. 347, 3.2.1, p. 348,
 and 3.4.0, p. 349; restated in A. Silverberg and Yu. G. Zarhin, *Semistable reduction and torsion
 subgroups of abelian varieties*, Ann. Inst. Fourier 45 (1995), 403–420, Theorem 3.4, pp. 405–406.
-These SGA 7 pages were read by a human reader for the earlier statement (Deicyde/diophantine-z-q#14
-comment 7200201479); this statement is AI-read: a three-lens adversarial reading of the scans,
-2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md).
+These SGA 7 pages were read by a human reader (Deicyde/diophantine-z-q#14 comment 7200201479), whose reading covers this statement. The three-lens AI reading of 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md) used a contributor's scan of the Springer edition, which is not a recognized lawful copy, so it no longer counts. The proof of Théorème 3.6 has not been read.
 """,
     ),
     'egaIV_9_7_7_OL': dict(
@@ -642,10 +640,10 @@ J.-M. Fontaine, *Formes différentielles et modules de Tate des variétés abél
 The *Frobenius statement on $A_f$* is the following assertion. Let $f\in S_2(\Gamma_1(N))$ be a newform with character $\chi$, $N\ge2$; let $X$, $P_0$ and $J$ be as in the [introduction](README.md), $T_p$ ($p$ prime) and $\langle d\rangle$ ($d\in(\mathbb Z/N)^\times$) Hecke operators on $J$ in the sense there, and $I_f$ the set of endomorphisms $h(T_p,\langle d\rangle)$ of $J$, for $h$ a polynomial with integer coefficients in noncommuting variables, one for each prime $p$ and each $d$, such that $h(a_p(f),\chi(d))=0$; a homomorphism $\phi$ from $J$ *kills $I_fJ$* when $\phi\circ u=0$ for every $u\in I_f$. Let $A$ be an abelian variety over $\mathbb Q$ with a surjective homomorphism $\pi:J\to A$ that kills $I_fJ$ and through which every homomorphism from $J$ to an abelian variety killing $I_fJ$ factors uniquely, and let $\theta:K_f\to\operatorname{End}^0(A)$ be a ring homomorphism such that, for every prime $p$, $\theta(a_p(f))$ is an endomorphism $e$ of $A$ with $\pi\circ T_p=e\circ\pi$, and, for every $d$, $\chi(d)$ lies in $K_f$ and $\theta(\chi(d))$ is an endomorphism $e$ of $A$ with $\pi\circ\langle d\rangle=e\circ\pi$. Suppose that $K_f$ is a number field, and let $\ell$ be a prime and $V_\ell(A)$ the rational Tate module of $A$, a module over $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$ through $\theta$. Then $V_\ell(A)$ is free of rank $2$ over $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$, and for every prime $p\nmid N\ell$, $\chi(p)$ lies in $K_f$ and every arithmetic Frobenius at $p$ acts on $V_\ell(A)$ with characteristic polynomial $X^2-(1\otimes a_p(f))X+1\otimes p\,\chi(p)$ over $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$.
 """,
         caveat=r"""
-It is Theorem 5.14 (Shimura) of Conrad's appendix to Ribet and Stein's lectures, without its first clause $\dim A_f=[K_f:\mathbb Q]$, asked of every $(A,\pi,\theta)$ with these properties of $A_f$. That $K_f$ is a number field is an input, which Conrad asserts, and his standing $N\ge5$ is no restriction, since $S_2(\Gamma_1(N))=0$ for $N<5$. Through the decomposition of $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$ over the places of $K_f$ above $\ell$ and Mumford's theorem on torsion points, both proved here, the statement is equivalent to the form at each place $\lambda$ that the proof uses. That $(A,\pi)$ is unique up to unique isomorphism, and $\theta$ determined by it, is proved here; that the operators given in the sense of the introduction are Conrad's $(T_p)_*$ and $\langle d\rangle_*$ was checked by the readers on lattices, not proved here. Conrad omits the proofs of several compatibilities (his Theorem 5.1, and verifications he refers to his [18, Ch. 3]). The theorem was read in the authors' revised version of 2010 and checked against their version of April 2003, which agree; its number in the 2001 print is confirmed only by these two versions.
+Ribet states it in trace and determinant form in *Twists of modular forms and endomorphisms of abelian varieties*, §4, "because of the Eichler-Shimura relation", citing Shimura; the statement now rests on that print. It was first read as Theorem 5.14 (Shimura) of Conrad's appendix to Ribet and Stein's lectures, without its first clause $\dim A_f=[K_f:\mathbb Q]$, asked of every $(A,\pi,\theta)$ with these properties of $A_f$. That $K_f$ is a number field is an input, which Conrad asserts, and his standing $N\ge5$ is no restriction, since $S_2(\Gamma_1(N))=0$ for $N<5$. Through the decomposition of $\mathbb Q_\ell\otimes_{\mathbb Q}K_f$ over the places of $K_f$ above $\ell$ and Mumford's theorem on torsion points, both proved here, the statement is equivalent to the form at each place $\lambda$ that the proof uses. That $(A,\pi)$ is unique up to unique isomorphism, and $\theta$ determined by it, is proved here; that the operators given in the sense of the introduction are Conrad's $(T_p)_*$ and $\langle d\rangle_*$ was checked by the readers on lattices, not proved here. Conrad omits the proofs of several compatibilities (his Theorem 5.1, and verifications he refers to his [18, Ch. 3]). The theorem was read in the authors' revised version of 2010 and checked against their version of April 2003, which agree; its number in the 2001 print is confirmed only by these two versions.
 """,
         src=r"""
-B. Conrad, *The Shimura construction in weight 2*, appendix to K. A. Ribet and W. A. Stein, *Lectures on Serre's conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999), IAS/Park City Math. Ser. 9, Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and 5.13 and the standing $N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010), p. 73. AI-read: a three-lens adversarial reading, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md); no person has read these pages. The manuscript cites F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, Theorem 9.6.5, p. 404, which states the polynomial for $k=2$ without proof (read by a human reader, Deicyde/diophantine-z-q#14 comment 7121091136).
+K. A. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253 (1980), 43–62, §4, pp. 50–51, read in the GDZ scan. First read in: B. Conrad, *The Shimura construction in weight 2*, appendix to K. A. Ribet and W. A. Stein, *Lectures on Serre's conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999), IAS/Park City Math. Ser. 9, Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and 5.13 and the standing $N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010), p. 73. AI-read: a three-lens adversarial reading, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md); no person has read these pages. The manuscript cites F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, Theorem 9.6.5, p. 404, which states the polynomial for $k=2$ without proof (read by a human reader, Deicyde/diophantine-z-q#14 comment 7121091136).
 """,
     ),
     'carayolThmAFrob': dict(
