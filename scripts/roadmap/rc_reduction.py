@@ -9,8 +9,9 @@ blueprint/roadmap/restricted-converse/remaining-hypotheses.md:
   down, with the docstring's prefix
   (PRINT, MANUSCRIPT, ...) as the kind;
 - the rated names found neither as a hypothesis nor as a field, so that what the table misses stays visible;
-- one line naming any later edition on main that the records do not count yet (the headline's name followed by
-  capital letters, e.g. `...N6QER` after `...N6QE`), or saying there is none.
+- one line naming the later editions on main that the records do not count yet, or saying there is none: the
+  headline's name followed by capital letters (`...N6QER` after `...N6QE`), and the same `...MS78N` stem with a
+  larger number and any capital suffix (`...N6Q`, `...N6E` after `...N5Q`).
 It also writes the page's annotation, stating the headline theorem and keeping the page's article id.
 
 Text parsing only, no Lean. Binders are split by bracket matching, fields are the two-space `name :` lines of a
@@ -157,9 +158,15 @@ def cell(s, n):
 
 def later_editions(headline):
     short = headline.split('.')[-1]
-    run = subprocess.run(['git', 'grep', '-h', '-o', '-E', rf'^theorem {re.escape(short)}[A-Z]+( |$)', '--', LEAN_ROOT],
+    m = re.match(r'^(.*MS78N)(\d+)[A-Z]*$', short)
+    stem, k = (m.group(1), int(m.group(2))) if m else (short, None)
+    pattern = rf'^theorem {re.escape(stem)}[0-9]+[A-Z]*( |$)' if m else rf'^theorem {re.escape(short)}[A-Z]+( |$)'
+    run = subprocess.run(['git', 'grep', '-h', '-o', '-E', pattern, '--', LEAN_ROOT],
                          cwd=ROOT, capture_output=True, text=True)
-    return sorted({line.split()[1] for line in run.stdout.splitlines()}, key=lambda n: (len(n), n))
+    number = lambda n: int(re.match(r'\d+', n[len(stem):]).group()) if m else 0
+    later = {n for n in (line.split()[1] for line in run.stdout.splitlines())
+             if (n != short and n.startswith(short) and n[len(short):].isupper()) or (m and number(n) > k)}
+    return sorted(later, key=lambda n: (number(n), len(n), n))
 
 
 def build(commit):
@@ -224,8 +231,8 @@ def build(commit):
         + (f' (they count {count})' if count else '') + '. None of them is proved here, and '
         '`ZInQ.OneProof.frozenTarget` still takes Theorem 5.3 itself as the hypothesis `hRC`.', '']
     if later:
-        out += [f'Main also has a later edition, {", ".join(f"`{n}`" for n in later)}, which the records do not '
-                f'count yet.', '']
+        out += [f'Main also has {"a later edition" if len(later) == 1 else "later editions"}, '
+                f'{", ".join(f"`{n}`" for n in later)}, which the records do not count yet.', '']
     else:
         out += ['Main has no later edition of this theorem.', '']
     out += ['## Depends on', '', '- [Theorem 5.3: the restricted converse](restricted-converse.md)', '',
