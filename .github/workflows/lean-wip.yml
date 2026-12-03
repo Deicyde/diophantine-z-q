@@ -1,4 +1,4 @@
-# Manual validation for the two Theorem 5.3 inertia contributions.
+# Manual validation for the Theorem 5.3 good odd Selmer proof.
 name: lean wip
 
 on:
@@ -119,7 +119,7 @@ jobs:
           tar --zstd -xf "$checkpoint/build.tar.zst"
           rm "$checkpoint/build.tar.zst"
 
-      - name: Build the two Theorem 5.3 contributions
+      - name: Build the good odd Selmer proof
         id: build
         timeout-minutes: 305
         continue-on-error: true
@@ -137,9 +137,7 @@ jobs:
           drop_setup
           echo "started=true" >> "$GITHUB_OUTPUT"
           setsid bash -o pipefail -c '
-            lake build \
-              +ZInQKernel.Contrib.OneProof.GoodReductionDivisionTowers \
-              +ZInQKernel.Contrib.OneProof.GlobalTateInertia \
+            lake build +ZInQKernel.Contrib.OneProof.UnramifiedGoodCocycles \
               2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
           ' &
           pid=$!
@@ -186,15 +184,12 @@ jobs:
           probe="$RUNNER_TEMP/RC53Axioms.lean"
           declarations="$RUNNER_TEMP/rc53-declarations"
           cat > "$declarations" <<'EOF'
-          ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_proved
-          ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible
-          ZInQ.Contrib.OneProof.Ms7Mx.G3.kummerUnramifiedGoodOdd_proved
-          ZInQ.Contrib.OneProof.Ms7Mx.G3.nosInertiaTwoPower_proved
-          ZInQ.Contrib.OneProof.Ms2Calibration.Blocks.tateInertiaTrivialPrint_proved
+          ZInQ.Manuscript.RC.CalibrationLeaf.exists_coboundary_of_goodReductionAt
+          ZInQ.Manuscript.RC.CalibrationLeaf.kcSelOfLocFinite_of_goodReduction
+          ZInQ.Manuscript.RC.CalibrationLeaf.centralRankOne_of_goodReduction
           EOF
           {
-            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.GoodReductionDivisionTowers'
-            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.GlobalTateInertia'
+            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.UnramifiedGoodCocycles'
             while read -r decl; do printf '#print axioms %s\n' "$decl"; done < "$declarations"
           } > "$probe"
           lake env lean "$probe" | tee "$RUNNER_TEMP/rc53-axioms.txt"
