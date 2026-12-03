@@ -69,7 +69,8 @@ Lean form, over the row's objects (`A_f` as in `AfShimura`, for any model of `X�
 (`R16Used.tensorModule`); `V` is free of rank 2 over `E ⊗ ℚ_l` (`Module.Free`, `Module.finrank = 2`); and for
 `p ∤ Nℓ` and a Frobenius `σ` at `p`, the trace and the determinant of `σ` (`galR`), calculated "relative to
 E ⊗ ℚ_l" (`LinearMap.trace` and `LinearMap.det` over `ℚ_[ℓ] ⊗[ℚ] coeffField f`), are `1 ⊗ a_p` and `1 ⊗ ε(p) p`.
-Reading steps: `ε(p)` is an element `c` of `E` with `c = χ(p)` in `ℂ`; unramifiedness is dropped. -/
+Reading steps: `ε(p)` is an element `c` of `E` with `c = χ(p)` in `ℂ`; the Frobenius is arithmetic (the print
+does not say, but its determinant `ε(p) p` forces it); unramifiedness is dropped. -/
 def AfRibet80Tensor : Prop :=
   ∀ (N : ℕ) (χ : DirichletCharacter ℂ N) (f : CF N 2), 2 ≤ N → IsNewform f χ →
     ∀ (X : Over SpecQ) [IsIntegral X.left] (jX tX : X.left.functionField),
