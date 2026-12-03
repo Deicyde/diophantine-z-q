@@ -9,7 +9,8 @@ blueprint/roadmap/restricted-converse/remaining-hypotheses.md:
   down, with the docstring's prefix
   (PRINT, MANUSCRIPT, ...) as the kind;
 - the rated names found neither as a hypothesis nor as a field, so that what the table misses stays visible;
-- one line naming any later edition `..._of_leavesMS78N<k>Q` on main that the records do not count yet.
+- one line naming any later edition on main that the records do not count yet (the headline's name followed by
+  capital letters, e.g. `...N6QER` after `...N6QE`), or saying there is none.
 It also writes the page's annotation, stating the headline theorem and keeping the page's article id.
 
 Text parsing only, no Lean. Binders are split by bracket matching, fields are the two-space `name :` lines of a
@@ -155,14 +156,10 @@ def cell(s, n):
 
 
 def later_editions(headline):
-    m = re.search(r'^(.*MS78N)(\d+)Q$', headline.split('.')[-1])
-    if not m:
-        return []
-    run = subprocess.run(['git', 'grep', '-h', '-o', '-E', rf'^theorem {re.escape(m.group(1))}[0-9]+Q( |$)', '--',
-                          LEAN_ROOT], cwd=ROOT, capture_output=True, text=True)
-    names = {line.split()[1] for line in run.stdout.splitlines()}
-    return sorted((n for n in names if int(re.search(r'N(\d+)Q$', n).group(1)) > int(m.group(2))),
-                  key=lambda n: int(re.search(r'N(\d+)Q$', n).group(1)))
+    short = headline.split('.')[-1]
+    run = subprocess.run(['git', 'grep', '-h', '-o', '-E', rf'^theorem {re.escape(short)}[A-Z]+( |$)', '--', LEAN_ROOT],
+                         cwd=ROOT, capture_output=True, text=True)
+    return sorted({line.split()[1] for line in run.stdout.splitlines()}, key=lambda n: (len(n), n))
 
 
 def build(commit):
@@ -229,6 +226,8 @@ def build(commit):
     if later:
         out += [f'Main also has a later edition, {", ".join(f"`{n}`" for n in later)}, which the records do not '
                 f'count yet.', '']
+    else:
+        out += ['Main has no later edition of this theorem.', '']
     out += ['## Depends on', '', '- [Theorem 5.3: the restricted converse](restricted-converse.md)', '',
             '## Lean', '',
             f'The theorem is `{full}` (`{path}`). A rating of "-" marks a hypothesis the records list elsewhere '
