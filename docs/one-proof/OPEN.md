@@ -837,6 +837,8 @@ ZInQ.Manuscript.PoleS12.HRankV1.RouteC.AtkinLiTwistNewform
 | bcdtThmAPrinted: replaced by es24 (Ligozat, Mém. Soc. Math. France 43, Thm 2.2.3) through quadratic twists of Cremona's 24A1 (ZInQ.Manuscript.PoleS12.HRankV1.newformOfCurves_of_es24) | proof | project | yes | https://github.com/Deicyde/diophantine-z-q/pull/430 |
 | ddtProp212a, serre1972Sec56a, ddtThm31ae, alThm3, tate1974Thm2: replaced by atkinLiTwistNewform (Atkin–Li, Invent. Math. 48, Thms 3.1, 3.2, Cor. 3.1) with es24 (ZInQ.Manuscript.PoleS12.HRankV1.allNNewformOfCurves_of_atkinLi) | proof | project | yes | https://github.com/Deicyde/diophantine-z-q/pull/435 |
 | afConradThm514 | statement-check | zachbaugher | yes | https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-7337260508 |
+| alThm3: proved by ZInQ.Contrib.ALThm3Proof.alThm3 (Atkin–Lehner, Math. Ann. 185 (1970), Thm 3), add-only; AI use as the PR states it: "Claude (Anthropic, via Claude Code) wrote the proof; Kimi (Moonshot AI) independently analysed the same source files and reviewed the draft" | proof | patunz | yes | https://github.com/Deicyde/diophantine-z-q/pull/398 |
+| KummerLocalDuality: Kummer-place perfectness for actLPerf without NekovarProp524 (five modules), add-only; AI use as the PR states it: "OpenAI Codex (GPT-6) assisted with the source port, statement comparison, static checks, and odProof execution" | proof | CheyLoveday | yes | https://github.com/Deicyde/diophantine-z-q/pull/468 |
 
 
-<!-- render stamp: claims-free 2a066f94a6d6a5ed, output 3c1d1fa2191802d0 -->
+<!-- render stamp: claims-free f29363ea892dd792, output 45804a912626057a -->
