@@ -492,10 +492,11 @@ restricts when it applies and does not strengthen it. Von Känel proves the lemm
 Theorem 1.1.1, the bound for curves with a Belyi map, and the index and genus formulas of Diamond and
 Shurman, through his (4.2). His proof leaves implicit that Javanpeykar's height has the normalization
 of §2.1, which a reading of Javanpeykar's definitions confirms. The printed proof of Javanpeykar's
-theorem has three non-routine gaps (pp. 111, 114–115 and 119–122), whose repairs are unprinted. No
-lawful copy of the published version was found, and the only lawful text, a 2014 preprint, numbers
-the lemma 5.2 and lacks the details of the proof, so the strictest count does not count the statement
-as published. Javanpeykar's theorem thus implies the statement mathematically, which is not proved
+theorem has three non-routine gaps (pp. 111, 114–115 and 119–122), whose repairs are unprinted. The version of record is openly licensed (CC BY 4.0), and the statement is read against its
+text; the copy of it that the readings used was fetched against the host's robots rule and is not
+cited. The authors' copy, arXiv:1310.7263v2, numbers the lemma 5.2 and matches the statement, but it
+lacks the details of the proof on p. 9 of the version of record, so the proof is not yet read as
+complete in a lawful copy; an audit of the proof in arXiv v2 is pending. Javanpeykar's theorem thus implies the statement mathematically, which is not proved
 here; the statement covers only $J_1(N)$ and does not imply Javanpeykar's. With the existence of Néron
 models, Faltings' invariance of the height of a semistable Néron model under extension of the base
 field and the semistable reduction theorem, it gives the bound $13\cdot10^6N^{12}$ for the stable
@@ -510,9 +511,9 @@ record, DOI 10.1017/fms.2021.29, CC BY 4.0). The proof rests on
 A. Javanpeykar, *Polynomial bounds for Arakelov invariants of Belyi curves*, Algebra Number Theory 8
 (2014), Theorem 1.1.1, p. 90, the manuscript's citation, and on F. Diamond and J. Shurman, *A First
 Course in Modular Forms*, GTM 228, §3.9. AI-read: a three-lens adversarial reading of page images of
-the version of record, 2026-11-28 (docs/research/vonkanel-lemma41-readings-1128.md); the copy read
-was fetched against the host's robots rule and is no longer cited, and since the article is openly
-licensed the strict count rests on its text until a lawful copy is found. No person has read these
+the version of record, 2026-11-28 (docs/research/vonkanel-lemma41-readings-1128.md); the copy read was fetched against the host's robots rule and is no longer cited; the article is
+openly licensed (CC BY 4.0), and the statement rests on its text. The authors' copy, arXiv:1310.7263v2
+(Lemma 5.2), matches the statement, and an audit of its proof is pending. No person has read these
 pages.
 """,
     ),
