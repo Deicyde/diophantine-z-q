@@ -1,28 +1,68 @@
-# Builds a work-in-progress branch on request, so that agents without a local
-# Lean toolchain can compile their changes. It checks nothing beyond `lake build`.
-# It runs only by workflow_dispatch: the agent fleet pushes wip/** branches every
-# few minutes, and a build per push was far more Actions time than they need.
-
+# Manual validation for the two Theorem 5.3 inertia contributions.
 name: lean wip
 
 on:
   workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Earlier validation run ID with a build checkpoint
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: lean-wip-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     steps:
-      - name: Check out project
+      - name: Check out the validation branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space and add swap
+        run: |
+          set -euo pipefail
+          df -h / /mnt || true
+          free -h
+          # Preinstalled software this job does not use. A full build of the OneProof targets is about 15 GB
+          # (8 GB for this repository, 7 GB for Mathlib), and the cache archive needs room as well.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \
+            /usr/local/share/boost /usr/share/swift /usr/lib/jvm /usr/local/julia* /usr/local/share/chromium \
+            /usr/local/share/powershell /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az \
+            /usr/share/miniconda /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx
+          sudo swapoff -a
+          sudo rm -f /swapfile /mnt/swapfile
+          # Swap goes on the separate temporary disk when the runner has one. Otherwise it is a swap file on /,
+          # sized to leave about 75 GB of / for the toolchain and Mathlib (12 GB), the build (about 8 GB once the
+          # setup files are removed, see the build step), a cache archive of up to 10 GB, and a margin. The run of
+          # 2026-11-17 used an 82 GB swap file, filled / and stopped without saving.
+          if mountpoint -q /mnt; then
+            dir=/mnt
+            avail="$(df --output=avail -BG /mnt | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 2))
+          else
+            dir=
+            avail="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 75))
+            if [ "$size" -lt 8 ]; then size=8; fi
+          fi
+          if [ "$size" -gt 48 ]; then size=48; fi
+          if [ "$size" -ge 1 ]; then
+            sudo fallocate -l "${size}G" "$dir/swapfile"
+            sudo chmod 600 "$dir/swapfile"
+            sudo mkswap "$dir/swapfile"
+            sudo swapon "$dir/swapfile"
+          fi
+          free -h
+          df -h / /mnt || true
 
       - name: Install elan
         run: |
@@ -36,19 +76,166 @@ jobs:
           ./elan-init -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # One stalled download held this step for almost six hours (run 44115543349). Each attempt gets ten minutes;
+      # a retry downloads every file again, since a stopped download can leave a truncated archive.
       - name: Fetch the Mathlib build cache
-        run: lake exe cache get
-
-      - name: Build
+        timeout-minutes: 35
         run: |
-          set -o pipefail
-          lake build 2>&1 | tee build.log
+          timeout -k 30 600 lake exe cache get && exit 0
+          for attempt in 2 3; do
+            echo "::warning::lake exe cache get did not finish; attempt $attempt downloads every file again."
+            timeout -k 30 600 lake exe cache get! && exit 0
+          done
+          exit 1
 
-      - name: Report sorries and axioms of the main theorem
-        if: success()
+      - name: Restore the previous build of main
+        if: inputs.resume_run == ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            lean/.lake/build
+          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+
+      - name: Download the previous checkpoint
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_run }}
+          name: rc53-build-checkpoint
+          path: ${{ runner.temp }}/rc53-checkpoint
+
+      - name: Restore the previous checkpoint
+        if: inputs.resume_run != ''
+        env:
+          BUILD_KEY: ${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}
         run: |
-          cat > Report.lean <<'LEAN'
-          import ZInQKernel
-          #print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of
-          LEAN
-          lake env lean Report.lean
+          set -euo pipefail
+          checkpoint="$RUNNER_TEMP/rc53-checkpoint"
+          test "$(cat "$checkpoint/build-key")" = "$BUILD_KEY"
+          tar --zstd -xf "$checkpoint/build.tar.zst"
+          rm "$checkpoint/build.tar.zst"
+
+      - name: Build the two Theorem 5.3 contributions
+        id: build
+        timeout-minutes: 305
+        continue-on-error: true
+        run: |
+          # GitHub runs steps with bash -e. Errexit is off here so that a failed or stopped build still reaches
+          # the measurements and the exit status below.
+          set +e -uo pipefail
+          deadline=$(($(date +%s) + 295 * 60))
+          # Lake writes one setup file per module (`.lake/build/ir/**/*.setup.json`) listing the olean of every
+          # module in its import closure. Lean reads it once, when it starts compiling that module, and nothing
+          # reads it afterwards; at about 6 MB each they were 48 of the build's 53 GB on 2026-11-20 (issue #170).
+          # Remove the restored ones now, each new one two minutes after it was written, and the rest once the build
+          # ends.
+          drop_setup() { find .lake/build/ir lean/.lake/build/ir -name '*.setup.json' "$@" -delete 2> /dev/null; }
+          drop_setup
+          echo "started=true" >> "$GITHUB_OUTPUT"
+          setsid bash -o pipefail -c '
+            lake build \
+              +ZInQKernel.Contrib.OneProof.GoodReductionDivisionTowers \
+              +ZInQKernel.Contrib.OneProof.GlobalTateInertia \
+              2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
+          ' &
+          pid=$!
+          stopped=
+          peak_mem=0
+          peak_swap=0
+          while kill -0 "$pid" 2> /dev/null; do
+            drop_setup -mmin +2
+            avail="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
+            read -r mem swap <<< "$(free -m | awk '/^Mem:/ {m = $3} /^Swap:/ {s = $3} END {print m + 0, s + 0}')"
+            if [ "$mem" -gt "$peak_mem" ]; then peak_mem=$mem; fi
+            if [ "$swap" -gt "$peak_swap" ]; then peak_swap=$swap; fi
+            if [ "$avail" -lt 15 ]; then
+              stopped="only ${avail} GB free on /"
+            elif [ "$(date +%s)" -ge "$deadline" ]; then
+              stopped="295 minutes reached"
+            fi
+            if [ -n "$stopped" ]; then
+              echo "::warning::Stopping the build ($stopped) so that its progress can be saved."
+              kill -TERM -- "-$pid" 2> /dev/null
+              for _ in $(seq 60); do kill -0 "$pid" 2> /dev/null || break; sleep 1; done
+              kill -KILL -- "-$pid" 2> /dev/null
+              break
+            fi
+            sleep 30
+          done
+          wait "$pid"
+          status=$?
+          drop_setup
+          echo "::notice::Peak use, sampled every 30 s: ${peak_mem} MB of memory and ${peak_swap} MB of swap."
+          if sudo dmesg | grep -i -E 'oom-kill|out of memory'; then
+            echo "::warning::The kernel killed a process for lack of memory during the build."
+          fi
+          df -h / /mnt
+          du -sh .lake/build lean/.lake/build .lake/packages/mathlib/.lake/build 2> /dev/null
+          # A build that finished just as the stop fired counts as finished.
+          if [ -n "$stopped" ] && [ "$status" -ne 0 ]; then exit 1; fi
+          exit "$status"
+
+      - name: Check the exported proofs' axioms
+        if: steps.build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          probe="$RUNNER_TEMP/RC53Axioms.lean"
+          declarations="$RUNNER_TEMP/rc53-declarations"
+          cat > "$declarations" <<'EOF'
+          ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_proved
+          ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible
+          ZInQ.Contrib.OneProof.Ms7Mx.G3.kummerUnramifiedGoodOdd_proved
+          ZInQ.Contrib.OneProof.Ms7Mx.G3.nosInertiaTwoPower_proved
+          ZInQ.Contrib.OneProof.Ms2Calibration.Blocks.tateInertiaTrivialPrint_proved
+          EOF
+          {
+            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.GoodReductionDivisionTowers'
+            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.GlobalTateInertia'
+            while read -r decl; do printf '#print axioms %s\n' "$decl"; done < "$declarations"
+          } > "$probe"
+          lake env lean "$probe" | tee "$RUNNER_TEMP/rc53-axioms.txt"
+          while read -r decl; do
+            python3 -I scripts/one_proof/check_axioms.py "$RUNNER_TEMP/rc53-axioms.txt" "$decl" |
+              tee -a "$GITHUB_STEP_SUMMARY"
+          done < "$declarations"
+
+      - name: Keep the build log
+        if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rc53-lean-log
+          path: |
+            ${{ runner.temp }}/rc53-build.log
+            ${{ runner.temp }}/rc53-axioms.txt
+          retention-days: 7
+
+      - name: Package the compiled modules for a retry
+        if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
+        env:
+          BUILD_KEY: ${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}
+        run: |
+          set -euo pipefail
+          checkpoint="$RUNNER_TEMP/rc53-checkpoint"
+          mkdir -p "$checkpoint"
+          printf '%s\n' "$BUILD_KEY" > "$checkpoint/build-key"
+          paths=(.lake/build)
+          if [ -d lean/.lake/build ]; then paths+=(lean/.lake/build); fi
+          tar -I 'zstd -1 -T2' -cf "$checkpoint/build.tar.zst" "${paths[@]}"
+
+      - name: Save the checkpoint
+        if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rc53-build-checkpoint
+          path: ${{ runner.temp }}/rc53-checkpoint
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Report an unfinished or failed build
+        if: ${{ !cancelled() && steps.build.outcome == 'failure' }}
+        run: exit 1
