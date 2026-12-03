@@ -6,12 +6,12 @@ the characteristic of $k$. If two endomorphisms of $\mathcal A$ agree on every p
 $\mathcal A(k)$ of $\ell$-power order, they are equal.
 
 It is a published statement: the printed theorem, or a direct instance of it that needs no argument.
-It follows from Milne's Theorem 12.5 by the printed parts only: if $f$ and $g$ agree on every
+It follows from Milne's Lemma 12.2, that
+$\operatorname{Hom}(A,B)\to\operatorname{Hom}_{\mathbb Z_\ell}(T_\ell A,T_\ell B)$ is injective for
+every prime $\ell$ different from the characteristic: if $f$ and $g$ agree on every
 $\mathcal A_{\ell^n}(k)$, then $T_\ell(f-g)=0$ (Remark 8.4 describes $T_\ell\mathcal A$ as the limit
-of the $\mathcal A_{\ell^n}(k)$); the map
-$\mathbb Z_\ell\otimes\operatorname{End}(\mathcal A)\to\operatorname{End}(T_\ell\mathcal A)$ is
-injective, so $1\otimes(f-g)=0$; and $\operatorname{End}(\mathcal A)$ is a free $\mathbb Z$-module,
-so $f=g$. The difference is taken in the commutative group $\operatorname{End}(\mathcal A)$
+of the $\mathcal A_{\ell^n}(k)$), so $f=g$. Lemma 12.2 is proved without the finite generation of
+Theorem 12.5. The difference is taken in the commutative group $\operatorname{End}(\mathcal A)$
 (Corollary 2.4). The action of $\mathcal O$ plays no part. It is a hypothesis, not proved here.
 
 ## Depends on

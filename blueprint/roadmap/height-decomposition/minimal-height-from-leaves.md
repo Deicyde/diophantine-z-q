@@ -54,7 +54,7 @@ height hypothesis.
 - [Grothendieck's semistable reduction theorem](neron-models/semistable-reduction-theorem.md)
 - [Frobenius on the Tate module of Shimura's abelian variety](modular-galois/shimura-af-frobenius.md)
 - [The lower bound for the Faltings height](heights/bost-lower-bound.md)
-- [Von Känel's bound for the heights of modular Jacobians](heights/javanpeykar-bound.md)
+- [Von Känel's bound for the height of J₁(N)](heights/javanpeykar-bound.md)
 - [The moduli map of the level-three Shimura curve is holomorphic](shimura-curves/family-over-complex-shimura-curve.md)
 - [The Hodge–Tate theorem of Tate and Raynaud for abelian varieties](p-adic-hodge/fontaine-hodge-tate-abelian.md)
 - [Every abelian variety is projective](abelian-varieties/abelian-varieties-are-projective.md)

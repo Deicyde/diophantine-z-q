@@ -15,8 +15,10 @@ $\Delta$, which it calls unique. Lean proves that uniqueness, up to ring isomorp
 order of an imaginary quadratic field with discriminant $\Delta$ has class number $h(\Delta)$, so
 the statement gives the form the height argument uses: $\sqrt{|\Delta_R|}\le2n^2\exp(21000n^2)$ for
 every order $R$ with $\#\operatorname{Pic}(R)\le n$. The manuscript cites the proposition and
-applies it at $n=D$. A reviewer and a two-lens re-check rated it published against the printed page;
-no reading by a person is recorded. It is a hypothesis, not proved here.
+applies it at $n=D$. Three AI lenses read it in the author's copy, arXiv:2405.06456v2, which the
+journal published; a contributor's reading is recorded. The constant $21000$ comes from the constant
+$7000$ of Fowler's Proposition 2.6, which Oesterlé announces in Séminaire Bourbaki exp. 631 with its
+proof referred to a work then forthcoming. It is a hypothesis, not proved here.
 
 ## Depends on
 
