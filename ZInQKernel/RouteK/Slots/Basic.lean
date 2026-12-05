@@ -20,7 +20,7 @@ open scoped BigOperators
 def Admissible (B : ℚ) : Prop :=
   IsSquare B.den ∧ 0 < B ∧ B < 1 / 2 ∧ ∀ p ∈ poleS0, 4 ≤ padicValRat p B
 
-theorem poleCompleteness_iff_admissible :
+theorem poleCompleteness_iff_admissible [PoleCurve] :
     PoleCompleteness ↔ ∀ B, Admissible B → PoleSoluble B :=
   ⟨fun h _ hB => h _ hB.1 hB.2.1 hB.2.2.1 hB.2.2.2, fun h B h1 h2 h3 h4 => h B ⟨h1, h2, h3, h4⟩⟩
 

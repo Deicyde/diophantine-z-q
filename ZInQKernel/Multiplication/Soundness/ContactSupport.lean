@@ -46,7 +46,7 @@ theorem pow_24_le_rpow {M : ℕ} {f : ℤ} (hf : f ≠ 0) (h : ((M : ℤ)) ^ 25 
 
 /-- **The height of an accepted slope** (general form), given a six-contact bound
 `h(u) ≤ A M_S(u)²⁴` on `ℚ \ 𝒞`. -/
-theorem slope_height_le_of {S : Finset ℕ} {A : ℝ} (hA : 0 ≤ A)
+theorem slope_height_le_of [PoleCurve] {S : Finset ℕ} {A : ℝ} (hA : 0 ≤ A)
     (hest : ∀ u : ℚ, u ∉ contactSet → ratHeight u ≤ A * (contactSupport S u : ℝ) ^ 24)
     {t ℓ : ℚ} {c₀ : ℤ}
     (hout : ∀ p : ℕ, p.Prime → p ∉ S → 324 < p ∧ ¬ (p : ℤ) ∣ c₀ ∧ padicValRat p ℓ = 0)
@@ -67,7 +67,7 @@ theorem slope_height_le_of {S : Finset ℕ} {A : ℝ} (hA : 0 ≤ A)
 /-- **The height of an accepted slope.** Assume the six-contact estimate (in its minimal form
 `SixContactMin`). For `f = n₁n₂ - n₃ ≠ 0` and `t` with `Slope(t, ℓ₀; c_*, c_*n₁, c_*n₂, c_*n₃)`:
 `M_{S_mul}(t)²⁵ ∣ f` and `h(t) ≤ A_ht |f|^{24/25}`. -/
-theorem slope_height_le (hH : SixContactMin) (n : Fin 3 → ℤ)
+theorem slope_height_le [PoleCurve] (hH : SixContactMin) (n : Fin 3 → ℤ)
     (hf : n 0 * n 1 - n 2 ≠ 0) {t : ℚ} (hs : SlopePred t (Syntax.ell : ℚ) (certShifts n)) :
     ((contactSupport S_mul t : ℕ) : ℤ) ^ 25 ∣ n 0 * n 1 - n 2 ∧
       ratHeight t ≤ (Syntax.Aht : ℝ) * |((n 0 * n 1 - n 2 : ℤ) : ℝ)| ^ ((24 : ℝ) / 25) := by

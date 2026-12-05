@@ -264,7 +264,8 @@ theorem normTests_spec (R0 t : ℚ) (D : Fin 12 → K0) (j : Fin 12) (hR0 : R0 �
   · rw [ite_eq_right hj, prec_of_ge (by omega)]; push_cast; ring
 
 /-- **Semantics of the slope template.** -/
-theorem slope_rel_iff (t ℓ : ℚ) (c : Fin 4 → ℤ) (a : Fin 22 → ℚ) (ht : a 0 = t) (hℓ : a 1 = ℓ)
+theorem slope_rel_iff [PoleCurve]
+    (t ℓ : ℚ) (c : Fin 4 → ℤ) (a : Fin 22 → ℚ) (ht : a 0 = t) (hℓ : a 1 = ℓ)
     (hc : ∀ (i : Fin 4) (k : Fin 5), a ⟨2 + (5 * i + k), by omega⟩ = iota (c i) k) :
     slopeTemplate.Rel a ↔ SlopePred t ℓ c := by
   rw [slopeTemplate_rel_iff]

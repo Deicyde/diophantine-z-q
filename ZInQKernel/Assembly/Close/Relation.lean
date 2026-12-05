@@ -31,7 +31,7 @@ open Compiler.Universal (precisionCircuitOf)
 
 /-- The fixed library of the specification: constructors and fixed constants of the
 specification, program literal `c₃`, natural precision circuit `precisionCircuitOf c₃`. -/
-noncomputable abbrev closeSpecLib : List ExPoly :=
+noncomputable abbrev closeSpecLib [PoleCurve] : List ExPoly :=
   specLib specConstructors FixedConst.cstar.value FixedConst.ell.value FixedConst.T.value
     (Compiler.Universal.c3 : ℤ) (precisionCircuitOf (Compiler.Universal.c3 : ℤ))
 
@@ -52,7 +52,7 @@ theorem ofFn_rows (E₀ E₁ E₂ E₃ E₄ : Fin 5 → ℚ) :
 /-- **Input C on the specification** (the local `precision_rel_iff`). Under M, for all
 `E₀, …, E₄ ∈ ℚ⁵`, `Rel_precision(E₀, …, E₄)` holds exactly when `E_i = ι(c_i)` for some
 `c ∈ ℕ⁵` accepted by the precision relation. -/
-theorem spec_precision_iff
+theorem spec_precision_iff [PoleCurve]
     (hM : MultiplicationExact specConstructors FixedConst.cstar.value FixedConst.ell.value
       FixedConst.T.value)
     (E₀ E₁ E₂ E₃ E₄ : Fin 5 → ℚ) :
@@ -71,7 +71,7 @@ theorem spec_precision_iff
 exactly when there are `n, κ, a, l ∈ ℤ` with `N = ι(n)`, `K = ι(κ)`,
 `Prec(n, κ, a, l, n a) = accepts(enc n, enc κ, enc a, enc l, enc (n a))` and
 `|t - r(a, n a)| < ε_l`. -/
-theorem close_relation_iff
+theorem close_relation_iff [PoleCurve]
     (hM : MultiplicationExact specConstructors FixedConst.cstar.value FixedConst.ell.value
       FixedConst.T.value)
     (N K : Fin 5 → ℚ) (t : ℚ) :

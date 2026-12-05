@@ -70,18 +70,18 @@ theorem guard_maj : Maj B 2 (guardTemplate I T).poly :=
   guardTemplate_maj h.two_pow_le I T (sz_of_constructor_bound
     (one_le_of_two_pow_twenty_le h.two_pow_le) (h.constructors.guard T h.guard.1 h.guard.2))
 
-theorem multiply_maj : Maj B 6 (multiplyTemplate I cstar ell T).poly :=
+theorem multiply_maj [PoleCurve] : Maj B 6 (multiplyTemplate I cstar ell T).poly :=
   multiplyTemplate_maj h.two_pow_le (h.scalar_maj List.mem_cons_self) h.guard_maj
     (sz_C_of_le (natAbs_le_two_pow_pow_eight h.fixed))
 
-theorem natural_maj : Maj B 7 (naturalTemplate I cstar ell T).poly :=
+theorem natural_maj [PoleCurve] : Maj B 7 (naturalTemplate I cstar ell T).poly :=
   naturalTemplate_maj h.two_pow_le h.multiply_maj
 
 end LibraryAdmissible
 
 /-- **The templates of the library satisfy the majorant** at the heights proved for the Lean
 templates. -/
-theorem templateLibrary_maj_lean {I : Constructors E} {cstar ell T c3 : ℤ}
+theorem templateLibrary_maj_lean [PoleCurve] {I : Constructors E} {cstar ell T c3 : ℤ}
     (h : LibraryAdmissible B I cstar ell T c3) :
     ∀ i < 23, Maj B (templateLeanHeights.getD i 0) (getEx (templateLibrary I cstar ell T c3) i).poly := by
   have hB := h.two_pow_le
@@ -120,7 +120,7 @@ theorem templateLeanHeights_le_table :
 
 /-- **Template heights.** For an admissible bound `B`, every template of the constructed
 library satisfies the height majorant at its tabulated height. -/
-theorem templateLibrary_maj {I : Constructors E} {cstar ell T c3 : ℤ}
+theorem templateLibrary_maj [PoleCurve] {I : Constructors E} {cstar ell T c3 : ℤ}
     (h : LibraryAdmissible B I cstar ell T c3) :
     ∀ i < 23, Maj B (templateHeightTable.getD i 0) (getEx (templateLibrary I cstar ell T c3) i).poly :=
   fun i hi => (templateLibrary_maj_lean h i hi).mono (templateLeanHeights_le_table i hi)

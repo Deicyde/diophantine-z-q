@@ -90,11 +90,12 @@ variable (c3 : ℤ)
 
 /-- **The specified polynomial** `P_* ∈ ℤ[X_0, …, X_{292890231904}]` at the natural precision
 circuit with program literal `c₃`. -/
-noncomputable def specPstar : MvPolynomial (Fin 292890231905) ℤ := Pstar (precisionCircuitOf c3) c3
+noncomputable def specPstar [PoleCurve] :
+    MvPolynomial (Fin 292890231905) ℤ := Pstar (precisionCircuitOf c3) c3
 
 /-- `P_*` is `[[integers]]` in the variables `X_0, …, X_{292890231904}`: same coefficients, no
 larger total degree. -/
-theorem specPstar_spec (hB : Compiler.NodeCheck.HaltingAddMulBound) :
+theorem specPstar_spec [PoleCurve] (hB : Compiler.NodeCheck.HaltingAddMulBound) :
     MvPolynomial.rename Fin.val (specPstar c3) = PstarNat (precisionCircuitOf c3) c3 ∧
       (∀ d, (specPstar c3).coeff d =
         (PstarNat (precisionCircuitOf c3) c3).coeff (d.mapDomain Fin.val)) ∧
@@ -104,7 +105,7 @@ theorem specPstar_spec (hB : Compiler.NodeCheck.HaltingAddMulBound) :
   Pstar_spec _ _ (precisionShape_of hB c3)
 
 /-- **The rational zero projection of `P_*`.** -/
-theorem specPstar_zero_projection (hB : Compiler.NodeCheck.HaltingAddMulBound) (q : ℚ) :
+theorem specPstar_zero_projection [PoleCurve] (hB : Compiler.NodeCheck.HaltingAddMulBound) (q : ℚ) :
     (∃ w : Fin 292890231904 → ℚ,
         MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) (specPstar c3) = 0) ↔
       ∃ M : Fin 5 → ℚ, (valueExPoly specConstructors FixedConst.cstar.value FixedConst.ell.value

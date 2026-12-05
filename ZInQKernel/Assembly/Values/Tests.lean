@@ -83,7 +83,7 @@ theorem poleW_eq_vtW (n κ : ℤ) (t : ℚ) (h s₀ : ℤ) (η q : ℚ) :
   simp only [poleW, testC, vtW, testD_eq_vtD, algebraMap_K0, testR_eq_vtR]
 
 /-- **The six local tests in the form of the value-test template.** -/
-theorem test_iff (n κ : ℤ) (t : ℚ) :
+theorem test_iff [PoleCurve] (n κ : ℤ) (t : ℚ) :
     Test n κ t ↔ κ ≠ 0 ∧ t ∉ contactSet ∧ ∃ (h s₀ : ℤ) (η q : ℚ), h ≠ 0 ∧ h ≠ κ ∧ η ^ 2 = 1 ∧
       vtA0 t η q ≠ 0 ∧ vtW n κ t h s₀ η q ≠ 0 ∧ vtTheta n κ t h s₀ η q ≠ 0 ∧
       PoleSoluble (vtR t η q / vtTheta n κ t h s₀ η q ^ 2) := by

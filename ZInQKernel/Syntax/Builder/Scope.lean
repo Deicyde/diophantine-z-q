@@ -194,8 +194,8 @@ theorem log25Template_witnessScope : log25Template.WitnessScope :=
   Build.template_witnessScope_of_blocks_eq_nil 4 _ (by rw [log25Build_run])
     (by rw [log25Build_run]; exact blocks_feq _ _) log25Template_wf
 
-theorem poleTemplate_witnessScope : poleTemplate.WitnessScope :=
-  Build.template_witnessScope_of_blocks_eq_nil 1 _ (by rw [poleBuild_run]; decide)
+theorem poleTemplate_witnessScope [PoleCurve] : poleTemplate.WitnessScope :=
+  Build.template_witnessScope_of_blocks_eq_nil 1 _ (by rw [poleBuild_run]; simp)
     (by rw [poleBuild_run]; simp [Formula.blocks]) poleTemplate_wf
 
 /-- **Witness scope of the templates.** Every template of the library is in scope. -/
