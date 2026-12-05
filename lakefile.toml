@@ -15,6 +15,48 @@ path = "lean"
 
 [[lean_lib]]
 name = "ZInQKernel"
+leanOptions = { autoImplicit = false }
+
+# Vendored code inside `ZInQKernel/` keeps upstream's default options (`autoImplicit` on), so that its bytes stay
+# unchanged. The trees are those that THIRD_PARTY_NOTICES.md and the trees' own NOTICE / README / SOURCE_MANIFEST.json
+# files describe as copied or ported upstream sources. Lake builds a module with the last library in this file that can
+# build it (`Package.findModule?` searches the libraries with `findSomeRev?`), so this library must stay below
+# `ZInQKernel`.
+[[lean_lib]]
+name = "ZInQKernelVendored"
+globs = [
+  "ZInQKernel.Contrib.TauCeti.+",
+  "ZInQKernel.Contrib.OneProof.ImagQuadClassNumber.Vendor.+",
+  "ZInQKernel.Contrib.ProperPushforward.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.CuspFormIntegralBasis.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.CloudW02Connectedness.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.CloudB2X0Transitive.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.CloudB3W16Torsion.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.TorsionDensity.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.CloudW03NeronSurj.Vendor.+",
+  "ZInQKernel.Contrib.OneProof.MilneQuasiInverse.Vendor.+",
+  "ZInQKernel.Contrib.CloudB3W16Cartier.Vendor.+",
+  "ZInQKernel.Contrib.CloudW01Spread.StacksCore.+",
+  "ZInQKernel.Contrib.CloudW01Spread.StacksFrontier.+",
+  "ZInQKernel.Contrib.CloudB3W16Connected.StacksCore.+",
+  "ZInQKernel.Contrib.CloudB3W16Connected.StacksFrontier.+",
+  "ZInQKernel.Contrib.CloudB3W16Dimension.StacksCore.+",
+  "ZInQKernel.Contrib.CloudB3W16Dimension.StacksFrontier.+",
+  "ZInQKernel.Contrib.OneProof.EGAProperLimit.StacksCore.+",
+  "ZInQKernel.Contrib.OneProof.EGAProperLimit.StacksFrontier.+",
+  "ZInQKernel.Contrib.MulEtale.Direct.Original.+",
+  "ZInQKernel.Contrib.MulEtale.Direct.Shared.+",
+  "ZInQKernel.Contrib.MulEtale.StacksVendor.+",
+  "ZInQKernel.Contrib.CloudW06PoincareRigidity.AdjoinFinset",
+  "ZInQKernel.Contrib.CloudB3W17bReduced.Port.+",
+  "ZInQKernel.Contrib.CloudB3W17Hodge.Port.+",
+  "ZInQKernel.Contrib.CloudB3W17bOka.Oka.+",
+  "ZInQKernel.Contrib.CloudW07JacobiansCurves.+",
+  "ZInQKernel.Sieve.AuxResults",
+  "ZInQKernel.Sieve.Basic",
+  "ZInQKernel.Sieve.Selberg",
+  "ZInQKernel.Sieve.SelbergBounds"
+]
 
 # Vendored Green-Tao proof (Vilin97/Autoformalization, green-tao/, Apache-2.0); see
 # ThirdParty/GreenTao/NOTICE.md.

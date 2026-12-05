@@ -493,7 +493,7 @@ end Smith
 
 /-- **A singular matrix over `ℤ₂` has a left kernel vector with a coordinate equal to `1`.**
 PROVED. -/
-theorem exists_left_kernel_one (B : Matrix (Fin m) (Fin m) ℤ_[2]) (h : B.det = 0) :
+theorem exists_left_kernel_one {m : ℕ} (B : Matrix (Fin m) (Fin m) ℤ_[2]) (h : B.det = 0) :
     ∃ (c : Fin m → ℤ_[2]) (j₀ : Fin m), c j₀ = 1 ∧ c ᵥ* B = 0 := by
   classical
   obtain ⟨v, hv0, hv⟩ := Matrix.exists_vecMul_eq_zero_iff.mpr h
@@ -556,8 +556,8 @@ theorem card_acoef (i : ℕ) (hi : i ≠ 0) : Nat.card (Acoef i) = 2 ^ (i * i) :
     Fintype.card_fin, hdim, ← pow_mul, mul_comm]
 
 /-- **A singular reduced block has a cokernel at least as large as `A_i`.** PROVED. -/
-theorem card_coker_ge_of_det_eq_zero (B : Matrix (Fin m) (Fin m) ℤ_[2]) (h : B.det = 0) (i : ℕ)
-    (hi : i ≠ 0) :
+theorem card_coker_ge_of_det_eq_zero {m : ℕ} (B : Matrix (Fin m) (Fin m) ℤ_[2]) (h : B.det = 0)
+    (i : ℕ) (hi : i ≠ 0) :
     2 ^ (i * i) ≤
       Nat.card ((Fin m → Acoef i) ⧸ LinearMap.range (Matrix.mulVecLin (B.map (constRed i)))) := by
   classical

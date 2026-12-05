@@ -105,6 +105,8 @@ theorem congr_m {m' : NM α} (h : Up P m a b Q) (he : m = m') : Up P m' a b Q :=
 
 end Up
 
+variable {P : List NatNode → Prop}
+
 /-! ### Primitives -/
 
 theorem countKind_append_singleton (κ : NodeKind) (l : List NatNode) (n : NatNode) :

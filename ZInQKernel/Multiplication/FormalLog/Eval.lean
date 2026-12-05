@@ -132,25 +132,26 @@ theorem hasSum_ev2 [CompleteSpace K] {t₁ t₂ : K} (h₁ : 1 ≤ vK K t₁) (h
 
 /-! ### Evaluation is a ring homomorphism -/
 
-theorem ev2_one : ev2 t₁ t₂ (1 : MvPowerSeries (Fin 2) K) = 1 := by
+theorem ev2_one {t₁ t₂ : K} : ev2 t₁ t₂ (1 : MvPowerSeries (Fin 2) K) = 1 := by
   classical
   rw [ev2, tsum_eq_single 0]
   · simp [monoVal]
   · intro n hn; rw [coeff_one, ite_eq_right hn, zero_mul]
 
-theorem ev2_C (a : K) : ev2 t₁ t₂ (MvPowerSeries.C a : MvPowerSeries (Fin 2) K) = a := by
+theorem ev2_C {t₁ t₂ : K} (a : K) :
+    ev2 t₁ t₂ (MvPowerSeries.C a : MvPowerSeries (Fin 2) K) = a := by
   classical
   rw [ev2, tsum_eq_single 0]
   · simp [monoVal]
   · intro n hn; rw [coeff_C, ite_eq_right hn, zero_mul]
 
-theorem ev2_X_zero : ev2 t₁ t₂ (MvPowerSeries.X 0 : MvPowerSeries (Fin 2) K) = t₁ := by
+theorem ev2_X_zero {t₁ t₂ : K} : ev2 t₁ t₂ (MvPowerSeries.X 0 : MvPowerSeries (Fin 2) K) = t₁ := by
   classical
   rw [ev2, tsum_eq_single (Finsupp.single 0 1)]
   · simp [monoVal]
   · intro n hn; rw [coeff_X, ite_eq_right hn, zero_mul]
 
-theorem ev2_X_one : ev2 t₁ t₂ (MvPowerSeries.X 1 : MvPowerSeries (Fin 2) K) = t₂ := by
+theorem ev2_X_one {t₁ t₂ : K} : ev2 t₁ t₂ (MvPowerSeries.X 1 : MvPowerSeries (Fin 2) K) = t₂ := by
   classical
   rw [ev2, tsum_eq_single (Finsupp.single 1 1)]
   · simp [monoVal]
