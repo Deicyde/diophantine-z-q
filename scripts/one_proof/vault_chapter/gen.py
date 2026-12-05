@@ -292,7 +292,7 @@ for g in groups:
     if len(fs) == 1:
         body += ['It is not proved here.', '']
     elif len(present) == 1:
-        body += [para(f"All {w(len(fs))} {PHRASE[present[0][0]][1]}; none is proved here."), '']
+        body += [para(f"{'Both' if len(fs) == 2 else f'All {w(len(fs))}'} {PHRASE[present[0][0]][1]}; none is proved here."), '']
     else:
         parts = [f"{w(n)} {PHRASE[k][n > 1]}" for k, n in present]
         body += [para(f"Of these {w(len(fs))} statements, {', '.join(parts[:-1])} and {parts[-1]}; none is proved here."), '']
