@@ -25,7 +25,7 @@ namespace FullLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] {L : Submodule ℤ V}
 
 omit [Module ℚ V] in
-theorem span_basis (c : Basis ι ℤ L) :
+theorem span_basis {ι : Type*} (c : Basis ι ℤ L) :
     Submodule.span ℤ (Set.range fun i => (c i : V)) = L := by
   change Submodule.span ℤ (Set.range (L.subtype ∘ c)) = L
   rw [Set.range_comp, ← Submodule.map_span, c.span_eq, Submodule.map_subtype_top]
