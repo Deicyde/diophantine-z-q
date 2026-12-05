@@ -244,9 +244,21 @@ theorem exists_chainCoreC3 {h28 : _} (hI : ZInQ.Manuscript.RC.Local.IwasawaGener
         (SV2Chain.chainZ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e) L) ∧
       ∃ T : ChainCoreT (chainTextInputsOf J) Pc,
         ∃ hG' : T.Gs = (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).Gs,
-        ∀ s (h : s ∈ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).Gs),
+        Pc.pin.mX = ((SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).pre.m0,
+          (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).pre.m1,
+          (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).pre.m2) ∧
+        HEq Pc.pin.X (limCx famU famU_le (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).Gs
+          (SV2Chain.chainRX (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e))) ∧
+        (∀ s (h : s ∈ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).Gs),
           (T.cd s (hG' ▸ h)).st0.z =
-            SV2Chain.chainZ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e) L s :=
+            SV2Chain.chainZ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e) L s) ∧
+        (∀ s (h : s ∈ (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).Gs),
+          HEq (T.cd s (hG' ▸ h))
+            (scaleCD (L s) (addrCD (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e) s h))) ∧
+        T.bw = (fun s i => L s • (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).pre.bw s i) ∧
+        T.r = (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).r ∧
+        HEq T.RM (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).RM ∧
+        HEq T.σB (SV2Chain.coreOf J M cp emb κ print hcf hrk gap e).σB :=
   SV2Chain.exists_chainCoreT_C3 J M cp emb κ print hcf hrk gap e L hPT hGD hML
     (tauSelS (chainTextInputsOf J).textPres (chainTextInputsOf J).noPads)
     (cSS_closed (chainTextInputsOf J).textPres (chainTextInputsOf J).noPads
