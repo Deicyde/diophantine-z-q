@@ -19,7 +19,7 @@ variable {p : ℕ} [hp : Fact p.Prime]
 
 /-- **The congruence at an odd contact prime**, for an arbitrary normalization `ℓ` and shift
 `c₀`: the properties of `p` used are `p > 324`, `p ∤ c₀` and `v_p(ℓ) = 0`. -/
-theorem local_congruence_of (hp324 : 324 < p) {t ℓ : ℚ} {c₀ : ℤ} (n : Fin 3 → ℤ)
+theorem local_congruence_of [PoleCurve] (hp324 : 324 < p) {t ℓ : ℚ} {c₀ : ℤ} (n : Fin 3 → ℤ)
     (hc₀ : ¬ (p : ℤ) ∣ c₀) (hℓ : padicValRat p ℓ = 0)
     (hs : SlopePred t ℓ ![c₀, c₀ * n 0, c₀ * n 1, c₀ * n 2]) {c : ℚ} (hc : c ∈ contactSet)
     (hk : 0 < padicValRat p (t - c)) (hodd : Odd (padicValRat p (t - c))) :
@@ -32,7 +32,7 @@ theorem local_congruence_of (hp324 : 324 < p) {t ℓ : ℚ} {c₀ : ℤ} (n : Fi
 /-- **The congruence at an odd contact prime.** If `t`
 satisfies `Slope(t, ℓ₀; c_*, c_*n₁, c_*n₂, c_*n₃)` and `p ∉ S_mul` is an odd contact prime of
 `t`, then `n₁n₂ ≡ n₃ (mod p²⁵)`. -/
-theorem local_congruence (n : Fin 3 → ℤ) {t : ℚ}
+theorem local_congruence [PoleCurve] (n : Fin 3 → ℤ) {t : ℚ}
     (hs : SlopePred t (Syntax.ell : ℚ) (certShifts n)) (p : ℕ) (hp : p.Prime) (hpS : p ∉ S_mul)
     (hcontact : IsOddContactPrime t p) : (p : ℤ) ^ 25 ∣ n 0 * n 1 - n 2 := by
   have : Fact p.Prime := ⟨hp⟩

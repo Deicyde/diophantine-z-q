@@ -43,24 +43,24 @@ variable {E : Type} (I : Constructors E) (cstar ell T c3 : ℤ) (N : NatCircuit)
 
 /-- `[[integers]]` over the template library with constructors `I` and constants
 `c_*, ℓ, T, c₃`. -/
-noncomputable def PstarNatOf : Poly := (getEx (specLib I cstar ell T c3 N) 6).poly
+noncomputable def PstarNatOf [PoleCurve] : Poly := (getEx (specLib I cstar ell T c3 N) 6).poly
 
 /-- `P_*`: `[[integers]]` in the variables `X_0, …, X_{292890231904}`, variables of larger index
 replaced by `0`. -/
-noncomputable def PstarOf : MvPolynomial (Fin 292890231905) ℤ :=
+noncomputable def PstarOf [PoleCurve] : MvPolynomial (Fin 292890231905) ℤ :=
   killCompl Fin.val_injective (PstarNatOf I cstar ell T c3 N)
 
 /-- The denotation of `value` (recipe `5`). -/
-noncomputable def valueExPoly : ExPoly := getEx (specLib I cstar ell T c3 N) 5
+noncomputable def valueExPoly [PoleCurve] : ExPoly := getEx (specLib I cstar ell T c3 N) 5
 
 /-- The denotation of `integers` (recipe `6`). -/
-noncomputable def integersExPoly : ExPoly := getEx (specLib I cstar ell T c3 N) 6
+noncomputable def integersExPoly [PoleCurve] : ExPoly := getEx (specLib I cstar ell T c3 N) 6
 
-theorem valueExPoly_params : (valueExPoly I cstar ell T c3 N).params = 6 := by
+theorem valueExPoly_params [PoleCurve] : (valueExPoly I cstar ell T c3 N).params = 6 := by
   rw [valueExPoly, getEx_specLib I cstar ell T c3 N (by decide)]
   rfl
 
-theorem integersExPoly_params : (integersExPoly I cstar ell T c3 N).params = 1 := by
+theorem integersExPoly_params [PoleCurve] : (integersExPoly I cstar ell T c3 N).params = 1 := by
   rw [integersExPoly, getEx_specLib I cstar ell T c3 N (by decide)]
   rfl
 
@@ -68,7 +68,7 @@ theorem integersExPoly_params : (integersExPoly I cstar ell T c3 N).params = 1 :
 noncomputable def integersArgs : List Poly := (point 1 ++ [0]).map X
 
 /-- **Unfolding the root**: `[[integers]] = value[X_1, …, X_5, X_0; 6]²`. -/
-theorem PstarNatOf_eq : PstarNatOf I cstar ell T c3 N =
+theorem PstarNatOf_eq [PoleCurve] : PstarNatOf I cstar ell T c3 N =
     ((valueExPoly I cstar ell T c3 N).callList integersArgs 6) ^ 2 := by
   rw [PstarNatOf, getEx_specLib_six]
   show Recipe.poly _ _ (specIntegers N c3) = _
@@ -83,7 +83,7 @@ theorem getPoly_integersArgs (x : ℕ → ℚ) (i : Fin 6) :
   fin_cases i <;> simp [integersArgs, getPoly, point, List.range']
 
 /-- `Rel_integers(q)` is the existence of a zero of `[[integers]]` with `x₀ = q`. -/
-theorem integers_rel_iff (q : ℚ) :
+theorem integers_rel_iff [PoleCurve] (q : ℚ) :
     (integersExPoly I cstar ell T c3 N).Rel (fun _ => q) ↔
       ∃ x : ℕ → ℚ, x 0 = q ∧ ev x (PstarNatOf I cstar ell T c3 N) = 0 := by
   have hwf := specLib_wf_6 I cstar ell T c3 N
@@ -109,7 +109,7 @@ theorem append_snoc_apply (M : Fin 5 → ℚ) (q : ℚ) (i : ℕ) (hi : i < 6) :
     exact Fin.append_right M ![q] 0
 
 /-- A zero of `[[integers]]` with `x₀ = q` is a code `M` with `Rel_value(M, q)`. -/
-theorem exists_zero_integers_iff (q : ℚ) :
+theorem exists_zero_integers_iff [PoleCurve] (q : ℚ) :
     (∃ x : ℕ → ℚ, x 0 = q ∧ ev x (PstarNatOf I cstar ell T c3 N) = 0) ↔
       ∃ M : Fin 5 → ℚ, (valueExPoly I cstar ell T c3 N).Rel
         (fun i => Fin.append M ![q] (Fin.cast (valueExPoly_params I cstar ell T c3 N) i)) := by
@@ -166,7 +166,7 @@ theorem exists_zero_integers_iff (q : ℚ) :
 /-- **The Fin form of `P_*`.** Given the shape of the natural precision circuit, `P_*` renamed
 into `ℕ`-indexed variables is `[[integers]]`; it has the coefficients of `[[integers]]`, no larger
 total degree, and its value at `v` is the value of `[[integers]]` at `v` extended by zeros. -/
-theorem PstarOf_spec (hN : PrecisionShape N c3) :
+theorem PstarOf_spec [PoleCurve] (hN : PrecisionShape N c3) :
     rename Fin.val (PstarOf I cstar ell T c3 N) = PstarNatOf I cstar ell T c3 N ∧
       (∀ d, (PstarOf I cstar ell T c3 N).coeff d =
         (PstarNatOf I cstar ell T c3 N).coeff (d.mapDomain Fin.val)) ∧
@@ -181,7 +181,7 @@ theorem PstarOf_spec (hN : PrecisionShape N c3) :
   exact ⟨hQ, h1, h2, h3⟩
 
 /-- Zeros of `P_*` with first coordinate `q` are zeros of `[[integers]]` with `x₀ = q`. -/
-theorem exists_zero_PstarOf_iff (hN : PrecisionShape N c3) (q : ℚ) :
+theorem exists_zero_PstarOf_iff [PoleCurve] (hN : PrecisionShape N c3) (q : ℚ) :
     (∃ w : Fin 292890231904 → ℚ,
         eval₂ (Int.castRingHom ℚ) (Fin.cons q w) (PstarOf I cstar ell T c3 N) = 0) ↔
       ∃ x : ℕ → ℚ, x 0 = q ∧ ev x (PstarNatOf I cstar ell T c3 N) = 0 := by
@@ -205,7 +205,7 @@ theorem exists_zero_PstarOf_iff (hN : PrecisionShape N c3) (q : ℚ) :
 following are equivalent: (1) some `w ∈ ℚ^{292890231904}` has `P_*(q, w) = 0`;
 (2) `Rel_integers(q)`; (3) some `x : ℕ → ℚ` with `x₀ = q` has `[[integers]](x) = 0`; (4) some
 `M ∈ ℚ⁵` has `Rel_value(M, q)`. -/
-theorem PstarOf_zero_projection (hN : PrecisionShape N c3) (q : ℚ) :
+theorem PstarOf_zero_projection [PoleCurve] (hN : PrecisionShape N c3) (q : ℚ) :
     ((∃ w : Fin 292890231904 → ℚ,
         eval₂ (Int.castRingHom ℚ) (Fin.cons q w) (PstarOf I cstar ell T c3 N) = 0) ↔
       (integersExPoly I cstar ell T c3 N).Rel (fun _ => q)) ∧
@@ -230,16 +230,16 @@ variable (N : NatCircuit) (c3 : ℤ)
 circuit `N` and the program literal `c₃`: `[[integers]]` over the template library with the
 constructors of the specification and the fixed constants `c_*`, `ℓ`, `T`, every variable of
 index above `292890231904` replaced by `0`. -/
-noncomputable def Pstar : MvPolynomial (Fin 292890231905) ℤ :=
+noncomputable def Pstar [PoleCurve] : MvPolynomial (Fin 292890231905) ℤ :=
   PstarOf specConstructors FixedConst.cstar.value FixedConst.ell.value FixedConst.T.value c3 N
 
 /-- `[[integers]]` of the specification. -/
-noncomputable def PstarNat : Poly :=
+noncomputable def PstarNat [PoleCurve] : Poly :=
   PstarNatOf specConstructors FixedConst.cstar.value FixedConst.ell.value FixedConst.T.value c3 N
 
 /-- `P_*` is `[[integers]]` read in `Fin 292890231905`, with the same coefficients and no larger
 total degree. -/
-theorem Pstar_spec (hN : PrecisionShape N c3) :
+theorem Pstar_spec [PoleCurve] (hN : PrecisionShape N c3) :
     rename Fin.val (Pstar N c3) = PstarNat N c3 ∧
       (∀ d, (Pstar N c3).coeff d = (PstarNat N c3).coeff (d.mapDomain Fin.val)) ∧
       (Pstar N c3).totalDegree ≤ (PstarNat N c3).totalDegree ∧
@@ -249,7 +249,7 @@ theorem Pstar_spec (hN : PrecisionShape N c3) :
 
 /-- **The rational zero projection of `P_*`**: `P_*(q, w) = 0` for some rational `w` exactly when
 `Rel_value(M, q)` for some `M ∈ ℚ⁵`. -/
-theorem Pstar_zero_projection (hN : PrecisionShape N c3) (q : ℚ) :
+theorem Pstar_zero_projection [PoleCurve] (hN : PrecisionShape N c3) (q : ℚ) :
     (∃ w : Fin 292890231904 → ℚ, eval₂ (Int.castRingHom ℚ) (Fin.cons q w) (Pstar N c3) = 0) ↔
       ∃ M : Fin 5 → ℚ, (valueExPoly specConstructors FixedConst.cstar.value FixedConst.ell.value
         FixedConst.T.value c3 N).Rel (fun i => Fin.append M ![q] (Fin.cast

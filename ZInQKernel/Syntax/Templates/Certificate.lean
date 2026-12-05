@@ -193,7 +193,7 @@ noncomputable def slopeGroup (C : Fin 20 → Poly) (den1 den2 R : Poly) :
 
 /-- The construction of `slope` on the slope `t`, the integer `ℓ` and the coordinates `C` of
 the points `C₀, …, C₃`. -/
-noncomputable def slopeBuild (t ell : Poly) (C : Fin 20 → Poly) : Build Formula := do
+noncomputable def slopeBuild [PoleCurve] (t ell : Poly) (C : Fin 20 → Poly) : Build Formula := do
   let eta ← Build.fresh
   let q ← Build.fresh
   let R0 ← Build.fresh
@@ -220,13 +220,15 @@ noncomputable def slopeBuild (t ell : Poly) (C : Fin 20 → Poly) : Build Formul
 
 /-- **The slope template** (template index `7`): parameters `t = X₀`, `ℓ = X₁` and the points
 `C_i = (X_{2+5i}, …, X_{6+5i})`. -/
-noncomputable def slopeTemplate : ExPoly := Build.template 22 (slopeBuild (X 0) (X 1) (varArgs 2 20))
+noncomputable def slopeTemplate [PoleCurve] :
+    ExPoly := Build.template 22 (slopeBuild (X 0) (X 1) (varArgs 2 20))
 
 /-- The call blocks of `slope`, in order. -/
 def slopeBlocks : List (ℕ × ℕ) :=
   [(53, 162), (266, 162), (479, 162), (692, 162), (905, 162), (1118, 162), (1309, 11)]
 
-theorem slope_facts : Build.Facts 22 (slopeBuild (X 0) (X 1) (varArgs 2 20)) 1320 slopeBlocks [] := by
+theorem slope_facts [PoleCurve] :
+    Build.Facts 22 (slopeBuild (X 0) (X 1) (varArgs 2 20)) 1320 slopeBlocks [] := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
   have := testGroupTemplate_wf
   have := testGroupTemplate_witnesses
@@ -256,7 +258,7 @@ noncomputable def slopeGroupFormula (C : Fin 20 → Poly) (den1 den2 R : Poly) (
 /-- The formula of `slope` with the variables of the article: `η = X₂₂`, `q = X₂₃`,
 `R₀ = X₂₄`, inverse witnesses `X₂₅, …, X₂₈`, the six groups at bases `29 + 213g`, `B = X₁₃₀₇`,
 `u_θ = X₁₃₀₈` and the pole block at `1309`. -/
-noncomputable def slopeFormula : Formula :=
+noncomputable def slopeFormula [PoleCurve] : Formula :=
   let t := X 0
   let ell := X 1
   let eta := X 22
@@ -274,20 +276,22 @@ noncomputable def slopeFormula : Formula :=
     slopeGroupFormula C den1 den2 R 881 ++ slopeGroupFormula C den1 den2 R 1094 ++
     [nzFormula θ 1308, .eq (X 1307 * θ ^ 2) R, .call poleTemplate ![X 1307] 1309])
 
-theorem slopeBuild_formula : (slopeBuild (X 0) (X 1) (varArgs 2 20) ⟨22, []⟩).1 = slopeFormula := by
+theorem slopeBuild_formula [PoleCurve] :
+    (slopeBuild (X 0) (X 1) (varArgs 2 20) ⟨22, []⟩).1 = slopeFormula := by
   dsimp only [slopeBuild, slopeGroup, Build.bind_apply, Build.pure_apply, Build.call,
     Build.freshPairs, Build.fresh, Build.nz, Build.fdiv, Build.fnz]
   simp only [testGroupTemplate_witnesses]
   rfl
 
-theorem slopeTemplate_params : slopeTemplate.params = 22 := rfl
+theorem slopeTemplate_params [PoleCurve] : slopeTemplate.params = 22 := rfl
 
-theorem slopeTemplate_witnesses : slopeTemplate.witnesses = 1298 := slope_facts.witnesses
+theorem slopeTemplate_witnesses [PoleCurve] :
+    slopeTemplate.witnesses = 1298 := slope_facts.witnesses
 
-theorem slopeTemplate_wf : slopeTemplate.WF := slope_facts.wf
+theorem slopeTemplate_wf [PoleCurve] : slopeTemplate.WF := slope_facts.wf
 
 /-- The relation of `slope` through its private blocks. -/
-theorem slopeTemplate_rel_iff (a : Fin 22 → ℚ) :
+theorem slopeTemplate_rel_iff [PoleCurve] (a : Fin 22 → ℚ) :
     slopeTemplate.Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 22, y i = a i) ∧ slopeFormula.Lift y := by
   unfold slopeTemplate
   rw [← slopeBuild_formula]
@@ -307,7 +311,8 @@ noncomputable def heightRoot (P : Code) : Build (Poly × Poly × Poly × List Fo
 
 /-- One quantity `Q` of the height certificate: three fresh slopes `s₀, s₁, s₂`, the atom
 `s₀ + s₁ + s₂ ≐ Q` and the calls `slope[s_l, ℓ, C]`. -/
-noncomputable def heightQuantity (Q ell : Poly) (C : Fin 20 → Poly) : Build (List Formula) := do
+noncomputable def heightQuantity [PoleCurve]
+    (Q ell : Poly) (C : Fin 20 → Poly) : Build (List Formula) := do
   let s0 ← Build.fresh
   let s1 ← Build.fresh
   let s2 ← Build.fresh
@@ -318,7 +323,7 @@ noncomputable def heightQuantity (Q ell : Poly) (C : Fin 20 → Poly) : Build (L
 
 /-- The construction of `height_certificate` on the roots `P₀, P₁, P₂`, the integer `ℓ` and the
 coordinates `C` of the points `C₀, …, C₃`. -/
-noncomputable def heightBuild (P0 P1 P2 : Code) (ell : Poly) (C : Fin 20 → Poly) :
+noncomputable def heightBuild [PoleCurve] (P0 P1 P2 : Code) (ell : Poly) (C : Fin 20 → Poly) :
     Build Formula := do
   let ⟨a00, a01, b0, f0⟩ ← heightRoot P0
   let ⟨a10, a11, b1, f1⟩ ← heightRoot P1
@@ -336,7 +341,7 @@ noncomputable def heightBuild (P0 P1 P2 : Code) (ell : Poly) (C : Fin 20 → Pol
 
 /-- **The height certificate template** (template index `8`): parameters the points
 `P_i = (X_{5i}, …, X_{5i+4})`, `ℓ = X₁₅` and the points `C_i = (X_{16+5i}, …, X_{20+5i})`. -/
-noncomputable def heightTemplate : ExPoly :=
+noncomputable def heightTemplate [PoleCurve] : ExPoly :=
   Build.template 36 (heightBuild (varPoint 0) (varPoint 5) (varPoint 10) (X 15) (varArgs 16 20))
 
 /-- The call blocks of `height_certificate`, in order. -/
@@ -348,7 +353,7 @@ def heightBlocks : List (ℕ × ℕ) :=
     (28649, 1298), (29947, 1298), (31248, 1298), (32546, 1298), (33844, 1298)]
 
 set_option maxRecDepth 20000 in
-theorem height_facts : Build.Facts 36
+theorem height_facts [PoleCurve] : Build.Facts 36
     (heightBuild (varPoint 0) (varPoint 5) (varPoint 10) (X 15) (varArgs 16 20)) 35142
     heightBlocks [] := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
@@ -369,14 +374,14 @@ noncomputable def heightRootFormula (P : Code) (b : ℕ) : List Formula :=
 /-- The formulas of quantity `k` of the height certificate at base `c = 69 + 3897k`:
 `s₀ + s₁ + s₂ ≐ Q` with `s_l = X_{c+l}` and the calls `slope[s_l, ℓ, C]` (blocks at
 `c + 3 + 1298l`). -/
-noncomputable def heightQuantityFormula (Q : Poly) (c : ℕ) : List Formula :=
+noncomputable def heightQuantityFormula [PoleCurve] (Q : Poly) (c : ℕ) : List Formula :=
   [.eq (X c + X (c + 1) + X (c + 2)) Q,
     .call slopeTemplate (Fin.append ![X c, X 15] (varArgs 16 20)) (c + 3),
     .call slopeTemplate (Fin.append ![X (c + 1), X 15] (varArgs 16 20)) (c + 1301),
     .call slopeTemplate (Fin.append ![X (c + 2), X 15] (varArgs 16 20)) (c + 2599)]
 
 /-- The formula of `height_certificate` with the variables of the article. -/
-noncomputable def heightFormula : Formula :=
+noncomputable def heightFormula [PoleCurve] : Formula :=
   .and (heightRootFormula (varPoint 0) 36 ++ heightRootFormula (varPoint 5) 47 ++
     heightRootFormula (varPoint 10) 58 ++
     heightQuantityFormula (X 43) 69 ++ heightQuantityFormula (X 44) 3966 ++
@@ -385,7 +390,7 @@ noncomputable def heightFormula : Formula :=
     heightQuantityFormula (X 65) 23451 ++ heightQuantityFormula (X 66) 27348 ++
     heightQuantityFormula (X 67) 31245)
 
-theorem heightBuild_formula :
+theorem heightBuild_formula [PoleCurve] :
     (heightBuild (varPoint 0) (varPoint 5) (varPoint 10) (X 15) (varArgs 16 20) ⟨36, []⟩).1 =
       heightFormula := by
   dsimp only [heightBuild, heightRoot, heightQuantity, Build.bind_apply, Build.pure_apply,
@@ -393,14 +398,15 @@ theorem heightBuild_formula :
   simp only [memberTemplate_witnesses, slopeTemplate_witnesses]
   rfl
 
-theorem heightTemplate_params : heightTemplate.params = 36 := rfl
+theorem heightTemplate_params [PoleCurve] : heightTemplate.params = 36 := rfl
 
-theorem heightTemplate_witnesses : heightTemplate.witnesses = 35106 := height_facts.witnesses
+theorem heightTemplate_witnesses [PoleCurve] :
+    heightTemplate.witnesses = 35106 := height_facts.witnesses
 
-theorem heightTemplate_wf : heightTemplate.WF := height_facts.wf
+theorem heightTemplate_wf [PoleCurve] : heightTemplate.WF := height_facts.wf
 
 /-- The relation of `height_certificate` through its private blocks. -/
-theorem heightTemplate_rel_iff (a : Fin 36 → ℚ) :
+theorem heightTemplate_rel_iff [PoleCurve] (a : Fin 36 → ℚ) :
     heightTemplate.Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 36, y i = a i) ∧ heightFormula.Lift y := by
   unfold heightTemplate
   rw [← heightBuild_formula]

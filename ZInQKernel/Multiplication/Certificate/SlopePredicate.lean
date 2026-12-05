@@ -49,7 +49,7 @@ theorem traceTheta_eq (W : Fin 6 → K0) : traceTheta W = 2 * (∑ g, (W g)⁻¹
   trace_K0 _
 
 /-- **The slope predicate** `Slope(t, ℓ; c)`. The six groups are `(h g, z g)`. -/
-def SlopePred (t ℓ : ℚ) (c : Fin 4 → ℤ) : Prop :=
+def SlopePred [PoleCurve] (t ℓ : ℚ) (c : Fin 4 → ℤ) : Prop :=
   t ∉ contactSet ∧ t ≠ 1 ∧ ℓ ≠ 0 ∧
     ∃ (η q : ℚ) (h : Fin 6 → ℤ) (z : Fin 6 → Fin 3 → ℤ),
       (η = 1 ∨ η = -1) ∧ slopeA (slopeR0 η t) q ≠ 0 ∧ (∀ g, h g ≠ 0 ∧ h g ≠ c 0) ∧
@@ -74,7 +74,7 @@ theorem slopeR0_ne_zero {η t : ℚ} (hη : η = 1 ∨ η = -1) (ht : t ∉ cont
 
 /-- The pole input `R/Θ²` of a slope is nonzero, so the prefactor `B` of `Q_pole` does not make
 the pole constraint vacuous. -/
-theorem SlopePred.poleInput_ne_zero {t ℓ : ℚ} {c : Fin 4 → ℤ} (hs : SlopePred t ℓ c) :
+theorem SlopePred.poleInput_ne_zero [PoleCurve] {t ℓ : ℚ} {c : Fin 4 → ℤ} (hs : SlopePred t ℓ c) :
     ∃ (η q : ℚ) (h : Fin 6 → ℤ) (z : Fin 6 → Fin 3 → ℤ),
       slopeR ℓ (slopeA (slopeR0 η t) q) (slopeR0 η t) /
         traceTheta (fun g => groupW (slopeR ℓ (slopeA (slopeR0 η t) q) (slopeR0 η t))

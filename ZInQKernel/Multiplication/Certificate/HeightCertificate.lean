@@ -30,13 +30,13 @@ def nineQ (A : Fin 3 → Fin 2 → ℚ) (b : Fin 3 → ℚ) : Fin 9 → ℚ :=
 /-- The height-certificate predicate on three inputs `Y`: denominators `b_i ≠ 0` with
 `b_i (Y_i)₁ = a_{i0}`, `b_i (Y_i)₂ = a_{i1}`, and each of the nine quantities a sum of three
 slopes satisfying `Slope(·, ℓ; c)`. -/
-def HeightCert (Y : Fin 3 → Fin 5 → ℚ) (ℓ : ℚ) (c : Fin 4 → ℤ) : Prop :=
+def HeightCert [PoleCurve] (Y : Fin 3 → Fin 5 → ℚ) (ℓ : ℚ) (c : Fin 4 → ℤ) : Prop :=
   ∃ (A : Fin 3 → Fin 2 → ℚ) (b : Fin 3 → ℚ),
     (∀ i, b i ≠ 0 ∧ b i * Y i 1 = A i 0 ∧ b i * Y i 2 = A i 1) ∧
     ∀ k : Fin 9, ∃ s : Fin 3 → ℚ, s 0 + s 1 + s 2 = nineQ A b k ∧ ∀ l, SlopePred (s l) ℓ c
 
 /-- A slope call of the certificate. -/
-theorem height_slope_call (y : ℕ → ℚ) (ℓ : ℚ) (c : Fin 4 → ℤ) (hℓ : y 15 = ℓ)
+theorem height_slope_call [PoleCurve] (y : ℕ → ℚ) (ℓ : ℚ) (c : Fin 4 → ℤ) (hℓ : y 15 = ℓ)
     (hC : ∀ (i : Fin 4) (k : Fin 5), y (16 + (5 * i + k)) = iota (c i) k) (s w : ℕ) :
     (Formula.call slopeTemplate (Fin.append ![X s, X 15] (varArgs 16 20)) w).Lift y ↔
       SlopePred (y s) ℓ c := by
@@ -111,7 +111,8 @@ end hcY
 /-! ### The theorem -/
 
 /-- **Semantics of the height certificate template.** -/
-theorem heightCertificate_rel_iff (ℓ : ℚ) (c : Fin 4 → ℤ) (a : Fin 36 → ℚ) (hℓ : a 15 = ℓ)
+theorem heightCertificate_rel_iff [PoleCurve]
+    (ℓ : ℚ) (c : Fin 4 → ℤ) (a : Fin 36 → ℚ) (hℓ : a 15 = ℓ)
     (hc : ∀ (i : Fin 4) (k : Fin 5), a ⟨16 + (5 * i + k), by omega⟩ = iota (c i) k) :
     heightTemplate.Rel a ↔
       (∃ n : Fin 3 → ℤ, ∀ (i : Fin 3) (k : Fin 5), a ⟨5 * i + k, by omega⟩ = iota (n i) k) ∧
@@ -259,7 +260,7 @@ theorem heightCertificate_rel_iff (ℓ : ℚ) (c : Fin 4 → ℤ) (a : Fin 36 �
 
 /-- The membership conjuncts of the certificate alone: accepted inputs are codes `ι(n_i)`,
 whatever the shift points. -/
-theorem heightTemplate_rel_members (a : Fin 36 → ℚ) (h : heightTemplate.Rel a) :
+theorem heightTemplate_rel_members [PoleCurve] (a : Fin 36 → ℚ) (h : heightTemplate.Rel a) :
     ∃ n : Fin 3 → ℤ, ∀ (i : Fin 3) (k : Fin 5), a ⟨5 * i + k, by omega⟩ = iota (n i) k := by
   rw [heightTemplate_rel_iff] at h
   obtain ⟨y, hya, hL⟩ := h

@@ -118,7 +118,7 @@ theorem exists_rRatio_close {n : ℤ} (hn : n ≠ 0) {η : ℝ} (hη : 0 < η) :
 
 /-- **Completeness of Close for every fixed shift.** Under M, for every `n ∈ ℤ ∖ 𝒞` and every
 nonzero `κ ∈ ℤ`, `Rel_close(ι(n), ι(κ), n)`. -/
-theorem close_complete
+theorem close_complete [PoleCurve]
     (hM : MultiplicationExact specConstructors FixedConst.cstar.value FixedConst.ell.value
       FixedConst.T.value)
     (n κ : ℤ) (hn : (n : ℚ) ∉ contactSet) (hκ : κ ≠ 0) :

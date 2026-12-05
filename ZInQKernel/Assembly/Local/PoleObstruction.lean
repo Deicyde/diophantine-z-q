@@ -10,8 +10,10 @@ divisibility lemma: if `B ≠ 0` and `Φ(B)`, then for every prime `p ∤ 2730` 
 `v_p(B)` is not negative and odd.
 
 A rational zero of the pole polynomial with input `B ≠ 0` makes its sum of squares vanish, so
-it is a solution of upstream's witness system `ZInQ.ValuationObstruction.poleSystem`, and the
-statement is upstream's `poleSystem_no_negative_odd_valuation`.
+it is a solution of the witness system of the pole curve in force: upstream's
+`ZInQ.ValuationObstruction.poleSystem` for the manuscript's curves, `ZInQ.Mult.congruentPoleSystem`
+for the congruent number curves. The statement is `ZInQ.Mult.pole_obstruction_of_not_dvd`, which
+treats both.
 -/
 
 namespace ZInQ.Assembly
@@ -28,10 +30,9 @@ theorem four_sq_eq_zero {a b c d : ℚ} (ha : 0 ≤ a) (h : a + b ^ 2 + c ^ 2 + 
 
 /-- **The one-sided pole obstruction.** If `B ≠ 0` and `Φ(B)`, then for every prime `p ∤ 2730`,
 `v_p(B)` is not negative and odd. -/
-theorem poleSoluble_no_negative_odd {B : ℚ} (hB : B ≠ 0) (hΦ : PoleSoluble B) {p : ℕ}
+theorem poleSoluble_no_negative_odd [PoleCurve] {B : ℚ} (hB : B ≠ 0) (hΦ : PoleSoluble B) {p : ℕ}
     (hp : p.Prime) (hp2730 : ¬ p ∣ 2730) :
-    ¬ (padicValRat p B < 0 ∧ Odd (padicValRat p B)) := by
-  obtain ⟨b, e, z, r₁, r₂, w, h⟩ := hΦ
-  exact poleSystem_no_negative_odd_valuation B _ hB (Mult.poleSystem_of_polePoly_eq_zero hB h) p hp hp2730
+    ¬ (padicValRat p B < 0 ∧ Odd (padicValRat p B)) :=
+  Mult.pole_obstruction_of_not_dvd B hB hΦ p hp hp2730
 
 end ZInQ.Assembly

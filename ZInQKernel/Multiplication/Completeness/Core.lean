@@ -14,7 +14,7 @@ completeness), and the abscissa coordinates of each `[n_i]P₀` are `a_{ij}/b_i`
 namespace ZInQ.Mult
 
 /-- Every integer is a sum of three slopes satisfying `Slope(·, ℓ₀; c_*, c_* n₁, c_* n₂, c_* n₁n₂)`. -/
-theorem slopes_of_int (hPC : PoleCompleteness) (h22 : SlopeRepresentation)
+theorem slopes_of_int [PoleCurve] (hPC : PoleCompleteness) (h22 : SlopeRepresentation)
     (n₁ n₂ A : ℤ) :
     ∃ t : Fin 3 → ℚ, ∑ l, t l = A ∧
       ∀ l, SlopePred (t l) Syntax.ell (certShifts ![n₁, n₂, n₁ * n₂]) := by
@@ -34,7 +34,7 @@ theorem exists_common_den (x y : ℚ) :
 are integers `b_i ≥ 1` and `a_{ij}` with `b_i x_{ij} = a_{ij}`, where `x_{i0}, x_{i1}` are the
 coordinates `1, 2` of the code `ι(n_i)`, and each of the nine integers `a_{ij}, b_i` is a sum of
 three slopes satisfying the slope predicate. -/
-theorem completeness_core (hPC : PoleCompleteness) (h22 : SlopeRepresentation)
+theorem completeness_core [PoleCurve] (hPC : PoleCompleteness) (h22 : SlopeRepresentation)
     (a b : ℤ) :
     ∃ (B : Fin 3 → ℕ) (A : Fin 3 → Fin 2 → ℤ),
       (∀ i, 0 < B i) ∧
