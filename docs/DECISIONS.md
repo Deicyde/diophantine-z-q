@@ -3,6 +3,16 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-04 (delegated): Specializations of printed general formulas. A case-specific specialization of a printed
+  general formula, with its reasons stated, is a routine reading step under the reading standard. It does not lift the
+  strict column, where each such step needs a precise citation of its own. First applied to `MilneIsogenyInvariance`
+  in the restricted converse's records (docs/research/hrc-one-level-ratings.md), whose basis states the isogeny
+  invariance in Néron generators: the normalized local factors of Dokchitser–Dokchitser, Annals 172 (2010), Thm 4.3,
+  are specialized to the split place 2, where the two varieties are locally isomorphic and the raw factor 1/2 is
+  absorbed into the differential constant, and to the split odd primes, where the factor is 1; and the composite ψ ∘ φ
+  = [2] is read from Morgan–Paterson's definition of the pair (J. Lond. Math. Soc., Def. 4.16). The row is LEAF under
+  the reading standard and GLUE in the strict column on those steps. Where: rulings of the integrating AI agent under
+  the maintainer's delegation, 2026-12-04.
 - 2026-12-04 (delegated): Re-roots of manuscript statements at the same count. A manuscript statement that the
   headline asks may be replaced at the same count by one not known to be comparable with it, when the new one is the
   manuscript's own statement at its own locator and the old one was a form the manuscript does not define; this is a
