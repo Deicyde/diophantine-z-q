@@ -69,12 +69,15 @@ by AI coding agents. AI readers have compared the open statements with named cop
 were made by AI agents under the maintainer's delegation ([`docs/DECISIONS.md`](docs/DECISIONS.md)); OPEN.md flags any
 statement with no reading on record as `unread`.
 
-**The congruent-number route.** An earlier proof used the congruent-number curves y² = x(x − ℓ)(x + ℓ) and proved
+**The congruent-number route.** A second proof uses the congruent-number curves y² = x(x − ℓ)(x + ℓ) and proves
 pole completeness from a rank hypothesis on a 2-Selmer system, derived from Tian, Yuan and Zhang's theorem and the
-Gross–Zagier formula. It is not in `main`'s build; its last build here is the tag
-[`route-k-final`](https://github.com/Deicyde/diophantine-z-q/tree/route-k-final) (older documents call it "Route K").
-[nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean) builds on it, and the plan is to bring the two projects
-together upstream ([#104](https://github.com/Deicyde/diophantine-z-q/issues/104)).
+Gross–Zagier formula (older documents call it "Route K"). The kernel takes the pole curve as a parameter
+(`ZInQ.PoleCurve`), so both routes prove the same `FrozenTarget`; this route's one-proof theorem is
+`ZInQ.OneProof.frozenTargetRouteK` (`ZInQKernel/OneProof/MainRouteK.lean`), restored from the tag
+[`route-k-final`](https://github.com/Deicyde/diophantine-z-q/tree/route-k-final).
+[nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean) builds on this route, and the plan is to bring the two
+projects together upstream ([#104](https://github.com/Deicyde/diophantine-z-q/issues/104)). The counts and tables in
+this repository describe `ZInQ.OneProof.frozenTarget`, the manuscript's route.
 
 ## Contribute
 
