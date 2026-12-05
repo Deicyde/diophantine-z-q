@@ -15,6 +15,9 @@ namespace ZInQ
 
 open RouteK
 
+-- Route K: the pole polynomial of the congruent number curves `y² = x(x - ℓ)(x + ℓ)`.
+attribute [local instance] ZInQ.PoleCurve.congruent
+
 theorem natAbs_cast_sq (k : ℤ) : ((k.natAbs : ℕ) : ℚ) ^ 2 = (k : ℚ) ^ 2 := by
   rw [Nat.cast_natAbs, Int.cast_abs, sq_abs]
 

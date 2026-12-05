@@ -24,6 +24,9 @@ the positive-rank hypothesis for exactly these curves, `RouteK.Rank.CertifiedRan
 
 namespace ZInQ
 
+-- Route K: the pole polynomial of the congruent number curves `y² = x(x - ℓ)(x + ℓ)`.
+attribute [local instance] ZInQ.PoleCurve.congruent
+
 namespace RouteK.Rank
 
 open WeierstrassCurve WeierstrassCurve.Affine ZInQ.RouteK.Selmer ZInQ.RouteK.Rank5b

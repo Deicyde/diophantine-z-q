@@ -18,6 +18,9 @@ namespace ZInQ.RouteK
 
 open scoped BigOperators
 
+-- Route K: the pole polynomial of the congruent number curves `y² = x(x - ℓ)(x + ℓ)`.
+attribute [local instance] ZInQ.PoleCurve.congruent
+
 theorem gcd_prime_bit (k : ℕ) {p : ℕ} (hp : p.Prime) :
     ∃ c : ℚ, c ^ 2 - c = 0 ∧ ((Nat.gcd k p : ℕ) : ℚ) = 1 + ((p : ℚ) - 1) * c := by
   rcases hp.eq_one_or_self_of_dvd _ (Nat.gcd_dvd_right k p) with h | h
@@ -106,7 +109,7 @@ theorem poleSoluble_of_points {B : ℚ} (hB : B ≠ 0) {m : ℤ} (hm : m ∣ 273
     linear_combination (norm := (field_simp; ring)) ((t * h / s) ^ 6 / (s' * h / s) ^ 2) * h₂
   have hsum : ∑ i, (b i ^ 2 - b i) ^ 2 = 0 := Finset.sum_eq_zero fun i _ => by rw [hb i]; ring
   refine ⟨b, e, z, y₁ * (t / s) ^ 3, y₂ * (t * h / s) ^ 3 / z, (e * (θ * h ^ 2) * z)⁻¹, ?_⟩
-  simp only [polePoly]
+  simp only [polePoly_congruent]
   rw [hbm, hH, hAt, hsum, hw, hr₁, hr₂]
   ring
 
