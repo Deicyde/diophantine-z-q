@@ -1,0 +1,73 @@
+--- a/ZInQKernel/Contrib/OneProof/Ms7Mx/S8/Cone/Ms7Mx_G6_C_Ms7Mx_G5_C_Ms7Mx_MQ_RepPostGPAR10.lean
++++ b/ZInQKernel/Contrib/OneProof/Ms7Mx/S8/Cone/Ms7Mx_G6_C_Ms7Mx_G5_C_Ms7Mx_MQ_RepPostGPAR10.lean
+@@ -82,7 +82,7 @@
+ variable {D : ∀ ℓ : ℕ, ℤ → WData ℓ} {kSel : ℕ → ℤ → ℤ} {ℓ : ℕ} {h δ : ℤ}
+ /-- **The post leaves with the base-zero leaf at the produced package** (definition, data): the
+ binders and fields of `Ms7Mx.CalN.PostLeavesMS75MFNBNCGS8PA`, the division-tower print `hDT` a further
+-binder, and `rep` asking `ZInQ.Contrib.OneProof.Ms7Mx.S8.BaseZeroLeafE9MxPS8`. -/
++binder, without the field `rep` (filled in `toPA` by `ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.rep_at_w6hPkgS8`). -/
+ structure PostLeavesMS75MFPNBNCGS8PAR10 (mgl : ModularGaloisLeaves) (hℓ : ZInQ.Contrib.CloudB3RC53.Adm ℓ)
+     (hodd : ¬ ((canonDataK D kSel ℓ h).withChoices h δ).OddEmptyUnit)
+     (hS2N : ∀ p : ℕ, p.Prime → p ∣ 2 * newformLevel (Ecurve ℓ) →
+@@ -114,15 +114,6 @@
+       (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8 (companionFactSeven_of_companionLeaf companion hodd) hS2N serre cmj hℓ
+         (frobTrace3 hES ℓ) milne iwasawa (postSupport3 D kSel ℓ h δ) addr)
+       (ZInQ.Contrib.OneProof.Ms7Mx.G3b.cEE' serre cmj hℓ) dK hK tK
+-  /-- base zero at every final family at the slot of the address `0`, the witnesses fixed
+-  (tex 4330–4376) -/
+-  rep : letI := pkg2_elliptic hℓ.1
+-    letI := pkg2_full (postSupport3 D kSel ℓ h δ) (postSupport3_six hℓ.1)
+-    ZInQ.Contrib.OneProof.Ms7Mx.S8.BaseZeroLeafE9MxPS8
+-      (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8 (companionFactSeven_of_companionLeaf companion hodd) hS2N serre cmj hℓ
+-        (frobTrace3 hES ℓ) milne iwasawa (postSupport3 D kSel ℓ h δ) addr)
+-      (companionFactSeven_of_companionLeaf companion hodd)
+-      (Ms7Mx.Small.levelSupport3_of_modularNewformNB hM) hadm hDT
+   /-- the valuation of the fixed multiplier -/
+   vL : ℤ
+   /-- it is nonnegative -/
+@@ -165,6 +156,45 @@
+       milne iwasawa (postSupport3 D kSel ℓ h δ)}
+   {hDT : letI := pkg2_elliptic hℓ.1
+     DivTowersAll ℓ}
++/-- **The PA post leaves from the rep-free ones** (definition): `rep` from the two slot inputs at
++the package of the address data by `ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.rep_at_w6hPkgS8`, every
++other field copied. -/
++def PostLeavesMS75MFPNBNCGS8PAR10.toPA
++    (p : PostLeavesMS75MFPNBNCGS8PAR10 mgl hℓ hodd hS2N companion J hJB A hkA hS hM hadm Pr serre cmj
++      milne iwasawa hMW riPrints hES hK1 B addr hDT)
++    (hch : letI := pkg2_elliptic hℓ.1
++      letI := pkg2_full (postSupport3 D kSel ℓ h δ) (postSupport3_six hℓ.1)
++      ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.ChainViewModels (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8
++        (companionFactSeven_of_companionLeaf companion hodd) hS2N serre cmj hℓ (frobTrace3 hES ℓ)
++        milne iwasawa (postSupport3 D kSel ℓ h δ) addr))
++    (hnc : letI := pkg2_elliptic hℓ.1
++      letI := pkg2_full (postSupport3 D kSel ℓ h δ) (postSupport3_six hℓ.1)
++      ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.NoChainViewModels (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8
++        (companionFactSeven_of_companionLeaf companion hodd) hS2N serre cmj hℓ (frobTrace3 hES ℓ)
++        milne iwasawa (postSupport3 D kSel ℓ h δ) addr)) :
++    PostLeavesMS75MFPNBNCGS8PA mgl hℓ hodd hS2N companion J hJB A hkA hS hM hadm Pr serre cmj milne
++      iwasawa hMW riPrints hES hK1 B addr hDT where
++  clrIn := p.clrIn
++  rep :=
++    letI := pkg2_elliptic hℓ.1
++    letI := pkg2_full (postSupport3 D kSel ℓ h δ) (postSupport3_six hℓ.1)
++    ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.rep_at_w6hPkgS8 hch hnc _ _ hadm hDT
++  vL := p.vL
++  hvL := p.hvL
++  cal := p.cal
++
++/-- **The rep-free post leaves from the PA ones** (definition): `rep` forgotten, every other field
++copied. -/
++def PostLeavesMS75MFPNBNCGS8PA.toPAR10
++    (p : PostLeavesMS75MFPNBNCGS8PA mgl hℓ hodd hS2N companion J hJB A hkA hS hM hadm Pr serre cmj milne
++      iwasawa hMW riPrints hES hK1 B addr hDT) :
++    PostLeavesMS75MFPNBNCGS8PAR10 mgl hℓ hodd hS2N companion J hJB A hkA hS hM hadm Pr serre cmj
++      milne iwasawa hMW riPrints hES hK1 B addr hDT where
++  clrIn := p.clrIn
++  vL := p.vL
++  hvL := p.hvL
++  cal := p.cal
++
+ end PostP
+ 
+ end ZInQ.Contrib.OneProof.Ms7Mx.MQ
