@@ -32,6 +32,7 @@ globs = [
   "ZInQKernel.Contrib.CloudW02Connectedness.Vendor.AnthropicFLT.+",
   "ZInQKernel.Contrib.CloudB2X0Transitive.Vendor.AnthropicFLT.+",
   "ZInQKernel.Contrib.CloudB3W16Torsion.Vendor.AnthropicFLT.+",
+  "ZInQKernel.Contrib.TorsionDensity.Vendor.AnthropicFLT.+",
   "ZInQKernel.Contrib.CloudW03NeronSurj.Vendor.+",
   "ZInQKernel.Contrib.OneProof.MilneQuasiInverse.Vendor.+",
   "ZInQKernel.Contrib.CloudB3W16Cartier.Vendor.+",
