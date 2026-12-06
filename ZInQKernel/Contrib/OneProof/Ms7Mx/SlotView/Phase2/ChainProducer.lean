@@ -149,7 +149,9 @@ theorem exists_chainCoreT_mk {I : ChainTextInputs C D F x G} (Pc : ChainStartFT 
       (Fin (r 0)) (Fin (r 1)) (Fin (r 2)) (Fin (r 3)))
     (σB : (Fin (r 0) ⊕ Unit) ⊕ Fin (r 2) ≃ Fin (r 1) ⊕ Fin (r 3) ⊕ Unit) :
     ∃ T : ChainCoreT I Pc, ∃ hG' : T.Gs = Gs,
-      ∀ s (h : s ∈ Gs), (T.cd s (hG' ▸ h)).st0.z = (cd s h).st0.z := by
+      (∀ s (h : s ∈ Gs), (T.cd s (hG' ▸ h)).st0.z = (cd s h).st0.z) ∧
+      (∀ s (h : s ∈ Gs), HEq (T.cd s (hG' ▸ h)) (cd s h)) ∧ T.bw = bw ∧ T.r = r ∧
+      HEq T.RM RM ∧ HEq T.σB σB := by
   have h0 : m0 = Pc.pin.mX.1 := congrArg Prod.fst hm
   have h1 : m1 = Pc.pin.mX.2.1 := congrArg (fun t => t.2.1) hm
   have h2 : m2 = Pc.pin.mX.2.2 := congrArg (fun t => t.2.2) hm
@@ -168,7 +170,7 @@ theorem exists_chainCoreT_mk {I : ChainTextInputs C D F x G} (Pc : ChainStartFT 
       hX2 := hXc.2.2.trans (congrArg FourCx.d2 e)
       r := r
       RM := RM
-      σB := σB }, rfl, fun _ _ => rfl⟩
+      σB := σB }, rfl, fun _ _ => rfl, fun _ _ => HEq.rfl, rfl, rfl, HEq.rfl, HEq.rfl⟩
 
 section Pin
 
@@ -202,11 +204,18 @@ theorem exists_chainCoreT_of_pin (Pc : ChainStartFT (chainTextInputsOf J)) (L : 
       (chainRX (coreOf J M cp emb κ print hcf hrk gap e)))) :
     ∃ T : ChainCoreT (chainTextInputsOf J) Pc,
       ∃ hG' : T.Gs = (coreOf J M cp emb κ print hcf hrk gap e).Gs,
-      ∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs),
-        (T.cd s (hG' ▸ h)).st0.z = chainZ (coreOf J M cp emb κ print hcf hrk gap e) L s := by
+      (∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs),
+        (T.cd s (hG' ▸ h)).st0.z = chainZ (coreOf J M cp emb κ print hcf hrk gap e) L s) ∧
+      (∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs), HEq (T.cd s (hG' ▸ h))
+        (scaleCD (L s) (addrCD (coreOf J M cp emb κ print hcf hrk gap e) s h))) ∧
+      T.bw = (fun s i => L s • (coreOf J M cp emb κ print hcf hrk gap e).pre.bw s i) ∧
+      T.r = (coreOf J M cp emb κ print hcf hrk gap e).r ∧
+      HEq T.RM (coreOf J M cp emb κ print hcf hrk gap e).RM ∧
+      HEq T.σB (coreOf J M cp emb κ print hcf hrk gap e).σB := by
   set A := coreOf J M cp emb κ print hcf hrk gap e with hA
   have hd := limitChain_scale_d A L
-  obtain ⟨T, hG', hz⟩ := exists_chainCoreT_mk (dec := A.dec) Pc hm A.hgood A.Gs A.hG
+  obtain ⟨T, hG', hz, hcd, hbw, hr, hRM, hσ⟩ :=
+    exists_chainCoreT_mk (dec := A.dec) Pc hm A.hgood A.Gs A.hG
     (fun s h => scaleCD (L s) (addrCD A s h)) (fun s i => L s • A.pre.bw s i)
     ((addrCD_hclass A).mono fun _ h => classHolds_scale A.Gs (addrCD A) A.pre.bw L h)
     (limCx famU famU_le A.Gs (chainRX A))
@@ -214,7 +223,7 @@ theorem exists_chainCoreT_of_pin (Pc : ChainStartFT (chainTextInputsOf J)) (L : 
       hd.2.1.trans (limitChain_stageMatsOn_d1 famU famU_le A.pre.bw _),
       hd.2.2.trans (limitChain_stageMatsOn_d2 famU famU_le A.pre.bw _)⟩
     hX.symm A.r A.RM A.σB
-  exact ⟨T, hG', fun s h => (hz s h).trans (chainZ_of_mem A L h).symm⟩
+  exact ⟨T, hG', fun s h => (hz s h).trans (chainZ_of_mem A L h).symm, hcd, hbw, hr, hRM, hσ⟩
 
 end Pin
 
@@ -307,8 +316,19 @@ theorem exists_chainCoreT_C3 (L : ∀ s, StageRing s)
       Pc.C3Tie τ (chainZ (coreOf J M cp emb κ print hcf hrk gap e) L) ∧
       ∃ T : ChainCoreT (chainTextInputsOf J) Pc,
         ∃ hG' : T.Gs = (coreOf J M cp emb κ print hcf hrk gap e).Gs,
-        ∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs),
-          (T.cd s (hG' ▸ h)).st0.z = chainZ (coreOf J M cp emb κ print hcf hrk gap e) L s := by
+        Pc.pin.mX = ((coreOf J M cp emb κ print hcf hrk gap e).pre.m0,
+          (coreOf J M cp emb κ print hcf hrk gap e).pre.m1,
+          (coreOf J M cp emb κ print hcf hrk gap e).pre.m2) ∧
+        HEq Pc.pin.X (limCx famU famU_le (coreOf J M cp emb κ print hcf hrk gap e).Gs
+          (chainRX (coreOf J M cp emb κ print hcf hrk gap e))) ∧
+        (∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs),
+          (T.cd s (hG' ▸ h)).st0.z = chainZ (coreOf J M cp emb κ print hcf hrk gap e) L s) ∧
+        (∀ s (h : s ∈ (coreOf J M cp emb κ print hcf hrk gap e).Gs), HEq (T.cd s (hG' ▸ h))
+          (scaleCD (L s) (addrCD (coreOf J M cp emb κ print hcf hrk gap e) s h))) ∧
+        T.bw = (fun s i => L s • (coreOf J M cp emb κ print hcf hrk gap e).pre.bw s i) ∧
+        T.r = (coreOf J M cp emb κ print hcf hrk gap e).r ∧
+        HEq T.RM (coreOf J M cp emb κ print hcf hrk gap e).RM ∧
+        HEq T.σB (coreOf J M cp emb κ print hcf hrk gap e).σB := by
   obtain ⟨Pc, hC3, hm, hX⟩ := exists_chainStartFT_C3_mX (chainTextInputsOf J) hPT hGD hML τ
     (chainZ (coreOf J M cp emb κ print hcf hrk gap e) L) hc OP B hB
     (mX := ((coreOf J M cp emb κ print hcf hrk gap e).pre.m0,
@@ -316,7 +336,8 @@ theorem exists_chainCoreT_C3 (L : ∀ s, StageRing s)
       (coreOf J M cp emb κ print hcf hrk gap e).pre.m2))
     (coreOf J M cp emb κ print hcf hrk gap e).Gs (coreOf J M cp emb κ print hcf hrk gap e).hG
     (chainRX (coreOf J M cp emb κ print hcf hrk gap e)) hDT K hK datU b datT
-  exact ⟨Pc, hC3, exists_chainCoreT_of_pin J M cp emb κ print hcf hrk gap e Pc L hm.symm hX⟩
+  obtain ⟨T, hG', h⟩ := exists_chainCoreT_of_pin J M cp emb κ print hcf hrk gap e Pc L hm.symm hX
+  exact ⟨Pc, hC3, T, hG', hm, hX, h⟩
 
 end C3
 
