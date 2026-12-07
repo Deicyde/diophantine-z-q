@@ -41,7 +41,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 8
+
+      - name: Confirm the baseline is in the checkout
+        run: git cat-file -e 9d203ecfc002d30439cf646b63e75e347d93a108:ZInQKernel/OneProof/Main.lean
 
       - name: Free disk space and add swap
         run: |
