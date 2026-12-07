@@ -11,7 +11,8 @@ blueprint/roadmap/restricted-converse/remaining-hypotheses.md:
 - the rated names found neither as a hypothesis nor as a field, so that what the table misses stays visible;
 - one line naming the later editions on main that the records do not count yet, or saying there is none: the
   headline's name followed by capital letters (`...N6QER` after `...N6QE`), and the same `...MS78N` stem with a
-  larger number and any capital suffix (`...N6Q`, `...N6E` after `...N5Q`);
+  larger number and any suffix of capitals and digits (`...N6Q`, `...N6E` after `...N5Q`, `...N7Q` after
+  `...N6QEREFRUGS8PA`);
 - when the records say the reduction is "not yet valid at the manuscript's instance", their first sentence saying
   so, copied verbatim next to the theorem's name; nothing when they don't.
 It also writes the page's annotation, stating the headline theorem and keeping the page's article id.
@@ -171,9 +172,9 @@ def cell(s, n):
 
 def later_editions(headline):
     short = headline.split('.')[-1]
-    m = re.match(r'^(.*MS78N)(\d+)[A-Z]*$', short)
+    m = re.match(r'^(.*MS78N)(\d+)[A-Z0-9]*$', short)
     stem, k = (m.group(1), int(m.group(2))) if m else (short, None)
-    pattern = rf'^theorem {re.escape(stem)}[0-9]+[A-Z]*( |$)' if m else rf'^theorem {re.escape(short)}[A-Z]+( |$)'
+    pattern = rf'^theorem {re.escape(stem)}[0-9]+[A-Z0-9]*( |$)' if m else rf'^theorem {re.escape(short)}[A-Z]+( |$)'
     run = subprocess.run(['git', 'grep', '-h', '-o', '-E', pattern, '--', LEAN_ROOT],
                          cwd=ROOT, capture_output=True, text=True)
     number = lambda n: int(re.match(r'\d+', n[len(stem):]).group()) if m else 0
