@@ -39,7 +39,7 @@ failure.
 | File | Main result | Content |
 | --- | --- | --- |
 | `../EGA977Constructible.lean` | `egaIV_9_7_7_OL` | The three cases above. |
-| `GeometricConnectedness.lean` | `isConstructible_of_constant_near_bot`, `exists_open_not_isGeomConnFibre_of_two_le_generic_ncard` | Empty fibres satisfy the EGA predicate, and on a smooth nonempty fibre it is geometric integrality. Over a Noetherian domain of dimension at most one, a set constant near the generic point is constructible. If the generic fibre has at least two irreducible components, the predicate fails on a neighbourhood of the generic point. |
+| `GeometricConnectedness.lean` | `isConstructible_of_constant_near_bot`, `exists_open_not_isGeomConnFibre_of_two_le_generic_ncard` | Empty fibres satisfy the EGA predicate, and a smooth nonempty fibre satisfying it is geometrically integral. Over a Noetherian domain of dimension at most one, a set constant near the generic point is constructible. If the generic fibre has at least two irreducible components, the predicate fails on a neighbourhood of the generic point. |
 | `NoetherianFibreComponents.lean` | `exists_open_ncard_irreducibleComponents_fiber_ge_of_isNoetherian` | Stacks 0554 over a Noetherian base: a lower bound for the number of irreducible components of nearby fibres. |
 | `GenericFieldFibre.lean` | `fractionFieldFibre_arrowIso` | The generic fibre is the base change to the fraction field. |
 | `GenericFibreConnected.lean` | `exists_open_good_of_isGeomConnFibre_generic` | The nonempty geometrically connected case, chart by chart. |
