@@ -168,7 +168,7 @@ jobs:
           end = base.index("\nend ZInQ.OneProof", start)
           baseline = base[start:end].replace("_root_.ZInQ.OneProof.frozenTarget",
                                              "ZInQ.OneProof.ega977Baseline", 1)
-          walk = Path("scratch/milne-thm125/BaseWalk.lean").read_text()
+          walk = check_output(["git", "show", "HEAD:scratch/milne-thm125/BaseWalk.lean"], text=True)
           walk = walk[:walk.index("open TDFold.BaseWalk ZInQ.OneProof.Discharges in")]
           audit = '''\n
           #print axioms ZInQ.HeightModelM.egaIV_9_7_7_OL
@@ -177,8 +177,8 @@ jobs:
           open TDFold.BaseWalk in
           run_cmd do
             let env ← getEnv
-            let (before, heldBefore, watchedBefore) := walk env #[\`ZInQ.OneProof.ega977Baseline]
-            let (after, heldAfter, watchedAfter) := walk env #[\`ZInQ.OneProof.frozenTarget]
+            let (before, heldBefore, watchedBefore) := walk env #[`ZInQ.OneProof.ega977Baseline]
+            let (after, heldAfter, watchedAfter) := walk env #[`ZInQ.OneProof.frozenTarget]
             let extraHeld := heldAfter.toList.filter fun n => !heldBefore.contains n
             let extraWatched := watchedAfter.toList.filter fun n => !watchedBefore.contains n
             let extraPrinted := after.toList.filter fun n =>
