@@ -17,12 +17,12 @@ path = "lean"
 name = "ZInQKernel"
 leanOptions = { autoImplicit = false }
 
-# The vendored trees listed below keep upstream's default options (`autoImplicit` on), so that their bytes stay
-# unchanged. The list does not cover every tree that THIRD_PARTY_NOTICES.md describes as copied or ported: `CloudR2NOS`,
-# `CloudR2NeronExistence`, several `CloudB3W11` files and a few other adapted files are compiled with
-# `autoImplicit = false`, like the rest of `ZInQKernel`. Three first-party files inside the Tau Ceti tree fall under its
-# glob and are compiled without the option. Lake builds a module with the last library in this file that can build it
-# (`Package.findModule?` searches the libraries with `findSomeRev?`), so this library must stay below `ZInQKernel`.
+# Only the code matched by the globs below keeps upstream's default options (`autoImplicit` on), so that its bytes stay
+# unchanged. Copied or ported code that no glob matches, including some trees that THIRD_PARTY_NOTICES.md lists, is
+# compiled with `autoImplicit = false`, like the rest of `ZInQKernel`. Three first-party files inside the Tau Ceti tree
+# fall under its glob and are compiled without the option. Lake builds a module with the last library in this file that
+# can build it (`Package.findModule?` searches the libraries with `findSomeRev?`), so this library must stay below
+# `ZInQKernel`.
 [[lean_lib]]
 name = "ZInQKernelVendored"
 globs = [
