@@ -5,9 +5,57 @@ Item M of the Gaudron–Rémond statement checks. An adversarial reading of the 
 `gaudronRemondThm14AnSS` (GR2, Duke Math. J. 163 (2014), Thm 1.4) passed on fidelity and failed on
 one point: there was no Lean identification between the height computed on the full semistable
 Néron model (`ZInQ.SemistabAssembly.IsAnStableHeightSS`) and the height GR1 §2.3 defines on a
-semi-abelian model. This directory supplies it, from one printed leaf, EGA IV₃ (9.7.7).
-`DJSBost.lean` adds the arithmetic of a printed chain for the bound of the row
-`gaudronRemondDuke163Bost`.
+semi-abelian model. This directory supplies it from EGA IV₃ (9.7.7), a printed leaf until fork PR
+#527 proved it (next section). `DJSBost.lean` adds the arithmetic of a printed chain for the bound
+of the row `gaudronRemondDuke163Bost`.
+
+## EGA IV₃ (9.7.7) proved
+
+`ZInQ.HeightModelM.egaIV_9_7_7_OL` (`../EGA977Constructible.lean`, contributed by Chey Loveday in
+fork PR #527) proves `EGAIV_9_7_7_OL`, the Lean form of the leaf read below: for `X` smooth,
+quasi-compact and quasi-separated over `Spec 𝓞_L`, `L` a number field, the set of points whose
+fibre is geometrically connected is locally constructible. It takes no hypotheses, so it discharges
+the hypothesis `hE` of the theorems in the next section.
+
+At 6ce29e4c0 it fills a field of the main proof. The EGA IV (9.7.7) fold
+(`ZInQKernel/OneProof/H/TailZ124.lean`, fork PR #546) defines `HDec.HSyn.OpenResearchLeaves95`, the
+research bundle without `egaIV_9_7_7_OL`, and `openResearchLeaves94_of_OpenResearchLeaves95` fills
+that field with the theorem above. `ZInQ.OneProof.frozenTarget` (`ZInQKernel/OneProof/Main.lean`)
+now takes `OpenResearchLeaves95` and calls the new top `HDec.HSyn.sixContactMin_of_open117`, so its
+open hypotheses (bundle fields plus root arguments, as counted in `docs/one-proof/OPEN.md`) fall
+from 26 to 25. The field was LEAF in both the headline and the strict count. At 6ce29e4c0 CI's
+axiom audit of `frozenTarget`, which now uses the theorem, lists only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+The proof shows that the locus is constant on an open neighbourhood of the generic point of
+`Spec 𝓞_L`. Outside such a neighbourhood lie only finitely many closed points, so the locus is
+constructible (`isConstructible_of_constant_near_bot`). There are three cases. If the generic fibre
+is empty, so is `X`, since a smooth morphism is open. If it is nonempty and geometrically
+connected, the affine argument of Stacks Project Tag 0559 spreads connectedness over each chart of
+a finite affine cover. Otherwise a finite separable extension of `L` splits the generic fibre into
+at least two components, and the Noetherian case of Tag 0554 with Chevalley's theorem spreads the
+failure.
+
+| File | Main result | Content |
+| --- | --- | --- |
+| `../EGA977Constructible.lean` | `egaIV_9_7_7_OL` | The three cases above. |
+| `GeometricConnectedness.lean` | `isConstructible_of_constant_near_bot`, `exists_open_not_isGeomConnFibre_of_two_le_generic_ncard` | Empty fibres satisfy the EGA predicate, and on a smooth nonempty fibre it is geometric integrality. Over a Noetherian domain of dimension at most one, a set constant near the generic point is constructible. If the generic fibre has at least two irreducible components, the predicate fails on a neighbourhood of the generic point. |
+| `NoetherianFibreComponents.lean` | `exists_open_ncard_irreducibleComponents_fiber_ge_of_isNoetherian` | Stacks 0554 over a Noetherian base: a lower bound for the number of irreducible components of nearby fibres. |
+| `GenericFieldFibre.lean` | `fractionFieldFibre_arrowIso` | The generic fibre is the base change to the fraction field. |
+| `GenericFibreConnected.lean` | `exists_open_good_of_isGeomConnFibre_generic` | The nonempty geometrically connected case, chart by chart. |
+| `GenericFibreDisconnected.lean` | `exists_open_bad_of_not_isGeomConnFibre_generic` | The disconnected case, through the ring of integers of a finite separable extension. |
+| `AffineFibreIntegrality.lean` | `exists_good_affine_fibres` | The affine case of Stacks 0559 with geometrically integral generic fibre. |
+| `HypersurfaceModel.lean` | `exists_hypersurface_model` | A hypersurface model whose equation stays irreducible over an algebraic closure. |
+| `CommonPrincipalOpen.lean` | `exists_common_away` | Two affine models with the same function field share a principal open. Imports Mathlib only. |
+| `RegularFibreLocalization.lean` | `exists_regular_fibre_element` | By generic flatness, a nonzero element stays regular in the fibres over a principal open. |
+
+`GenericFieldFibre.lean`, `HypersurfaceModel.lean` and `NoetherianFibreComponents.lean` adapt code
+from AxiomMath/Stacks at commit c496df0d9, under Apache-2.0; each file names its source, and
+`THIRD_PARTY_NOTICES.md` lists them. The proof also imports theorems vendored elsewhere in the
+repository: from the anthropics/fermats-last-theorem copies under `CloudB3W16Torsion` and
+`CloudR2NOS`, the Stacks ports under `CloudR2Poincare` and `CloudB3W17bReduced`, and Tau Ceti.
+Fork PR #546 reports that a source-level scan of the 46 repository modules the proof imports found
+no match for the project's held patterns; the full dependency walk reached its time limit.
 
 ## What is proved
 
@@ -54,10 +102,11 @@ Axioms of every theorem that `Check.lean` prints (it does not import `DJSBost.le
 
 ## Files
 
-* `EGA977.lean`: the leaf `EGAIV_9_7_7_OL`, EGA IV₃ (9.7.7)(ii) at `Spec 𝓞_L`, and the glue
-  `genericConnectedFibresOL_of_ega`. A locally constructible subset of `Spec 𝓞_L` that contains
-  the generic point has finite complement, so a smooth model with geometrically connected generic
-  fibre has only finitely many disconnected fibres. Imports Mathlib only.
+* `EGA977.lean`: the statement `EGAIV_9_7_7_OL`, EGA IV₃ (9.7.7)(ii) at `Spec 𝓞_L` (proved in
+  `../EGA977Constructible.lean`, above), and the glue `genericConnectedFibresOL_of_ega`. A locally
+  constructible subset of `Spec 𝓞_L` that contains the generic point has finite complement, so a
+  smooth model with geometrically connected generic fibre has only finitely many disconnected
+  fibres. Imports Mathlib only.
 * `OpenIdComp.lean`: `isOpen_idCompSet_of_ega`, `𝒢⁰` is open for every group model `𝒢` over
   `𝓞_L`. The generic fibre is geometrically connected (Stacks 04KV, proved in the tree). Also
   `SGA3_VIB_3_10_NeronOLPrinted` and its proofs.
@@ -116,6 +165,9 @@ clear no flag.
   mathematically. It is noted because GR1 does not spell out the definition.
 
 ## Count and fold plan
+
+This section records item-m-fold of 2026-11-27. The EGA IV (9.7.7) fold above has since removed
+`egaIV_9_7_7_OL` from the open hypotheses.
 
 The fold landed as item-m-fold: `OpenResearchLeaves80` in `ZInQKernel/OneProof/H/TailZ108.lean` (the
 fields of `OpenResearchLeaves79M`), `openResearchLeaves79_of_OpenResearchLeaves80` (the terms of
