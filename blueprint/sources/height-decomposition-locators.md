@@ -10,9 +10,9 @@ web access (`docs/research/locators.md`) read some of them, as marked; the other
 
 ## The decomposition
 
-The minimal height hypothesis is proved from the twenty-one statements of the chapter in the
-project's assembly of the proof of the manuscript's Theorem 4.1; the trust assessment of that proof
-is the project-authored note `docs/research/h-trust.md`.
+The minimal height hypothesis is proved from the twenty statements of the chapter in the project's
+assembly of the proof of the manuscript's Theorem 4.1; the trust assessment of that proof is the
+project-authored note `docs/research/h-trust.md`.
 
 ## Pazuki bound
 
@@ -79,15 +79,6 @@ Théorème 1.4, p. 2060, with $\kappa$ and $g\ge1$ on p. 2058 and isogenies and 
 2062. AI-read: a three-lens adversarial reading of page images of Duke's version of record, posted
 on the first author's page, 2026-11-27 (docs/research/item-m-adversarial-readings.md,
 docs/research/duke163-version-of-record.md); no person has read these pages.
-
-## EGA IV 9.7.7
-
-A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique IV, troisième partie*, Publ.
-Math. IHÉS 28 (1966), Théorème (9.7.7), p. 79; with EGA IV₁, Publ. Math. IHÉS 20 (1964), (1.6.1), p.
-234; EGA IV₂, Publ. Math. IHÉS 24 (1965), (4.5.1)–(4.5.2), p. 61; and EGA 0_III, Publ. Math. IHÉS 11
-(1961), (9.1.1), (9.1.2) and (9.1.11), pp. 12–14. AI-read: a three-lens adversarial reading of page
-images of the numdam scans, 2026-11-27 (docs/research/item-m-adversarial-readings.md); no person has
-read these pages.
 
 ## Buzzard Thm 2.1 and Cor 2.3 at V1(5), literal
 
