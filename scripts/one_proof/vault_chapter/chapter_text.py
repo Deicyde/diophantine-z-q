@@ -25,11 +25,6 @@ curve with the moduli properties that it lists, and asserts nothing about the ex
 curve; the lists differ from one statement to another. A *proper smooth curve* over a base is a
 scheme over it that is proper and smooth of relative dimension $1$; it need not be connected.
 """),
-    dict(dir='cm-fibres', title='Complex multiplication', intro=r"""
-Let $k$ be an imaginary quadratic field, with ring of integers $\mathcal O_k$ and discriminant $d_k$. An *order* of $k$ is a subring $R$ of $\mathcal O_k$ of finite index $f=[\mathcal O_k:R]$, the conductor of $R$; its discriminant is $\Delta_R=f^2d_k$, and its class number is the order of its Picard group $\operatorname{Pic}(R)$, the group of isomorphism classes of invertible $R$-modules under the tensor product. An elliptic curve $E$ over a field $L$, an abelian variety of dimension $1$, has *complex multiplication by* $R$ when its ring of endomorphisms over an algebraic closure of $L$ is isomorphic to $R$.
-
-Over a number field $L$, $E$ has *good reduction everywhere* when it is, as a group scheme, the generic fibre of an abelian scheme over $\mathcal O_L$: a smooth separated group scheme of finite type over $\mathcal O_L$ that is proper over $\mathcal O_L$. For an embedding $\sigma:L\to\mathbb C$, a *period* of $E$ at $\sigma$ is a complex number $\tau$ such that some surjective holomorphic homomorphism $\mathbb C\to E_\sigma(\mathbb C)$ has kernel $c(\mathbb Z+\tau\mathbb Z)$ for some $c\ne0$; on the upper half-plane, $\Delta(\tau)=(2\pi)^{12}\eta(\tau)^{24}$ is the modular discriminant, with Dedekind's $\eta(\tau)=e^{\pi i\tau/12}\prod_{n\ge1}(1-e^{2\pi in\tau})$. The manuscript's proof of its Theorem 4.1, the six-contact estimate, meets these curves at its CM fibres: abelian surfaces with quaternionic multiplication whose geometric endomorphism algebra is $\mathrm M_2(k)$ rather than the quaternion algebra, which the manuscript splits, up to isogeny, as the square of an elliptic curve with complex multiplication by an order of $k$.
-"""),
     dict(dir='abelian-varieties', title='Abelian varieties', intro=r"""
 Let $K$ be a field, $\overline K$ an algebraic closure of $K$ and $G_K=\operatorname{Aut}_K(\overline K)$;
 let $A$ be an abelian variety over $K$, $A_{\overline K}=A\times_K\overline K$, and $\ell$ a prime
@@ -218,20 +213,6 @@ It is Buzzard's Lemma 2.2 at $N=5$, which is at least $4$ and prime to $d=6$. Th
 """,
         src=r"""
 K. Buzzard, *Integral models of certain Shimura curves*, Duke Math. J. 87 (1997), Definition 1.1 and Lemma 2.2, read in the author's preprint (pp. 3 and 6); J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there); J. Voight, *Quaternion algebras*, Graduate Texts in Mathematics 288, Springer (2021), Theorem 15.5.5. The journal pages and those of the 1986 printing are unverified.
-""",
-    ),
-    'milneThm125Pts': dict(
-        group='abelian-varieties', slug='milne-tate-module-injectivity',
-        title="Endomorphisms agreeing on l-power torsion are equal",
-        anchor='Milne Thm 12.5',
-        statement=r"""
-Let $k$ be an algebraically closed field, $\mathcal A$ an abelian surface over $k$ with a ring homomorphism $\iota:\mathcal O\to\operatorname{End}(\mathcal A)$, and $\ell$ a prime different from the characteristic of $k$. If two endomorphisms of $\mathcal A$ agree on every point of $\mathcal A(k)$ of $\ell$-power order, they are equal.
-""",
-        caveat=r"""
-It follows from Milne's Lemma 12.2, that $\operatorname{Hom}(A,B)\to\operatorname{Hom}_{\mathbb Z_\ell}(T_\ell A,T_\ell B)$ is injective for every prime $\ell$ different from the characteristic: if $f$ and $g$ agree on every $\mathcal A_{\ell^n}(k)$, then $T_\ell(f-g)=0$ (Remark 8.4 describes $T_\ell\mathcal A$ as the limit of the $\mathcal A_{\ell^n}(k)$), so $f=g$. Lemma 12.2 is proved without the finite generation of Theorem 12.5. The difference is taken in the commutative group $\operatorname{End}(\mathcal A)$ (Corollary 2.4). The action of $\mathcal O$ plays no part.
-""",
-        src=r"""
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*, Springer (1986), Corollary 2.4, Remark 8.4 and Lemma 12.2, read in the author's retyped edition (pp. 3, 14 and 20 there); the 1986 printing was checked on the author's scan (pp. 105, 116 and 122). Theorem 12.5 is on p. 21 there and p. 123 of the printing.
 """,
     ),
     'silverbergZarhinThm34Printed': dict(
