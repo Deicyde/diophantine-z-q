@@ -1,0 +1,78 @@
+--- a/ZInQKernel/Contrib/OneProof/Ms7Mx/S8/Cone/Ms78Final_LeavesN6RFGPAR10.lean
++++ b/ZInQKernel/Contrib/OneProof/Ms7Mx/S8/Cone/Ms78Final_LeavesN6RFGPAR10.lean
+@@ -68,8 +68,8 @@
+ open ZInQ.Contrib.OneProof.Ms75Final
+ /-- **The leaves of Theorem 5.3, edition MS7.7, second part, over the genus leaves with
+ Shimura's rows at their consumed instances and Serre's theorem at the curves `E_ℓ`** (definition,
+-data): the core fields and the post leaves `MQ.PostLeavesMS75MFPNBNCGS8PAR10` (the restored leaf at the
+-canonical package data), read at `⟨EisensteinWt2.eisensteinBasisWt2_proved⟩`. -/
++data): the core fields and the post leaves `MQ.PostLeavesMS75MFPNBNCGS8PAR10` (the post leaves of the
++PA edition without `rep`), read at `⟨EisensteinWt2.eisensteinBasisWt2_proved⟩`. -/
+ structure RCLeavesMS78N6RFGS8PAR10 (Lv : GenusLeavesNB) (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt)
+     (hW : PrintsAnalytic.WaldspurgerCor2) (hR : AppE.RamseyAlgebraicModel)
+     (D₀ : ∀ ℓ : ℕ, ℤ → WData ℓ) (C₀ : CNGNC)
+@@ -150,4 +150,64 @@
+         (hB74NBNC (Θ ℓ h hadm hSel hG) (pins.hB ℓ h hadm hSel hG)) hodd hadm.1 c
+         (selOdd3PNBNC Lv.P (Θ ℓ h hadm hSel hG) (pins.hI ℓ h hadm hSel hG) hadm hG))
+ 
++/-- **The chain slot input at the leaf parameters** (`abbrev`, `Prop`; it reads only the
++parameters of `L`'s type): `S8.Item4.ChainViewModels` at the package of every address `addrF`.
++Discharged inside the headline. -/
++abbrev RCLeavesMS78N6RFGS8PAR10.ChainHyp {Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51
++    B hES hD hPT hDT addrF} (_L : RCLeavesMS78N6RFGS8PAR10 Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa
++      h23 hlcd rloc rglob p51 B hES hD hPT hDT addrF) : Prop :=
++  ∀ ℓ hadm hSel h hG δ hodd hS2N c, letI := pkg2_elliptic hadm.1
++    letI := pkg2_full (postSupport3 (pinLstarGNC (thetaAtNBNC Lv D₀ C₀ T Θ hadm hSel hG) C₀)
++      (kSelectionGNC C₀ T) ℓ h δ) (postSupport3_six hadm.1)
++    ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.ChainViewModels (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8
++      (companionFactSeven_of_companionLeaf c hodd) hS2N serre Lv.cmJ hadm (frobTrace3 hES ℓ) milne iwasawa
++      (postSupport3 (pinLstarGNC (thetaAtNBNC Lv D₀ C₀ T Θ hadm hSel hG) C₀) (kSelectionGNC C₀ T) ℓ h δ)
++      (addrF ℓ h δ hadm (idx_companionFactK_of_leafNBNC (kSel := kSelectionGNC C₀ T) (D₀ := D₀) (hM3NB Lv)
++        hadm (C₀ ℓ hadm.1) (pinLstarG_LstarNC _ C₀ hadm.1 h) hodd c) hSel hG hodd hS2N c))
++
++/-- **The no-chain slot input at the leaf parameters** (`abbrev`, `Prop`): as `ChainHyp`, with
++`S8.Item4.NoChainViewModels`. Discharged inside the headline. -/
++abbrev RCLeavesMS78N6RFGS8PAR10.NoChainHyp {Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob
++    p51 B hES hD hPT hDT addrF} (_L : RCLeavesMS78N6RFGS8PAR10 Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa
++      h23 hlcd rloc rglob p51 B hES hD hPT hDT addrF) : Prop :=
++  ∀ ℓ hadm hSel h hG δ hodd hS2N c, letI := pkg2_elliptic hadm.1
++    letI := pkg2_full (postSupport3 (pinLstarGNC (thetaAtNBNC Lv D₀ C₀ T Θ hadm hSel hG) C₀)
++      (kSelectionGNC C₀ T) ℓ h δ) (postSupport3_six hadm.1)
++    ZInQ.Contrib.OneProof.Ms7Mx.S8.Item4.NoChainViewModels (ZInQ.Contrib.OneProof.Ms7Mx.S8.w6hPkgS8
++      (companionFactSeven_of_companionLeaf c hodd) hS2N serre Lv.cmJ hadm (frobTrace3 hES ℓ) milne iwasawa
++      (postSupport3 (pinLstarGNC (thetaAtNBNC Lv D₀ C₀ T Θ hadm hSel hG) C₀) (kSelectionGNC C₀ T) ℓ h δ)
++      (addrF ℓ h δ hadm (idx_companionFactK_of_leafNBNC (kSel := kSelectionGNC C₀ T) (D₀ := D₀) (hM3NB Lv)
++        hadm (C₀ ℓ hadm.1) (pinLstarG_LstarNC _ C₀ hadm.1 h) hodd c) hSel hG hodd hS2N c))
++
++/-- **The PA leaves from the rep-free ones** (definition): every post leaf through
++`MQ.PostLeavesMS75MFPNBNCGS8PAR10.toPA` with the two slot inputs, every other field copied. -/
++def RCLeavesMS78N6RFGS8PAR10.toPA {Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51 B hES
++    hD hPT hDT addrF} (L : RCLeavesMS78N6RFGS8PAR10 Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd
++      rloc rglob p51 B hES hD hPT hDT addrF) (hch : L.ChainHyp) (hnc : L.NoChainHyp) :
++    RCLeavesMS78N6RFGS8PA Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51 B hES hD
++      hPT hDT addrF :=
++  { L with post := fun ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS =>
++      ⟨(L.post ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS).1.map
++        (·.toPA (hch ℓ hadm hSel h hG δ hodd hS2N c) (hnc ℓ hadm hSel h hG δ hodd hS2N c)),
++        (L.post ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS).2⟩ }
++
++/-- **The rep-free leaves from the PA ones** (definition): `rep` forgotten in every post leaf. -/
++def RCLeavesMS78N6RFGS8PA.toPAR10 {Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51 B hES
++    hD hPT hDT addrF} (L : RCLeavesMS78N6RFGS8PA Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd
++      rloc rglob p51 B hES hD hPT hDT addrF) :
++    RCLeavesMS78N6RFGS8PAR10 Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51 B hES hD
++      hPT hDT addrF :=
++  { L with post := fun ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS =>
++      ⟨(L.post ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS).1.map (·.toPAR10),
++        (L.post ℓ hadm hSel h hG δ hmin hodd hS2N c hA hkA hS).2⟩ }
++
++/-- **Non-vacuity (kit rule 15)**: the rep-free leaves are inhabited wherever the PA leaves are
++(`RCLeavesMS78N6RFGS8PA.toPAR10`). PROVED. -/
++theorem RCLeavesMS78N6RFGS8PAR10.nonempty_of {Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob
++    p51 B hES hD hPT hDT addrF} (hL : Nonempty (RCLeavesMS78N6RFGS8PA Lv hWN hW hR D₀ C₀ T Θ pins serre milne
++      iwasawa h23 hlcd rloc rglob p51 B hES hD hPT hDT addrF)) :
++    Nonempty (RCLeavesMS78N6RFGS8PAR10 Lv hWN hW hR D₀ C₀ T Θ pins serre milne iwasawa h23 hlcd rloc rglob p51
++      B hES hD hPT hDT addrF) :=
++  hL.map RCLeavesMS78N6RFGS8PA.toPAR10
++
+ end ZInQ.Contrib.OneProof.Ms78Final
