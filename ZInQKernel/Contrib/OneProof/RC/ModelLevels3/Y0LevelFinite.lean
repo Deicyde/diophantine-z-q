@@ -3,6 +3,8 @@ import ZInQKernel.Contrib.OneProof.RC.ModelLevels3.ShortSliceFinite
 
 /-! # Finiteness of the pinned quotient over the j-line -/
 
+universe v
+
 namespace WeierstrassCurve.ModelLevels.Pinned
 
 open ModelTorsion RC.ModelInvariants

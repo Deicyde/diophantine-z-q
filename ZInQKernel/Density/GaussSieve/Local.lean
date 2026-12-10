@@ -120,7 +120,7 @@ theorem card_zset_prime {q : ℕ} [hq : Fact q.Prime] (h4 : q % 4 = 1) {ℓ : �
 
 /-- **Lemma 4.3**, CRT form: for a finite set `t` of primes `q ≡ 1 (mod 4)` not dividing `ℓ`,
 `#ZSet (ZMod (∏ t)) = ∏_{q ∈ t} (2q - 1)`. -/
-theorem card_zset_prod (t : Finset ℕ) (ht : ∀ q ∈ t, q.Prime ∧ q % 4 = 1 ∧ ¬ (q : ℤ) ∣ ℓ)
+theorem card_zset_prod {ℓ : ℤ} (t : Finset ℕ) (ht : ∀ q ∈ t, q.Prime ∧ q % 4 = 1 ∧ ¬ (q : ℤ) ∣ ℓ)
     (b : ℤ) : Nat.card (ZSet (ZMod (∏ q ∈ t, q)) ℓ b) = ∏ q ∈ t, (2 * q - 1) := by
   induction t using Finset.induction_on with
   | empty =>
