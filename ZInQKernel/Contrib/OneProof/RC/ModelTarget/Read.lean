@@ -115,15 +115,17 @@ theorem readFun_mul (h₅ : 5 ≤ ell) (hΔ : ¬ (ell : ℤ) ∣ W₀.Δ)
   haveI : IsReduced (cubic (detW ell W₀) ⊗ cubic (detW ell W₀)).left :=
     isReduced_of_smooth_hom (ZInQ.Contrib.NeronC.smooth_tensor _ _
       (weierstrassModel_smooth ell h₅ W₀ hΔ) (weierstrassModel_smooth ell h₅ W₀ hΔ))
-  simp only [readFun, ← map_add]
-  congr 1
   have e : resUp (y * z) = lift (resUp y) (resUp z) ≫ cubicMul (detW ell W₀) := by
     apply Over.OverMorphism.ext
     rw [resUp_left, mul_left_fst]
-    simp only [resUp, Over.comp_left, comp_lift]
-    simp [residueIso]
+    have hleft : (residueIso ell K).hom.left = 𝟙 _ := rfl
+    simp only [resUp, ← comp_lift_assoc, Over.comp_left, hleft, Category.id_comp]
     rfl
-  rw [e, val_mul]
+  let p := pointCongr (resRing_curve ell W₀ K)
+  change p (val (detW ell W₀) (resUp (y * z))) = p (val (detW ell W₀) (resUp y)) +
+    p (val (detW ell W₀) (resUp z))
+  rw [e]
+  exact (congrArg p (val_mul (detW ell W₀) (resRing ell K) (resUp y) (resUp z))).trans (p.map_add _ _)
 
 #print axioms map_toAffine
 #print axioms readFun_mul
