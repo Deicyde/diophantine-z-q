@@ -31,12 +31,15 @@ open ZInQ.Contrib.CloudB3RC53.Torsion
 open ZInQ.Contrib.CloudB3RC53.ClearingComplex
 open ZInQ.Contrib.OneProof.ClearingLeaf (etaOf)
 open ZInQ.Contrib.OneProof.GenuineSelmer (vqG evK_etaOf_vqG)
+open ZInQ.Contrib.OneProof.Ms5Final (etaF_eq_one_of_unusedAt_eq_empty)
 open ZInQ.Contrib.OneProof.MsFamilySelmer
 open ZInQ.Contrib.OneProof.MsRetarget
 open ZInQ.Contrib.OneProof.Ms7E3 (modelBased modelOrientation modelBased_coordinate)
-open ZInQ.Contrib.OneProof.Ms7E3.Coordinate
-  (basedMap torsion_basedMap_field iotaO_representedFraction representedFraction_isTExpansion)
-open ZInQ.Contrib.OneProof.Ms7Mx.SlotView (GenuineSelmerPackageV2)
+open ZInQ.Contrib.OneProof.Ms7E3.Coordinate (basedMap torsion_basedMap_field)
+
+private theorem iotaO_lamToF (a : Lambda) :
+    iotaO (lamToF a) = algebraMap Lambda (FractionRing OO) a :=
+  (iotaO_algebraMap a).trans (IsScalarTower.algebraMap_apply Lambda OO (FractionRing OO) a).symm
 
 section Fraction
 
@@ -82,7 +85,7 @@ def relaxedFraction : FractionRing Lambda :=
 coordinate that the clearing proof computes. -/
 theorem iotaO_relaxedFraction : iotaO (relaxedFraction M U hU x) = specCoord M U hU x := by
   have hφ : iotaO.comp (algebraMap Lam (FractionRing Lambda)) = algebraMap Lam (FractionRing OO) :=
-    RingHom.ext iotaO_algebraMap
+    RingHom.ext iotaO_lamToF
   have hB :
       basedMap (specializedBased M U hU x (algebraMap Lam (FractionRing Lambda))) iotaO =
         modelBased M U hU x := by
@@ -110,16 +113,37 @@ theorem iotaO_correctedFraction (hodd : ∀ q ∈ F.Q, Odd q) :
       evK (sgnChar x) (etaOf F (vqG ℓ F)) * specCoord M U hU x := by
   rw [correctedFraction, map_mul, iotaO_relaxedFraction, evK_etaOf_vqG ℓ F hodd x]
 
+/-- A determinant-basis comparison in `Frac 𝒪` transports the corrected coordinate
+with the same `Λ`-unit. -/
+theorem correctedFraction_eq_unit_mul_relaxed (rel : FractionRing Lambda) (ε : Lambdaˣ)
+    (hrel : specCoord M U hU x =
+      algebraMap Lambda (FractionRing OO) (ε : Lambda) * iotaO rel) :
+    correctedFraction ℓ F M U hU x = lamToF (ε : Lambda) * (etaF ℓ F x * rel) := by
+  have h : relaxedFraction M U hU x = lamToF (ε : Lambda) * rel := by
+    apply iotaO.injective
+    rw [iotaO_relaxedFraction, map_mul, iotaO_lamToF]
+    exact hrel
+  rw [correctedFraction, h]
+  ring
+
 /-- The constituent identity (4.7) transfers from the relaxed end to the family value.
 Here `ε` is the determinant-basis unit from the family comparison and `δ` is the
 unit from the unused-prime chain of the constituent. -/
 theorem correctedFraction_eq_unit_mul_primitive (rel prim : FractionRing Lambda) (ε δ : Lambdaˣ)
-    (hrel : specCoord M U hU x = iotaO (lamToF (ε : Lambda) * rel))
+    (hrel : specCoord M U hU x =
+      algebraMap Lambda (FractionRing OO) (ε : Lambda) * iotaO rel)
     (hprim : etaF ℓ F x * rel = lamToF (δ : Lambda) * prim) :
     correctedFraction ℓ F M U hU x = lamToF (↑(ε * δ) : Lambda) * prim := by
+  rw [correctedFraction_eq_unit_mul_relaxed ℓ F M U hU x rel ε hrel,
+    hprim, Units.val_mul, map_mul, mul_assoc]
+
+/-- At an address with an empty unused-prime chain the correction is the identity.
+The exact comparison with the primitive model therefore gives the unit-one equality. -/
+theorem correctedFraction_eq_primitive_of_unusedAt_eq_empty (prim : FractionRing Lambda)
+    (h0 : unusedAt F x = ∅) (hrel : specCoord M U hU x = iotaO prim) :
+    correctedFraction ℓ F M U hU x = prim := by
   have h := iotaO.injective ((iotaO_relaxedFraction M U hU x).trans hrel)
-  rw [correctedFraction, h, Units.val_mul, map_mul, mul_assoc, ← hprim]
-  ring
+  rw [correctedFraction, h, etaF_eq_one_of_unusedAt_eq_empty h0, one_mul]
 
 end Corrected
 
