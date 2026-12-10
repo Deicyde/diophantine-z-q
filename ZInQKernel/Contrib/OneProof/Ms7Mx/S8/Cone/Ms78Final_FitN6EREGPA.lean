@@ -55,10 +55,10 @@ open ZInQ.Contrib.OneProof.Ms77Final (GenusLeaves77NB CalibrationBookPropsU4)
 open ZInQ.Contrib.OneProof.Ms7Mx.EMN (CoreInputsMS77GNNBS8 coreMS77NNBS8)
 open ZInQ.Contrib.OneProof.Ms7Mx.MQ (CoreInputsMS77GQNNBS8 torsionExclusion_subset_avoidSet)
 attribute [local instance] ZInQ.Manuscript.RC.KatoSupport.katoK16Ell_isElliptic
-theorem restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA (Lv : GenusLeaves77NB)
+theorem restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA_of_bfhNonvanishing (Lv : GenusLeaves77NB)
     (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
     (hR : AppE.RamseyAlgebraicModel)
-    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5)
+    (hBFH : Nonvanishing.BFHNonvanishing)
     (hSerre : ∀ (ℓ : ℕ) [NeZero ℓ], Adm ℓ → ZInQ.Contrib.K16Kato134IVV.SerreOpenImage2 (Ecurve ℓ))
     (hlPrint : PrintsAnalytic.HoffsteinLuoTheorem)
     (hrow : PrintsAnalytic.BFHSimpleZeroW2Plus)
@@ -101,7 +101,18 @@ theorem restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA (Lv : GenusLeaves77NB
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).emb,
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).κ))) :
     RestrictedConverseGenuine :=
-  restrictedConverseGenuine_of_leavesMS78N6QERGS8PA Lv hWN hW hR hA (ThetaE.baseE Lv.toGenusLeaves hlPrint hrow hSerre (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) Ms7Mx.MQ.torsionExclusion (fun _ _ => 1) (fun _ _ => one_pos) ThetaE.refE) (serreSL2At_of_hSerreE hSerre) q21 q23 q28 jw nsw rloc
+  restrictedConverseGenuine_of_leavesMS78N6QERGS8PA_of_bfhNonvanishing Lv hWN hW hR hBFH (ThetaE.baseE Lv.toGenusLeaves hlPrint hrow hSerre (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) Ms7Mx.MQ.torsionExclusion (fun _ _ => 1) (fun _ _ => one_pos) ThetaE.refE) (serreSL2At_of_hSerreE hSerre) q21 q23 q28 jw nsw rloc
     rglob p51 B hPT hD hML Lf hDT Kq (ThetaE.thetaE Lv.toGenusLeaves hlPrint hrow hSerre (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) Ms7Mx.MQ.torsionExclusion (fun _ _ => 1) (fun _ _ => one_pos) ThetaE.refE (fun ℓ h => (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77GN hPT hML Lf) ℓ h).uPrim) (fun ℓ h => (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77GN hPT hML Lf) ℓ h).uTilde)) swC hε (ThetaE.pinsE Lv.toGenusLeaves hlPrint hrow hSerre (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) Ms7Mx.MQ.torsionExclusion (fun _ _ => 1) (fun _ _ => one_pos) ThetaE.refE (fun ℓ h => (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77GN hPT hML Lf) ℓ h).uPrim) (fun ℓ h => (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) Kq.toMS77GN hPT hML Lf) ℓ h).uTilde)) L
+
+/-- The same theorem with the Waldspurger nonvanishing input. -/
+theorem restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA
+    (Lv : GenusLeaves77NB)
+    (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
+    (hR : AppE.RamseyAlgebraicModel)
+    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5) :
+    type_of% (restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA_of_bfhNonvanishing Lv hWN hW hR
+      (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)) :=
+  restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA_of_bfhNonvanishing Lv hWN hW hR
+    (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)
 
 end ZInQ.Contrib.OneProof.Ms78Final
