@@ -1,4 +1,4 @@
-# Manual validation for existing Theorem 5.3 branch proofs.
+# Validate the Theorem 5.3 calibration Selmer duality group.
 name: lean wip
 
 on:
@@ -8,29 +8,19 @@ on:
         description: Earlier validation run ID with a build checkpoint
         type: string
         default: ''
-      proof:
-        description: Proof to validate
-        type: choice
-        options:
-          - both
-          - specialization
-          - division
-        default: both
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: lean-wip-${{ github.ref }}-${{ inputs.proof }}
+  group: lean-wip-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
-    env:
-      RC53_PROOF: ${{ inputs.proof }}
+    timeout-minutes: 65
     steps:
       - name: Check out the validation branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -130,15 +120,15 @@ jobs:
           tar --zstd -xf "$checkpoint/build.tar.zst"
           rm "$checkpoint/build.tar.zst"
 
-      - name: Build the division-tower fold and relaxed family specialization
+      - name: Build the calibration Selmer duality modules
         id: build
-        timeout-minutes: 305
+        timeout-minutes: 27
         continue-on-error: true
         run: |
           # GitHub runs steps with bash -e. Errexit is off here so that a failed or stopped build still reaches
           # the measurements and the exit status below.
           set +e -uo pipefail
-          deadline=$(($(date +%s) + 295 * 60))
+          deadline=$(($(date +%s) + 25 * 60))
           # Lake writes one setup file per module (`.lake/build/ir/**/*.setup.json`) listing the olean of every
           # module in its import closure. Lean reads it once, when it starts compiling that module, and nothing
           # reads it afterwards; at about 6 MB each they were 48 of the build's 53 GB on 2026-11-20 (issue #170).
@@ -147,16 +137,9 @@ jobs:
           drop_setup() { find .lake/build/ir lean/.lake/build/ir -name '*.setup.json' "$@" -delete 2> /dev/null; }
           drop_setup
           echo "started=true" >> "$GITHUB_OUTPUT"
-          targets=()
-          if [ "$RC53_PROOF" != division ]; then
-            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
-          fi
-          if [ "$RC53_PROOF" != specialization ]; then
-            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
-          fi
           setsid bash -o pipefail -c '
-            lake build "$@" 2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
-          ' lean-build "${targets[@]}" &
+            lake build +ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.Witness 2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
+          ' lean-build &
           pid=$!
           stopped=
           peak_mem=0
@@ -170,7 +153,7 @@ jobs:
             if [ "$avail" -lt 15 ]; then
               stopped="only ${avail} GB free on /"
             elif [ "$(date +%s)" -ge "$deadline" ]; then
-              stopped="295 minutes reached"
+              stopped="25 minutes reached"
             fi
             if [ -n "$stopped" ]; then
               echo "::warning::Stopping the build ($stopped) so that its progress can be saved."
@@ -199,24 +182,17 @@ jobs:
         run: |
           set -euo pipefail
           probe="$RUNNER_TEMP/RC53Axioms.lean"
-          imports=()
-          declarations=()
-          if [ "$RC53_PROOF" != division ]; then
-            imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
-            declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.specFlatHomPx_bijective)
-            git ls-files 'ZInQKernel/Contrib/OneProof/Ms7Mx/SlotView/Transport/Univ/*.lean' |
-              while IFS= read -r source; do
-                lake env lean -DwarningAsError=true -DautoImplicit=false "$source"
-              done
-          fi
-          if [ "$RC53_PROOF" != specialization ]; then
-            imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
-            declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible)
-            declarations+=(ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA_goodDivision)
-            lake env lean -DwarningAsError=true -DautoImplicit=false ZInQKernel/Contrib/OneProof/Ms7Mx/S8/GoodDivision.lean
-          fi
+          git ls-files 'ZInQKernel/Contrib/OneProof/Ms7Mx/CalB/HD/*.lean' |
+            while IFS= read -r source; do
+              lake env lean -DwarningAsError=true -DautoImplicit=false "$source"
+            done
+          declarations=(
+            ZInQ.Contrib.OneProof.Ms7Mx.CalB.HD.selDualityPrint_of_bookProps
+            ZInQ.Contrib.OneProof.Ms7Mx.CalB.HD.card_selH_reflect
+            ZInQ.Contrib.OneProof.Ms7Mx.CalB.HD.nv_elemData_book
+          )
           {
-            printf 'import %s\n' "${imports[@]}"
+            printf 'import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.Witness\n'
             printf '#print axioms %s\n' "${declarations[@]}"
           } > "$probe"
           lake env lean -DwarningAsError=true -DautoImplicit=false "$probe" | tee "$RUNNER_TEMP/rc53-axioms.txt"
@@ -234,29 +210,6 @@ jobs:
             ${{ runner.temp }}/rc53-build.log
             ${{ runner.temp }}/rc53-axioms.txt
           retention-days: 7
-
-      - name: Package the compiled modules for a retry
-        if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
-        env:
-          BUILD_KEY: ${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}
-        run: |
-          set -euo pipefail
-          checkpoint="$RUNNER_TEMP/rc53-checkpoint"
-          mkdir -p "$checkpoint"
-          printf '%s\n' "$BUILD_KEY" > "$checkpoint/build-key"
-          paths=(.lake/build)
-          if [ -d lean/.lake/build ]; then paths+=(lean/.lake/build); fi
-          tar -I 'zstd -1 -T2' -cf "$checkpoint/build.tar.zst" "${paths[@]}"
-
-      - name: Save the checkpoint
-        if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: rc53-branch-reuse-checkpoint
-          path: ${{ runner.temp }}/rc53-checkpoint
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Report an unfinished or failed build
         if: ${{ !cancelled() && steps.build.outcome == 'failure' }}
