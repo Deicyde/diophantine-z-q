@@ -1,8 +1,8 @@
-# Builds a work-in-progress branch on request, so that agents without a local
-# Lean toolchain can compile their changes. It checks nothing beyond `lake build`.
-# It runs only by workflow_dispatch: the agent fleet pushes wip/** branches every
-# few minutes, and a build per push was far more Actions time than they need.
-
+# Strict hosted build of the 7 side-edition modules of 7b87ca222 (Ms7Mx/EMN, Ms7Mx/MQ), which AllContrib imports.
+# It restores main's saved build, then builds those modules and everything they import that main's build
+# does not cover, with the lakefile's options (autoImplicit = false outside the vendored library).
+# Steps from checkout to the Mathlib cache are copied from the lean-wip workflow of
+# wip/rc53-selmer-duality-20261209. Nothing is saved; the run log is the record.
 name: lean wip
 
 on:
@@ -13,16 +13,54 @@ permissions:
 
 concurrency:
   group: lean-wip-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     steps:
-      - name: Check out project
+      - name: Check out the branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space and add swap
+        run: |
+          set -euo pipefail
+          df -h / /mnt || true
+          free -h
+          # Preinstalled software this job does not use. A full build of the OneProof targets is about 15 GB
+          # (8 GB for this repository, 7 GB for Mathlib), and the cache archive needs room as well.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \
+            /usr/local/share/boost /usr/share/swift /usr/lib/jvm /usr/local/julia* /usr/local/share/chromium \
+            /usr/local/share/powershell /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az \
+            /usr/share/miniconda /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx
+          sudo swapoff -a
+          sudo rm -f /swapfile /mnt/swapfile
+          # Swap goes on the separate temporary disk when the runner has one. Otherwise it is a swap file on /,
+          # sized to leave about 75 GB of / for the toolchain and Mathlib (12 GB), the build (about 8 GB once the
+          # setup files are removed, see the build step), a cache archive of up to 10 GB, and a margin. The run of
+          # 2026-11-17 used an 82 GB swap file, filled / and stopped without saving.
+          if mountpoint -q /mnt; then
+            dir=/mnt
+            avail="$(df --output=avail -BG /mnt | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 2))
+          else
+            dir=
+            avail="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 75))
+            if [ "$size" -lt 8 ]; then size=8; fi
+          fi
+          if [ "$size" -gt 48 ]; then size=48; fi
+          if [ "$size" -ge 1 ]; then
+            sudo fallocate -l "${size}G" "$dir/swapfile"
+            sudo chmod 600 "$dir/swapfile"
+            sudo mkswap "$dir/swapfile"
+            sudo swapon "$dir/swapfile"
+          fi
+          free -h
+          df -h / /mnt || true
 
       - name: Install elan
         run: |
@@ -36,22 +74,48 @@ jobs:
           ./elan-init -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # One stalled download held this step for almost six hours (run 44115543349). Each attempt gets ten minutes;
+      # a retry downloads every file again, since a stopped download can leave a truncated archive.
       - name: Fetch the Mathlib build cache
-        run: lake exe cache get
+        timeout-minutes: 35
+        run: |
+          timeout -k 30 600 lake exe cache get && exit 0
+          for attempt in 2 3; do
+            echo "::warning::lake exe cache get did not finish; attempt $attempt downloads every file again."
+            timeout -k 30 600 lake exe cache get! && exit 0
+          done
+          exit 1
 
-      - name: Build
+      - name: Restore the previous build of main
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          fail-on-cache-miss: true
+          path: |
+            .lake/build
+            lean/.lake/build
+          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+
+      - name: Build the 7 side-edition modules
+        timeout-minutes: 325
         run: |
           set -o pipefail
-          lake build 2>&1 | tee build.log
+          timeout -k 60 320m lake build \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.EMN.Fit \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.EMN.Producer \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.EMN.Theorem \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.EMN.TheoremN2 \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.MQ.RepPN \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.MQ.RepPostL \
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.MQ.VL \
+            2>&1 | tee "$RUNNER_TEMP/emn-build.log"
 
-      # The default target does not import OneProof.Main, so build it before asking for its axioms.
-      - name: Report sorries and axioms of the main theorem
-        if: success()
+      - name: List failed modules and the first error in each file
+        if: always()
         run: |
-          set -o pipefail
-          lake build ZInQKernel.OneProof.Main 2>&1 | tail -n 5
-          cat > Report.lean <<'LEAN'
-          import ZInQKernel.OneProof.Main
-          #print axioms ZInQ.OneProof.frozenTarget
-          LEAN
-          lake env lean Report.lean
+          log="$RUNNER_TEMP/emn-build.log"
+          test -f "$log" || { echo "no build log"; exit 0; }
+          echo "== last lines"; tail -n 5 "$log"
+          echo "== failed jobs"; grep -E '^✖ \[' "$log" | head -n 200 || true
+          echo "== first error per file"; grep -E '^error: [^ ]+\.lean:' "$log" | awk '{ f = $2; sub(/:[0-9].*$/, "", f); if (!(f in seen)) { seen[f] = 1; print } }' | head -n 200 || true
