@@ -8,17 +8,20 @@ primes larger than every prime of $S_b$.
 Since Szemerédi's theorem in the primes is itself proved, this is an intermediate form; the same
 conclusion follows from Szemerédi's theorem in the primes and the uniform bad-prime bound.
 
-**Proof sketch.** Proposition D gives the density statement, and the two together give 22P_AP.
+**Proof sketch.** Proposition D gives the density statement, and the two together give 22P_AP. In
+the second form, Theorem D derives the density statement from the uniform bad-prime bound instead.
 
 ## Depends on
 
 - [Szemerédi's theorem in the primes](../green-tao/dense-form.md)
 - [The statement 22P_AP](good-prime-ap.md)
+- [The uniform bound for the primes bad at a medium $\ell$](../density/uniform-bad-bound.md)
 
 ## Proof depends on
 
 - [Proposition D: the good slope primes have positive relative upper density](../density/proposition-d.md)
-- [22P_AP from Szemerédi's theorem in the primes and the density statement](good-prime-ap-from-green-tao.md)
+- [22P_AP from Green–Tao and Proposition D](good-prime-ap-from-green-tao.md)
+- [Theorem D: the density statement from the uniform bound](../density/theorem-d.md)
 
 ## Sources
 
