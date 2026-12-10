@@ -1,12 +1,3 @@
----
-article_id: af_ac32eba3c4e55b2d64468602
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Contrib.heckeContinuation, ZInQ.Contrib.heckeContinuation_of_gaussPointCount, ZInQ.Contrib.heckeContinuation_functionalEquation5_of_gaussPointCount
----
-
 # Hecke's continuation holds
 
 1. [Gauss's point count](gauss/gauss-point-count.md) implies
@@ -26,7 +17,7 @@ $L(C_{m^2a},s)=L(C_a,s)$ for every $s$, so $F$ is also an entire continuation of
 
 (3) Gauss's point count [holds](gauss/gauss-point-count-holds.md); apply (1).
 
-So Hecke's continuation, one of the five hypotheses of the former main theorem (tag `route-k-final`),
+So Hecke's continuation, one of the five hypotheses of the main theorem at the tag route-k-final,
 is proved, with no hypothesis.
 
 ## Depends on

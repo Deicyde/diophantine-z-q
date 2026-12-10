@@ -1,11 +1,3 @@
----
-article_id: af_29abbfd2fa0578234d0d8337
-declaration: def
-origin: bridged
-statement: formalized
-lean: ZInQ.GoodPrimeDensity
----
-
 # The density statement for good slope primes
 
 Let $G$ be the set of good slope primes. The *density statement* is the assertion that $G$ has
@@ -20,7 +12,7 @@ progressions of good slope primes. It is proved in this chapter
 
 ## Depends on
 
-- [The two-slope prime pattern](../main/two-slope-pattern.md)
+- [The two-slope prime pattern](../statements/two-slope-pattern.md)
 - [Szemerédi's theorem in the primes](../green-tao/dense-form.md)
 
 ## Sources

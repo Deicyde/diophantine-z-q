@@ -1,11 +1,3 @@
----
-article_id: af_949b5d797e82cdb231fcfcb8
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.Mult.SlopePred, ZInQ.Mult.slopeR0, ZInQ.Mult.slopeA, ZInQ.Mult.slopeR, ZInQ.Mult.normTests, ZInQ.Mult.groupW, ZInQ.Mult.traceTheta, ZInQ.Mult.certShifts
----
-
 # The slope predicate
 
 For $t,\ell\in\mathbb Q$ and $c=(c_0,c_1,c_2,c_3)\in\mathbb Z^4$, the slope predicate
@@ -35,7 +27,7 @@ This is a definition.
 
 - [The twelve local tests](twelve-tests.md)
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
-- [Pole completeness](../../main/pole-completeness.md)
+- [Pole completeness](../../statements/pole-completeness.md)
 
 ## Sources
 

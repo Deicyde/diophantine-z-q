@@ -1,7 +1,3 @@
----
-article_id: af_d02f6b76a28d0c3198d0d6e3
----
-
 # Route AP: progressions of good primes in place of the prime pattern
 
 The completeness of the multiplication template needs every integer to be a sum of three good
@@ -62,3 +58,4 @@ The good slope primes have positive relative density
 progressions ([Szemerédi's theorem in the primes](../green-tao/README.md)).
 
 - [22P_AP from Green–Tao and Proposition D](good-prime-ap-from-green-tao.md)
+- [Progressions of good slope primes from Szemerédi's theorem in the primes alone](good-prime-ap-from-dense-form.md)

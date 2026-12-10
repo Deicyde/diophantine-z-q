@@ -1,12 +1,3 @@
----
-article_id: af_6084e6770febd47d6a3e6c37
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.pole_obstruction
----
-
 # The one-sided pole obstruction
 
 Let $S_0=\{2,3,5,7,13\}$ and let $\Phi(B)$ be the rational solubility of the pole polynomial
@@ -37,7 +28,7 @@ $v_p(Az^2)=k+2v_p(z)$ even. Both contradict $k$ odd.
 
 ## Depends on
 
-- [Pole completeness](../main/pole-completeness.md)
+- [Pole completeness](../statements/pole-completeness.md)
 
 ## Proof depends on
 

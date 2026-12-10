@@ -1,11 +1,3 @@
----
-article_id: af_059168e8d9ee374cfb46e263
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.hK0, ZInQ.hx
----
-
 # The $x$-height on $C(K_0)$
 
 For $x\in K_0$ let $h(x)$ be the absolute logarithmic Weil height,
@@ -19,7 +11,7 @@ For $x\in\mathbb Q$ this is the height $\log\max(|a|,b)$ of a reduced fraction $
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [The change of variables to $C$](../descent/coordinate-change.md)
 
 ## Sources

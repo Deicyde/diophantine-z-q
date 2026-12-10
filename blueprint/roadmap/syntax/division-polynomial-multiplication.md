@@ -1,11 +1,3 @@
----
-article_id: af_f8094d38409076c12ef5e49c
-declaration: def
-origin: background
-statement: formalized
-lean: ZInQ.DivisionPolynomialMultiplication
----
-
 # The multiplication-by-n formulas
 
 This article states, as a proposition, the classical formulas for multiplication by $n$
@@ -33,7 +25,7 @@ manuscript.
 ## Depends on
 
 - [Normalized division polynomials and their components](division-polynomials.md)
-- [The codes of multiples of the generator](../model/point-codes.md)
+- [The codes of multiples of the generator](../curve/point-codes.md)
 
 ## Sources
 

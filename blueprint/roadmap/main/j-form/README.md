@@ -1,7 +1,3 @@
----
-article_id: af_ed2c7c4f0b22d1949d72c934
----
-
 # The height hypothesis in its $j$-form
 
 The proof of the six-contact estimate passes through the Hauptmodul value
@@ -30,7 +26,7 @@ the minimal height hypothesis
 ([the $j$-form implies the minimal height hypothesis](six-contact-min-of-j-height-bound.md)).
 
 Notation ($\mathcal C$, $M_S$, $D$, $E_0$, $Q_R$, $C_{\rm cm}$) is as in
-[the six-contact height estimate](../six-contact-estimate.md), and $h(a/b)=\log\max(|a|,b)$ for a
+[the six-contact height estimate](../../statements/six-contact-estimate.md), and $h(a/b)=\log\max(|a|,b)$ for a
 reduced fraction $a/b$ with $b>0$.
 
 ## The Hauptmodul value

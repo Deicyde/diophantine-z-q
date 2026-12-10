@@ -1,12 +1,3 @@
----
-article_id: af_6be0e41450e8ab551da48152
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Syntax.ev_globals_eq_zero_iff, ZInQ.Syntax.generator_values
----
-
 # Rational constants by global equations
 
 Let a template be constructed with formula $\varphi$ and rational constants
@@ -33,7 +24,7 @@ $-15465/4=-123720/32$.
 
 ## Proof depends on
 
-- [Sums of squares and products over the rationals](../sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](sum-of-squares-semantics.md)
 
 ## Sources
 

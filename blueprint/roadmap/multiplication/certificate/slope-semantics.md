@@ -1,12 +1,3 @@
----
-article_id: af_fca6e1326ab5141b86fdd02f
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.slope_rel_iff
----
-
 # Semantics of the slope template
 
 For all $t,\ell\in\mathbb Q$ and
@@ -30,7 +21,7 @@ these values.
 
 - [The slope template](../../syntax/templates/template-slope.md)
 - [The slope predicate](slope-predicate.md)
-- [Point codes](../../model/point-codes.md)
+- [Point codes](../../curve/point-codes.md)
 
 ## Proof depends on
 
@@ -38,7 +29,7 @@ these values.
 - [The pole template](../../syntax/templates/template-pole.md)
 - [Inverse witnesses](../../syntax/nonzero-gadgets.md)
 - [Pair arithmetic represents the quadratic field](../../syntax/field-pair-arithmetic.md)
-- [Sums of squares and products over the rationals](../../syntax/sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](../../syntax/language/sum-of-squares-semantics.md)
 - [Evaluation of a template call](../../syntax/language/call-semantics.md)
 - [Private witness blocks](../../syntax/language/existential-lifting.md)
 

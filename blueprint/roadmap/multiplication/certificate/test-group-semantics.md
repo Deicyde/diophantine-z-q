@@ -1,12 +1,3 @@
----
-article_id: af_6bdaa52fe1d398a192eaf759
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.testGroup_rel_iff, ZInQ.Mult.testGroup_rel_iff_codes
----
-
 # Semantics of the test-group template
 
 For all $c_0,c_1,c_2,c_3\in\mathbb Z$ and all
@@ -35,7 +26,7 @@ $1/N(\lambda_0)$ and $1/N(\lambda_4)$, which exist by the nonvanishing lemma, an
 
 - [The test-group template](../../syntax/templates/template-test-group.md)
 - [The twelve local tests](twelve-tests.md)
-- [Point codes](../../model/point-codes.md)
+- [Point codes](../../curve/point-codes.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_d84360a4d58732e4ebd5b5e4
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.SqTest, ZInQ.isSquare_iff_sqTest
----
-
 # An exact square test in $K_0$
 
 For $u,v\in\mathbb Q$ say that $\mathrm{Sq}(u,v)$ holds if there are a sign $\eta\in\{1,-1\}$ and
@@ -27,7 +18,7 @@ $v=0$ and $u=2y_1^2$.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 
 ## Sources
 

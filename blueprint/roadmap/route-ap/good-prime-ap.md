@@ -1,11 +1,3 @@
----
-article_id: af_1321f1f06a91780dddd8a9f2
-declaration: def
-origin: bridged
-statement: formalized
-lean: ZInQ.GoodPrimeAP
----
-
 # The statement 22P_AP: long progressions of good slope primes
 
 The statement 22P_AP is the assertion that for every $K\in\mathbb N$ there are integers $x\ge1$
@@ -23,7 +15,7 @@ here.
 
 ## Depends on
 
-- [The two-slope prime pattern](../main/two-slope-pattern.md)
+- [The two-slope prime pattern](../statements/two-slope-pattern.md)
 - [Prime sets and clearing exponents of the multiplication certificate](../multiplication/certificate/constants.md)
 
 ## Sources

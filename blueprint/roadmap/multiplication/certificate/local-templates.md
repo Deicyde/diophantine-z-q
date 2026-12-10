@@ -1,12 +1,3 @@
----
-article_id: af_a196dae9d8011ff77fa16256
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.rawZ_rel_iff_of, ZInQ.Mult.rawZ_not_rel, ZInQ.Mult.rawInverseX_rel_iff_of, ZInQ.Mult.rawInverseX_not_rel, ZInQ.Mult.log25_rel_iff, ZInQ.Mult.rawZ_rel_iota, ZInQ.Mult.rawInverseX_rel_iota
----
-
 # Semantics of the local-parameter, inverse-abscissa and logarithm templates
 
 Let $Q\in E(K_0)$ with code $p=\operatorname{code}(Q)$, and let $\zeta,v,\lambda$ be rational
@@ -35,13 +26,13 @@ field operations, so the two components of $L(\zeta)-\lambda$ vanish iff $[\lamb
 - [The local parameter template](../../syntax/templates/template-raw-z.md)
 - [The inverse abscissa template](../../syntax/templates/template-raw-inverse-x.md)
 - [The truncated logarithm template](../../syntax/templates/template-log25.md)
-- [Point codes](../../model/point-codes.md)
-- [Semantics of templates and recipes](../../syntax/template-semantics.md)
+- [Point codes](../../curve/point-codes.md)
+- [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 
 ## Proof depends on
 
 - [Pair arithmetic represents the quadratic field](../../syntax/field-pair-arithmetic.md)
-- [Sums of squares and products over the rationals](../../syntax/sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](../../syntax/language/sum-of-squares-semantics.md)
 - [Elementary properties of codes](../../model/field/point-code-properties.md)
 
 ## Sources

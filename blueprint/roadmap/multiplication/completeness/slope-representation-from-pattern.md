@@ -1,12 +1,3 @@
----
-article_id: af_4d2eb3a3ad4049b1c0d518d3
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.slopeRepresentation_of_fixedPrimePattern
----
-
 # The twenty-two-prime pattern gives the slope representation
 
 Assume the twenty-two-prime pattern. Then the slope representation holds: every integer is a
@@ -19,7 +10,7 @@ are exactly the conditions of a good slope.
 ## Depends on
 
 - [The slope representation](slope-representation.md)
-- [The twenty-two-prime pattern](../../main/prime-pattern.md)
+- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
 
 ## Proof depends on
 

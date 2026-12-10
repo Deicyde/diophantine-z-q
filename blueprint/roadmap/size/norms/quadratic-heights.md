@@ -1,12 +1,3 @@
----
-article_id: af_1489ec543a565d87e0f613ea
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.QRep, ZInQ.Size.QRep.exists_add, ZInQ.Size.QRep.exists_sub, ZInQ.Size.QRep.exists_mul, ZInQ.Size.QRep.exists_two_mul, ZInQ.Size.QRep.exists_div, ZInQ.Size.QRep.coord_bounds
----
-
 # Sizes under quadratic-field operations
 
 Say that an integer triple $(a,b,c)$ with $c\ne0$ represents $u=(a+bs)/c\in K_0$ and has
@@ -30,7 +21,7 @@ absolute values of its numerator and denominator.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 
 ## Sources
 

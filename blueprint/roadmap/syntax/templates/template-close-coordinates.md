@@ -1,11 +1,3 @@
----
-article_id: af_5b9f4ecf1b194e5d21b268ee
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.Syntax.closeTemplate, ZInQ.Syntax.close_facts
----
-
 # The coordinate-window template
 
 The template $\mathtt{value.close\_coordinates}$ has $16$ parameters and $53$ witnesses
@@ -36,7 +28,7 @@ This is a definition (template index $15$).
 - [Formulas and their polynomial compilation](../language/formula-compilation.md)
 - [Quadratic-field pairs and point-code formulas](../language/field-pair-gadgets.md)
 - [The membership template](../template-member.md)
-- [The absolute-value template](template-abs.md)
+- [The absolute-value template](../language/template-abs.md)
 
 ## Sources
 

@@ -1,12 +1,3 @@
----
-article_id: af_a3af10ea27c967ba0a032879
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.multiplication_exact, ZInQ.Mult.multiplication_exact_unique, ZInQ.Mult.multiplication_existsUnique
----
-
 # Correctness of the multiplication template
 
 Assume the minimal height hypothesis, pole completeness and the slope representation.
@@ -40,10 +31,10 @@ certificate).
 ## Depends on
 
 - [The multiplication template](../syntax/templates/template-multiply.md)
-- [Point codes](../model/point-codes.md)
-- [Semantics of templates and recipes](../syntax/template-semantics.md)
-- [The minimal height hypothesis](../main/six-contact-min.md)
-- [Pole completeness](../main/pole-completeness.md)
+- [Point codes](../curve/point-codes.md)
+- [Semantics of templates and recipes](../syntax/language/template-semantics.md)
+- [The minimal height hypothesis](certificate/six-contact-min.md)
+- [Pole completeness](../statements/pole-completeness.md)
 - [The slope representation](completeness/slope-representation.md)
 
 ## Proof depends on

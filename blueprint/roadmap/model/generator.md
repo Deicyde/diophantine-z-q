@@ -1,12 +1,3 @@
----
-article_id: af_7121d7e331db6c27d70c3ca0
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.generator_certificate, ZInQ.carrierD_eq_zmultiples, ZInQ.indexEquivCarrier, ZInQ.iota_injective
----
-
 # The generator certificate
 
 The point $P_0$ has infinite order and
@@ -35,8 +26,8 @@ order. Injectivity of $\iota$ follows from injectivity of codes.
 
 ## Depends on
 
-- [The point $P_0$](field/generator-point.md)
-- [Point codes](point-codes.md)
+- [The point $P_0$](../curve/generator-point.md)
+- [Point codes](../curve/point-codes.md)
 
 ## Proof depends on
 

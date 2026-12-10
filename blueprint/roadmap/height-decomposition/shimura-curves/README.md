@@ -1,7 +1,3 @@
----
-article_id: af_365f8fdb1d4c4d16ef353d77
----
-
 # Shimura curves of discriminant 6
 
 Let $B=\left(\frac{2,-3}{\mathbb Q}\right)$ be the quaternion algebra over $\mathbb Q$ with basis
@@ -22,8 +18,12 @@ curve with the moduli properties that it lists, and asserts nothing about the ex
 curve; the lists differ from one statement to another. A *proper smooth curve* over a base is a
 scheme over it that is proper and smooth of relative dimension $1$; it need not be connected.
 
-All three are consequences of published theorems; none is proved here.
+Of these six statements, five are published statements and one is a consequence of published
+theorems; none is proved here.
 
-- [Shimura's Main Theorem I on Y₃ in Deligne's form](shimura-main-theorem-y3.md)
-- [The integral model of Y₃ over ℤ[1/30]](y3-integral-model.md)
-- [The quotient map from Y₃ to the projective line](y3-quotient-map.md)
+- [Buzzard's moduli problem at level V₁(5) is a projective curve over ℤ[1/30]](buzzard-v15-moduli-problem.md)
+- [An automorphism fixing a full level-5 structure is the identity](buzzard-lemma-2-2-level-5.md)
+- [Complex abelian surfaces with quaternionic multiplication, in lattice form](complex-qm-abelian-surfaces-voight.md)
+- [Complex QM abelian surfaces carry a compatible principal polarization](principal-polarization-qm-surfaces.md)
+- [A model on which Galois acts as on the moduli objects is canonical](moduli-model-is-canonical.md)
+- [The moduli map of the level-three Shimura curve is holomorphic](family-over-complex-shimura-curve.md)

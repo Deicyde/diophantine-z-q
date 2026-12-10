@@ -1,12 +1,3 @@
----
-article_id: af_e33c13903b172075cd2ead63
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.catalogueBound8
----
-
 # The catalogue bound holds
 
 The catalogue bound holds: with $P_s=\prod_{p\le324}p$ and $W=4P_s$, for every integer $r$
@@ -24,7 +15,7 @@ remainder $r$ on division by $W$. The constant $W$ is never evaluated beyond the
 
 ## Depends on
 
-- [The catalogue bound](../main/catalogue-bound.md)
+- [The catalogue bound](../statements/catalogue-bound.md)
 
 ## Proof depends on
 

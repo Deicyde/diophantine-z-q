@@ -1,12 +1,3 @@
----
-article_id: af_2f182a80de22918b605b23b5
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.rel_rawAdd_iota
----
-
 # Raw addition
 
 For all $a,b\in\mathbb Z$ and every $R\in\mathbb Q^5$,
@@ -25,7 +16,7 @@ beyond lying on $E$ is used.
 ## Depends on
 
 - [The raw addition template](../syntax/template-raw-add.md)
-- [Point codes](point-codes.md)
+- [Point codes](../curve/point-codes.md)
 
 ## Proof depends on
 

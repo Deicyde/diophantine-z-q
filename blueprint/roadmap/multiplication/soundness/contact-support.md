@@ -1,12 +1,3 @@
----
-article_id: af_43506cf4e50d1d519ba33af3
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.slope_height_le
----
-
 # The height of an accepted slope
 
 Assume the minimal height hypothesis. Let
@@ -30,7 +21,7 @@ $h(t)\le A_{\rm ht}M_{S_{\rm mul}}(t)^{24}\le A_{\rm ht}|f|^{24/25}$.
 
 - [The slope predicate](../certificate/slope-predicate.md)
 - [Prime sets and clearing exponents of the multiplication certificate](../certificate/constants.md)
-- [The minimal height hypothesis](../../main/six-contact-min.md)
+- [The minimal height hypothesis](../certificate/six-contact-min.md)
 
 ## Proof depends on
 

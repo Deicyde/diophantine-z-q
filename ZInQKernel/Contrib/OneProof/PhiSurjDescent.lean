@@ -62,7 +62,11 @@ lemma toLoc_comp_eq {C : Type*} [Category* C] {a b c : C} (f : b ⟶ c) (g : a �
     (h : g ≫ f = f') : f.op.toLoc ≫ g.op.toLoc = f'.op.toLoc := by
   subst h; rfl
 
-variable {C : Type*} [Category* C] (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
+variable {C : Type*} [Category* C]
+
+universe u' v'
+
+variable (F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v', u'})
   {ι : Type*} {S : C} {X' : ι → C} {f : ∀ i, X' i ⟶ S}
 
 /-- Pulling back a descent datum's comparison map along `g`. -/

@@ -1,7 +1,3 @@
----
-article_id: af_666d246a72a909c31243d8d6
----
-
 # Multiplication and the finite false-triple guard
 
 The multiplication template is the arithmetic core of the construction: it must accept a
@@ -43,6 +39,12 @@ truncated logarithm $L$ and its error $v(\epsilon_z)\ge28$ at primes $p>324$ are
 their own section.
 
 - [Local conventions: the formal group and the truncated logarithm](local/README.md)
+
+The least formal multiple $M_0=\mathrm{LFM}(N_s)$ is found by a search that succeeds at an index at
+most $N_s^{10}$; the proof uses the local conventions, and the properties of the multiplication
+constants and the size chapter's literal cutoff use the bound.
+
+- [The least formal multiple](formal-multiple/README.md)
 
 ## The certificate
 

@@ -1,12 +1,3 @@
----
-article_id: af_858623715689082574247d1b
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Compiler.Universal.precisionCircuit_counts, ZInQ.Compiler.Universal.precisionCircuitOf_explicitVars, ZInQ.Compiler.Universal.precisionCircuit_addMulBound, ZInQ.Compiler.Universal.precisionCircuitOf_countKind_call, ZInQ.Compiler.Universal.precisionCircuit_consts
----
-
 # Shape of the natural precision circuit
 
 The five-input natural precision circuit $\mathcal N$ has:
@@ -19,7 +10,7 @@ The five-input natural precision circuit $\mathcal N$ has:
 3. at most $125{,}327$ additions and at most $98{,}382$ multiplications, and $15{,}845$ calls;
 4. constants among $0,1,-1,c_3,2,4,1399$, where $c_3,2,4,1399$ are distinct.
 
-The specification chapter's [witness accounting](../../../syntax/recipes/witness-accounting.md)
+The specification chapter's [witness accounting](../../../recipe-translation/witness-accounting.md)
 uses items 2 to 4 for the recipe translation; this statement proves them from the node
 statistics of $\mathcal H$ and the size of the program literal. The constant $c_3$ is never
 evaluated.

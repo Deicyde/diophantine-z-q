@@ -1,12 +1,3 @@
----
-article_id: af_07918e9967c49a605a97d420
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Compiler.Precision.rep_jmul, ZInQ.Compiler.Precision.jmul_eq_some, ZInQ.Compiler.Precision.admissible_iff_jmul
----
-
 # Scalar multiplication by halving
 
 A *Jacobian representative* of a point of $E(K_0)$ is a triple $(X,Y,Z)\in\mathbb Z[s]^3$
@@ -38,7 +29,7 @@ represents $-P$. The last claim: for $Z\ne0$, $y=Y/Z^3$.
 ## Depends on
 
 - [Jacobian formulas on the weighted model](jacobian-formulas.md)
-- [The point $P_0$](../../../model/field/generator-point.md)
+- [The point $P_0$](../../../curve/generator-point.md)
 
 ## Proof depends on
 

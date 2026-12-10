@@ -1,15 +1,6 @@
----
-article_id: af_c51db40665d14fe5b0898b9a
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.RouteK.Rank.certifiedRank_of_certifiedRankRk
----
-
 # CR₃ from CR₃^Rk
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed with Route K (fork issue #77; they are at the tag `route-k-final`): `ZInQ.RouteK.Rank.certifiedRank_of_certifiedRankRk'`. The page belongs to Route K, which the [main theorem](../main/main-theorem.md) no longer uses.
+> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
 The hypothesis CR₃^Rk implies the certified rank hypothesis CR₃.
 
@@ -20,10 +11,15 @@ for every natural number $d\ne0$.
 through Proposition 0. Mordell–Weil for the congruent number curves supplies the assumption, which
 gives the implication without it.
 
+## Lean
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
+`ZInQ.RouteK.Rank.certifiedRank_of_certifiedRankRk'`.
+
 ## Depends on
 
 - [The certified rank hypothesis in positive-rank form](certified-rank-rk.md)
-- [The certified rank hypothesis](../main/certified-rank.md)
+- [The certified rank hypothesis](../route-k/certified-rank.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_042cffb72f4407aa6f13963f
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.t_identity
----
-
 # The closed form of $T$
 
 Assume the catalogue bound. Then:
@@ -31,7 +22,7 @@ uses only $\log_2D\ge1$.
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../main/catalogue-bound.md)
+- [The catalogue bound](../../statements/catalogue-bound.md)
 
 ## Proof depends on
 

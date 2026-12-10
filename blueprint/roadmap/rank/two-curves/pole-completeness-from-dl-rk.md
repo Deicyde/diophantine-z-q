@@ -1,12 +1,6 @@
----
-article_id: af_694426e2d167b37e12c64795
-declaration: theorem
-origin: bridged
----
-
 # Pole completeness from CR₃^DL,Rk
 
-> **Retired with Route K.** This page described part of Route K, the project's earlier replacement for pole completeness through Tian–Yuan–Zhang and Gross–Zagier. The [main theorem](../../main/main-theorem.md) no longer uses it. Its Lean declarations were removed (fork issue #77) and are kept at the tag `route-k-final`.
+> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
 
 Assume CR₃^DL,Rk. Then pole completeness holds: every admissible $B$ satisfies $\Phi(B)$.
 
@@ -38,7 +32,7 @@ not from the descent lemma; of the descent lemma only the facts about admissible
 ## Depends on
 
 - [The positive-rank hypothesis on the two curves of a slot choice](certified-rank-dl-rk.md)
-- [Pole completeness](../../main/pole-completeness.md)
+- [Pole completeness](../../statements/pole-completeness.md)
 - [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../route-k/squarefree-part.md)
 - [The slot conditions](../../route-k/slot-conditions.md)
 - [The realization: both curves reduce to the base configuration](../../route-k/realization.md)

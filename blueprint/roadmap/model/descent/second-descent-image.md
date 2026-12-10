@@ -1,12 +1,3 @@
----
-article_id: af_1c8151abc986bb3b1aedaf76
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.kummer_E'_trivial
----
-
 # The second descent image is trivial
 
 Let $E'=E_{4d^2}:y^2=x^3+4d^2x$ over $K_0$ and $\alpha'=\alpha_{4d^2}$ its Kummer map. Then
@@ -29,7 +20,7 @@ $\alpha'(Q)=1$.
 ## Depends on
 
 - [Two-isogenies and the Kummer map](kummer-map.md)
-- [The generator curve $E$](../field/generator-curve.md)
+- [The generator curve $E$](../../curve/generator-curve.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_d79c6463bdae4f4eba13dc5a
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.goodSlopeAP_of_progression, ZInQ.Mult.contactPoly_pos_of_pos, ZInQ.Mult.contactPoly_pos_of_lt, ZInQ.Mult.mem_patternShifts_bounds
----
-
 # A slope with prime numerators satisfies field 2′
 
 Let $u,v\in\mathbb Z$ with $v>0$. Suppose that for each $b\in\mathcal C\cup\{1\}$ the number
@@ -28,7 +19,7 @@ statement holds because the six factors $t-c$ of $F(t)$ are all positive, or all
 ## Depends on
 
 - [Slopes with poles at the old primes: field 2′](good-slope-ap.md)
-- [The two-slope prime pattern](../main/two-slope-pattern.md)
+- [The two-slope prime pattern](../statements/two-slope-pattern.md)
 
 ## Proof depends on
 

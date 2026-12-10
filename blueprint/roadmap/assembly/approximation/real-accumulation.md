@@ -1,12 +1,3 @@
----
-article_id: af_db94cccfceea1aba7e4e10bc
-declaration: theorem
-origin: background
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.exists_multiple_large_unconditional
----
-
 # Multiples of the generator approach the identity at both real places
 
 For every $M\in\mathbb R$ there is an integer $k\ge1$ such that $[k]P_0=(x_k,y_k)$ is affine and
@@ -30,8 +21,8 @@ neighbourhoods and subtract two close multiples) is the same pigeonhole principl
 
 ## Depends on
 
-- [The point $P_0$](../../model/field/generator-point.md)
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/field/quadratic-field.md)
+- [The point $P_0$](../../curve/generator-point.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_c0d526f1f4209b800feaa168
-declaration: lemma
-origin: background
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.vS_star, ZInQ.Assembly.vS_trace_ge
----
-
 # Valuation and trace at the prime $(s)$
 
 Let $v_s$ be the valuation of $K_0$ at the prime $(s)$, normalized by $v_s(s)=1$ (so
@@ -25,7 +16,7 @@ $v_s(x)=\min(2v_2(a),2v_2(b)+1)\ge2k$ gives $v_2(a)\ge k$, so $v_2(\operatorname
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [The primes $(s)$ and $(d)$ of $\mathbb Z[\sqrt2]$](../../model/field/special-primes.md)
 
 ## Sources

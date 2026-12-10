@@ -1,12 +1,3 @@
----
-article_id: af_f61d3432262486c8d9d44cac
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Syntax.poleTemplate_rel_iff
----
-
 # Semantics of the pole template
 
 For every $B\in\mathbb Q$,
@@ -25,8 +16,8 @@ $\Phi$, in the same order.
 ## Depends on
 
 - [The pole template](template-pole.md)
-- [Pole completeness](../../main/pole-completeness.md)
-- [Semantics of templates and recipes](../template-semantics.md)
+- [Pole completeness](../../statements/pole-completeness.md)
+- [Semantics of templates and recipes](../language/template-semantics.md)
 
 ## Proof depends on
 

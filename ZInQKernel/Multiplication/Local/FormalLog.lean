@@ -116,7 +116,7 @@ theorem two_mul_padicValNat_le (r e : ℕ) (hr : r ≠ 0) :
 
 /-! ### Valuations of the terms -/
 
-theorem vge_invDiffCoeff (hA : 0 ≤ vK K A) (n : ℕ) : Vge (vK K) 0 (invDiffCoeff A n) := by
+theorem vge_invDiffCoeff {A : K} (hA : 0 ≤ vK K A) (n : ℕ) : Vge (vK K) 0 (invDiffCoeff A n) := by
   unfold invDiffCoeff
   split_ifs
   · have := (vge_natCast (v := vK K) (Nat.centralBinom (n / 4))).mul ((show Vge (vK K) 0 A from hA).pow (n / 4))

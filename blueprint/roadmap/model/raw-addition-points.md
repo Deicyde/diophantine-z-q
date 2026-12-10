@@ -1,12 +1,3 @@
----
-article_id: af_51908b404b3c3c366bfec93a
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.rel_rawAdd_iff
----
-
 # Raw addition on canonical codes
 
 For all $P,Q\in E(K_0)$ and every $r\in\mathbb Q^5$,
@@ -41,11 +32,11 @@ branch.
 ## Depends on
 
 - [The raw addition template](../syntax/template-raw-add.md)
-- [Point codes](point-codes.md)
+- [Point codes](../curve/point-codes.md)
 
 ## Proof depends on
 
-- [Sums of squares and products over the rationals](../syntax/sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](../syntax/language/sum-of-squares-semantics.md)
 - [Pair arithmetic represents the quadratic field](../syntax/field-pair-arithmetic.md)
 - [Elementary properties of codes](field/point-code-properties.md)
 

@@ -1,11 +1,3 @@
----
-article_id: af_a9153e37829b9e4aeba1b220
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.Mult.S_ht, ZInQ.Mult.catalogue, ZInQ.Mult.S_b, ZInQ.Mult.S_mul, ZInQ.Mult.Bp, ZInQ.Mult.Cp, ZInQ.Mult.Dp, ZInQ.Mult.Ep, ZInQ.Mult.contactPoly, ZInQ.Mult.IsOddContactPrime, ZInQ.Mult.prec
----
-
 # Prime sets and clearing exponents of the multiplication certificate
 
 The constants $M_0$, $c_*=4M_0$, $\ell_0$ (the constant $\ell=12P_s^{2916}H_{\rm cat}^{732}$),
@@ -34,7 +26,7 @@ primes at which the fixed normalization $\ell_0$ clears denominators.
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
 - [The prime catalogue](../../syntax/constants/prime-catalogue.md)
-- [The six-contact height estimate](../../main/six-contact-estimate.md)
+- [The six-contact height estimate](../../statements/six-contact-estimate.md)
 
 ## Sources
 

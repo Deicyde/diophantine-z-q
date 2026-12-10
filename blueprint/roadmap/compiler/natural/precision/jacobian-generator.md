@@ -1,12 +1,3 @@
----
-article_id: af_6a9944f2ba55f0469d6562f5
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Compiler.Precision.curveE_P0J, ZInQ.Compiler.Precision.P0J_affine, ZInQ.Compiler.Precision.rep_P0J
----
-
 # The fixed Jacobian point
 
 In $\mathbb Z[s]$, $s^2=2$, with $A=-11243+7950s$, the triple
@@ -23,8 +14,8 @@ $Z_0^2=16$, $Z_0^3=64$). It does not use the generator theorem.
 
 ## Depends on
 
-- [The generator curve $E$](../../../model/field/generator-curve.md)
-- [The point $P_0$](../../../model/field/generator-point.md)
+- [The generator curve $E$](../../../curve/generator-curve.md)
+- [The point $P_0$](../../../curve/generator-point.md)
 
 ## Sources
 

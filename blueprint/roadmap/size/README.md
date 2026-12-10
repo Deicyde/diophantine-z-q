@@ -1,7 +1,3 @@
----
-article_id: af_88f5a1aa1179848ba5e4bf39
----
-
 # The cutoff and polynomial size
 
 This chapter supplies the quantitative half of input B: the fixed constants of the
@@ -45,7 +41,8 @@ are in their own section.
 The existence of a successful formal multiple, with the reduction and filtration facts it
 needs, forms the next section.
 
-- [The least formal multiple](formal-multiple/README.md)
+The least formal multiple is defined and bounded in the multiplication chapter
+([the least formal multiple](../multiplication/formal-multiple/README.md)).
 
 Together these give the proposition.
 

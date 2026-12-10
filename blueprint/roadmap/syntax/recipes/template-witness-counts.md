@@ -1,12 +1,3 @@
----
-article_id: af_d39cd2ab708fcb0972372183
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Syntax.templateLibrary_params, ZInQ.Syntax.templateLibrary_witnesses
----
-
 # Parameter and witness counts of the templates
 
 The $23$ templates of the library, as constructed, have the parameter and witness counts
@@ -28,7 +19,7 @@ $35282=25+49+35134+12+20+6+5+2+12+3+2+1+11$; $406=3+36\cdot11+7$.
 
 ## Depends on
 
-- [The template library](../templates/template-library.md)
+- [The template library](template-library.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_796856202c2f11ddd07876f4
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.poleInput_local
----
-
 # Local conditions on the pole input
 
 Let $n\in\mathbb Z\setminus\mathcal C$, let $\eta\in\{1,-1\}$ have the sign of $F(n)$, and put
@@ -43,7 +34,7 @@ even power.
 
 - [The six local tests](../value-templates/six-local-tests.md)
 - [The formal neighbourhood of $y^2=x^3+Ax$ and its filtration](../../multiplication/local/formal-group.md)
-- [Multiplication in a formal neighbourhood](formal-multiplication.md)
+- [Multiplication in a formal neighbourhood](../../multiplication/local/formal-multiplication.md)
 
 ## Proof depends on
 

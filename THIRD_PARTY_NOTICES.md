@@ -45,7 +45,22 @@ Before making the historical archive public, complete the per-source rights revi
   namespaces are unchanged. A few files were edited for this repository's Mathlib revision and say so in a comment
   line; provenance and the list of modified files are in `ThirdParty/TauCeti/NOTICE`. Used by the textbook-leaf proofs
   in `ZInQKernel/Contrib/Chebotarev/`, `ZInQKernel/Contrib/Different/`, `ZInQKernel/Contrib/LocalKW/` and
-  `ZInQKernel/Contrib/KroneckerWeber/`.
+  `ZInQKernel/Contrib/KroneckerWeber/`, and by the vendored class-number files in
+  `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/Vendor/ClnImq2k/`.
+- `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/Vendor/`: the Lean proof of explicit lower bounds for the class
+  numbers of imaginary quadratic fields in iwaokimura/cln-imq-2k (commit `ebe695355f8e8d519264040819309fb6152030fd`,
+  files `lean/B4*.lean`), with the files it imports, as cln-imq-2k vendors them: openai/math
+  `lean/OAI/NumberTheory/SiegelZeros` (revision `301488868beec11bfd897168433b0a64f5258559`), PrimeNumberTheoremAnd
+  (commit `c39a751132c88b6e8080b74c74023fd95b3d8be0`, with the compatibility patch of openai/math) and AINTLIB
+  `projects/FltRegularBernoulli` (commit `160e446617a2168c34c95bbe7a76c4105b392434`); and LeanCert (alerad/leancert,
+  tag `v4.35.0`, commit `d3e7f686eb6bfdcbb987eeb931c0bab953e8f43e`) and LeanArchitect (hanwenzhu/LeanArchitect, tag
+  `v4.35.0`, commit `9f3bb53916b9d6fa05b7777389e1844f82b1c9a6`). All are under the Apache License 2.0; each
+  `Vendor/<upstream>/` directory holds its upstream `LICENSE` byte for byte. Module paths are moved under
+  `ZInQKernel.Contrib.OneProof.ImagQuadClassNumber.Vendor`; names and namespaces are unchanged. Every file carries a
+  provenance block comment; a few files have small edits for Lean v4.35.0 and Mathlib v4.35.0, each named in a
+  "Modified for the Z-in-Q kernel" line of that comment. Provenance, per-file hashes and the list of modified files
+  are in `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/NOTICE.md` and the `SOURCE_MANIFEST.json` files there.
+  Used by `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/FowlerRow.lean`.
 
 ### Other vendored code under `ZInQKernel/Contrib` (index)
 
@@ -56,8 +71,8 @@ checked against the upstream repositories. Paths are relative to `ZInQKernel/Con
 
 | Upstream, as the local notices state it | Licence | Directories |
 | --- | --- | --- |
-| anthropics/fermats-last-theorem (commit `6e837e75355538c7f80bab5b956861e86c4eacc2` where a notice names one), Copyright 2026 Anthropic, PBC; it includes material from ImperialCollegeLondon/FLT and leanprover-community/flt-regular | Apache-2.0 | `CloudB2X0Transitive/Vendor/AnthropicFLT`, `CloudW02Connectedness/Vendor/AnthropicFLT`, `CloudB3W16Torsion/Vendor/AnthropicFLT`, `CloudW03NeronSurj`, `CloudB3W11AxCompletion`, `CloudB3W11AxEstimate`, `CloudB3W11Cyclotomic`, `CloudB3W11TateTrace`, `CloudB3W11TwistDescent` |
-| AxiomMath/Stacks, commit `c496df0d9beea9deaeabcea8492605f9a0a2313b` | Apache-2.0 | `CloudW01Spread`, `CloudB3W16Cartier`, `CloudB3W16Connected`, `CloudB3W16Dimension`, `CloudB3W16FiniteGroup`, `CloudB3W17bReduced`, `MulEtale`, `OneProof/EGAProperLimit`, and `CloudW06PoincareRigidity/AdjoinFinset.lean` |
+| anthropics/fermats-last-theorem (commit `6e837e75355538c7f80bab5b956861e86c4eacc2` where a notice names one), Copyright 2026 Anthropic, PBC; it includes material from ImperialCollegeLondon/FLT and leanprover-community/flt-regular | Apache-2.0 | `CloudB2X0Transitive/Vendor/AnthropicFLT`, `CloudW02Connectedness/Vendor/AnthropicFLT`, `CloudB3W16Torsion/Vendor/AnthropicFLT`, `CloudW03NeronSurj`, `CloudB3W11AxCompletion`, `CloudB3W11AxEstimate`, `CloudB3W11Cyclotomic`, `CloudB3W11TateTrace`, `CloudB3W11TwistDescent`, `CloudR2NeronExistence`, `CloudR2NOS` |
+| AxiomMath/Stacks, commit `c496df0d9beea9deaeabcea8492605f9a0a2313b` | Apache-2.0 | `CloudW01Spread`, `CloudB3W16Cartier`, `CloudB3W16Connected`, `CloudB3W16Dimension`, `CloudB3W16FiniteGroup`, `CloudB3W17bReduced`, `MulEtale`, `OneProof/EGAProperLimit`, `CloudW06PoincareRigidity/AdjoinFinset.lean`, and three files in `OneProof/HeightModelM` (`GenericFieldFibre.lean`, `HypersurfaceModel.lean`, `NoetherianFibreComponents.lean`) |
 | AxiomMath/Mordell, commit `82a30cb7857f6e3cfdb1be91f5533c0ccb57d493` | Apache-2.0 | `CloudW06PoincareRigidity/Rigidity.lean` (adapted) |
 | frenzymath/Jacobian-Challenge, Copyright 2026 Axel Delaval, Jie Xu and Shitan Xu | Apache-2.0 | `CloudW07JacobiansCurves` |
 | Paul-Lez/HodgeConjecture, commit `2ead713179628a3c738197d5996f51c8a9c886ac`, Copyright 2026 The Formal Conjectures Authors | Apache-2.0 | `CloudB3W17Hodge` |

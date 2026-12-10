@@ -1,7 +1,3 @@
----
-article_id: af_4aa9d040566edd7e9bcafaad
----
-
 # Descent, torsion and rank
 
 The classical two-isogeny descent for curves $y^2=x^3+bx$ supplies the Kummer map, its
@@ -37,6 +33,7 @@ real signs of squareclasses show that $R$ is an odd multiple of a generator modu
 - [Point counts at $(17,s-6)$ and $(23,s-5)$](reduction-point-counts.md)
 - [The torsion of $E(K_0)$ is the full two-torsion](torsion.md)
 - [Nonzero multiples of the generator](nonzero-multiples.md)
+- [Fixed point codes by division polynomials](fixed-point-codes.md)
 - [$E(K_0)$ has rank one](rank-one.md)
 - [The free index of $R$ is odd](odd-free-index.md)
 

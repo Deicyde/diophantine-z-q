@@ -1,12 +1,3 @@
----
-article_id: af_3f186c028871880047a7d2e0
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.exceptions_rel_iff
----
-
 # Semantics of the exceptional values
 
 For all $N\in\mathbb Q^5$ and $t\in\mathbb Q$,
@@ -28,7 +19,7 @@ by the accepted-indices statement; the witnesses of the inactive branches are ar
 ## Depends on
 
 - [The exceptional-values template](../../syntax/templates/template-exceptions.md)
-- [Point codes](../../model/point-codes.md)
+- [Point codes](../../curve/point-codes.md)
 
 ## Proof depends on
 
@@ -38,7 +29,7 @@ by the accepted-indices statement; the witnesses of the inactive branches are ar
 - [Rational constants by global equations](../../syntax/language/rational-constants.md)
 - [Private witness blocks](../../syntax/language/existential-lifting.md)
 - [Template construction from formulas](../../syntax/language/builder-soundness.md)
-- [Witness scope of constructed templates and recipes](../../syntax/language/builder-well-formed.md)
+- [Witness scope of constructed templates and recipes](../../syntax/recipes/builder-well-formed.md)
 - [Mordell-Weil for $E/K_0$ from the descent](../../model/descent/mordell-weil-from-descent.md)
 
 ## Sources

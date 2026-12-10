@@ -1,7 +1,3 @@
----
-article_id: af_7a94319979cab87e87e45ea9
----
-
 # Abelian varieties
 
 Let $K$ be a field, $\overline K$ an algebraic closure of $K$ and
@@ -16,4 +12,4 @@ are stated for cohomology, over to Tate modules.
 
 It is not proved here.
 
-- [The first ℓ-adic cohomology of an abelian variety is dual to its Tate module](tate-module-duality.md)
+- [Every abelian variety is projective](abelian-varieties-are-projective.md)

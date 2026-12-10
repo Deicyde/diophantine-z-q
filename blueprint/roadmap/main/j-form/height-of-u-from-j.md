@@ -1,12 +1,3 @@
----
-article_id: af_6ef94691c5342bf7662d953f
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.JHeight.twelve_mul_ratHeight_le
----
-
 # From the height of $J(u)$ to the height of $u$
 
 Let $\mathcal C$ be as in the six-contact height estimate, for a reduced fraction $a/b$ with $b>0$
@@ -32,7 +23,7 @@ $139\log10<417\le450$.
 ## Depends on
 
 - [The Hauptmodul value $J(u)$](hauptmodul-value.md)
-- [The six-contact height estimate](../six-contact-estimate.md)
+- [The six-contact height estimate](../../statements/six-contact-estimate.md)
 
 ## Proof depends on
 

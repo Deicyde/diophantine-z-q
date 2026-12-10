@@ -1,12 +1,3 @@
----
-article_id: af_b8092773875eeb5756c0c77a
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.JHeight.heightH6_eq, ZInQ.JHeight.sixContactMin_of_jHeightBound
----
-
 # The $j$-form implies the minimal height hypothesis
 
 Let $\mathcal C$, $h$ and $X(R)=\max(1,C_{\rm cm},Q_R^{17})$ be as in the $j$-form of the height
@@ -26,8 +17,8 @@ since $K+450<2.4\cdot10^{14}$ and $Y\ge1$.
 ## Depends on
 
 - [The $j$-form of the height hypothesis](j-height-bound.md)
-- [The minimal height hypothesis](../six-contact-min.md)
-- [The six-contact height estimate](../six-contact-estimate.md)
+- [The minimal height hypothesis](../../multiplication/certificate/six-contact-min.md)
+- [The six-contact height estimate](../../statements/six-contact-estimate.md)
 
 ## Proof depends on
 

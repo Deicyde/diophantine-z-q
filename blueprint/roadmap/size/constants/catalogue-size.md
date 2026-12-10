@@ -1,12 +1,3 @@
----
-article_id: af_502bc0108d251ff8c4634664
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.catalogue_size
----
-
 # Size of $N_s$ and $\ell$
 
 Assume the catalogue bound. Then
@@ -31,7 +22,7 @@ constructor.
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../main/catalogue-bound.md)
+- [The catalogue bound](../../statements/catalogue-bound.md)
 
 ## Proof depends on
 

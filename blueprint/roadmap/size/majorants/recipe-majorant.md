@@ -1,12 +1,3 @@
----
-article_id: af_56d6e8346eaa6e4b5aa332d8
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.model_majorant, ZInQ.Size.composition_majorant
----
-
 # Recipes satisfy the height majorant
 
 Let $B\ge2^{20}$.
@@ -37,7 +28,7 @@ callee's height, and charges the model wrappers the safe height four.
 ## Depends on
 
 - [Syntax heights](syntax-height.md)
-- [Semantics of templates and recipes](../../syntax/template-semantics.md)
+- [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 
 ## Proof depends on
 

@@ -1,12 +1,3 @@
----
-article_id: af_5efaee9a7805e7c8d026c681
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.formal_multiple_size
----
-
 # Size of the formal multiple constant
 
 Assume the catalogue bound. Then $1\le M_0\le N_s^{10}$ and
@@ -22,12 +13,12 @@ the effective Dirichlet theorem changes the numeral.
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../main/catalogue-bound.md)
+- [The catalogue bound](../../statements/catalogue-bound.md)
 
 ## Proof depends on
 
 - [Closed numerical comparisons](closed-comparisons.md)
-- [A successful formal multiple](../formal-multiple/formal-multiple-existence.md)
+- [A successful formal multiple](../../multiplication/formal-multiple/formal-multiple-existence.md)
 - [Size of $N_s$ and $\ell$](catalogue-size.md)
 
 ## Sources

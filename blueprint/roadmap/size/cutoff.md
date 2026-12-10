@@ -1,12 +1,3 @@
----
-article_id: af_82d475d89100a55547a93a2b
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.literal_cutoff, ZInQ.Size.formal_multiple_succeeds
----
-
 # The literal cutoff
 
 Assume the catalogue bound. Then the fixed constants of the specification satisfy
@@ -38,7 +29,7 @@ closed form is below $2^{D^8}<2^{2^{2^{9013}}}$.
 
 - [The prescribed fixed constants](../syntax/constants/fixed-constants.md)
 - [The least formal multiple](../syntax/constants/least-formal-multiple.md)
-- [The catalogue bound](../main/catalogue-bound.md)
+- [The catalogue bound](../statements/catalogue-bound.md)
 
 ## Proof depends on
 
@@ -47,7 +38,7 @@ closed form is below $2^{D^8}<2^{2^{2^{9013}}}$.
 - [The cutoff is below a triple tower](constants/t-bound.md)
 - [Size of $N_s$ and $\ell$](constants/catalogue-size.md)
 - [Size of the formal multiple constant](constants/formal-multiple-size.md)
-- [A successful formal multiple](formal-multiple/formal-multiple-existence.md)
+- [A successful formal multiple](../multiplication/formal-multiple/formal-multiple-existence.md)
 
 ## Sources
 

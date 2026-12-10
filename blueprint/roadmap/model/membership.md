@@ -1,12 +1,3 @@
----
-article_id: af_987059c28c264863daa0a483
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.rel_member_iff
----
-
 # Polynomial membership in the doubled group
 
 For every $p\in\mathbb Q^5$,
@@ -36,11 +27,11 @@ branch holds with $p=\operatorname{code}(Q)$.
 ## Depends on
 
 - [The membership template](../syntax/template-member.md)
-- [Point codes](point-codes.md)
+- [Point codes](../curve/point-codes.md)
 
 ## Proof depends on
 
-- [Sums of squares and products over the rationals](../syntax/sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](../syntax/language/sum-of-squares-semantics.md)
 - [Pair arithmetic represents the quadratic field](../syntax/field-pair-arithmetic.md)
 - [Elementary properties of codes](field/point-code-properties.md)
 

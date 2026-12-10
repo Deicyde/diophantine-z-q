@@ -1,12 +1,3 @@
----
-article_id: af_415f6e6a418ad5875f10c0b0
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.slopeRepresentation_of_twoSlopePattern
----
-
 # The two-slope pattern gives the slope representation
 
 Assume the two-slope pattern. Then the slope representation holds: every integer $A$ is the
@@ -37,7 +28,7 @@ at most $1\le4$ and $13\le32$ in absolute value, and at $q\in\mathcal H$ they va
 ## Depends on
 
 - [The slope representation](slope-representation.md)
-- [The two-slope prime pattern](../../main/two-slope-pattern.md)
+- [The two-slope prime pattern](../../statements/two-slope-pattern.md)
 
 ## Proof depends on
 

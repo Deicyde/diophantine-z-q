@@ -1,12 +1,3 @@
----
-article_id: af_b4a0970674dfe0f62cf9b752
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.r_equals_d, ZInQ.Size.R_eq_D
----
-
 # The parameter $R$ equals $D$
 
 Assume the catalogue bound. Then $H_{\max}<D$, $c_*<D$ and $10^{12}<D$; consequently
@@ -19,7 +10,7 @@ $10^{12}<2^{40}<D$. A maximum whose first entry dominates the others equals that
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../main/catalogue-bound.md)
+- [The catalogue bound](../../statements/catalogue-bound.md)
 
 ## Proof depends on
 

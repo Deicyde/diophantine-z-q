@@ -1,12 +1,3 @@
----
-article_id: af_fd209209c92cd80b7dcf1b3c
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.genP0_val_s, ZInQ.Mult.genP0_mem_formalFilt_three
----
-
 # The generator lies in the dyadic formal group
 
 Let $v_s$ be the valuation of $K_0$ at the prime $(s)$, normalized by $v_s(s)=1$ (so
@@ -29,7 +20,7 @@ $v_s(z([n]P))\ge v_s(z(P))$ in the formal group.
 
 ## Depends on
 
-- [The point $P_0$](../../model/field/generator-point.md)
+- [The point $P_0$](../../curve/generator-point.md)
 - [The formal neighbourhood of $y^2=x^3+Ax$ and its filtration](formal-group.md)
 
 ## Proof depends on

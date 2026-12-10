@@ -1,12 +1,3 @@
----
-article_id: af_535faba1774d5ef403d98fe6
-declaration: lemma
-origin: background
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.zCoord, ZInQ.Assembly.z_ratio_tendsto
----
-
 # The derivative of multiplication at a real place
 
 Let $\tau\in\{\sigma_+,\sigma_-\}$ be a real embedding of $K_0$ and $n$ a nonzero integer. For every
@@ -39,9 +30,9 @@ The polynomials depend only on $n$ and $A$, so $M$ depends only on $n$, $\tau$ a
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [The local parameter z on multiples of the generator](../../compiler/natural/precision/z-coordinate.md)
-- [The generator curve $E$](../../model/field/generator-curve.md)
+- [The generator curve $E$](../../curve/generator-curve.md)
 
 ## Proof depends on
 

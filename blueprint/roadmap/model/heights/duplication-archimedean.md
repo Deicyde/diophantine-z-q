@@ -1,12 +1,3 @@
----
-article_id: af_1e120dbdaee11316bbac7642
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.duplication_archimedean
----
-
 # Archimedean bounds for the duplication forms
 
 Let $\Delta$ be a real number with $1\le\Delta\le5$, let $a,b\in\mathbb R$, $M=\max(|a|,|b|)$,
@@ -22,12 +13,12 @@ $|G|\le4|a||b|(a^2+\Delta^2b^2)\le104M^4$. The constant $676=26^2$.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [The duplication forms on $C$](duplication-forms.md)
 
 ## Proof depends on
 
-- [Explicit identities in $K_0$](../field/explicit-identities.md)
+- [Explicit identities in $K_0$](../../curve/explicit-identities.md)
 
 ## Sources
 

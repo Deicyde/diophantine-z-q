@@ -1,12 +1,6 @@
----
-article_id: af_224e746ae9bc67ee0a7c8e67
-declaration: theorem
-origin: bridged
----
-
 # Points on two congruent number curves give pole solubility
 
-> **Retired with Route K.** This page described part of Route K, the project's earlier replacement for pole completeness through Tian–Yuan–Zhang and Gross–Zagier. The [main theorem](../main/main-theorem.md) no longer uses it. Its Lean declarations were removed (fork issue #77) and are kept at the tag `route-k-final`.
+> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
 
 Let $B$ be a nonzero rational, $m\ne B$ a signed divisor of $2730$, $\beta=\mathrm{sqf}(mB)$,
 $\theta=\mathrm{sqf}(m(m-B))$, and $N$ a nonzero rational. Suppose that
@@ -29,7 +23,7 @@ because $e,H,z\ne0$. Every summand of the pole polynomial vanishes.
 ## Depends on
 
 - [Admissible inputs, the squarefree part, $\beta$ and $\theta$](squarefree-part.md)
-- [Pole completeness](../main/pole-completeness.md)
+- [Pole completeness](../statements/pole-completeness.md)
 
 ## Sources
 

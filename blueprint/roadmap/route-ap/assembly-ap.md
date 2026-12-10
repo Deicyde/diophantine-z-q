@@ -1,12 +1,3 @@
----
-article_id: af_d4c1a20cf6f2ebc52ffb540f
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.assembly_AP
----
-
 # The assembly lemma under field 2′
 
 Assume the minimal height hypothesis, pole completeness and the slope representation under
@@ -22,10 +13,10 @@ involve the slope representation.
 
 ## Depends on
 
-- [The target statement](../main/frozen-target.md)
-- [The specified polynomial](../syntax/literal-polynomial.md)
-- [The minimal height hypothesis](../main/six-contact-min.md)
-- [Pole completeness](../main/pole-completeness.md)
+- [The target statement](../statements/frozen-target.md)
+- [The specified polynomial](../recipe-translation/literal-polynomial.md)
+- [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
+- [Pole completeness](../statements/pole-completeness.md)
 - [The slope representation under field 2′](slope-representation-ap.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 

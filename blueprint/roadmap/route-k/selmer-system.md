@@ -1,11 +1,3 @@
----
-article_id: af_05345694b5393db6bfc8d09c
-declaration: def
-origin: bridged
-statement: formalized
-lean: ZInQ.RouteK.Config.IsSol, ZInQ.RouteK.Config.sols, ZInQ.RouteK.Unknowns, ZInQ.RouteK.Unknowns.first, ZInQ.RouteK.Config.monsky, ZInQ.RouteK.Config.E1, ZInQ.RouteK.Config.E2, ZInQ.RouteK.twoAdicRows, ZInQ.RouteK.Config.D, ZInQ.RouteK.dot
----
-
 # The Selmer system of a configuration
 
 Let $\mathcal C$ be a configuration on $S$. The *Selmer system* $\Sigma(\mathcal C)$ has the
@@ -41,7 +33,7 @@ $C_d:y^2=x^3-d^2x$: the rows E1, E2 are the local conditions at the primes of $d
 real place and (D) the place $2$. Proposition 0 is formalized in its own chapter
 ([Proposition 0](../selmer/proposition-0.md)); the descent of this chapter does not use it, and it
 connects the system to rational points only through the
-[certified rank hypothesis](../main/certified-rank.md) and its Selmer form.
+[certified rank hypothesis](certified-rank.md) and its Selmer form.
 
 ## Depends on
 

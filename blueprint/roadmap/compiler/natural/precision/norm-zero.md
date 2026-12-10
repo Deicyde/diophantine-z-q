@@ -1,12 +1,3 @@
----
-article_id: af_4ca91aea1e2ffc6180633888
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Compiler.Precision.rat_eq_zero_of_sq_sub_two_sq, ZInQ.Compiler.Precision.intNorm_ne_zero
----
-
 # Elements of norm zero
 
 For $u,v\in\mathbb Q$, if $u^2-2v^2=0$ then $u=v=0$. Equivalently, an element $z$ of
@@ -21,7 +12,7 @@ $a$ even, then $b$ even, a contradiction. So $v=0$ and then $u=0$.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../../model/field/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../../curve/quadratic-field.md)
 
 ## Sources
 

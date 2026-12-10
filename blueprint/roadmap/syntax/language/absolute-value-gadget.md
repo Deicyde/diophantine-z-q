@@ -1,12 +1,3 @@
----
-article_id: af_aa6fe39f20d62ada0f3e3403
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Syntax.eq_abs_iff_four_squares, ZInQ.Syntax.absTemplate_rel_iff
----
-
 # Absolute value by four squares
 
 For all $a,x\in\mathbb Q$,
@@ -25,12 +16,12 @@ four witnesses are the $z_i$.
 ## Depends on
 
 - [Formulas and their polynomial compilation](formula-compilation.md)
-- [The absolute-value template](../templates/template-abs.md)
+- [The absolute-value template](template-abs.md)
 
 ## Proof depends on
 
 - [Template construction from formulas](builder-soundness.md)
-- [Sums of squares and products over the rationals](../sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](sum-of-squares-semantics.md)
 
 ## Sources
 

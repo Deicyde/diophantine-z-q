@@ -174,7 +174,7 @@ theorem nakayama_contraction (C : BasedCx R κe κo)
 /-- **Non-vacuity**: for `x` in the maximal ideal, the reduction of the disk `R --(1 + x)--> R` is
 contractible (by the identity), so `nakayama_contraction` gives an integral contraction. -/
 theorem nakayama_example (x : R) (hx : x ∈ IsLocalRing.maximalIdeal R) :
-    Nonempty (Contraction (diskEven 0 even_zero (1 + x))) := by
+    Nonempty (Contraction (diskEven 0 Even.zero (1 + x))) := by
   have hπ : IsLocalRing.residue R (1 + x) = 1 := by
     rw [map_add, map_one, (IsLocalRing.residue_eq_zero_iff x).mpr hx, add_zero]
   have hsc : (sc (1 + x)).map (IsLocalRing.residue R) = 1 := by

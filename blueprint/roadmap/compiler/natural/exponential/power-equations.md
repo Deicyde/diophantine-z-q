@@ -1,11 +1,3 @@
----
-article_id: af_94ef7a6085b4f93bd757c8e6
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.AlphaPower.PowEqns
----
-
 # The power formula
 
 For natural numbers $P,Q,R$, the *power formula* $\mathrm{Pow}(P,Q,R)$ is the disjunction of
@@ -21,9 +13,13 @@ The compiler's power macro introduces $b,m,a_0,a_1,a_2$ in this order (before th
 witnesses of the inner macros), writes the strict inequalities $0<R$, $0<Q$, $P<m$ and the
 congruence with the equational gadgets, and writes the three alpha formulas as alpha
 macros; the three branches are joined by a disjunction, each branch being a conjunction.
-The third branch is `Exponential_Relation.exp_repr` of the AFP development.
+The third branch is the AFP development's representation of exponentiation.
 
 This is a definition.
+
+## Lean
+
+The third branch is `Exponential_Relation.exp_repr` of the AFP development.
 
 ## Depends on
 

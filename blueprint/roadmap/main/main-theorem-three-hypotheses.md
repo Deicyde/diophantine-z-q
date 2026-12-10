@@ -1,12 +1,3 @@
----
-article_id: af_0be94ccf3fca69a8d9322f8c
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness
----
-
 # The main theorem from three hypotheses
 
 Assume the minimal height hypothesis, pole completeness and the twenty-two-prime pattern. Then the
@@ -36,10 +27,10 @@ completeness alone ([the main theorem](main-theorem.md)).
 
 ## Depends on
 
-- [The target statement](frozen-target.md)
-- [The minimal height hypothesis](six-contact-min.md)
-- [Pole completeness](pole-completeness.md)
-- [The twenty-two-prime pattern](prime-pattern.md)
+- [The target statement](../statements/frozen-target.md)
+- [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
+- [Pole completeness](../statements/pole-completeness.md)
+- [The twenty-two-prime pattern](../statements/prime-pattern.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 - [Exact node statistics of the halting circuit](../compiler/natural/universal/halting-node-exact.md)
 

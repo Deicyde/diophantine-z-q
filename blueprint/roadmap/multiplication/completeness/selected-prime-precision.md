@@ -1,12 +1,3 @@
----
-article_id: af_fa1b877a814d1f44d00860a6
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.tests_precision_selected
----
-
 # Precision of the tests at a selected prime
 
 Let $p>324$ be a prime with good reduction at a split pair of places: $p$ is odd,
@@ -37,7 +28,7 @@ $\tau_{12}=A_1A_2-A_3\equiv n_1n_2-n_3=0$ have valuation at least $28$.
 
 - [The twelve local tests](../certificate/twelve-tests.md)
 - [The primes of $\mathbb Z[\sqrt2]$ above an odd prime](../local/primes-above-p.md)
-- [The twenty-two-prime pattern](../../main/prime-pattern.md)
+- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
 
 ## Proof depends on
 

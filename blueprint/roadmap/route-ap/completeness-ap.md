@@ -1,12 +1,3 @@
----
-article_id: af_98f7f4277ba89db8a533f9d6
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.multiply_complete_AP, ZInQ.Mult.slopes_of_int_AP, ZInQ.Mult.completeness_core_AP
----
-
 # Completeness of the multiplication template under field 2′
 
 Assume pole completeness and the slope representation under field 2′. For all $a,b\in\mathbb Z$,
@@ -25,9 +16,9 @@ certificate under field 2′.
 ## Depends on
 
 - [The multiplication template](../syntax/templates/template-multiply.md)
-- [Point codes](../model/point-codes.md)
-- [Semantics of templates and recipes](../syntax/template-semantics.md)
-- [Pole completeness](../main/pole-completeness.md)
+- [Point codes](../curve/point-codes.md)
+- [Semantics of templates and recipes](../syntax/language/template-semantics.md)
+- [Pole completeness](../statements/pole-completeness.md)
 - [The slope representation under field 2′](slope-representation-ap.md)
 
 ## Proof depends on

@@ -1,12 +1,3 @@
----
-article_id: af_73428d409a7c5a4fb7036cc3
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.guard_true_triple, ZInQ.Mult.guard_false_triple, ZInQ.Mult.guard_rel_iff, ZInQ.Mult.guardPoly_zero_set
----
-
 # The guard passes true triples and rejects false triples in the box
 
 1. For all $a,b\in\mathbb Z$, $\mathrm{Rel}_{\mathtt{multiply.guard}}(\iota(a),\iota(b),\iota(ab))$.
@@ -26,7 +17,7 @@ such a false triple.
 ## Depends on
 
 - [The guard template](../../syntax/templates/template-guard.md)
-- [Point codes](../../model/point-codes.md)
+- [Point codes](../../curve/point-codes.md)
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
 
 ## Proof depends on

@@ -1,12 +1,6 @@
----
-article_id: af_f74996c1558c73365e2fa419
-declaration: theorem
-origin: bridged
----
-
 # The main theorem from the Tian–Yuan–Zhang forms of the rank hypothesis
 
-> **Retired with Route K.** This page described part of Route K, the project's earlier replacement for pole completeness through Tian–Yuan–Zhang and Gross–Zagier. The [main theorem](main-theorem.md) no longer uses it. Its Lean declarations were removed (fork issue #77) and are kept at the tag `route-k-final`.
+> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
 
 Assume the minimal height hypothesis and the Tian–Yuan–Zhang form CR₃^TYZ of the certified rank
 hypothesis. Then the target statement holds. The theorem also holds under the minimal height hypothesis and
@@ -30,8 +24,8 @@ equivalent to CR₃^TYZ, and the first form applies.
 
 ## Depends on
 
-- [The target statement](frozen-target.md)
-- [The minimal height hypothesis](six-contact-min.md)
+- [The target statement](../statements/frozen-target.md)
+- [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The certified rank hypothesis in Tian–Yuan–Zhang form](../rank-5b/certified-rank-tyz.md)
 - [The certified rank hypothesis with class numbers](../redei/certified-rank-tyz-cl.md)
 

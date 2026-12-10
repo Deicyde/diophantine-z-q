@@ -1,12 +1,3 @@
----
-article_id: af_38e5d07a33c1516033681ac3
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Size.catalogue_bounds
----
-
 # The catalogue below the progression cutoff
 
 Assume the catalogue bound. Let $W=4P_s$ and $X=2^{W^8}$. For every residue $r$ with
@@ -34,7 +25,7 @@ the effective Dirichlet theorem, and the catalogue bound states the needed count
 
 ## Depends on
 
-- [The catalogue bound](../../main/catalogue-bound.md)
+- [The catalogue bound](../../statements/catalogue-bound.md)
 - [The prime catalogue](../../syntax/constants/prime-catalogue.md)
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
 

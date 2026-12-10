@@ -1,7 +1,3 @@
----
-article_id: af_31b1488b551276bc318db774
----
-
 # Galois representations of modular forms
 
 Cusp forms $f=\sum_{n\ge1}a_n(f)q^n$ of weight $k$ on $\Gamma_1(N)$ carry the Hecke operators $T_n$
@@ -36,12 +32,10 @@ is any element of $\mathrm{SL}_2(\mathbb Z)$ with lower row $(c,d')$, $N\mid c$ 
 respectively $d'\equiv d$, modulo $N$. That such operators exist on every model, for Shimura's Hecke
 correspondences, is proved here and is no longer an open statement.
 
-Of these six statements, three are published statements and three are consequences of published
+Of these four statements, three are published statements and one is a consequence of published
 theorems; none is proved here.
 
-- [Deligne's Galois representations of eigenforms](deligne-representations.md)
 - [The Deligne–Serre theorem](deligne-serre.md)
-- [Frobenius on the Tate module of Shimura's abelian variety](shimura-af-frobenius.md)
 - [Hodge–Tate weights of the representation of a newform](kato-hodge-tate-weights.md)
 - [Carayol's theorem on the conductor](carayol-conductor.md)
-- [Shimura's abelian variety attached to a newform](shimura-abelian-varieties.md)
+- [Frobenius on the Tate module of Shimura's abelian variety](shimura-af-frobenius.md)

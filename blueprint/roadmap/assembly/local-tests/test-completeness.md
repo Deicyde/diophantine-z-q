@@ -1,12 +1,3 @@
----
-article_id: af_3cc8c949ef82de16f68343e5
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.test_complete
----
-
 # One suitable shift
 
 Assume pole completeness. For every $n\in\mathbb Z\setminus\mathcal C$ there is a nonzero
@@ -35,7 +26,7 @@ of $P_0$ are affine with nonzero coordinates.
 ## Depends on
 
 - [The six local tests](../value-templates/six-local-tests.md)
-- [Pole completeness](../../main/pole-completeness.md)
+- [Pole completeness](../../statements/pole-completeness.md)
 
 ## Proof depends on
 

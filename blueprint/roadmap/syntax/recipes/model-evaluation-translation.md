@@ -1,11 +1,3 @@
----
-article_id: af_b8d81f819529166f35f5a6cb
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.Syntax.translate, ZInQ.Syntax.translate_variableCount
----
-
 # Translation of a natural circuit into a model-evaluation recipe
 
 **Natural circuits.** A natural circuit has $k$ inputs, a list of explicit variables
@@ -59,7 +51,7 @@ signed integer value) is the compiler chapter's rational translation statement.
 
 ## Depends on
 
-- [Semantics of templates and recipes](../template-semantics.md)
+- [Semantics of templates and recipes](../language/template-semantics.md)
 - [Point references](../language/point-references.md)
 - [The fixed-scalar templates](../templates/template-fixed-scalar.md)
 - [The natural-code template](../templates/template-natural.md)

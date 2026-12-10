@@ -1,12 +1,3 @@
----
-article_id: af_a619b79cc067a2bfa738d415
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.pointCode_injective, ZInQ.iota_add
----
-
 # Elementary properties of codes
 
 1. The map $\operatorname{code}:E(K_0)\to\mathbb Q^5$ is injective. The first coordinate of
@@ -25,7 +16,7 @@ $123720/32=15465/4$. (4) $[a]P_0+[b]P_0=[a+b]P_0$ in the group $E(K_0)$.
 
 ## Depends on
 
-- [Point codes](../point-codes.md)
+- [Point codes](../../curve/point-codes.md)
 
 ## Sources
 

@@ -1,12 +1,3 @@
----
-article_id: af_4e6dae43a04efa9a961a8460
-declaration: lemma
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.duplication_common_divisor
----
-
 # The common divisor of the duplication forms
 
 Let $a,b\in\mathbb Z[s]$ be coprime and let $g$ be a greatest common divisor of $F_2(a,b)$ and
@@ -34,7 +25,7 @@ $|\operatorname N(s)|=2$, $|\operatorname N(\delta)|=7$ and $2^6\cdot7^4=153664=
 
 - [The primes $(s)$ and $(d)$ of $\mathbb Z[\sqrt2]$](../field/special-primes.md)
 - [A dyadic valuation computation](../field/dyadic-valuation.md)
-- [Explicit identities in $K_0$](../field/explicit-identities.md)
+- [Explicit identities in $K_0$](../../curve/explicit-identities.md)
 
 ## Sources
 

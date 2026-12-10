@@ -1,12 +1,3 @@
----
-article_id: af_1fde17c0f717ebc5031205d6
-declaration: lemma
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Mult.log25_z_ne_zero
----
-
 # The truncated logarithm does not vanish on nonzero multiples of $P_0$
 
 For every integer $n\ne0$, the point
@@ -26,7 +17,7 @@ $L(z(Q))=16575\,z(Q)(1+\eta)$ with $v_s(\eta)\ge2$, which is nonzero.
 
 ## Depends on
 
-- [The point $P_0$](../../model/field/generator-point.md)
+- [The point $P_0$](../../curve/generator-point.md)
 - [The truncated logarithm template](../../syntax/templates/template-log25.md)
 
 ## Proof depends on

@@ -1,12 +1,3 @@
----
-article_id: af_300f2ca3b34a188effa5b5e6
-declaration: theorem
-origin: bridged
-statement: formalized
-proof: formalized
-lean: ZInQ.Assembly.close_rel_iff, ZInQ.Assembly.main_rel_iff, ZInQ.Assembly.valueUnion_rel_iff, ZInQ.Assembly.value_rel_iff, ZInQ.Assembly.spec_close_rel_iff, ZInQ.Assembly.spec_main_rel_iff, ZInQ.Assembly.spec_valueUnion_rel_iff, ZInQ.Assembly.spec_value_rel_iff
----
-
 # Relations of the outer recipes
 
 For all $N,K\in\mathbb Q^5$ and $t\in\mathbb Q$:
@@ -34,16 +25,16 @@ fixed equation of the active factor.
 
 ## Depends on
 
-- [The outer composition recipes](../../syntax/recipes/outer-recipes.md)
-- [Semantics of templates and recipes](../../syntax/template-semantics.md)
+- [The outer composition recipes](../../recipe-translation/outer-recipes.md)
+- [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 
 ## Proof depends on
 
-- [Witness accounting of the specified polynomial](../../syntax/recipes/witness-accounting.md)
-- [Witness scope of constructed templates and recipes](../../syntax/language/builder-well-formed.md)
+- [Witness accounting of the specified polynomial](../../recipe-translation/witness-accounting.md)
+- [Witness scope of constructed templates and recipes](../../syntax/recipes/builder-well-formed.md)
 - [Private witness blocks](../../syntax/language/existential-lifting.md)
 - [Evaluation of a template call](../../syntax/language/call-semantics.md)
-- [Sums of squares and products over the rationals](../../syntax/sum-of-squares-semantics.md)
+- [Sums of squares and products over the rationals](../../syntax/language/sum-of-squares-semantics.md)
 
 ## Sources
 

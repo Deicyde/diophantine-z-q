@@ -10,3 +10,39 @@ hCM	statement-check	zachbaugher	partly	contrib desk	https://github.com/Deicyde/d
 abscissa-parity	statement-fix	CheyLoveday	unknown	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/88	faltings-fold	daed7487b0938208ebe04ebb2dc2a6a99d4f1f67
 fowlerProp27	statement-check	zachbaugher	drafting only	contrib desk	https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-6973387139	faltings-fold	daed7487b0938208ebe04ebb2dc2a6a99d4f1f67
 cmjDegree	statement-check	zachbaugher	drafting only	contrib desk	https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-6973419601	faltings-fold	daed7487b0938208ebe04ebb2dc2a6a99d4f1f67
+neronSchemeExtensionDedekind	proof	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/152	outside-discharges-fold	c31ee59562870556b1d7a63862a093c310e1f679
+faltingsLemma1DVRPrint	proof	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/156	outside-discharges-fold	c31ee59562870556b1d7a63862a093c310e1f679
+r9a	reduction	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/153	outside-discharges-fold	c31ee59562870556b1d7a63862a093c310e1f679
+r9b	reduction	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/155	outside-discharges-fold	c31ee59562870556b1d7a63862a093c310e1f679
+y3ToP1j	reduction	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/157	outside-discharges-fold	c31ee59562870556b1d7a63862a093c310e1f679
+silverbergZarhinThm33	proof	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/177	sz33-fold	772a1716a268d194f5a841493535253ed49e628b
+silverbergZarhinThm35	reduction	mccorvie	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/177	sz35-swap	c53390a7e0d4dec579a4c9b6be489e2fa768c836
+frozenTarget	statement-check	carlostoledo1891	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/pull/151	pr151-merge	19f23e1fa7f6d77b70d7d1799ed681f06d9ef63f
+dsThm965Printed	statement-check	zachbaugher	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-7000317188	c2-records-1123	
+afCharpolyDS965	statement-check	zachbaugher	yes	contrib desk	https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-7121091136	c2-records-1123	
+#201 refereed restatements (ColmezThm01, PanThm104F, bridge bergerSurveyF_of_colmez), additive record; the bergerSurveyF swap was declined 2026-11-26 (fold rule)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/201	pb-refereed-fold	6999ead90d6305bc6f547f5c599de3e288db3788
+panPrintedF	reduction	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/201	pb-refereed-fold	6999ead90d6305bc6f547f5c599de3e288db3788
+LogPTildeTranscendental	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/194	pb-refereed-fold	d1e82159e970e503ff92f4972327294c59f7b080
+FontaineCrystallineImage	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/194	pb-refereed-fold	d1e82159e970e503ff92f4972327294c59f7b080
+colmezThm01	statement-check	project	yes			pb-adversarial-readings	
+panThm104F	statement-check	project	yes			pb-adversarial-readings	
+colmez1992DeRhamAbVar	statement-check	project	yes			tate-prints-adversarial-readings	
+fontaine1982HTAbVar	statement-check	project	yes			tate-prints-adversarial-readings	
+silverbergZarhinThm34	statement-check	CheyLoveday	partly	contrib desk	https://github.com/Deicyde/diophantine-z-q/issues/14#issuecomment-7200201479	chey-r1-records	
+conradAppB	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/commit/7131c56721138b59b1ea67ba18b25adddfaf34b1	outside-fold-1126	57f3bcc275aeb8607e116e2d8627ccc6e8332a22
+dsThm965AtPrimes	reduction	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/197	ds965-reroute-fold	175afaaff9ad02e23ecc0ad2a2ec9df99c2bf9ec
+gaudronRemondThm14AnSS	reduction	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/209	gr14-printed	fc265aec4f19255353bc7a46fca69e4f1af15c31
+afShimura supplied by AfTateLam.afShimura_proof; shimuraThm1Af no longer needed	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/commit/484c399c1b9158cbe6c38c21515622d81ab43d78	m1-afshimura	1320587e0e58c5ec8c04e6fd774c38b8ff9a985a
+gaudronRemondSec9LowerAnSS, gaudronRemondThm14Printed	reduction	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/219	item-m-fold	96f3a26b70770167ba4e9005a601a737dc618133
+egaIV_9_7_7_OL	statement-check	project	yes			item-m-adversarial-readings	
+gaudronRemondSec9LowerGR1Weak	statement-check	project	yes			item-m-adversarial-readings	
+gaudronRemondThm14GR1	statement-check	project	yes			item-m-adversarial-readings	
+cmHeight62	proof	Claude Code lanes, at Jack's request	yes		https://github.com/Deicyde/diophantine-z-q/pull/252	cmheight62-fold	1e8472e0185a8af2ad803b79032efad7d9702fe5
+egaIV1757SmoothNormal, raynaudLNM119Normal: removed by the abelian-projective route (Y3Buzzard.AbProj.y3FullThreeRepZ30_of_printed_abproj_final)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/422	abproj-fold	4d27d0b7dabdfe54af9f1c471ff22572d24ef3bb
+bcdtThmAPrinted: replaced by es24 (Ligozat, Mém. Soc. Math. France 43, Thm 2.2.3) through quadratic twists of Cremona's 24A1 (ZInQ.Manuscript.PoleS12.HRankV1.newformOfCurves_of_es24)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/430	routec-fold	0674ca28943eae5255f4f5dfbb666a93f03afcf3
+ddtProp212a, serre1972Sec56a, ddtThm31ae, alThm3, tate1974Thm2: replaced by atkinLiTwistNewform (Atkin–Li, Invent. Math. 48, Thms 3.1, 3.2, Cor. 3.1) with es24 (ZInQ.Manuscript.PoleS12.HRankV1.allNNewformOfCurves_of_atkinLi)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/435	cplus-fold	0d68861f897bb2f0f0b0eb5ab94b300214d4f535
+fowlerProp27PrintCanonical: proved (ZInQ.ImagQuadClassNumber.fowlerProp27PrintCanonical_proof, from the class-number bound of cln-imq-2k and Tau Ceti ray class groups)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/470	imq-fold	8730555e5468f7958c4383664687ba1fdd98ab28
+milneTorsionCount, milneProp207At3, milneProp207At5: proved (Y3Buzzard.Rem84.milneRem84_proof; Y3Buzzard.Prop207.milneProp207_three, milneProp207_five)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/511	milne-fold	6270567b40a77e0f1ab5cd5eedb6d7e0dd3b0195
+milneZeroPreservingHomLN: proved (Y3Buzzard.ZeroPreservingLN.zeroPreservingIsHomLN_proof)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/523	zeropres-fold	d824401eb7680b6324013d37256b1dd3347854c6
+milneThm125Pts: proved (ZInQ.Contrib.TorsionDensity.milneThm125Pts_proof)	proof	project	yes		https://github.com/Deicyde/diophantine-z-q/pull/532	thm125-fold	9c553e609361ca826f05d2f62e17bc8cb4eb7a8c
+egaIV_9_7_7_OL	proof	CheyLoveday	yes		https://github.com/Deicyde/diophantine-z-q/pull/527	EGA IV (9.7.7) fold	1e5a6fe67c5d08b100c94df079e524dc38776fc6

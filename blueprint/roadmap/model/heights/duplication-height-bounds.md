@@ -1,12 +1,3 @@
----
-article_id: af_46e2e02d9175f335f680763a
-declaration: theorem
-origin: cited
-statement: formalized
-proof: formalized
-lean: ZInQ.hx_two_smul_bounds
----
-
 # Height bounds for doubling on $C$
 
 For every $T\in C(K_0)$,
@@ -35,7 +26,7 @@ inequalities.
 - [Archimedean bounds for the duplication forms](duplication-archimedean.md)
 - [The common divisor of the duplication forms](duplication-common-divisor.md)
 - [The height of a fraction in $\mathbb Z[\sqrt2]$](x-height-formula.md)
-- [Explicit identities in $K_0$](../field/explicit-identities.md)
+- [Explicit identities in $K_0$](../../curve/explicit-identities.md)
 
 ## Sources
 

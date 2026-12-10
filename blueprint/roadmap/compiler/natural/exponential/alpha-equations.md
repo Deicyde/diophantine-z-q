@@ -1,11 +1,3 @@
----
-article_id: af_6860395c898618c5b0a8665f
-declaration: def
-origin: cited
-statement: formalized
-lean: ZInQ.AlphaPower.AlphaEqns
----
-
 # The alpha formula
 
 For natural numbers $X,b,N$, the *alpha formula* $\mathrm{Alpha}(X,b,N)$ is the statement that
@@ -21,11 +13,14 @@ means $p=q$), and $p\mid q$ is divisibility in $\mathbb N$.
 The compiler emits this system as the alpha macro: each strict inequality, divisibility
 and congruence is replaced by an equation with fresh natural witnesses (see the
 equational gadgets), and the macro introduces its eight witnesses in the order
-$r,s,t,u,v,w,x,y$. The conditions are exactly those of `Exp_Matrices.alpha_equations` in
-the AFP development, with $a=X$ and $c=N$; equation order and the orientation of each
+$r,s,t,u,v,w,x,y$. The conditions are exactly the alpha equations of the AFP development, with $a=X$ and $c=N$; equation order and the orientation of each
 equality are immaterial.
 
 This is a definition.
+
+## Lean
+
+The AFP development states these conditions as `Exp_Matrices.alpha_equations`.
 
 ## Depends on
 
