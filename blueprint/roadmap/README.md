@@ -61,7 +61,7 @@ which follows from Tian–Yuan–Zhang's Theorem 3.5(2) in reading A and from Gr
 at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q, and nasqret/z-in-q-lean
 builds on it.
 
-**The construction.** [An overview](construction.md) says what the polynomial is and why its rational
+**The construction.** [An overview](main/construction.md) says what the polynomial is and why its rational
 zeros project to $\mathbb Z$. Everything in it is proved, with every finite computation checked by the
 Lean kernel. Two proofs depart from the manuscript: the bound for the prime catalogue follows from an
 effective Dirichlet theorem, with a larger cutoff, and route AP replaces the manuscript's
@@ -87,7 +87,7 @@ hand-written prose.
 
 ### The construction
 
-- [Overview: the polynomial and why its zeros project to ℤ](construction.md)
+- [Overview: the polynomial and why its zeros project to ℤ](main/construction.md)
 - [The generator curve and its point codes](curve/README.md)
 - [The finite specification of the polynomial](syntax/README.md)
 - [The elliptic model of integer indices](model/README.md)
