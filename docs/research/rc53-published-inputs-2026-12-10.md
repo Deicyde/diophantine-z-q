@@ -22,6 +22,13 @@ predicate. The existing ratings record the edition and the proof-reading standar
   analytic sign with the product of local epsilon factors. Analytic parity
   remains a published input. The Annals proof delegates the $p=2$ case to
   Monsky. [Dokchitser–Dokchitser, Annals of Mathematics 172 (2010), Theorem 4.19, p. 593](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf)
+- `WaldspurgerNonvanishingAt.of_scalarForms` derives the order condition on
+  the scalar character at every consumed instance. If $m$ is the odd part of
+  the order of the group of units modulo the original level, twist by
+  `ν = ψ ^ ((m - 1) / 2)`. This replaces `ψ` by `ψ ^ m` before level
+  extension, preserves the prime support and `η/ψ` on units, and multiplies
+  the reference coefficient by the nonzero value `ν(D₀)`. The classical
+  scalar form at the specified prime support is still an input.
 
 ## Source and remaining Lean work
 
@@ -45,9 +52,19 @@ predicate. The existing ratings record the edition and the proof-reading standar
    on $S_0$, and scalar character of two-power order. Waldspurger's nonvanishing
    is the published component. The scalar $K_0$-type and its character-order
    bound are the manuscript's construction in Appendix E, lines 7837–7944.
-   A proof of this gate must account for both components. The ICM source is
-   accessible and the cited 1981 proof remains unavailable in the sources
-   checked. [Waldspurger, J. Math. Pures Appl. 60 (1981), Proposition 18, pp. 466–467, as located in the one-level ratings](hrc-one-level-ratings.md#glue-14) · [Waldspurger, ICM 1983, Theorem 1 and Proposition 1](https://www.imj-prg.fr/wp-content/uploads/2020/prix/waldspurger1983.pdf)
+   The ICM paper's Proposition 1, p. 527, gives irreducibility in the
+   unary-theta-orthogonal cuspidal spectrum. Theorem 1(1)–(2), p. 529, gives
+   nonzero theta lift iff the central value is nonzero and identifies its
+   representation with a restricted tensor of local representations. Its
+   §6.2 refers the classical Fourier-coefficient calculation to the 1981
+   paper. The latter proof remains unavailable in the sources checked.
+   The remaining Lean comparison needs the reference Whittaker evaluation
+   in the cuspidal packet, the local scalar types on genuine smooth vectors
+   and the spherical factors outside $S_0$, then the classical
+   `IsInWaldspurgerEigenspace` form and its reference coefficient. The
+   rectangular Weil actions of Appendix F and the integral-weight
+   Whittaker comparison of lines 9841–9856 involve different representations.
+   [Waldspurger, J. Math. Pures Appl. 60 (1981), §I.3, pp. 377–378 and Proposition 18, pp. 466–467, as located in the manuscript](../../diophantine_zq.tex) · [Waldspurger, ICM 1983, Proposition 1, Theorem 1 and §6.2](https://www.imj-prg.fr/wp-content/uploads/2020/prix/waldspurger1983.pdf)
 4. **`hW`.** `PrintsAnalytic.WaldspurgerCor2` compares two coefficients of the
    same half-integral weight form at local unit squareclasses. Purkait's
    published restatement of Corollaire 2 assumes (H1), $M_\phi\mid N/2$,
@@ -90,7 +107,7 @@ predicate. The existing ratings record the edition and the proof-reading standar
    Izvestiya paper is a published candidate for the Heegner-point step.
    Coverage of all the consumed cases from that proof and its cited results
    remains to be verified. [Kolyvagin, MPI/90-69, Theorem 1, p. 4 and proof scheme, pp. 4–5](https://archive.mpim-bonn.mpg.de/id/eprint/325/1/preprint_1990_69.pdf) · [Kolyvagin, Math. USSR Izv. 32 (1989), pp. 523–541](https://doi.org/10.1070/IM1989v032n03ABEH000779) · [Earlier audit](audit-pole-hypotheses.md#6-kolyvagin)
-9. **`dd`.** The previous field `DKSelmer2ParityAtQ` combines the printed
+9. **`dd`.** The previous field `DokchitserThm18` combines the printed
    parity with the functional-equation comparison. The new `PrintsNB.dd`
    consumes only `RootNumberNode` for admissible $E_\ell$ of Selmer corank
    one. Annals Theorem 4.19 explicitly compares the Selmer corank with the
@@ -150,6 +167,7 @@ predicate. The existing ratings record the edition and the proof-reading standar
 
 The module targets are `Ms7Mx.BCNB.ParityAnnals`,
 `Ms78Final.AnnalsParity`, `Ms7Mx.BCNB.HoffsteinLuoNonvanishing`,
-and `Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA` under
+`Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA`, and
+`Ms7Mx.WNAt.CharacterOrder` under
 `ZInQKernel.Contrib.OneProof`. The focused proofs and the new headline
 need a build and an axiom-closure check on the existing project checkpoint.
