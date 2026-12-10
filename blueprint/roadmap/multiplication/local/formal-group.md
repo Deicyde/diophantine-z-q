@@ -61,6 +61,10 @@ $\lambda=-\ell/m$, $\nu=-1/m$ when $m\ne0$, and the case $m=0$ is the line throu
 
 None.
 
+## Proof depends on
+
+- [The chord estimate in a formal neighbourhood](chord-estimate.md)
+
 ## Sources
 
 - [Local conventions](../../../sources/multiplication-locators.md#local-conventions)
