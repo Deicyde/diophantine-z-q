@@ -15,6 +15,7 @@ on:
           - both
           - specialization
           - division
+          - residue-reading
         default: both
 
 permissions:
@@ -148,11 +149,15 @@ jobs:
           drop_setup
           echo "started=true" >> "$GITHUB_OUTPUT"
           targets=()
-          if [ "$RC53_PROOF" != division ]; then
-            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
-          fi
-          if [ "$RC53_PROOF" != specialization ]; then
-            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
+          if [ "$RC53_PROOF" = residue-reading ]; then
+            targets+=(+ZInQKernel.Contrib.OneProof.RC.ModelTarget.ReadEquiv)
+          else
+            if [ "$RC53_PROOF" != division ]; then
+              targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
+            fi
+            if [ "$RC53_PROOF" != specialization ]; then
+              targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
+            fi
           fi
           setsid bash -o pipefail -c '
             lake build "$@" 2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
@@ -161,10 +166,16 @@ jobs:
           stopped=
           peak_mem=0
           peak_swap=0
+          next_sample=$(($(date +%s) + 120))
           while kill -0 "$pid" 2> /dev/null; do
             drop_setup -mmin +2
             avail="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
             read -r mem swap <<< "$(free -m | awk '/^Mem:/ {m = $3} /^Swap:/ {s = $3} END {print m + 0, s + 0}')"
+            if [ "$RC53_PROOF" = residue-reading ] && [ "$(date +%s)" -ge "$next_sample" ]; then
+              echo "Memory in use: ${mem} MB RAM, ${swap} MB swap"
+              ps -C lean -o etime,time,rss,comm --sort=-rss | head -6
+              next_sample=$(($(date +%s) + 120))
+            fi
             if [ "$mem" -gt "$peak_mem" ]; then peak_mem=$mem; fi
             if [ "$swap" -gt "$peak_swap" ]; then peak_swap=$swap; fi
             if [ "$avail" -lt 15 ]; then
@@ -201,7 +212,12 @@ jobs:
           probe="$RUNNER_TEMP/RC53Axioms.lean"
           imports=()
           declarations=()
-          if [ "$RC53_PROOF" != division ]; then
+          if [ "$RC53_PROOF" = residue-reading ]; then
+            imports+=(ZInQKernel.Contrib.OneProof.RC.ModelTarget.ReadEquiv)
+            declarations+=(ZInQ.Manuscript.RC.ModelTarget.readFun_mul)
+            declarations+=(ZInQ.Manuscript.RC.ModelTarget.read_frob)
+          fi
+          if [ "$RC53_PROOF" = specialization ] || [ "$RC53_PROOF" = both ]; then
             imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
             declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.specFlatHomPx_bijective)
             git ls-files 'ZInQKernel/Contrib/OneProof/Ms7Mx/SlotView/Transport/Univ/*.lean' |
@@ -209,7 +225,7 @@ jobs:
                 lake env lean -DwarningAsError=true -DautoImplicit=false "$source"
               done
           fi
-          if [ "$RC53_PROOF" != specialization ]; then
+          if [ "$RC53_PROOF" = division ] || [ "$RC53_PROOF" = both ]; then
             imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
             declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible)
             declarations+=(ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA_goodDivision)

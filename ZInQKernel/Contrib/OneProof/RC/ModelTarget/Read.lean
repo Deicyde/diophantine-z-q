@@ -119,8 +119,7 @@ theorem readFun_mul (h₅ : 5 ≤ ell) (hΔ : ¬ (ell : ℤ) ∣ W₀.Δ)
     apply Over.OverMorphism.ext
     rw [resUp_left, mul_left_fst]
     have hleft : (residueIso ell K).hom.left = 𝟙 _ := rfl
-    simp only [resUp, ← comp_lift_assoc, Over.comp_left, hleft, Category.id_comp]
-    rfl
+    simp only [resUp, ← comp_lift_assoc, Over.comp_left, hleft, Category.id_comp] <;> rfl
   let p := pointCongr (resRing_curve ell W₀ K)
   change p (val (detW ell W₀) (resUp (y * z))) = p (val (detW ell W₀) (resUp y)) +
     p (val (detW ell W₀) (resUp z))
