@@ -17,7 +17,7 @@ conclusion follows from Szemerédi's theorem in the primes and the uniform bad-p
 
 ## Proof depends on
 
-- [Proposition D: the good slope primes have positive relative density](../density/proposition-d.md)
+- [Proposition D: the good slope primes have positive relative upper density](../density/proposition-d.md)
 - [22P_AP from Szemerédi's theorem in the primes and the density statement](good-prime-ap-from-green-tao.md)
 
 ## Sources

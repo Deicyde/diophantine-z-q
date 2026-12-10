@@ -1,4 +1,4 @@
-# Proposition D: the good slope primes have positive relative density
+# Proposition D: the good slope primes have positive relative upper density
 
 The good slope primes have positive relative upper density in the primes: there is $c>0$ such that
 $\#(G\cap[0,N])\ge c\,\pi(N)$ for infinitely many $N$, where $G$ is the set of good slope primes.
