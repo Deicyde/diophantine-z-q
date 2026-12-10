@@ -1,7 +1,7 @@
 # Soundness of Close
 
-Assume the six-contact estimate, pole completeness and the twenty-two-prime
-pattern. Let $n,\kappa\in\mathbb Z$ and $t\in\mathbb Q$. If
+Assume the multiplication statement M in its all-input form. Let $n,\kappa\in\mathbb Z$ and
+$t\in\mathbb Q$. If
 $\mathrm{Rel}_{\mathtt{close}}(\iota(n),\iota(\kappa),t)$, then $n\notin\mathcal C$, $\kappa\ne0$ and, in
 $\mathbb R$,
 $$|t-n|<e^{-B(n,\kappa)} .$$
@@ -20,9 +20,7 @@ the last step because $(e/4)^B\le1<2$. No height input is used here.
 - [The precision constant is the six-contact constant](../../compiler/natural/precision/precision-height-constant-value.md)
 - [The outer composition recipes](../../recipe-translation/outer-recipes.md)
 - [Point codes](../../curve/point-codes.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
-- [Pole completeness](../../statements/pole-completeness.md)
-- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 

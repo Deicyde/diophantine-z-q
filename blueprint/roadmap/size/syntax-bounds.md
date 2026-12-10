@@ -1,6 +1,9 @@
 # Variable, degree and coefficient bounds
 
-Assume the catalogue bound. The specified polynomial
+Assume the catalogue bound (a theorem of the progressions chapter) and the node bound: the node
+list of the universal halting circuit has at most $125{,}307$ additions and at most $98{,}361$
+multiplications (a finite check proved in the compiler chapter). Let the program literal satisfy
+$|c_3|<2^{2^{24}}$ (as it does, by the size of the program literal). The specified polynomial
 $$P_*\in\mathbb Z[X_0,X_1,\dots,X_{292890231904}]$$
 has $292{,}890{,}231{,}905$ variables (the input $X_0$ and $292{,}890{,}231{,}904$ witnesses), total
 degree
@@ -21,6 +24,7 @@ $T<2^{2^{2^{9013}}}$, so the tower comparison applies.
 - [The specified polynomial](../recipe-translation/literal-polynomial.md)
 - [The prescribed fixed constants](../syntax/constants/fixed-constants.md)
 - [The catalogue bound](../statements/catalogue-bound.md)
+- [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 
 ## Proof depends on
 

@@ -1,6 +1,9 @@
 # Degree and coefficient bounds for the specified polynomial
 
-Assume the catalogue bound. Then
+Assume the catalogue bound (a theorem of the progressions chapter) and the node bound: the node
+list of the universal halting circuit has at most $125{,}307$ additions and at most $98{,}361$
+multiplications (a finite check proved in the compiler chapter). Let the program literal satisfy
+$|c_3|<2^{2^{24}}$ (as it does, by the size of the program literal). Then
 $$\deg P_*\le(T+1)^{2048},\qquad|[X^\alpha]P_*|\le\|P_*\|_1\le2^{(T+1)^{2048}}\ \text{ for every monomial }X^\alpha .$$
 
 **Proof sketch.** $B=T+1$ is admissible, so the recipe heights give
@@ -14,6 +17,7 @@ and coefficients. Each coefficient is bounded by the $\ell^1$ norm.
 - [The specified polynomial](../../recipe-translation/literal-polynomial.md)
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
 - [The catalogue bound](../../statements/catalogue-bound.md)
+- [Node statistics of the halting circuit and the power template](../../compiler/natural/universal/halting-node-check.md)
 
 ## Proof depends on
 

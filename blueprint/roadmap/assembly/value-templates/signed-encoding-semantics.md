@@ -1,9 +1,8 @@
 # Semantics of the signed encoding
 
-Assume the six-contact estimate, pole completeness and the twenty-two-prime
-pattern. Then for all $N,C\in\mathbb Q^5$,
-$$\mathrm{Rel}_{\mathtt{value.signed\_encode}}(N,C)\iff\exists\,m\in\mathbb Z:\ N=\iota(m)\ \text{and}\ C=\iota(\operatorname{enc}(m)),$$
-equivalently, $C=\iota(c)$ for some $c\in\mathbb N$ and $N=\iota(\operatorname{dec}(c))$.
+Assume the multiplication statement M in its all-input form. Then for all $N,C\in\mathbb Q^5$,
+
+$$\mathrm{Rel}_{\mathtt{value.signed\_encode}}(N,C)\iff\exists\,m\in\mathbb Z:\ N=\iota(m)\ \text{and}\ C=\iota(\operatorname{enc}(m)).$$
 
 **Proof sketch.** The template polynomial is the sum of the squares of the three generator
 equations and of $\kappa(\varphi)$. By the rational-constant lemma the generator equations force
@@ -14,7 +13,7 @@ $\mathrm{Rel}_{\mathtt{member}}(N)$, $\mathrm{Rel}_{\mathtt{member}}(C)$, $\math
 $\mathrm{Rel}_{\mathtt{raw\_add}}(Q,Q,Q_2)$ and one of the branches (i) $N=Q$, $C=Q_2$, or (ii)
 $\mathrm{Rel}_{\mathtt{raw\_add}}(Q,G,Q_+)$, $N=\operatorname{neg}(Q_+)$, $\mathrm{Rel}_{\mathtt{raw\_add}}(Q_2,G,C)$.
 
-($\Rightarrow$) The natural-code predicate, with M from the multiplication template, gives
+($\Rightarrow$) The natural-code predicate, under M, gives
 $Q=\iota(q)$ with $q\in\mathbb N$, and raw addition on canonical codes gives $Q_2=\iota(2q)$.
 In branch (i), $N=\iota(q)$ and $C=\iota(2q)=\iota(\operatorname{enc}q)$. In branch (ii),
 $Q_+=\iota(q+1)$, $N=\operatorname{neg}(\iota(q+1))=\iota(-(q+1))$ and $C=\iota(2q+1)$; since
@@ -24,7 +23,7 @@ $-(q+1)<0$, $\operatorname{enc}(-(q+1))=2q+1$.
 $Q=\iota(-m-1)$, $Q_2=\iota(-2m-2)$, $Q_+=\iota(-m)$ and branch (ii); then
 $\operatorname{neg}(Q_+)=\iota(m)$ and the last raw addition gives $\iota(-2m-1)=\iota(\operatorname{enc}m)$. The
 membership, natural and raw-addition relations hold by the accepted-indices statement,
-the natural-code predicate (with M from the multiplication template) and raw addition; an
+the natural-code predicate (under M) and raw addition; an
 inactive branch takes arbitrary witnesses.
 
 ## Depends on
@@ -32,14 +31,11 @@ inactive branch takes arbitrary witnesses.
 - [The signed-encoding template](../../syntax/templates/template-signed-encode.md)
 - [Point codes](../../curve/point-codes.md)
 - [The signed encoding of integers](../../compiler/natural/precision/signed-encoding.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
-- [Pole completeness](../../statements/pole-completeness.md)
-- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [The natural-code predicate](../../recipe-translation/natural-code-semantics.md)
-- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 - [Accepted inputs have unique indices](../../model/membership-indices.md)
 - [Raw addition](../../model/raw-addition.md)
 - [Elementary properties of codes](../../model/field/point-code-properties.md)

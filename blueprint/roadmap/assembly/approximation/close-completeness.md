@@ -1,7 +1,7 @@
 # Completeness of Close for every fixed shift
 
-Assume the six-contact estimate, pole completeness and the twenty-two-prime
-pattern. For every $n\in\mathbb Z\setminus\mathcal C$ and every nonzero
+Assume the multiplication statement M in its all-input form. For every
+$n\in\mathbb Z\setminus\mathcal C$ and every nonzero
 $\kappa\in\mathbb Z$,
 $$\mathrm{Rel}_{\mathtt{close}}\bigl(\iota(n),\iota(\kappa),n\bigr).$$
 The shift $\kappa$ is arbitrary: this holds for every already fixed nonzero $\kappa$, whatever its
@@ -37,9 +37,7 @@ $a$ depending on $\epsilon_l$.
 - [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [The outer composition recipes](../../recipe-translation/outer-recipes.md)
 - [Point codes](../../curve/point-codes.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
-- [Pole completeness](../../statements/pole-completeness.md)
-- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
