@@ -104,6 +104,9 @@ J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2
 
 J.-F. Boutot, H. Carayol, *Uniformisation $p$-adique des courbes de Shimura : les théorèmes de
 Čerednik et de Drinfeld*, Astérisque 196–197 (1991), 45–158, Ch. III, 0.5 (p. 127) and 1.5 (p. 129).
+The statement as now read: J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288,
+Springer (2021), Proposition 43.6.28, Remark 43.6.27 and Lemmas 43.6.16, 43.6.22 and 43.6.23, read
+in the author's corrected edition (pp. 806–808 there), with Exercise 28.6.5 (p. 477 there).
 
 ## Milne §14, Def. 12.8
 
@@ -117,21 +120,24 @@ A. Grothendieck, *Modèles de Néron et monodromie*, SGA 7 I, Exposé IX, Lectur
 (1972), Théorème 3.6, p. 351, with Définition 3.4, p. 349, Proposition 3.2(i), p. 347, 3.2.1, p.
 348, and 3.4.0, p. 349; restated in A. Silverberg and Yu. G. Zarhin, *Semistable reduction and
 torsion subgroups of abelian varieties*, Ann. Inst. Fourier 45 (1995), 403–420, Theorem 3.4, pp.
-405–406. These SGA 7 pages were read by a human reader for the earlier statement
-(Deicyde/diophantine-z-q#14 comment 7200201479); this statement is AI-read: a three-lens adversarial
-reading of the scans, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md).
+405–406. These SGA 7 pages were read by a human reader (Deicyde/diophantine-z-q#14 comment
+7200201479), whose reading covers this statement. The three-lens AI reading of 2026-11-28
+(docs/research/sga7-conrad-duke-readings-1128.md) used a contributor's scan of the Springer edition,
+which is not a recognized lawful copy, so it no longer counts. The proof of Théorème 3.6 has not
+been read.
 
 ## Conrad 5.14 on Af
 
-B. Conrad, *The Shimura construction in weight 2*, appendix to K. A. Ribet and W. A. Stein,
-*Lectures on Serre's conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999),
-IAS/Park City Math. Ser. 9, Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and
-5.13 and the standing $N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010),
-p. 73. AI-read: a three-lens adversarial reading, 2026-11-28
-(docs/research/sga7-conrad-duke-readings-1128.md); no person has read these pages. The manuscript
-cites F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, Theorem 9.6.5, p. 404,
-which states the polynomial for $k=2$ without proof (read by a human reader,
-Deicyde/diophantine-z-q#14 comment 7121091136).
+K. A. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253
+(1980), 43–62, §4, pp. 50–51, read in the GDZ scan. First read in: B. Conrad, *The Shimura
+construction in weight 2*, appendix to K. A. Ribet and W. A. Stein, *Lectures on Serre's
+conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999), IAS/Park City Math. Ser. 9,
+Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and 5.13 and the standing
+$N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010), p. 73. AI-read: a
+three-lens adversarial reading, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md); no
+person has read these pages. The manuscript cites F. Diamond and J. Shurman, *A First Course in
+Modular Forms*, GTM 228, Theorem 9.6.5, p. 404, which states the polynomial for $k=2$ without proof
+(read by a human reader, Deicyde/diophantine-z-q#14 comment 7121091136).
 
 ## Gaudron-Remond lower bound
 
@@ -162,8 +168,10 @@ curves*, Algebra Number Theory 8 (2014), Theorem 1.1.1, p. 90, the manuscript's 
 Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, §3.9. AI-read: a three-lens
 adversarial reading of page images of the version of record, 2026-11-28
 (docs/research/vonkanel-lemma41-readings-1128.md); the copy read was fetched against the host's
-robots rule and is no longer cited, and since the article is openly licensed the strict count rests
-on its text until a lawful copy is found. No person has read these pages.
+robots rule and is no longer cited. Under the project's reading standard the authors' copy,
+arXiv:1310.7263v2 (Lemma 5.2), counts as the text, and an audit of its proof is pending; the count
+by precise citation rests on the text of the openly licensed (CC BY 4.0) version of record. No
+person has read these pages.
 
 ## Milne 14.8, Boutot–Carayol III 1.4
 

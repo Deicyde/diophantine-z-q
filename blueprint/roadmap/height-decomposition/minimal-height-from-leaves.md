@@ -10,10 +10,11 @@ theory they come from ([Shimura curves of discriminant 6](shimura-curves/README.
 [Galois representations of modular forms](modular-galois/README.md)). Of the twenty statements from
 the literature, seventeen are published statements, some of them specialized or weakened; and three
 are consequences of published theorems, which take further theorems to reach from the print. The
-project's strict convention, which counts a published statement only once its reading against the
-print and its review are complete and find it in its printed form, counts six of the twenty as
-published (thirteen without the strictest reading of seven flagged statements). None of the twenty
-is proved here.
+project's reading standard counts a published statement only when it is printed with proof in a
+refereed published work read in a lawful copy, an author's copy included, whose cited results are
+read one level down or proved in Lean, standard textbook facts counting as known; it counts six of
+the twenty as published (thirteen when a precise citation of a refereed source meets the proof
+condition). None of the twenty is proved here.
 
 The proof follows the manuscript's proof of its Theorem 4.1 at the one instance the main theorem
 uses, which the project has split into named steps, each proved from these statements and the steps
@@ -46,7 +47,7 @@ height hypothesis.
 - [Grothendieck's semistable reduction theorem](neron-models/semistable-reduction-theorem.md)
 - [Frobenius on the Tate module of Shimura's abelian variety](modular-galois/shimura-af-frobenius.md)
 - [The lower bound for the Faltings height](heights/bost-lower-bound.md)
-- [Von Känel's bound for the heights of modular Jacobians](heights/javanpeykar-bound.md)
+- [Von Känel's bound for the height of J₁(N)](heights/javanpeykar-bound.md)
 - [The moduli map of the level-three Shimura curve is holomorphic](shimura-curves/family-over-complex-shimura-curve.md)
 - [The Hodge–Tate theorem of Tate and Raynaud for abelian varieties](p-adic-hodge/fontaine-hodge-tate-abelian.md)
 - [Every abelian variety is projective](abelian-varieties/abelian-varieties-are-projective.md)
