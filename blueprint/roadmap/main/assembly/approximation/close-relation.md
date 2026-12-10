@@ -46,7 +46,7 @@ is the identity, and the coordinate window holds because $a,l\ge1$ are nonzero.
 - [The signed encoding of integers](../../../compiler/natural/precision/signed-encoding.md)
 - [The local parameter z on multiples of the generator](../../../compiler/natural/precision/z-coordinate.md)
 - [The outer composition recipes](../../../recipe-translation/outer-recipes.md)
-- [Point codes](../../../curve/point-codes.md)
+- [Point codes](../../../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../../../multiplication/multiplication-template.md)
 
 ## Proof depends on

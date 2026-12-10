@@ -15,7 +15,7 @@ theory, so it is not a hypothesis; every finite check is isolated as its own sta
 
 The field $K_0=\mathbb Q(s)$, the curve $E$, the base point $P_0$ and the code of a point by five
 rationals, with $\iota(n)$ the code of $[n]P_0$, are defined in
-[the generator curve chapter](../curve/README.md), which the specification also builds on.
+[the generator curve chapter](curve/README.md), which the specification also builds on.
 
 ## Sections
 

@@ -27,7 +27,7 @@ branch holds with $p=\operatorname{code}(Q)$.
 ## Depends on
 
 - [The membership template](../syntax/template-member.md)
-- [Point codes](../curve/point-codes.md)
+- [Point codes](curve/point-codes.md)
 
 ## Proof depends on
 

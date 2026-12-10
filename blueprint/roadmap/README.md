@@ -88,7 +88,7 @@ hand-written prose.
 ### The construction
 
 - [Overview: the polynomial and why its zeros project to ℤ](main/construction.md)
-- [The generator curve and its point codes](curve/README.md)
+- [The generator curve and its point codes](model/curve/README.md)
 - [The finite specification of the polynomial](syntax/README.md)
 - [The elliptic model of integer indices](model/README.md)
 - [Multiplication and the finite false-triple guard](multiplication/README.md)

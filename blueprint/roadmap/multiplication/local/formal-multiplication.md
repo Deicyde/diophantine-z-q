@@ -52,7 +52,7 @@ particular $z([m]Q)\ne0$, so $[m]Q\ne O$.
 ## Depends on
 
 - [The formal neighbourhood of $y^2=x^3+Ax$ and its filtration](formal-group.md)
-- [The generator curve $E$](../../curve/generator-curve.md)
+- [The generator curve $E$](../../model/curve/generator-curve.md)
 - [The primes of $\mathbb Z[\sqrt2]$ above an odd prime](primes-above-p.md)
 - [The primes $(s)$ and $(d)$ of $\mathbb Z[\sqrt2]$](../../model/field/special-primes.md)
 

@@ -18,7 +18,7 @@ Kummer images.
 
 ## Depends on
 
-- [The generator curve $E$](../../curve/generator-curve.md)
+- [The generator curve $E$](../curve/generator-curve.md)
 - [Two-isogenies and the Kummer map](kummer-map.md)
 
 ## Proof depends on

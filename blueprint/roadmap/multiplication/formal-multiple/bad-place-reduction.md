@@ -23,7 +23,7 @@ the other place $s\equiv4\pmod7$ above $7$.
 
 ## Depends on
 
-- [The point $P_0$](../../curve/generator-point.md)
+- [The point $P_0$](../../model/curve/generator-point.md)
 - [The primes $(s)$ and $(d)$ of $\mathbb Z[\sqrt2]$](../../model/field/special-primes.md)
 - [Reduction on the nonsingular part](reduction-homomorphism.md)
 

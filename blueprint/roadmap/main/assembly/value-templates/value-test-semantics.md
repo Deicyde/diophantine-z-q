@@ -39,7 +39,7 @@ relations.
 
 - [The value-test template](../../../syntax/templates/template-value-test.md)
 - [The six local tests](six-local-tests.md)
-- [Point codes](../../../curve/point-codes.md)
+- [Point codes](../../../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../../../multiplication/multiplication-template.md)
 
 ## Proof depends on

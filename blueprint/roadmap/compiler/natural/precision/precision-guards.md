@@ -13,7 +13,7 @@ $a\ne0$.
 ## Depends on
 
 - [The precision relation](precision-relation.md)
-- [The point $P_0$](../../../curve/generator-point.md)
+- [The point $P_0$](../../../model/curve/generator-point.md)
 
 ## Proof depends on
 

@@ -17,7 +17,7 @@ $(P_0,P_1,P_2)=(\iota(a),\iota(b),\iota(c))$.
 ## Depends on
 
 - [The guard template](template-guard.md)
-- [The codes of multiples of the generator](../../curve/point-codes.md)
+- [The codes of multiples of the generator](../../model/curve/point-codes.md)
 
 ## Proof depends on
 

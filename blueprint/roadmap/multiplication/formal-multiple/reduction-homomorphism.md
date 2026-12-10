@@ -37,7 +37,7 @@ primes of good reduction is the special case of (1) with residue degree one.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/curve/quadratic-field.md)
 
 ## Proof depends on
 

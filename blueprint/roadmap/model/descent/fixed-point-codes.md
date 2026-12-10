@@ -20,7 +20,7 @@ $[-n]P_0=-[n]P_0$ and the code of a negative.
 
 ## Depends on
 
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../curve/point-codes.md)
 - [Normalized division polynomials and their components](../../syntax/division-polynomials.md)
 
 ## Proof depends on

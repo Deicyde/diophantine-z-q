@@ -17,7 +17,7 @@ such a false triple.
 ## Depends on
 
 - [The guard template](../../syntax/templates/template-guard.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
 
 ## Proof depends on

@@ -20,7 +20,7 @@ Minkowski bound $\frac{2!}{2^2}\sqrt8=\sqrt2<2$.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../curve/quadratic-field.md)
 
 ## Proof depends on
 

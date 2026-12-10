@@ -19,5 +19,5 @@ $2E(K_0)$.
 
 ## Sources
 
-- [Model setup](../../sources/model-locators.md#model-setup)
-- [Rational constants and inverses](../../sources/model-locators.md#rational-constants-and-inverses)
+- [Model setup](../../../sources/model-locators.md#model-setup)
+- [Rational constants and inverses](../../../sources/model-locators.md#rational-constants-and-inverses)

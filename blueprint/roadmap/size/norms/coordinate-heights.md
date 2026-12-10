@@ -30,13 +30,13 @@ numerators and denominators at most $2^K$; the first code coordinate is $0$.
 
 ## Depends on
 
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 
 ## Proof depends on
 
 - [Closed numerical comparisons](../constants/closed-comparisons.md)
 - [Fixed point codes by division polynomials](../../model/descent/fixed-point-codes.md)
-- [The point $P_0$](../../curve/generator-point.md)
+- [The point $P_0$](../../model/curve/generator-point.md)
 - [Size of the division polynomials](division-polynomial-size.md)
 - [Sizes under quadratic-field operations](quadratic-heights.md)
 

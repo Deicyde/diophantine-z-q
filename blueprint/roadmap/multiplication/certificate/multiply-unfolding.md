@@ -26,7 +26,7 @@ certificate and guard relations, in disjoint private blocks.
 - [The height certificate template](../../syntax/templates/template-height-certificate.md)
 - [The guard template](../../syntax/templates/template-guard.md)
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 
 ## Proof depends on
 

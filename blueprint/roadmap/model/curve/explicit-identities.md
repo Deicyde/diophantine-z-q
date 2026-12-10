@@ -29,7 +29,7 @@ $u^2>2v^2$.
 
 ## Sources
 
-- [Model setup](../../sources/model-locators.md#model-setup)
-- [Class number and units](../../sources/model-locators.md#class-number-and-units)
-- [First descent image](../../sources/model-locators.md#first-descent-image)
-- [Duplication bounds](../../sources/model-locators.md#duplication-bounds)
+- [Model setup](../../../sources/model-locators.md#model-setup)
+- [Class number and units](../../../sources/model-locators.md#class-number-and-units)
+- [First descent image](../../../sources/model-locators.md#first-descent-image)
+- [Duplication bounds](../../../sources/model-locators.md#duplication-bounds)

@@ -18,5 +18,5 @@ sees. Since $P_0$ has infinite order, distinct indices have distinct codes.
 
 ## Sources
 
-- [Model setup](../../sources/model-locators.md#model-setup)
-- [Point references and fixed point codes](../../sources/model-locators.md#point-references-and-fixed-point-codes)
+- [Model setup](../../../sources/model-locators.md#model-setup)
+- [Point references and fixed point codes](../../../sources/model-locators.md#point-references-and-fixed-point-codes)

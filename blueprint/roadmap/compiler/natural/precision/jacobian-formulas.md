@@ -46,7 +46,7 @@ $-(x,0)=(x,0)$.
 
 ## Depends on
 
-- [The generator curve $E$](../../../curve/generator-curve.md)
+- [The generator curve $E$](../../../model/curve/generator-curve.md)
 
 ## Sources
 

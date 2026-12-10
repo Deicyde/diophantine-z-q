@@ -39,7 +39,7 @@ VII.3.1(b), with the valuation on $K_0$ in place of the completion and the forma
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../curve/quadratic-field.md)
 - [$\mathbb Z[\sqrt2]$ is a principal ideal domain](../field/integers-pid.md)
 
 ## Sources

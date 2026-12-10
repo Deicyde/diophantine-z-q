@@ -8,7 +8,7 @@ arithmetic and the inverse witnesses are set up in the specification chapter
 [inverse witnesses](../../syntax/nonzero-gadgets.md)).
 
 The field, the curve $E:y^2=x^3-d^2x$ with $d=75-53s$, the base point $P_0$ and the point codes
-are defined in [the generator curve chapter](../../curve/README.md).
+are defined in [the generator curve chapter](../curve/README.md).
 
 Codes are injective, negation flips the two ordinate coordinates, and the code of a sum of
 multiples of $P_0$ is the code of the summed index.

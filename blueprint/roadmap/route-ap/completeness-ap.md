@@ -16,7 +16,7 @@ certificate under field 2′.
 ## Depends on
 
 - [The multiplication template](../syntax/templates/template-multiply.md)
-- [Point codes](../curve/point-codes.md)
+- [Point codes](../model/curve/point-codes.md)
 - [Semantics of templates and recipes](../syntax/language/template-semantics.md)
 - [Pole completeness](../main/statements/pole-completeness.md)
 - [The slope representation under field 2′](slope-representation-ap.md)

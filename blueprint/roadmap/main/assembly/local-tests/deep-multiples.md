@@ -20,7 +20,7 @@ of $m$ works too. For a finite set $\Pi$, take $\kappa=\prod_{\pi\in\Pi}m_\pi$.
 
 - [The formal neighbourhood of $y^2=x^3+Ax$ and its filtration](../../../multiplication/local/formal-group.md)
 - [Multiplication in a formal neighbourhood](../../../multiplication/local/formal-multiplication.md)
-- [The point $P_0$](../../../curve/generator-point.md)
+- [The point $P_0$](../../../model/curve/generator-point.md)
 
 ## Proof depends on
 

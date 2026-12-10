@@ -18,7 +18,7 @@ $N_s^4\mathbb Z_{(N_s)}$") without spelling it out.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../model/curve/quadratic-field.md)
 
 ## Proof depends on
 

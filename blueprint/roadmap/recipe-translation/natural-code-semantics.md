@@ -38,7 +38,7 @@ this predicate.
 ## Depends on
 
 - [The natural-code template](../syntax/templates/template-natural.md)
-- [Point codes](../curve/point-codes.md)
+- [Point codes](../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../multiplication/multiplication-template.md)
 
 ## Proof depends on

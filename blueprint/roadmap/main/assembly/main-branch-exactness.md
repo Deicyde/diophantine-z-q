@@ -21,7 +21,7 @@ contradicting soundness of Close. Hence $t=n$. No numerical value of $A^{(0)}_{\
 - [The precision constant is the six-contact constant](../../compiler/natural/precision/precision-height-constant-value.md)
 - [The six local tests](value-templates/six-local-tests.md)
 - [The outer composition recipes](../../recipe-translation/outer-recipes.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 - [The minimal height hypothesis](../../multiplication/certificate/six-contact-min.md)
 - [Pole completeness](../statements/pole-completeness.md)
 - [The slope representation](../../multiplication/completeness/slope-representation.md)

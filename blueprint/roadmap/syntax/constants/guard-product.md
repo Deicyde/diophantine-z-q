@@ -28,7 +28,7 @@ of its factors does.
 
 ## Depends on
 
-- [The codes of multiples of the generator](../../curve/point-codes.md)
+- [The codes of multiples of the generator](../../model/curve/point-codes.md)
 
 ## Informally uses
 

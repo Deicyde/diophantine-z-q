@@ -18,4 +18,4 @@ $-\frac{15465}{4}\ne0$, so $y_0\ne0$.
 
 ## Sources
 
-- [Model setup](../../sources/model-locators.md#model-setup)
+- [Model setup](../../../sources/model-locators.md#model-setup)

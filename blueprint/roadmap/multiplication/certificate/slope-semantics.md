@@ -21,7 +21,7 @@ these values.
 
 - [The slope template](../../syntax/templates/template-slope.md)
 - [The slope predicate](slope-predicate.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 
 ## Proof depends on
 

@@ -31,7 +31,7 @@ Conversely, for $a,l\ne0$ and the strict window, all these witnesses exist.
 
 - [The coordinate-window template](../../../syntax/templates/template-close-coordinates.md)
 - [The local parameter z on multiples of the generator](../../../compiler/natural/precision/z-coordinate.md)
-- [Point codes](../../../curve/point-codes.md)
+- [Point codes](../../../model/curve/point-codes.md)
 
 ## Proof depends on
 

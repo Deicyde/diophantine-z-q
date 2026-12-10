@@ -26,7 +26,7 @@ field operations, so the two components of $L(\zeta)-\lambda$ vanish iff $[\lamb
 - [The local parameter template](../../syntax/templates/template-raw-z.md)
 - [The inverse abscissa template](../../syntax/templates/template-raw-inverse-x.md)
 - [The truncated logarithm template](../../syntax/templates/template-log25.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 - [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 
 ## Proof depends on

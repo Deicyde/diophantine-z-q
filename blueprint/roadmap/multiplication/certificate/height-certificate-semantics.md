@@ -29,7 +29,7 @@ shift points being the canonical codes $\iota(c_k)$. The converse chooses the sa
 
 - [The height certificate template](../../syntax/templates/template-height-certificate.md)
 - [The slope predicate](slope-predicate.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 
 ## Proof depends on
 

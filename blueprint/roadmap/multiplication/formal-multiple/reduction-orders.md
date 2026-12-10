@@ -23,7 +23,7 @@ group of the cusp over $\mathbb F_7$; the trivial count suffices for $m_0\le N^6
 
 ## Depends on
 
-- [The point $P_0$](../../curve/generator-point.md)
+- [The point $P_0$](../../model/curve/generator-point.md)
 - [Reduction on the nonsingular part](reduction-homomorphism.md)
 
 ## Proof depends on

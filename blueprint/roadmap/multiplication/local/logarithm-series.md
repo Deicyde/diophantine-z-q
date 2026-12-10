@@ -26,7 +26,7 @@ of the invariant differential normalized by $\log(T)=T+\cdots$.
 
 ## Depends on
 
-- [The generator curve $E$](../../curve/generator-curve.md)
+- [The generator curve $E$](../../model/curve/generator-curve.md)
 - [The formal logarithm](formal-logarithm.md)
 
 ## Sources

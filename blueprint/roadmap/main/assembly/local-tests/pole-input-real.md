@@ -23,7 +23,7 @@ therefore never needed.)
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../../curve/quadratic-field.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../../model/curve/quadratic-field.md)
 
 ## Sources
 

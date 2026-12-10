@@ -32,7 +32,7 @@ branch.
 ## Depends on
 
 - [The raw addition template](../syntax/template-raw-add.md)
-- [Point codes](../curve/point-codes.md)
+- [Point codes](curve/point-codes.md)
 
 ## Proof depends on
 

@@ -22,7 +22,7 @@ value of $\theta$.
 
 - [The power-value recipe](recipe-power-value.md)
 - [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Point codes](../curve/point-codes.md)
+- [Point codes](../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../multiplication/multiplication-template.md)
 
 ## Proof depends on

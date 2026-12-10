@@ -41,7 +41,7 @@ negative references are the point-reference lemma.
 - [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 - [Translation of a natural circuit into a model-evaluation recipe](../../syntax/recipes/model-evaluation-translation.md)
 - [Point references](../../syntax/language/point-references.md)
-- [Point codes](../../curve/point-codes.md)
+- [Point codes](../../model/curve/point-codes.md)
 
 ## Proof depends on
 

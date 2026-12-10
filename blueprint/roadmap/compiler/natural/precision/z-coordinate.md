@@ -18,9 +18,9 @@ and its computation do not depend on the generator theorem.
 
 ## Depends on
 
-- [The field $K_0=\mathbb Q(\sqrt2)$](../../../curve/quadratic-field.md)
-- [The generator curve $E$](../../../curve/generator-curve.md)
-- [The point $P_0$](../../../curve/generator-point.md)
+- [The field $K_0=\mathbb Q(\sqrt2)$](../../../model/curve/quadratic-field.md)
+- [The generator curve $E$](../../../model/curve/generator-curve.md)
+- [The point $P_0$](../../../model/curve/generator-point.md)
 
 ## Sources
 

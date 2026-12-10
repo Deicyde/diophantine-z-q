@@ -29,7 +29,7 @@ inactive branch takes arbitrary witnesses.
 ## Depends on
 
 - [The signed-encoding template](../../../syntax/templates/template-signed-encode.md)
-- [Point codes](../../../curve/point-codes.md)
+- [Point codes](../../../model/curve/point-codes.md)
 - [The signed encoding of integers](../../../compiler/natural/precision/signed-encoding.md)
 - [Correctness of the multiplication template](../../../multiplication/multiplication-template.md)
 

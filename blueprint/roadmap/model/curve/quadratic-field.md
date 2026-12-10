@@ -23,5 +23,5 @@ None.
 
 ## Sources
 
-- [Model setup](../../sources/model-locators.md#model-setup)
-- [First descent image](../../sources/model-locators.md#first-descent-image)
+- [Model setup](../../../sources/model-locators.md#model-setup)
+- [First descent image](../../../sources/model-locators.md#first-descent-image)

@@ -20,7 +20,7 @@ $[n]P$, while $r_0=0$ says $r$ is affine. Clearing these denominators is reversi
 ## Depends on
 
 - [The fixed-scalar templates](../syntax/templates/template-fixed-scalar.md)
-- [The codes of multiples of the generator](../curve/point-codes.md)
+- [The codes of multiples of the generator](curve/point-codes.md)
 
 ## Proof depends on
 

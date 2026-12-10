@@ -19,7 +19,7 @@ by the accepted-indices statement; the witnesses of the inactive branches are ar
 ## Depends on
 
 - [The exceptional-values template](../../../syntax/templates/template-exceptions.md)
-- [Point codes](../../../curve/point-codes.md)
+- [Point codes](../../../model/curve/point-codes.md)
 
 ## Proof depends on
 
