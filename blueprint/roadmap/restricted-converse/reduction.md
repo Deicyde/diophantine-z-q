@@ -6,6 +6,13 @@
 The remaining hypotheses are not proved, so this theorem does not yet discharge Theorem 5.3:
 `ZInQ.OneProof.frozenTarget` still takes Theorem 5.3 itself as the hypothesis `hRC`.
 
+The restricted converse's record
+([docs/research/hrc-one-level-ratings.md](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/research/hrc-one-level-ratings.md))
+tracks a later reduction, through successive editions of one theorem (now
+`ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA`), and says that it is
+not yet valid at the manuscript's instance (Fidelity disclosure, the clearing source of `clrIn`); the reduction
+on this page is a different theorem, which the record does not rate.
+
 The proof goes through the top-level assembly `ZInQ.Contrib.CloudB3RC53.restrictedConverseGenuine_of_nodes`,
 which takes the cited results and two nodes. One of them, the branch package, is equivalent to Theorem 5.3
 given the cited results, so the reduction to the manuscript's steps is the theorem stated here.

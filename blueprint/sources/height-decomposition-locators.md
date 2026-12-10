@@ -10,9 +10,9 @@ web access (`docs/research/locators.md`) read some of them, as marked; the other
 
 ## The decomposition
 
-The minimal height hypothesis is proved from the twenty-seven statements of the chapter in the
-project's assembly of the proof of the manuscript's Theorem 4.1; the trust assessment of that proof
-is the project-authored note `docs/research/h-trust.md`.
+The minimal height hypothesis is proved from the twenty statements of the chapter in the project's
+assembly of the proof of the manuscript's Theorem 4.1; the trust assessment of that proof is the
+project-authored note `docs/research/h-trust.md`.
 
 ## Pazuki bound
 
@@ -42,13 +42,6 @@ H. Carayol, Ann. Sci. ÉNS (4) 19 (1986), 409–468, Théorème (A), pp. 409–4
 citation, with §0.8, p. 411 (read in the numdam copy); W. Casselman, Math. Ann. 201 (1973), Theorem
 1; K. Ribet, LNM 601 (1977), Theorem 2.3. The numbers of Casselman's and Ribet's theorems are
 unverified.
-
-## Fowler Proposition 2.7
-
-G. Fowler, *Some uniform effective results on André–Oort for sums of powers in $\mathbb C^n$*, Math.
-Proc. Cambridge Philos. Soc. 180 (2026), 607–641, Proposition 2.7, p. 615, with the class number
-defined on p. 613 (pp. 9 and 6 of the author's copy, arXiv:2405.06456v2, the version read); the
-manuscript's citation (`diophantine_zq.tex`, lines 588–593).
 
 ## Berger monodromy theorem
 
@@ -87,33 +80,11 @@ Théorème 1.4, p. 2060, with $\kappa$ and $g\ge1$ on p. 2058 and isogenies and 
 on the first author's page, 2026-11-27 (docs/research/item-m-adversarial-readings.md,
 docs/research/duke163-version-of-record.md); no person has read these pages.
 
-## EGA IV 9.7.7
-
-A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique IV, troisième partie*, Publ.
-Math. IHÉS 28 (1966), Théorème (9.7.7), p. 79; with EGA IV₁, Publ. Math. IHÉS 20 (1964), (1.6.1), p.
-234; EGA IV₂, Publ. Math. IHÉS 24 (1965), (4.5.1)–(4.5.2), p. 61; and EGA 0_III, Publ. Math. IHÉS 11
-(1961), (9.1.1), (9.1.2) and (9.1.11), pp. 12–14. AI-read: a three-lens adversarial reading of page
-images of the numdam scans, 2026-11-27 (docs/research/item-m-adversarial-readings.md); no person has
-read these pages.
-
 ## Buzzard Thm 2.1 and Cor 2.3 at V1(5), literal
 
 K. Buzzard, *Integral models of certain Shimura curves*, Duke Math. J. 87 (1997), §1, Theorem 2.1,
 Lemma 2.2 and Corollary 2.3, read in the author's preprint (pp. 2–7; Theorem 2.1, p. 5; Corollary
 2.3, p. 7). The journal pages are unverified.
-
-## Milne Prop 20.7 at n = 3
-
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*,
-Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian
-schemes are defined on p. 42); the 1986 printing was checked on the author's scan (p. 147).
-
-## Milne Rem 8.4
-
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*,
-Springer (1986), Theorem 8.2, Remark 8.4 and §20, read in the author's retyped edition (pp. 13, 14
-and 42 there); the 1986 printing was checked on the author's scan (pp. 115 and 116); the same
-statement is Remark 7.3 of Milne's course notes *Abelian varieties*, v2.0 (2008).
 
 ## Buzzard Lemma 2.2 at N = 5
 
@@ -124,27 +95,6 @@ in the author's retyped edition (p. 44 there); J. Voight, *Quaternion algebras*,
 Mathematics 288, Springer (2021), Theorem 15.5.5. The journal pages and those of the 1986 printing
 are unverified.
 
-## Milne Thm 12.5
-
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*,
-Springer (1986), Corollary 2.4, Remark 8.4 and Lemma 12.2, read in the author's retyped edition (pp.
-3, 14 and 20 there); the 1986 printing was checked on the author's scan (pp. 105, 116 and 122).
-Theorem 12.5 is on p. 21 there and p. 123 of the printing.
-
-## Milne Cor 20.2(a)
-
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*,
-Springer (1986), Corollary 20.2(a) and Proposition 20.1, read in the author's retyped edition (p. 43
-there); K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard thesis
-(2008), Corollary 1.3.1.6. In the 1986 printing, checked on the author's scan, they are on pp.
-145–146; Mumford's corollary was not read.
-
-## Milne Prop 20.7 at n = 5
-
-J. S. Milne, *Abelian varieties*, in G. Cornell and J. H. Silverman (eds.), *Arithmetic Geometry*,
-Springer (1986), Proposition 20.7, read in the author's retyped edition (p. 44 there; abelian
-schemes are defined on p. 42); the 1986 printing was checked on the author's scan (p. 147).
-
 ## Voight 43.6.14
 
 J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2021), §43.4 and
@@ -154,9 +104,6 @@ J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer (2
 
 J.-F. Boutot, H. Carayol, *Uniformisation $p$-adique des courbes de Shimura : les théorèmes de
 Čerednik et de Drinfeld*, Astérisque 196–197 (1991), 45–158, Ch. III, 0.5 (p. 127) and 1.5 (p. 129).
-The statement as now read: J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288,
-Springer (2021), Proposition 43.6.28, Remark 43.6.27 and Lemmas 43.6.16, 43.6.22 and 43.6.23, read
-in the author's corrected edition (pp. 806–808 there), with Exercise 28.6.5 (p. 477 there).
 
 ## Milne §14, Def. 12.8
 
@@ -170,24 +117,21 @@ A. Grothendieck, *Modèles de Néron et monodromie*, SGA 7 I, Exposé IX, Lectur
 (1972), Théorème 3.6, p. 351, with Définition 3.4, p. 349, Proposition 3.2(i), p. 347, 3.2.1, p.
 348, and 3.4.0, p. 349; restated in A. Silverberg and Yu. G. Zarhin, *Semistable reduction and
 torsion subgroups of abelian varieties*, Ann. Inst. Fourier 45 (1995), 403–420, Theorem 3.4, pp.
-405–406. These SGA 7 pages were read by a human reader (Deicyde/diophantine-z-q#14 comment
-7200201479), whose reading covers this statement. The three-lens AI reading of 2026-11-28
-(docs/research/sga7-conrad-duke-readings-1128.md) used a contributor's scan of the Springer edition,
-which is not a recognized lawful copy, so it no longer counts. The proof of Théorème 3.6 has not
-been read.
+405–406. These SGA 7 pages were read by a human reader for the earlier statement
+(Deicyde/diophantine-z-q#14 comment 7200201479); this statement is AI-read: a three-lens adversarial
+reading of the scans, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md).
 
 ## Conrad 5.14 on Af
 
-K. A. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253
-(1980), 43–62, §4, pp. 50–51, read in the GDZ scan. First read in: B. Conrad, *The Shimura
-construction in weight 2*, appendix to K. A. Ribet and W. A. Stein, *Lectures on Serre's
-conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999), IAS/Park City Math. Ser. 9,
-Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and 5.13 and the standing
-$N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010), p. 73. AI-read: a
-three-lens adversarial reading, 2026-11-28 (docs/research/sga7-conrad-duke-readings-1128.md); no
-person has read these pages. The manuscript cites F. Diamond and J. Shurman, *A First Course in
-Modular Forms*, GTM 228, Theorem 9.6.5, p. 404, which states the polynomial for $k=2$ without proof
-(read by a human reader, Deicyde/diophantine-z-q#14 comment 7121091136).
+B. Conrad, *The Shimura construction in weight 2*, appendix to K. A. Ribet and W. A. Stein,
+*Lectures on Serre's conjectures*, in *Arithmetic Algebraic Geometry* (Park City, UT, 1999),
+IAS/Park City Math. Ser. 9, Amer. Math. Soc. (2001), 143–232, Theorem 5.14, with Definitions 5.6 and
+5.13 and the standing $N\ge5$ (p. 63 of the appendix), read in the authors' revised version (2010),
+p. 73. AI-read: a three-lens adversarial reading, 2026-11-28
+(docs/research/sga7-conrad-duke-readings-1128.md); no person has read these pages. The manuscript
+cites F. Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, Theorem 9.6.5, p. 404,
+which states the polynomial for $k=2$ without proof (read by a human reader,
+Deicyde/diophantine-z-q#14 comment 7121091136).
 
 ## Gaudron-Remond lower bound
 
@@ -218,10 +162,8 @@ curves*, Algebra Number Theory 8 (2014), Theorem 1.1.1, p. 90, the manuscript's 
 Diamond and J. Shurman, *A First Course in Modular Forms*, GTM 228, §3.9. AI-read: a three-lens
 adversarial reading of page images of the version of record, 2026-11-28
 (docs/research/vonkanel-lemma41-readings-1128.md); the copy read was fetched against the host's
-robots rule and is no longer cited. Under the project's reading standard the authors' copy,
-arXiv:1310.7263v2 (Lemma 5.2), counts as the text, and an audit of its proof is pending; the count
-by precise citation rests on the text of the openly licensed (CC BY 4.0) version of record. No
-person has read these pages.
+robots rule and is no longer cited, and since the article is openly licensed the strict count rests
+on its text until a lawful copy is found. No person has read these pages.
 
 ## Milne 14.8, Boutot–Carayol III 1.4
 
