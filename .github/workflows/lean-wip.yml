@@ -201,6 +201,13 @@ jobs:
               tee -a "$GITHUB_STEP_SUMMARY"
           done
 
+      - name: Check held dependencies of the calibration group
+        if: steps.build.outcome == 'success'
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true -DautoImplicit=false scratch/rc53-validation/CalibrationHeld.lean |
+            tee "$RUNNER_TEMP/rc53-held.txt"
+
       - name: Keep the build log
         if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -209,6 +216,7 @@ jobs:
           path: |
             ${{ runner.temp }}/rc53-build.log
             ${{ runner.temp }}/rc53-axioms.txt
+            ${{ runner.temp }}/rc53-held.txt
           retention-days: 7
 
       - name: Package the compiled modules for a retry
