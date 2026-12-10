@@ -1,6 +1,7 @@
 import ZInQKernel.Contrib.OneProof.Ms3Eq35.RegOut.Out
 import ZInQKernel.Contrib.OneProof.Ms74Final.Eq35
 import ZInQKernel.Contrib.OneProof.Ms7E7.Intrinsic.Datum
+import ZInQKernel.Contrib.OneProof.RC.Limits.ResidualBound
 
 /-!
 # Fixing the starting size in the outer argument for (3.5)
@@ -23,6 +24,7 @@ namespace ZInQ.Contrib.OneProof.Ms7Mx.S8
 open Filter ZInQ.Manuscript ZInQ.Manuscript.RC.Wiring ZInQ.Contrib.CloudB3RC53
 open ZInQ.Manuscript.MsEq35 (FO RingInstancePackage Eq46At)
 open ZInQ.Manuscript.RC.Determinant (OO)
+open ZInQ.Manuscript.RC.Limits (ResidualRankCounts residualBoundConstant)
 open ZInQ.Manuscript.RC.Uniform (exists_eventually_size_eq)
 open ZInQ.Manuscript.RC.Wiring.Eq35Leaf (RingInstance)
 open ZInQ.Contrib.RC53Assist.OuterRealization (RetainedInstanceModel RetainedOuterModels
@@ -108,8 +110,34 @@ theorem outerPinnedLarge_of_boundedSizes {pkg : RingInstancePackage W} {A : ℕ}
   exact ⟨Pl, outerModelsAtSize pkg inst hn T,
     hn.mono (fun j hj => outerStartAtSize_sigma pkg inst hn (inst j) hj), hstep⟩
 
-/-- Equation (3.5) at the intrinsic odd filter, from (4.6), height-one regularity,
-bounded ranks of the starting retained models, and the switches at the selected size. -/
+/-- Equation (5.1) gives the starting size bound from the residual counts and the comparison
+of the actual minimal models with the generic residual rank (tex 4633–4647). -/
+theorem boundedSizes_of_residualCounts {pkg : RingInstancePackage W} {A : ℕ}
+    (N : ℕ) (R : CompanionPair W A → ResidualRankCounts)
+    (hN : ∀ i, (R i).N = N) (hA : ∀ i, (R i).A = A) (hD : ∀ i, (R i).D = ∅)
+    (hcompare : ∀ i, pkg.n i.toRingInstance + 1 ≤ (R i).genericRank) :
+    ∀ i, pkg.n i.toRingInstance ≤ residualBoundConstant (2 * N).primeFactors.card A 0 := by
+  intro i
+  have h := (R i).genericRank_le
+  rw [hN i, hA i, hD i, Finset.card_empty] at h
+  exact (Nat.le_succ _).trans ((hcompare i).trans h)
+
+/-- Equation (3.5) at the intrinsic odd filter, from (4.6), height-one regularity, bounded
+minimal model sizes, and the switches at the selected size. -/
+theorem eq35Target_intrinsicE7_of_boundedSizes {Su : Finset ℕ}
+    (hS : SupportSpec (intrinsicData W Su))
+    (pkg : RingInstancePackage (intrinsicDataE7 W Su hS)) (C₀ : ℤ)
+    (h46 : ∀ r, Eq46At (intrinsicDataE7 W Su hS) C₀ r (pkg.uprim r))
+    (hreg : ∀ r : RingInstance (intrinsicDataE7 W Su hS),
+      RegularityInputsILPUnit ℓ r.h r.k (pkg.uprim r))
+    (hsize : ∀ A, ∃ N : ℕ, ∀ i : CompanionPair (intrinsicDataE7 W Su hS) A,
+      pkg.n i.toRingInstance ≤ N)
+    (hswitch : ∀ A, OuterSwitchesAtSize pkg A) :
+    Eq35Target (intrinsicDataE7 W Su hS) :=
+  eq35Target_of_package_largeV pkg C₀ h46 hreg fun A =>
+    outerValLarge_of_pinnedLarge (outerPinnedLarge_of_boundedSizes (hsize A) (hswitch A))
+
+/-- A bound on the degree-one retained ranks also gives the intrinsic odd-filter estimate. -/
 theorem eq35Target_intrinsicE7_of_boundedRanks {Su : Finset ℕ}
     (hS : SupportSpec (intrinsicData W Su))
     (pkg : RingInstancePackage (intrinsicDataE7 W Su hS)) (C₀ : ℤ)
@@ -120,13 +148,10 @@ theorem eq35Target_intrinsicE7_of_boundedRanks {Su : Finset ℕ}
       (pkg.inst i.toRingInstance).data.a 1 ≤ N)
     (hswitch : ∀ A, OuterSwitchesAtSize pkg A) :
     Eq35Target (intrinsicDataE7 W Su hS) := by
-  apply eq35Target_of_package_largeV pkg C₀ h46 hreg
+  refine eq35Target_intrinsicE7_of_boundedSizes hS pkg C₀ h46 hreg ?_ hswitch
   intro A
   obtain ⟨N, hN⟩ := hrank A
-  have hsize : ∃ N : ℕ, ∀ i : CompanionPair (intrinsicDataE7 W Su hS) A,
-      pkg.n i.toRingInstance ≤ N :=
-    ⟨N, fun i => (Nat.le_succ _).trans
-      ((minimalSize_le_retainedDegreeOne pkg i.toRingInstance).trans (hN i))⟩
-  exact outerValLarge_of_pinnedLarge (outerPinnedLarge_of_boundedSizes hsize (hswitch A))
+  exact ⟨N, fun i => (Nat.le_succ _).trans
+    ((minimalSize_le_retainedDegreeOne pkg i.toRingInstance).trans (hN i))⟩
 
 end ZInQ.Contrib.OneProof.Ms7Mx.S8
