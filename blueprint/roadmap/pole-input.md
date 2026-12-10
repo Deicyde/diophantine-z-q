@@ -3,7 +3,7 @@
 The multiplication template and the six local tests of the construction need, for completeness, that a
 certain explicit polynomial
 $Q_{\rm pole}$ has a rational zero for every suitably prepared input $B$
-([pole completeness](statements/pole-completeness.md)). A zero is a pair of rational points, with
+([pole completeness](main/statements/pole-completeness.md)). A zero is a pair of rational points, with
 prescribed abscissas, on two elliptic curves built from $B$; both routes get them from rank statements
 through a 2-descent. There are two routes to it, and each
 gives a headline theorem.

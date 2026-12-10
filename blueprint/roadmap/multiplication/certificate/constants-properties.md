@@ -31,7 +31,7 @@ and all prime divisors of $c_*$ and of $\ell_0$.
 ## Depends on
 
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
+- [The six-contact height estimate](../../main/statements/six-contact-estimate.md)
 - [The minimal height hypothesis](six-contact-min.md)
 
 ## Proof depends on

@@ -28,7 +28,7 @@ theorem.
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The certified rank hypothesis](../route-k/certified-rank.md)
 

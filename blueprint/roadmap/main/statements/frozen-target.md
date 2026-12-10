@@ -13,4 +13,4 @@ None.
 
 ## Sources
 
-- [Theorem 1.1](../../sources/manuscript.md#theorem-11)
+- [Theorem 1.1](../../../sources/manuscript.md#theorem-11)

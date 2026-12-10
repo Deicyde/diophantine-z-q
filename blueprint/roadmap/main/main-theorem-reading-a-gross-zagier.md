@@ -70,7 +70,7 @@ At the tag `route-k-final` the theorem is
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [Entire continuations of the L-series of an elliptic curve](../rank/literature/l-series-continuation.md)
 - [The first genus sum $T^{\rm Cl}_{5a}$](../rank/literature/genus-sum-5a.md)

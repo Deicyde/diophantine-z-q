@@ -37,7 +37,7 @@ exceptional integers are given exactly by their displayed branches.
 - [The outer composition recipes](../recipe-translation/outer-recipes.md)
 - [Point codes](../curve/point-codes.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 - [The slope representation](../multiplication/completeness/slope-representation.md)
 
 ## Proof depends on

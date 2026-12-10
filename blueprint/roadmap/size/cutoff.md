@@ -29,7 +29,7 @@ closed form is below $2^{D^8}<2^{2^{2^{9013}}}$.
 
 - [The prescribed fixed constants](../syntax/constants/fixed-constants.md)
 - [The least formal multiple](../syntax/constants/least-formal-multiple.md)
-- [The catalogue bound](../statements/catalogue-bound.md)
+- [The catalogue bound](../main/statements/catalogue-bound.md)
 
 ## Proof depends on
 

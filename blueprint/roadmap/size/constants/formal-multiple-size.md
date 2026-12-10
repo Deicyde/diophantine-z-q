@@ -13,7 +13,7 @@ the effective Dirichlet theorem changes the numeral.
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../statements/catalogue-bound.md)
+- [The catalogue bound](../../main/statements/catalogue-bound.md)
 
 ## Proof depends on
 

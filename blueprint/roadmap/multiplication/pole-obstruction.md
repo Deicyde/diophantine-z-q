@@ -28,7 +28,7 @@ $v_p(Az^2)=k+2v_p(z)$ even. Both contradict $k$ odd.
 
 ## Depends on
 
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 
 ## Proof depends on
 

@@ -21,4 +21,4 @@ None.
 
 ## Sources
 
-- [Theorem 4.1](../../sources/manuscript.md#theorem-41)
+- [Theorem 4.1](../../../sources/manuscript.md#theorem-41)

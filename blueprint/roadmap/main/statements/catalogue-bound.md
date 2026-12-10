@@ -14,4 +14,4 @@ None.
 
 ## Sources
 
-- [Proposition 12.1](../../sources/manuscript.md#proposition-121)
+- [Proposition 12.1](../../../sources/manuscript.md#proposition-121)

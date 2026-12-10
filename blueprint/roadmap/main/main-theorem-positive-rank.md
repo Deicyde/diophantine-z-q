@@ -32,7 +32,7 @@ CR₃^TYZ_Cl,Rk gives CR₃^TYZ_Cl, and
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The certified rank hypothesis in positive-rank form](../rank/certified-rank-rk.md)
 - [The Tian–Yuan–Zhang hypothesis in positive-rank form](../rank/certified-rank-tyz-rk.md)

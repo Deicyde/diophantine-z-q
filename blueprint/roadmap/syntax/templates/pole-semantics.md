@@ -16,7 +16,7 @@ $\Phi$, in the same order.
 ## Depends on
 
 - [The pole template](template-pole.md)
-- [Pole completeness](../../statements/pole-completeness.md)
+- [Pole completeness](../../main/statements/pole-completeness.md)
 - [Semantics of templates and recipes](../language/template-semantics.md)
 
 ## Proof depends on

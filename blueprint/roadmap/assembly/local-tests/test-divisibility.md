@@ -45,7 +45,7 @@ $p\mid\kappa(n-c)$, and $n-c$ divides $F(n)$, so $p\mid\kappa F(n)$.
 ## Depends on
 
 - [The six local tests](../value-templates/six-local-tests.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
+- [The six-contact height estimate](../../main/statements/six-contact-estimate.md)
 
 ## Proof depends on
 

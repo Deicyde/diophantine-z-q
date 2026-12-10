@@ -30,7 +30,7 @@ This is a definition.
 
 - [The field $K_0=\mathbb Q(\sqrt2)$](../../curve/quadratic-field.md)
 - [Nonzero multiples of the generator](../../model/descent/nonzero-multiples.md)
-- [Pole completeness](../../statements/pole-completeness.md)
+- [Pole completeness](../../main/statements/pole-completeness.md)
 - [Point codes](../../curve/point-codes.md)
 
 ## Sources

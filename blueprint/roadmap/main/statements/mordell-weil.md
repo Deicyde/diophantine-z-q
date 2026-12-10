@@ -5,7 +5,7 @@ and $d=75-53\sqrt2$, is finitely generated.
 
 This is the Mordell–Weil theorem for $E/K_0$, used in the generator argument to pass from
 the descent index $[E(K_0):2E(K_0)]=8$ and the torsion subgroup to rank one. It is proved in
-[Mordell–Weil from the descent](../model/descent/mordell-weil-from-descent.md), so it is no
+[Mordell–Weil from the descent](../../model/descent/mordell-weil-from-descent.md), so it is no
 longer a hypothesis of the main theorem.
 
 ## Depends on
@@ -14,4 +14,4 @@ None.
 
 ## Sources
 
-- [Proposition 3.1](../../sources/manuscript.md#proposition-31)
+- [Proposition 3.1](../../../sources/manuscript.md#proposition-31)

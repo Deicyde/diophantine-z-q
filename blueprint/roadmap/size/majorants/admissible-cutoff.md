@@ -31,7 +31,7 @@ $B\ge2^{20}$; for comparison with the manuscript's constant nodes, $2^{69}<T$.
 ## Depends on
 
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../statements/catalogue-bound.md)
+- [The catalogue bound](../../main/statements/catalogue-bound.md)
 - [Templates satisfy the height majorant](node-majorant.md)
 
 ## Proof depends on

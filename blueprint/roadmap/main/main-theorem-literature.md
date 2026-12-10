@@ -80,7 +80,7 @@ minimal height hypothesis and CR₃^TYZ_Cl,Rk, and the third form of
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The $j$-form of the height hypothesis](j-form/j-height-bound.md)
 - [The Hauptmodul value $J(u)$](j-form/hauptmodul-value.md)

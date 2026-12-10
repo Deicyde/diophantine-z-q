@@ -37,4 +37,4 @@ None.
 
 ## Sources
 
-- [Proposition 6.2](../../sources/manuscript.md#proposition-62)
+- [Proposition 6.2](../../../sources/manuscript.md#proposition-62)

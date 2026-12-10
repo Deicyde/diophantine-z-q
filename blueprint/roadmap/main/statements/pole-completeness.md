@@ -12,7 +12,7 @@ Pole completeness is the assertion that every rational $B$ with square reduced d
 $0<B<1/2$ and $v_p(B)\ge4$ for every $p\in S_0=\{2,3,5,7,13\}$ satisfies $\Phi(B)$.
 
 This is the manuscript's Theorem 5.2, for the manuscript's polynomial, and it is a hypothesis of
-[the main theorem](../main/main-theorem.md). The manuscript derives it from its restricted converse theorem
+[the main theorem](../main-theorem.md). The manuscript derives it from its restricted converse theorem
 (Theorem 5.3) by a simultaneous 2-descent (Section 5.1). Write $E_\ell:y^2=x(x-\ell)(x+3\ell)$. For an
 input $B$ as above, the descent works in four steps:
 - It chooses a positive divisor $m$ of $2730$ so that $A=mB$ is a square at $2$ and lies in a nonsquare
@@ -28,16 +28,16 @@ input $B$ as above, the descent works in four steps:
   point on each curve. Rescaled to abscissas $A$ and $Az^2$, those points give the witnesses.
 
 That derivation is formalized here (fork issue #83), with Lemma 5.4 proved from the Cassels–Tate
-pairing on the curves $E_\ell$ in the form Poonen and Stoll print ([pole completeness from the restricted converse](../pole-completeness-from-5-3/README.md)). It leaves Theorem 5.3; Cassels' Theorem 1.1 of
+pairing on the curves $E_\ell$ in the form Poonen and Stoll print ([pole completeness from the restricted converse](../../pole-completeness-from-5-3/README.md)). It leaves Theorem 5.3; Cassels' Theorem 1.1 of
 1962 as printed, from which Lean proves that form; and three printed theorems (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms
 and Gross–Zagier's Theorem 7.3). Theorem 5.3 is the manuscript's own theorem, proved in its Sections 7–9 and
-Appendices E–G ([the restricted converse](../restricted-converse/README.md)). The [pole obstruction](../multiplication/pole-obstruction.md),
+Appendices E–G ([the restricted converse](../../restricted-converse/README.md)). The [pole obstruction](../../multiplication/pole-obstruction.md),
 the manuscript's Lemma 5.1, is proved for this polynomial.
 
 These steps make up Elliot's route to the pole input. The congruent-number route, the other route to the
 same theorem, uses another polynomial, with the factors $A+e$ and $Az^2+eH$ and the congruent number curves
 $y^2=x(x-\ell)(x+\ell)$. Its pole completeness is proved from the certified rank hypothesis CR₃
-([pole completeness from certified rank](../route-k/README.md)). The project used that polynomial here until
+([pole completeness from certified rank](../../route-k/README.md)). The project used that polynomial here until
 fork issues #76 and #77; the route's Lean is kept at the tag route-k-final and pinned upstream in
 elliotglazer/diophantine-z-q.
 
@@ -47,5 +47,5 @@ None.
 
 ## Sources
 
-- [Theorem 5.2](../../sources/manuscript.md#theorem-52)
-- [Pole predicate](../../sources/multiplication-locators.md#pole-predicate)
+- [Theorem 5.2](../../../sources/manuscript.md#theorem-52)
+- [Pole predicate](../../../sources/multiplication-locators.md#pole-predicate)

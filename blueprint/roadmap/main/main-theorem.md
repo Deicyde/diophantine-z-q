@@ -79,9 +79,9 @@ adopted.
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](statements/pole-completeness.md)
 
 ## Proof depends on
 

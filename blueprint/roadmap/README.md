@@ -82,7 +82,7 @@ hand-written prose.
 
 ### Target and headlines
 
-- [The statements of the main theorem](statements/README.md)
+- [The statements of the main theorem](main/statements/README.md)
 - [The main theorem and its hypotheses](main/README.md)
 
 ### The construction

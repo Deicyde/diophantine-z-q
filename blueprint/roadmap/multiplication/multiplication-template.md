@@ -34,7 +34,7 @@ certificate).
 - [Point codes](../curve/point-codes.md)
 - [Semantics of templates and recipes](../syntax/language/template-semantics.md)
 - [The minimal height hypothesis](certificate/six-contact-min.md)
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 - [The slope representation](completeness/slope-representation.md)
 
 ## Proof depends on

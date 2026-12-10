@@ -38,10 +38,10 @@ shape required by the target statement.
 
 ## Depends on
 
-- [The target statement](../statements/frozen-target.md)
+- [The target statement](../main/statements/frozen-target.md)
 - [The specified polynomial](../recipe-translation/literal-polynomial.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 - [The slope representation](../multiplication/completeness/slope-representation.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 

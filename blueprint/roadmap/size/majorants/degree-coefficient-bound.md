@@ -16,7 +16,7 @@ and coefficients. Each coefficient is bounded by the $\ell^1$ norm.
 
 - [The specified polynomial](../../recipe-translation/literal-polynomial.md)
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
-- [The catalogue bound](../../statements/catalogue-bound.md)
+- [The catalogue bound](../../main/statements/catalogue-bound.md)
 - [Node statistics of the halting circuit and the power template](../../compiler/natural/universal/halting-node-check.md)
 
 ## Proof depends on

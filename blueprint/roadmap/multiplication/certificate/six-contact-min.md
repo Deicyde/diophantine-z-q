@@ -20,7 +20,7 @@ the main theorem.
 
 ## Depends on
 
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
+- [The six-contact height estimate](../../main/statements/six-contact-estimate.md)
 - [Prime sets and clearing exponents of the multiplication certificate](constants.md)
 
 ## Sources

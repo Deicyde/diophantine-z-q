@@ -16,7 +16,7 @@ $$\beta=\mathrm{sqf}(mB),\qquad\theta=\mathrm{sqf}\bigl(m(m-B)\bigr).$$
 
 ## Depends on
 
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 
 ## Sources
 

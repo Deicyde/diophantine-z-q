@@ -14,11 +14,11 @@ equals $\epsilon kp$ with $\epsilon=\pm1$, $k\in\mathcal K$ and $p>B_0$ a good p
 
 The manuscript proves it with the Green–Tao asymptotic for linear equations in primes. Here it
 is a hypothesis of the three-hypothesis form of the main theorem only, and it is no longer
-needed: [route AP](../route-ap/README.md) changes the completeness proof of the multiplication
+needed: [route AP](../../route-ap/README.md) changes the completeness proof of the multiplication
 template, not the polynomial, so that it needs only arithmetic progressions of good slope primes
-([the statement 22P_AP](../route-ap/good-prime-ap.md)), and these follow from Szemerédi's theorem
+([the statement 22P_AP](../../route-ap/good-prime-ap.md)), and these follow from Szemerédi's theorem
 in the primes and Proposition D, both proved
-([the main theorem](../main/main-theorem.md)).
+([the main theorem](../main-theorem.md)).
 
 ## Depends on
 
@@ -26,4 +26,4 @@ None.
 
 ## Sources
 
-- [Proposition 6.2](../../sources/manuscript.md#proposition-62)
+- [Proposition 6.2](../../../sources/manuscript.md#proposition-62)

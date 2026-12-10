@@ -18,7 +18,7 @@ $\Phi(B)$.
 ## Depends on
 
 - [The certified rank hypothesis](certified-rank.md)
-- [Pole completeness](../statements/pole-completeness.md)
+- [Pole completeness](../main/statements/pole-completeness.md)
 
 ## Proof depends on
 

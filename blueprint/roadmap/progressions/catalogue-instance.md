@@ -15,7 +15,7 @@ remainder $r$ on division by $W$. The constant $W$ is never evaluated beyond the
 
 ## Depends on
 
-- [The catalogue bound](../statements/catalogue-bound.md)
+- [The catalogue bound](../main/statements/catalogue-bound.md)
 
 ## Proof depends on
 
