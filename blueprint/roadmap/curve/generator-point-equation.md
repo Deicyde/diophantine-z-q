@@ -8,11 +8,9 @@ This is a closed identity between explicit elements of $K_0$: after expanding wi
 $s^2=2$, both components of $y_0^2-x_0^3+d^2x_0$ are explicit rationals, and the claim is
 that both vanish. It is a finite computation.
 
-**Proof sketch.** Expand both sides with the product rule of $K_0$ and compare the two
-rational components. Alternatively, it follows from the certificate for $R$: the point
-$2R$ of $C$ is sent by the inverse change of variables to $(x_0,y_0)$, and the change of
-variables preserves the curve equations; that route needs no separate arithmetic, but the
-direct expansion is shorter.
+**Proof sketch.** Substitute $d^2=11243-7950s$, expand both sides with the product rule of
+$K_0$ and compare the two rational components. The rational component of $y_0$ is
+$-\frac{15465}{4}\ne0$, so $y_0\ne0$.
 
 ## Depends on
 
