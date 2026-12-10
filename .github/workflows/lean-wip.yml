@@ -8,6 +8,14 @@ on:
         description: Earlier validation run ID with a build checkpoint
         type: string
         default: ''
+      proof:
+        description: Proof to validate
+        type: choice
+        options:
+          - both
+          - specialization
+          - division
+        default: both
 
 permissions:
   contents: read
@@ -21,6 +29,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 355
+    env:
+      RC53_PROOF: ${{ inputs.proof }}
     steps:
       - name: Check out the validation branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -137,11 +147,16 @@ jobs:
           drop_setup() { find .lake/build/ir lean/.lake/build/ir -name '*.setup.json' "$@" -delete 2> /dev/null; }
           drop_setup
           echo "started=true" >> "$GITHUB_OUTPUT"
+          targets=()
+          if [ "$RC53_PROOF" != division ]; then
+            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
+          fi
+          if [ "$RC53_PROOF" != specialization ]; then
+            targets+=(+ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
+          fi
           setsid bash -o pipefail -c '
-            lake build +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision \
-              +ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier \
-              2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
-          ' &
+            lake build "$@" 2>&1 | tee "$RUNNER_TEMP/rc53-build.log"
+          ' lean-build "${targets[@]}" &
           pid=$!
           stopped=
           peak_mem=0
@@ -184,22 +199,31 @@ jobs:
         run: |
           set -euo pipefail
           probe="$RUNNER_TEMP/RC53Axioms.lean"
-          declarations="$RUNNER_TEMP/rc53-declarations"
-          cat > "$declarations" <<'EOF'
-          ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible
-          ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA_goodDivision
-          ZInQ.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.specFlatHomPx_bijective
-          EOF
+          imports=()
+          declarations=()
+          if [ "$RC53_PROOF" != division ]; then
+            imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier)
+            declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.specFlatHomPx_bijective)
+            git ls-files 'ZInQKernel/Contrib/OneProof/Ms7Mx/SlotView/Transport/Univ/*.lean' |
+              while IFS= read -r source; do
+                lake env lean -DwarningAsError=true -DautoImplicit=false "$source"
+              done
+          fi
+          if [ "$RC53_PROOF" != specialization ]; then
+            imports+=(ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision)
+            declarations+=(ZInQ.Contrib.OneProof.Ms7Mx.G3.divTowersUnramifiedGoodOdd_at_admissible)
+            declarations+=(ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA_goodDivision)
+            lake env lean -DwarningAsError=true -DautoImplicit=false ZInQKernel/Contrib/OneProof/Ms7Mx/S8/GoodDivision.lean
+          fi
           {
-            printf '%s\n' 'import ZInQKernel.Contrib.OneProof.Ms7Mx.S8.GoodDivision' \
-              'import ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Transport.Univ.Supplier'
-            while read -r decl; do printf '#print axioms %s\n' "$decl"; done < "$declarations"
+            printf 'import %s\n' "${imports[@]}"
+            printf '#print axioms %s\n' "${declarations[@]}"
           } > "$probe"
           lake env lean -DwarningAsError=true -DautoImplicit=false "$probe" | tee "$RUNNER_TEMP/rc53-axioms.txt"
-          while read -r decl; do
+          for decl in "${declarations[@]}"; do
             python3 -I scripts/one_proof/check_axioms.py "$RUNNER_TEMP/rc53-axioms.txt" "$decl" |
               tee -a "$GITHUB_STEP_SUMMARY"
-          done < "$declarations"
+          done
 
       - name: Keep the build log
         if: ${{ !cancelled() && steps.build.outputs.started == 'true' }}
