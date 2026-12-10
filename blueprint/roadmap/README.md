@@ -41,7 +41,7 @@ project's, reviewed only by AI models. [The height-decomposition chapter](height
 derives it from statements of the literature. It may also be assumed in its $j$-form, a bound on the height
 of the Hauptmodul value (not a published theorem) from which the minimal form is proved. A separate
 project reaches an ineffective height estimate by another route
-([a note on it](height-von-kanel-note.md)).
+([a note on it](height/von-kanel-note.md)).
 
 **Elliot's route to the pole input.** Pole completeness is the manuscript's Theorem 5.2: an explicit
 polynomial, whose rational zeros put two points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$, has a zero for
@@ -105,7 +105,7 @@ hand-written prose.
 
 - [Overview: the height input](height/height-input.md)
 - [The minimal height hypothesis from the literature](height-decomposition/README.md)
-- [An ineffective height estimate through von Känel's bound (nasqret/z-in-q-lean)](height-von-kanel-note.md)
+- [An ineffective height estimate through von Känel's bound (nasqret/z-in-q-lean)](height/von-kanel-note.md)
 
 ### The pole input
 

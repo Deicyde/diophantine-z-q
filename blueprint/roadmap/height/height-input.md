@@ -20,4 +20,4 @@ published theorem), from which [the minimal form is proved](../main/j-form/READM
 
 **Another way to a height estimate.** A separate project, nasqret/z-in-q-lean, reaches a six-contact height
 estimate with an unknown constant through von Känel's bound. Its constant is not explicit, so it cannot give
-the minimal height hypothesis or the bounds of Theorem 1.1 ([a note on it](../height-von-kanel-note.md)).
+the minimal height hypothesis or the bounds of Theorem 1.1 ([a note on it](von-kanel-note.md)).

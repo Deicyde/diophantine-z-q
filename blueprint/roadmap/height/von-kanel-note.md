@@ -17,5 +17,5 @@ constructions.
 The estimate is ineffective: its constant is not explicit, so it cannot give the minimal height hypothesis
 or the bounds of Theorem 1.1. It is not a route to the target statement of this blueprint and has no chapter
 here; it is recorded as another way to a height estimate. The height input of both headlines comes from
-[the height-decomposition chapter](height-decomposition/README.md). The Lean of this estimate is in that
+[the height-decomposition chapter](../height-decomposition/README.md). The Lean of this estimate is in that
 project, not in this repository.
