@@ -1,28 +1,68 @@
-# Builds a work-in-progress branch on request, so that agents without a local
-# Lean toolchain can compile their changes. It checks nothing beyond `lake build`.
-# It runs only by workflow_dispatch: the agent fleet pushes wip/** branches every
-# few minutes, and a build per push was far more Actions time than they need.
-
+# Manual validation of the combined Theorem 5.3 candidate branches.
 name: lean wip
 
 on:
   workflow_dispatch:
+    inputs:
+      resume_run:
+        description: Earlier validation run ID with a build checkpoint
+        type: string
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: lean-wip-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 50
     steps:
-      - name: Check out project
+      - name: Check out the validation branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Free disk space and add swap
+        run: |
+          set -euo pipefail
+          df -h / /mnt || true
+          free -h
+          # Preinstalled software this job does not use. A full build of the OneProof targets is about 15 GB
+          # (8 GB for this repository, 7 GB for Mathlib), and the cache archive needs room as well.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \
+            /usr/local/share/boost /usr/share/swift /usr/lib/jvm /usr/local/julia* /usr/local/share/chromium \
+            /usr/local/share/powershell /usr/local/lib/node_modules /opt/microsoft /opt/google /opt/az \
+            /usr/share/miniconda /usr/local/aws-cli /usr/local/aws-sam-cli /opt/pipx
+          sudo swapoff -a
+          sudo rm -f /swapfile /mnt/swapfile
+          # Swap goes on the separate temporary disk when the runner has one. Otherwise it is a swap file on /,
+          # sized to leave about 75 GB of / for the toolchain and Mathlib (12 GB), the build (about 8 GB once the
+          # setup files are removed, see the build step), a cache archive of up to 10 GB, and a margin. The run of
+          # 2026-11-17 used an 82 GB swap file, filled / and stopped without saving.
+          if mountpoint -q /mnt; then
+            dir=/mnt
+            avail="$(df --output=avail -BG /mnt | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 2))
+          else
+            dir=
+            avail="$(df --output=avail -BG / | tail -n 1 | tr -dc '0-9')"
+            size=$((avail - 75))
+            if [ "$size" -lt 8 ]; then size=8; fi
+          fi
+          if [ "$size" -gt 48 ]; then size=48; fi
+          if [ "$size" -ge 1 ]; then
+            sudo fallocate -l "${size}G" "$dir/swapfile"
+            sudo chmod 600 "$dir/swapfile"
+            sudo mkswap "$dir/swapfile"
+            sudo swapon "$dir/swapfile"
+          fi
+          free -h
+          df -h / /mnt || true
 
       - name: Install elan
         run: |
@@ -36,22 +76,71 @@ jobs:
           ./elan-init -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
+      # One stalled download held this step for almost six hours (run 44115543349). Each attempt gets ten minutes;
+      # a retry downloads every file again, since a stopped download can leave a truncated archive.
       - name: Fetch the Mathlib build cache
-        run: lake exe cache get
-
-      - name: Build
+        timeout-minutes: 35
         run: |
-          set -o pipefail
-          lake build 2>&1 | tee build.log
+          timeout -k 30 600 lake exe cache get && exit 0
+          for attempt in 2 3; do
+            echo "::warning::lake exe cache get did not finish; attempt $attempt downloads every file again."
+            timeout -k 30 600 lake exe cache get! && exit 0
+          done
+          exit 1
 
-      # The default target does not import OneProof.Main, so build it before asking for its axioms.
-      - name: Report sorries and axioms of the main theorem
+      - name: Restore the previous build of main
+        if: inputs.resume_run == ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          fail-on-cache-miss: true
+          path: |
+            .lake/build
+            lean/.lake/build
+          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+
+      - name: Download the previous checkpoint
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_run }}
+          name: rc53-branch-reuse-checkpoint
+          path: ${{ runner.temp }}/rc53-checkpoint
+
+      - name: Restore the previous checkpoint
+        if: inputs.resume_run != ''
+        env:
+          BUILD_KEY: ${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}
+        run: |
+          set -euo pipefail
+          checkpoint="$RUNNER_TEMP/rc53-checkpoint"
+          test "$(cat "$checkpoint/build-key")" = "$BUILD_KEY"
+          tar --zstd -xf "$checkpoint/build.tar.zst"
+          rm "$checkpoint/build.tar.zst"
+
+      - name: Check the rational cusp translations
+        id: translation
+        timeout-minutes: 18
+        run: |
+          set -euo pipefail
+          module=ZInQKernel.Contrib.OneProof.RC.PMWire.TranslationBound
+          lake build "+$module"
+          lake env lean -DwarningAsError=true -DautoImplicit=false "${module//./\/}.lean"
+          probe="$RUNNER_TEMP/TranslationAxioms.lean"
+          decl=ZInQ.Manuscript.RC.PMWire.GoodRow.killsTranslation_twoPrime
+          printf 'import %s\n#print axioms %s\n' "$module" "$decl" > "$probe"
+          lake env lean -DwarningAsError=true -DautoImplicit=false "$probe" \
+            | tee "$RUNNER_TEMP/rc53-translation-axioms.txt"
+          python3 -I scripts/one_proof/check_axioms.py "$RUNNER_TEMP/rc53-translation-axioms.txt" "$decl" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+
+
+      - name: Keep the axiom report
         if: success()
-        run: |
-          set -o pipefail
-          lake build ZInQKernel.OneProof.Main 2>&1 | tail -n 5
-          cat > Report.lean <<'LEAN'
-          import ZInQKernel.OneProof.Main
-          #print axioms ZInQ.OneProof.frozenTarget
-          LEAN
-          lake env lean Report.lean
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rc53-translation-axioms
+          path: ${{ runner.temp }}/rc53-translation-axioms.txt
+          retention-days: 7
