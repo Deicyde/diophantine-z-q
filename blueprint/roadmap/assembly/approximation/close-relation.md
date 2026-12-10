@@ -1,7 +1,7 @@
 # The relation Close
 
-Assume the six-contact estimate, pole completeness and the twenty-two-prime
-pattern. Then for all $N,K\in\mathbb Q^5$ and $t\in\mathbb Q$,
+Assume the multiplication statement M in its all-input form. Then for all $N,K\in\mathbb Q^5$
+and $t\in\mathbb Q$,
 $\mathrm{Rel}_{\mathtt{close}}(N,K,t)$ holds exactly when there are $n,\kappa,a,l\in\mathbb Z$ with
 $$N=\iota(n),\quad K=\iota(\kappa),\quad\operatorname{Prec}(n,\kappa,a,l,na),\quad |t-r(a,na)|<\epsilon_l ,$$
 where, for integers $n,\kappa,a,l,j$, $\operatorname{Prec}(n,\kappa,a,l,j)$ abbreviates the precision
@@ -17,8 +17,8 @@ holds exactly when there are $A,L,J,E_0,\dots,E_4$ with five signed-encoding rel
 precision relation and the coordinate window. Input C is used as a chain of three
 equivalences. Let $C$ be the natural precision polynomial. For all $E_0,\dots,E_4\in\mathbb Q^5$:
 
-- by the semantics of the rational translation (which uses the multiplication
-  statement M and so the three hypotheses of M), $\mathrm{Rel}_{\mathtt{precision}}(E_0,\dots,E_4)$ holds
+- by the semantics of the rational translation (which assumes the multiplication
+  statement M), $\mathrm{Rel}_{\mathtt{precision}}(E_0,\dots,E_4)$ holds
   exactly when there is $c\in\mathbb N^5$ with $E_i=\iota(c_i)$ for $0\le i\le4$ and
   $C(c,\mathbf z)=0$ for some $\mathbf z\in\mathbb N^{1305806}$;
 - by the semantics of the natural precision polynomial, the existence of such $\mathbf z$ is
@@ -47,9 +47,7 @@ is the identity, and the coordinate window holds because $a,l\ge1$ are nonzero.
 - [The local parameter z on multiples of the generator](../../compiler/natural/precision/z-coordinate.md)
 - [The outer composition recipes](../../recipe-translation/outer-recipes.md)
 - [Point codes](../../curve/point-codes.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
-- [Pole completeness](../../statements/pole-completeness.md)
-- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 

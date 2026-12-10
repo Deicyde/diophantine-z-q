@@ -1,7 +1,9 @@
 # The assembly lemma
 
-Assume the minimal height hypothesis, pole completeness and the slope representation.
-Then the specified polynomial
+Assume the minimal height hypothesis, pole completeness, the slope representation and the bound on
+the addition and multiplication nodes of the universal halting circuit (at most $125{,}307$
+additions and $98{,}361$ multiplications), a finite check proved in the compiler chapter. Then
+the specified polynomial
 $P_*\in\mathbb Z[X_0,\dots,X_{292890231904}]$ satisfies:
 
 1. $\deg P_*<2\uparrow\uparrow7$;
@@ -13,17 +15,17 @@ In particular $P_*$ witnesses the target statement, from which the main theorem 
 at once.
 
 This is the manuscript's Lemma 1.2 in the form used here, over the minimal form of H (the
-instance $S=S_{\rm mul}$, $R=D$ of the six-contact estimate), PC, and the slope representation,
-which is what the multiplication proof uses of 22P and which 22P and 22P₂ both give; the
-manuscript's fourth input CAT is a theorem here (the catalogue bound holds). Its inputs are: G, that canonical codes form $2E(K_0)=\mathbb ZP_0$ with exact
+instance $S=S_{\rm mul}$, $R=D$ of the six-contact estimate), PC, the slope representation
+(which is what the multiplication proof uses of 22P and which 22P and 22P₂ both give) and the
+node bound; the manuscript's fourth input CAT is a theorem here (the catalogue bound holds).
+Its inputs are: G, that canonical codes form $2E(K_0)=\mathbb ZP_0$ with exact
 membership and raw addition (from the generator certificate, whose Mordell–Weil input is
 proved by the two-isogeny descent); M, multiplication (from the minimal height hypothesis, pole
 completeness and the slope representation); C, the semantics of the
 natural precision polynomial and its rational translation; B, the literal specification of
 $P_*$ with its witness accounting and size bounds (the size bounds use the catalogue
-bound); and the hypotheses H (in its minimal form) and PC themselves. Besides the three hypotheses, the proof uses
-one finite computation, checked in the kernel: the node statistics of the universal halting circuit, on which the
-witness accounting and the size bounds of B depend.
+bound); and the hypotheses H (in its minimal form) and PC themselves. The witness accounting
+and the size bounds of B depend on the node bound.
 
 **Proof sketch.** Part 3: by the rational zero projection of the specified polynomial, the
 left side holds exactly when $\mathrm{Rel}_{\mathtt{value}}(N,q)$ for some $N\in\mathbb Q^5$, and by the
@@ -41,6 +43,7 @@ shape required by the target statement.
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [Pole completeness](../statements/pole-completeness.md)
 - [The slope representation](../multiplication/completeness/slope-representation.md)
+- [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 
 ## Proof depends on
 

@@ -22,7 +22,7 @@ produced as $[c]P_0$. Under conditions 2, 3, 5 and 7, $\mathrm{val}_\theta(j)$ d
 the values of $\theta$ at the explicit variables and at the blocks of the call nodes among
 the ancestors of $j$, and $[\![\mathcal N]\!]$ involves only variables below $V$.
 
-This is a definition (a decidable predicate on a finite circuit).
+This is a definition (a predicate on a finite circuit).
 
 ## Depends on
 

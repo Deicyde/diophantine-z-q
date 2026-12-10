@@ -36,11 +36,15 @@ private theorem map_projectiveValue_section
         (projectiveValue (t.left ≫ G.jE.hom.left)) = (G.complexSection t).toAdd := by
   let k : complexBase ⟶ 𝟙_ (Over (Spec (.of ℚ))) := toUnit _
   have hk : k.left = Spec.map (CommRingCat.ofHom (algebraMap ℚ ℂ)) := Over.w k
-  change _ = (G.readComplex (k ≫ t)).toAdd
-  rw [projectiveValue_map, G.readComplex_eq]
-  change projectiveValue (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℂ)) ≫
-      t.left ≫ G.jE.hom.left) = projectiveValue ((k.left ≫ t.left) ≫ G.jE.hom.left)
-  rw [hk, Category.assoc]
+  calc
+    _ = projectiveValue (Spec.map (CommRingCat.ofHom (algebraMap ℚ ℂ)) ≫
+          (t.left ≫ G.jE.hom.left)) :=
+      projectiveValue_map (E := E₀) (Algebra.ofId ℚ ℂ) (t.left ≫ G.jE.hom.left)
+    _ = (G.complexSection t).toAdd := by
+      change _ = (G.readComplex (k ≫ t)).toAdd
+      rw [G.readComplex_eq]
+      change _ = projectiveValue ((k.left ≫ t.left) ≫ G.jE.hom.left)
+      rw [hk, Category.assoc]
 
 /-- Read the rational section on the integral row's actual generic elliptic model.
 The group law descends from its complex point reading. -/
@@ -48,14 +52,26 @@ def rationalValue : Additive ((𝟙_ (Over (Spec (.of ℚ)))) ⟶ G.genericE) �
     (E₀.baseChange ℚ).toAffine.Point where
   toFun t := projectiveValue (t.toMul.left ≫ G.jE.hom.left)
   map_zero' := by
-    apply Affine.Point.map_injective (Algebra.ofId ℚ ℂ)
-    rw [G.map_projectiveValue_section, map_zero]
-    exact congrArg Multiplicative.toAdd (map_one G.complexSection)
+    let j := Affine.Point.map (W' := E₀.toAffine) (Algebra.ofId ℚ ℂ)
+    let o : (𝟙_ (Over (Spec (.of ℚ)))) ⟶ G.genericE := 1
+    apply (show Function.Injective j from Affine.Point.map_injective _)
+    change j (projectiveValue (o.left ≫ G.jE.hom.left)) = j 0
+    calc
+      _ = (G.complexSection o).toAdd := G.map_projectiveValue_section o
+      _ = j 0 := by rw [show G.complexSection o = 1 from map_one _, map_zero]
   map_add' t u := by
-    apply Affine.Point.map_injective (Algebra.ofId ℚ ℂ)
-    rw [map_add, G.map_projectiveValue_section, G.map_projectiveValue_section,
-      G.map_projectiveValue_section]
-    exact congrArg Multiplicative.toAdd (map_mul G.complexSection t.toMul u.toMul)
+    let j := Affine.Point.map (W' := E₀.toAffine) (Algebra.ofId ℚ ℂ)
+    apply (show Function.Injective j from Affine.Point.map_injective _)
+    change j (projectiveValue ((t.toMul * u.toMul).left ≫ G.jE.hom.left)) =
+      j (projectiveValue (t.toMul.left ≫ G.jE.hom.left) +
+        projectiveValue (u.toMul.left ≫ G.jE.hom.left))
+    calc
+      _ = (G.complexSection (t.toMul * u.toMul)).toAdd :=
+        G.map_projectiveValue_section (t.toMul * u.toMul)
+      _ = (G.complexSection t.toMul).toAdd + (G.complexSection u.toMul).toAdd := by
+        rw [map_mul]
+      _ = _ := (congrArg₂ (· + ·) (G.map_projectiveValue_section t.toMul)
+        (G.map_projectiveValue_section u.toMul)).symm.trans (map_add j _ _).symm
 
 theorem rationalValue_injective : Function.Injective G.rationalValue := by
   intro t u h
@@ -78,8 +94,6 @@ theorem killsTranslation_twoPrime (C : WeierstrassCurve ℤ) (hC : C.baseChange 
     change (C.map (algebraMap ℤ ℚ)).map (algebraMap ℚ ℚ) = _
     rw [WeierstrassCurve.map_map]
     congr 1
-    ext m
-    simp
   have bound : ∀ P : ((C.baseChange ℚ).baseChange ℚ).toAffine.Point,
       IsOfFinAddOrder P →
       (reductionBound (finiteCount C p) * reductionBound (finiteCount C q)) • P = 0 := by

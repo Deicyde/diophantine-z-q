@@ -93,12 +93,13 @@ theorem baseZeroModelAtS8_withStages_chain (iwasawa : IwasawaGenerators)
   obtain ⟨hp, ht, hslot⟩ := w6hAddrData_slot_withStages_chain iwasawa K hPT hML Lf
     hDp hDt hadm hcf hP hε hodd hS2N companion hES (cd.cp, cd.emb, cd.κ) Co Ce F hF 0 hU
   have hspl := Ms7Mx.E9.hsplitProvedNB ℓ h hadm hcf F hc
-  obtain ⟨Mv, Dh, hA, hAP⟩ := Ms7Mx.S8.chainViewModel_produced (print := cd.print) iwasawa J
+  have hmodel := Ms7Mx.S8.chainCoreModel_produced (print := cd.print) iwasawa J
     (Ms7Mx.EMN.coreMDNNB milne bcdt hM hGD h51 h23 hlcd hloc hglob ℓ h hadm hcf F hF.1 hc 0 hU)
     cd.cp hcf (coreHrkKNB hc) gap (K.σB ℓ h hadm hcf F hF.1 hc 0 hU) (Lf ℓ h F 0)
     (Ms7Mx.E9.ncPrints hGD h51 milne h23 hlcd hloc hglob) hspl hPT hGD hML _
     (fun s => (Classical.choose hc).r_trace s) hG Mh h3l hadm.1 h2 (fun s => (hOver s).1)
-    hspl hrd h788 (frobTrace3 hES ℓ) hLf ((canonDataK D kSel ℓ h).withChoices h δ).toRCData hp ht
+    hspl hrd h788 (frobTrace3 hES ℓ) hLf
+  obtain ⟨Mv, Dh, hA, hAP⟩ := hmodel.2 ((canonDataK D kSel ℓ h).withChoices h δ).toRCData hp ht
   rw [hslot]
   exact Ms7Mx.S8.textAnchor_of_chainViewModel Mv hSel hA hAP
 

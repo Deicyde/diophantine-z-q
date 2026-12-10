@@ -48,7 +48,7 @@ theorem rep_at_w6hPkgS8_withStages (iwasawa : IwasawaGenerators)
       (coordBase6NBS8 (Ms7Mx.EMN.coreMS77NNBS8_withStages iwasawa K hPT hML Lf) ℓ h).uPrim)
     (hDt : (D ℓ h).uTilde =
       (coordBase6NBS8 (Ms7Mx.EMN.coreMS77NNBS8_withStages iwasawa K hPT hML Lf) ℓ h).uTilde)
-    (hadm : Adm ℓ) (hcf : CompanionFact (idxDataK D₀ kSel ℓ h).toRCData) (hP hε)
+    (hadm : Adm ℓ) (hcf : CompanionFact (idxDataK D₀ kSel ℓ h).toRCData) (hP)
     (hodd : ¬ ((canonDataK D kSel ℓ h).withChoices h δ).OddEmptyUnit) (hS2N)
     (companion : CompanionLeaf ((canonDataK D kSel ℓ h).withChoices h δ))
     (hES : EichlerShimuraReduction)
@@ -62,8 +62,10 @@ theorem rep_at_w6hPkgS8_withStages (iwasawa : IwasawaGenerators)
     letI := pkg2_elliptic hadm.1
     letI := pkg2_full (postSupport3 D kSel ℓ h δ) (postSupport3_six hadm.1)
     let cd := Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf
-    let addr := w6hAddrData_ofCore6RNBS8 (Ms7Mx.EMN.coreMS77NNBS8_withStages iwasawa K hPT hML Lf)
-      hDp hDt hadm hcf hP hε hodd hS2N companion hES (cd.cp, cd.emb, cd.κ)
+    let core := Ms7Mx.EMN.coreMS77NNBS8_withStages iwasawa K hPT hML Lf
+    let addr := w6hAddrData_ofCore6RNBS8 core hDp hDt hadm hcf hP
+      (fun _ _ F _ hFa hc x _ => coreUnitAtNBS8_of_core core ℓ h hadm hcf F hFa hc x)
+      hodd hS2N companion hES (cd.cp, cd.emb, cd.κ)
     let hcomp := companionFactSeven_of_companionLeaf companion hodd
     BaseZeroLeafE9MxPS8 (w6hPkgS8 hcomp hS2N serre cmj hadm (frobTrace3 hES ℓ) milne iwasawa
       (postSupport3 D kSel ℓ h δ) addr) hcomp hls hadm hDT := by
@@ -71,11 +73,13 @@ theorem rep_at_w6hPkgS8_withStages (iwasawa : IwasawaGenerators)
   refine Ms7Mx.S8.Item4.leafE9MxP_of_leafS8 ?_ _ hls hadm hDT
   intro hSel _ Co Ce F hF
   by_cases hU : (unusedAt F 0).Nonempty
-  · exact baseZeroModelAtS8_withStages_chain iwasawa K hPT hML Lf hDp hDt hadm hcf hP hε hodd hS2N
-      companion hES Co Ce F hF hU (hLf Co Ce F hF) B hSel h788 hG
+  · exact baseZeroModelAtS8_withStages_chain iwasawa K hPT hML Lf hDp hDt hadm hcf hP
+      (fun _ _ F' _ hFa hc x _ => coreUnitAtNBS8_of_core _ ℓ h hadm hcf F' hFa hc x)
+      hodd hS2N companion hES Co Ce F hF hU (hLf Co Ce F hF) B hSel h788 hG
   · have h0 := Finset.not_nonempty_iff_eq_empty.mp hU
-    exact baseZeroModelAtS8_noChain_of_core iwasawa K hPT hML Lf _ hDp hDt hadm hcf hP hε hodd hS2N
-      companion hES _ Co Ce F hF h0 (hLf Co Ce F hF) B hSel h788
+    exact baseZeroModelAtS8_noChain_of_core iwasawa K hPT hML Lf _ hDp hDt hadm hcf hP
+      (fun _ _ F' _ hFa hc x _ => coreUnitAtNBS8_of_core _ ℓ h hadm hcf F' hFa hc x)
+      hodd hS2N companion hES _ Co Ce F hF h0 (hLf Co Ce F hF) B hSel h788
       (Ms7Mx.EMN.coreMS77NNBS8_withStages_noChain iwasawa K hPT hML Lf ℓ h hadm hcf F hF.1 _ 0 h0)
 
 end ZInQ.Contrib.OneProof.Ms7E6

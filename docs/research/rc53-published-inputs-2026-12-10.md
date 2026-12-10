@@ -22,6 +22,13 @@ predicate. The existing ratings record the edition and the proof-reading standar
   analytic sign with the product of local epsilon factors. Analytic parity
   remains a published input. The Annals proof delegates the $p=2$ case to
   Monsky. [Dokchitser–Dokchitser, Annals of Mathematics 172 (2010), Theorem 4.19, p. 593](https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf)
+- `WaldspurgerNonvanishingAt.of_scalarForms` derives the order condition on
+  the scalar character at every consumed instance. If $m$ is the odd part of
+  the order of the group of units modulo the original level, twist by
+  `ν = ψ ^ ((m - 1) / 2)`. This replaces `ψ` by `ψ ^ m` before level
+  extension, preserves the prime support and `η/ψ` on units, and multiplies
+  the reference coefficient by the nonzero value `ν(D₀)`. The classical
+  scalar form at the specified prime support is still an input.
 
 ## Source and remaining Lean work
 
@@ -45,9 +52,19 @@ predicate. The existing ratings record the edition and the proof-reading standar
    on $S_0$, and scalar character of two-power order. Waldspurger's nonvanishing
    is the published component. The scalar $K_0$-type and its character-order
    bound are the manuscript's construction in Appendix E, lines 7837–7944.
-   A proof of this gate must account for both components. The ICM source is
-   accessible and the cited 1981 proof remains unavailable in the sources
-   checked. [Waldspurger, J. Math. Pures Appl. 60 (1981), Proposition 18, pp. 466–467, as located in the one-level ratings](hrc-one-level-ratings.md#glue-14) · [Waldspurger, ICM 1983, Theorem 1 and Proposition 1](https://www.imj-prg.fr/wp-content/uploads/2020/prix/waldspurger1983.pdf)
+   The ICM paper's Proposition 1, p. 527, gives irreducibility in the
+   unary-theta-orthogonal cuspidal spectrum. Theorem 1(1)–(2), p. 529, gives
+   nonzero theta lift iff the central value is nonzero and identifies its
+   representation with a restricted tensor of local representations. Its
+   §6.2 refers the classical Fourier-coefficient calculation to the 1981
+   paper. The latter proof remains unavailable in the sources checked.
+   The remaining Lean comparison needs the reference Whittaker evaluation
+   in the cuspidal packet, the local scalar types on genuine smooth vectors
+   and the spherical factors outside $S_0$, then the classical
+   `IsInWaldspurgerEigenspace` form and its reference coefficient. The
+   rectangular Weil actions of Appendix F and the integral-weight
+   Whittaker comparison of lines 9841–9856 involve different representations.
+   [Waldspurger, J. Math. Pures Appl. 60 (1981), §I.3, pp. 377–378 and Proposition 18, pp. 466–467, as located in the manuscript](../../diophantine_zq.tex) · [Waldspurger, ICM 1983, Proposition 1, Theorem 1 and §6.2](https://www.imj-prg.fr/wp-content/uploads/2020/prix/waldspurger1983.pdf)
 4. **`hW`.** `PrintsAnalytic.WaldspurgerCor2` compares two coefficients of the
    same half-integral weight form at local unit squareclasses. Purkait's
    published restatement of Corollaire 2 assumes (H1), $M_\phi\mid N/2$,
@@ -72,13 +89,39 @@ predicate. The existing ratings record the edition and the proof-reading standar
    The manuscript's selected-row witnesses and torsion multiplier still need
    to be produced at their fixed data. [Voight, *Quaternion Algebras*, Theorem 42.3.2, Corollary 42.3.7, Remark 42.3.10](https://jvoight.github.io/quat-book.pdf)
 7. **`ccl`.** `Kq.ccl : CCLG D₀ kSel` gives `CCLDataIQ` under the companion
-   guard, including `CCLThm2_15AppliedWithUnits`. The relative trace must carry
-   the unit index at conductor one. The existing source audit identifies three
-   remaining passages for the exact anchor and norm relations. These are CM
-   reciprocity at level $N$ for non-maximal orders, descent of the
-   parametrization over ℚ, and the split-prime relation. Nekovář Proposition 4.8
-   supplies the inert-prime formula, and the located split-prime source is
-   Shah's preprint, Theorem 3.29. [Cai–Chen–Liu, Trans. AMS 370 (2018), Theorem 2.15, p. 3730](https://arxiv.org/abs/1601.04415) · [Shah, arXiv:2310.14543v2](https://arxiv.org/abs/2310.14543v2) · [Earlier CCL reduction](ccl-retire.md)
+   guard, including `CCLThm2_15AppliedWithUnits`. Perrin–Riou §3.1,
+   Proposition 1(i), gives both norm relations on $J_0(N)$ under the split
+   Heegner hypothesis, with any positive old conductor $d$ prime to $N$.
+   Section 3.3, Lemma 2(ii), gives the elliptic relation for the image under
+   a ℚ-rational modular parametrization. For $q\nmid dN$ split in $K$ it is
+   $\delta \operatorname{Tr}_{H_{dq}/H_d}(e_{dq}) =
+   (a_q-\sigma_{\mathfrak q}-\sigma_{\overline{\mathfrak q}})e_d$.
+   The inert equation uses $a_q$ alone. Here $\delta$ is
+   $[\mathcal O_K^\times:\mathbf Z^\times]$ at $d=1$ and one otherwise.
+   The Artin symbol of $(q)$ identifies the two split Frobenius factors as
+   inverses. In `NormRelationsWithUnits` the manuscript's $c=d,m=1$
+   specialization uses `cclUnitFactor K 1` at every conductor. At the
+   consumed companion, `E2ChainInputsS.unitFactor_eq_one` proves
+   `cclUnitFactor K 1 = 1`, so Perrin–Riou's $\delta$ is one in both
+   conductor cases. The author version of Cai–Chen–Liu §2.3, Theorem 2.13,
+   also gives both equations.
+   [Perrin–Riou, Bull. Soc. Math. France 115 (1987), pp. 429–430 and 432](https://www.numdam.org/item/BSMF_1987__115__399_0.pdf) · [Cai–Chen–Liu journal record](https://doi.org/10.1090/tran/7053) · [Cai–Chen–Liu author version, p. 7](https://arxiv.org/pdf/1601.04415)
+
+   Howard §2.3 uses this split formula at the fixed anticyclotomic prime
+   $p$, with $p$ prime to the class number and old conductor a squarefree
+   product of Kolyvagin primes. Howard §1.7 and Bertolini–Darmon
+   Proposition 3.2 give the inert relation for their Kolyvagin primes.
+   Darmon Proposition 1.12(1) displays the two inverse terms for a new
+   split prime, with squarefree old conductor.
+   [Howard, Compos. Math. 140 (2004), §§1.7 and 2.3, pp. 1456 and 1464–1465](https://doi.org/10.1112/S0010437X04000569) · [Bertolini–Darmon, J. Reine Angew. Math. 412 (1990), Proposition 3.2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/04.Kolyvagin-descent/paper.pdf) · [Darmon, CRM Proc. Lecture Notes 4, Proposition 1.12](https://doi.org/10.1090/crmp/004/04)
+
+   `FullAnchor` still needs a compatible family of proper ideal lattices at
+   the fixed level orientation, its CM reciprocity identification with
+   `ringClassField (conductorOrder K d)`, and the comparison of the
+   ℚ-rational parametrization with `phiAn` on that family. The individual
+   triples in `GenuineHeegnerAnchor` do not encode the relation between
+   the lattices at $d$ and $dq$ used in the norm theorem.
+   [Earlier CCL reduction](ccl-retire.md) · [Full anchor](../../ZInQKernel/Contrib/CloudB3E2Norm/H20DictFields.lean#L103)
 8. **`kolyvagin`.** `Lv.P.kolyvagin : KolyvaginThm1Printed` asks for the
    Mordell–Weil rank and finiteness of the full Tate–Shafarevich group for
    analytic rank $r\leq 1$. The reviewed preprint states both ranks and
@@ -90,7 +133,7 @@ predicate. The existing ratings record the edition and the proof-reading standar
    Izvestiya paper is a published candidate for the Heegner-point step.
    Coverage of all the consumed cases from that proof and its cited results
    remains to be verified. [Kolyvagin, MPI/90-69, Theorem 1, p. 4 and proof scheme, pp. 4–5](https://archive.mpim-bonn.mpg.de/id/eprint/325/1/preprint_1990_69.pdf) · [Kolyvagin, Math. USSR Izv. 32 (1989), pp. 523–541](https://doi.org/10.1070/IM1989v032n03ABEH000779) · [Earlier audit](audit-pole-hypotheses.md#6-kolyvagin)
-9. **`dd`.** The previous field `DKSelmer2ParityAtQ` combines the printed
+9. **`dd`.** The previous field `DokchitserThm18` combines the printed
    parity with the functional-equation comparison. The new `PrintsNB.dd`
    consumes only `RootNumberNode` for admissible $E_\ell$ of Selmer corank
    one. Annals Theorem 4.19 explicitly compares the Selmer corank with the
@@ -150,6 +193,7 @@ predicate. The existing ratings record the edition and the proof-reading standar
 
 The module targets are `Ms7Mx.BCNB.ParityAnnals`,
 `Ms78Final.AnnalsParity`, `Ms7Mx.BCNB.HoffsteinLuoNonvanishing`,
-and `Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA` under
+`Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA`, and
+`Ms7Mx.WNAt.CharacterOrder` under
 `ZInQKernel.Contrib.OneProof`. The focused proofs and the new headline
 need a build and an axiom-closure check on the existing project checkpoint.
