@@ -13,7 +13,7 @@ Let $V$ be a finite set with $N$ elements and $f:V\to V$ a map.
 - Given bits $a_{ij}\in\mathbb F_2$ ($i,j\in V$), the *weight* of $f$ on $R\subseteq V$ is
   $\mathrm{wt}_R(f)=\prod_{i\in R}a_{if(i)}$; for a forest on $U$ rooted at $F$ we write
   $\mathrm{wt}(f)=\mathrm{wt}_{U\setminus F}(f)$.
-- The *roots of $g$ in $U$* are its fixed points in $U$, and a *forest on $U$* is a forest on $U$
+- The *roots of $f$ in $U$* are its fixed points in $U$, and a *forest on $U$* is a forest on $U$
   rooted at some $F\subseteq U$.
 
 These notions satisfy the following.
