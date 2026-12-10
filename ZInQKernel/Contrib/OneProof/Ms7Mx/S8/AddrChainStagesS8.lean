@@ -44,6 +44,20 @@ variable {D₀ : ∀ ℓ : ℕ, ℤ → WData ℓ} {kSel : ℕ → ℤ}
   {h51 : MilneADT_I_5_1_totallyComplex} {h23 : MilneADT_I_2_3_trivial}
   {hlcd : MilneLocalDimensionTwo} {hloc : MilneLocalFiniteness} {hglob : MilneGlobalFiniteness}
 
+/-- The corrected coordinate is a unit times the primitive coordinate at every S8 core.
+This is Lemma 8.10 at the core, before making the address slot. -/
+theorem coreUnitAtNBS8_of_core {iwasawa : IwasawaGenerators}
+    (core : CoreFamily6NBS8 D₀ kSel serre cmj milne iwasawa)
+    (ℓ : ℕ) (h : ℤ) (hadm : Adm ℓ) (hcf : CompanionFact (idxDataK D₀ kSel ℓ h).toRCData)
+    (F : Family)
+    (hFa : F.Admissible (idxDataK D₀ kSel ℓ h).toRCData.S (idxDataK D₀ kSel ℓ h).toRCData.kfin)
+    (hc : CharOverNB serre cmj hadm (idxDataK D₀ kSel ℓ h).toRCData.kfin F) (x : Addr F.b) :
+    CoreUnitAtNBS8 core ℓ h hadm hcf F hFa hc x := by
+  unfold CoreUnitAtNBS8 CoreFamily6NBS8.uP CoreFamily6NBS8.uT
+  cases core ℓ h hadm hcf F hFa hc x with
+  | chain T => exact T.exists_unit
+  | noChain N => exact ⟨1, by simpa only [Units.val_one, map_one, one_mul] using N.uT_eq_uP⟩
+
 /-- At a chain address the S8 package reads the witness whose stage comparisons are available. -/
 theorem w6hAddrData_slot_withStages_chain (iwasawa : IwasawaGenerators)
     (K : Ms7Mx.EMN.CoreInputsMS77GNNBS8 D₀ kSel serre cmj milne bcdt hM hGD h51 h23 hlcd hloc hglob)
