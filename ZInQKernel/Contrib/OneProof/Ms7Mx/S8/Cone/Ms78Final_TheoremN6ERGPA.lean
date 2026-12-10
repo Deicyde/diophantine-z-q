@@ -55,16 +55,23 @@ open ZInQ.Contrib.OneProof.Ms74Final (SetupPins74NBNC)
 open ZInQ.Contrib.OneProof.Ms76Final (bfhNonvanishing_of_waldspurgerNB)
 open ZInQ.Contrib.OneProof.Ms77Final (GenusLeaves77NB CalibrationBookPropsU4)
 open ZInQ.Contrib.OneProof.Ms7Mx.EMN (CoreInputsMS77GNNBS8 coreMS77NNBS8)
+/-- The earlier nonvanishing input from the two Waldspurger interface fields. -/
+theorem bfhNonvanishing_of_waldspurger_existsNB
+    (Lv : ZInQ.Manuscript.RC.GenusData.GenusLeavesNB)
+    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5) :
+    Nonvanishing.BFHNonvanishing :=
+  hA.elim fun 𝒜 h𝒜 => bfhNonvanishing_of_waldspurgerNB Lv 𝒜 h𝒜.2 h𝒜.1
+
 /-- **Theorem 5.3, edition MS7.7, second part, over the genus leaves with Shimura's rows at their
 consumed instances, with Serre's theorem at the curves `E_ℓ` and the restored leaf at the canonical
 package data** (PROVED): the assembly of edition MS7.5 on the leaves `RCLeavesMS78N6RGS8PA`
 (`restrictedConverseGenuine_of_leavesMS78N6RgenGS8PA`), with the package condition PROVED, at the guarded core
 `coreMS77NNBS8` (the empty-support models PROVED), the book inputs from the four of the first part with the Poitou–Tate tail row, and
 the Eichler–Shimura reduction PROVED. -/
-theorem restrictedConverseGenuine_of_leavesMS78N6ERGS8PA (Lv : GenusLeaves77NB)
+theorem restrictedConverseGenuine_of_leavesMS78N6ERGS8PA_of_bfhNonvanishing (Lv : GenusLeaves77NB)
     (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
     (hR : AppE.RamseyAlgebraicModel)
-    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5)
+    (hBFH : Nonvanishing.BFHNonvanishing)
     (C₀ : ∀ ℓ : ℕ, 0 < ℓ → CentralNormalizationNC (Ecurve ℓ)) (T : ℕ → ℤ → Finset ℕ)
     (D₀ : ∀ ℓ : ℕ, ℤ → WData ℓ)
     (serre : ZInQ.Contrib.OneProof.Ms7Mx.G3b.SerreSL2At)
@@ -112,28 +119,38 @@ theorem restrictedConverseGenuine_of_leavesMS78N6ERGS8PA (Lv : GenusLeaves77NB)
           ((Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).cp, (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).emb,
             (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).κ))) :
     RestrictedConverseGenuine :=
-  hA.elim fun 𝒜 h𝒜 =>
-    restrictedConverseGenuine_of_leavesMS78N6RgenGS8PA Lv.toGenusLeaves
-      (bfhNonvanishing_of_waldspurgerNB Lv.toGenusLeaves 𝒜 h𝒜.2 h𝒜.1) hWN hW hR
-      (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf)) C₀ T Θ pins hTa serre
-      (Ms7E24.milneADT_I_2_8_of_p26 q21 q23 q28) (Ms7E23.iwasawa_of_JW jw nsw)
-      (Ms7E24.milneADT_I_2_3_trivial_of_p26 q23)
-      (Ms7E24.milneLocalDimensionTwo_residualBounds_of_p26 q23) rloc rglob p51
-      ((B.toU4.toMS76 hPT rloc q23).toBook rloc rglob q23)
-      (eichlerShimuraReduction_of_intertwining Ms7Mx.R17.hasseFrobeniusQuadratic_proved
-        Ms76Sat.tateRepIntertwining_proved Ms7Mx.R17.frobNonScalarPrime_proved) hD hPT hDT _
-      (fun ℓ h δ hadm hcf hSel hG hodd hS2N c =>
-        Ms7Mx.MQ.packageSlotPk_ofCoreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf
-          (D := pinLstarGNC (thetaAtNBNC Lv.toGenusLeaves (EmptyChain.coordBase6NBS8
-            (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf)) C₀ T Θ hadm hSel hG) C₀)
-          rfl rfl hadm hcf (Ms7E6.primRegularFinal_of_switchS8 swC ℓ h δ hadm hcf hSel hG) (hε ℓ h δ hadm hcf hSel hG) hodd hS2N c
-          (eichlerShimuraReduction_of_intertwining Ms7Mx.R17.hasseFrobeniusQuadratic_proved
-            Ms76Sat.tateRepIntertwining_proved Ms7Mx.R17.frobNonScalarPrime_proved)
-          ((Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).cp, (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).emb,
-            (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).κ))
-      (fun ℓ h δ hadm hcf hSel hG _ _ _ Co Ce F hF x =>
-        have : (Ecurve ℓ).IsElliptic := pkg2_elliptic hadm.1
-        (ZInQ.Contrib.OneProof.Ms7Mx.S8.slotSource_toSlot_iffS8 _ _ _).2
-          (swC ℓ h δ hadm hcf hSel hG Co Ce F hF hF.1 _ x)) L
+  restrictedConverseGenuine_of_leavesMS78N6RgenGS8PA Lv.toGenusLeaves
+    hBFH hWN hW hR
+    (EmptyChain.coordBase6NBS8 (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf)) C₀ T Θ pins hTa serre
+    (Ms7E24.milneADT_I_2_8_of_p26 q21 q23 q28) (Ms7E23.iwasawa_of_JW jw nsw)
+    (Ms7E24.milneADT_I_2_3_trivial_of_p26 q23)
+    (Ms7E24.milneLocalDimensionTwo_residualBounds_of_p26 q23) rloc rglob p51
+    ((B.toU4.toMS76 hPT rloc q23).toBook rloc rglob q23)
+    (eichlerShimuraReduction_of_intertwining Ms7Mx.R17.hasseFrobeniusQuadratic_proved
+      Ms76Sat.tateRepIntertwining_proved Ms7Mx.R17.frobNonScalarPrime_proved) hD hPT hDT _
+    (fun ℓ h δ hadm hcf hSel hG hodd hS2N c =>
+      Ms7Mx.MQ.packageSlotPk_ofCoreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf
+        (D := pinLstarGNC (thetaAtNBNC Lv.toGenusLeaves (EmptyChain.coordBase6NBS8
+          (coreMS77NNBS8 (Ms7E23.iwasawa_of_JW jw nsw) K hPT hML Lf)) C₀ T Θ hadm hSel hG) C₀)
+        rfl rfl hadm hcf (Ms7E6.primRegularFinal_of_switchS8 swC ℓ h δ hadm hcf hSel hG) (hε ℓ h δ hadm hcf hSel hG) hodd hS2N c
+        (eichlerShimuraReduction_of_intertwining Ms7Mx.R17.hasseFrobeniusQuadratic_proved
+          Ms76Sat.tateRepIntertwining_proved Ms7Mx.R17.frobNonScalarPrime_proved)
+        ((Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).cp, (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).emb,
+          (Ms7Mx.CCLIQ.cclAt K.ccl ℓ h hadm hcf).κ))
+    (fun ℓ h δ hadm hcf hSel hG _ _ _ Co Ce F hF x =>
+      have : (Ecurve ℓ).IsElliptic := pkg2_elliptic hadm.1
+      (ZInQ.Contrib.OneProof.Ms7Mx.S8.slotSource_toSlot_iffS8 _ _ _).2
+        (swC ℓ h δ hadm hcf hSel hG Co Ce F hF hF.1 _ x)) L
+
+/-- The same theorem with the Waldspurger nonvanishing input. -/
+theorem restrictedConverseGenuine_of_leavesMS78N6ERGS8PA
+    (Lv : GenusLeaves77NB)
+    (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
+    (hR : AppE.RamseyAlgebraicModel)
+    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5) :
+    type_of% (restrictedConverseGenuine_of_leavesMS78N6ERGS8PA_of_bfhNonvanishing Lv hWN hW hR
+      (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)) :=
+  restrictedConverseGenuine_of_leavesMS78N6ERGS8PA_of_bfhNonvanishing Lv hWN hW hR
+    (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)
 
 end ZInQ.Contrib.OneProof.Ms78Final

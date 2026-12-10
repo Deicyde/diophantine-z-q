@@ -7,8 +7,7 @@ import ZInQKernel.Contrib.OneProof.Ms7Mx.S8.Cone.Ms78Final_LeavesN6RFGPA
 Forgetful maps (definitions; relative non-vacuity of every re-typed binder of the PA edition):
 
 * `Ms7Mx.SlotView.Ms6AddressInputsFNBVS8.toPA`: the per-address calibration inputs over the
-  package with views, without the field `I`; every other field copied (the `tie` field's shape is
-  a proposition, so the old proof serves).
+  package with views. The map forgets `I` and `hD` and copies the remaining fields.
 * `Ms7Mx.MQ.PostLeavesMS75MFPNBNCGS8.toPA`: the post leaves, `cal` through `toPA`.
 * `Ms78Final.RCLeavesMS78N6RFGS8.toPA`: the leaves without `p38` and `milne65`, `post` through
   `toPA`; `RCLeavesMS78N6RFGS8PA.nonempty_of` is the inhabitation transfer.
@@ -27,7 +26,7 @@ open ZInQ.Contrib.OneProof.GenuineSelmer
 open ZInQ.Contrib.OneProof.GenuineSelmerW
 open ZInQ.Contrib.OneProof.MsFinalGlue
 
-/-- **The path (a) per-address inputs from S8's** (definition): every field but `I`. -/
+/-- **The path (a) per-address inputs from S8's** (definition): forgets `I` and `hD`. -/
 def Ms6AddressInputsFNBVS8.toPA {ℓ : ℕ} {_hE : (Ecurve ℓ).IsElliptic} {W : WData ℓ}
     {pkg B hc vL cE hN hT hPr hℓ Pr hK1 hMW Co Ce F hF x h1 h0}
     (M : Ms6AddressInputsFNBVS8 (W := W) pkg B hc vL cE hN hT hPr hℓ Pr hK1 hMW (Co := Co) (Ce := Ce)

@@ -60,10 +60,10 @@ open ZInQ.Contrib.OneProof.Ms7Mx.MQ (CoreInputsMS77GQNNBS8 torsionExclusion_subs
 and its inclusion in the avoidance set (lane (d)'s witnesses) and the core inputs
 `K := Kq.toMS77GN` without the orientation (`MQ.coreSigmaBNB`) and without the empty-support
 models (PROVED, `EMN.coreEMNB`). -/
-theorem restrictedConverseGenuine_of_leavesMS78N6QERGS8PA (Lv : GenusLeaves77NB)
+theorem restrictedConverseGenuine_of_leavesMS78N6QERGS8PA_of_bfhNonvanishing (Lv : GenusLeaves77NB)
     (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
     (hR : AppE.RamseyAlgebraicModel)
-    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5)
+    (hBFH : Nonvanishing.BFHNonvanishing)
     (D₀ : ∀ ℓ : ℕ, ℤ → WData ℓ)
     (serre : ZInQ.Contrib.OneProof.Ms7Mx.G3b.SerreSL2At)
     (q21 : Ms7E24.MilneADT_I_2_1_p26) (q23 : Ms7E24.MilneADT_I_2_3_p26)
@@ -110,9 +110,20 @@ theorem restrictedConverseGenuine_of_leavesMS78N6QERGS8PA (Lv : GenusLeaves77NB)
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).emb,
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).κ))) :
     RestrictedConverseGenuine :=
-  restrictedConverseGenuine_of_leavesMS78N6ERGS8PA (T := Ms7Mx.MQ.torsionExclusion)
+  restrictedConverseGenuine_of_leavesMS78N6ERGS8PA_of_bfhNonvanishing (T := Ms7Mx.MQ.torsionExclusion)
     (K := Kq.toMS77GN)
-    (hTa := torsionExclusion_subset_avoidSet) Lv hWN hW hR hA (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) D₀ serre q21 q23 q28 jw nsw rloc
+    (hTa := torsionExclusion_subset_avoidSet) Lv hWN hW hR hBFH (ZInQ.Manuscript.RC.BirchManin.centralNormalizationOfLeavesNB Lv) D₀ serre q21 q23 q28 jw nsw rloc
     rglob p51 B hPT hD hML Lf hDT Θ swC hε pins L
+
+/-- The same theorem with the Waldspurger nonvanishing input. -/
+theorem restrictedConverseGenuine_of_leavesMS78N6QERGS8PA
+    (Lv : GenusLeaves77NB)
+    (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
+    (hR : AppE.RamseyAlgebraicModel)
+    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5) :
+    type_of% (restrictedConverseGenuine_of_leavesMS78N6QERGS8PA_of_bfhNonvanishing Lv hWN hW hR
+      (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)) :=
+  restrictedConverseGenuine_of_leavesMS78N6QERGS8PA_of_bfhNonvanishing Lv hWN hW hR
+    (bfhNonvanishing_of_waldspurger_existsNB Lv.toGenusLeaves hA)
 
 end ZInQ.Contrib.OneProof.Ms78Final

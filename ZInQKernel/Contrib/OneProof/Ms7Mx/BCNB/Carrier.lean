@@ -1,4 +1,4 @@
-import ZInQKernel.Contrib.CloudB3RC53.Prints
+import ZInQKernel.Contrib.CloudB3RC53.Assembly
 import ZInQKernel.Contrib.CloudB3RC53.Prints.CST
 import ZInQKernel.Contrib.OneProof.HRankV1.RouteC.CurveOdd
 import ZInQKernel.Contrib.OneProof.RC.Wiring.Genus
@@ -12,8 +12,8 @@ Manuscript (`diophantine_zq.tex`): the hRC rows consume modularity only at the q
 land there). Route C supplies it from one level-24 newform (`HRankV1.ES24`) by twisting
 (`HRankV1.isModular_curve_of_odd`).
 
-* **`PrintsNB`** (a structure of print rows): the print rows without `bcdt` — the three held print
-  rows, cited by name only (`kolyvagin`, `dd`, `cst`), and the route C row `es24`.
+* **`PrintsNB`** carries the Kolyvagin and CST rows, the root-number conclusion for
+  the admissible curves, and the route C row `es24`.
 * `PrintsNB.ofPrints` (PROVED): the old carrier with an `es24` gives the new one.
 * **`OddModular`** (definition): modularity of `curve c` for every odd `c ≠ 0`;
   **`oddModular_of_es24`** and `PrintsNB.oddModular` (PROVED).
@@ -23,9 +23,6 @@ land there). Route C supplies it from one level-24 newform (`HRankV1.ES24`) by t
   parameters.
 * `OddTwistModular E` (definition): modularity of `qtwist E d` for every odd `d ≠ 0`;
   `OddTwistModular.twist`, `OddModular.oddTwist`, `OddModular.oddTwist₂` (PROVED).
-
-Held material: the field types `KolyvaginThm1Printed`, `DokchitserThm18`, `CST.CSTThm11Split` and
-the projections `Prints.kolyvagin`, `Prints.dd`, `Prints.cst` are named only (no body read).
 
 Kinds: a structure of print rows, definitions (`OddModular`, `OddTwistModular`) and PROVED
 theorems.
@@ -38,13 +35,12 @@ open ZInQ.Manuscript.PoleS12 (IsModular)
 open ZInQ.Contrib.CloudB3RC53 (Ecurve qtwist Adm)
 open ZInQ.Manuscript.RC (Etw)
 
-/-- **The print rows without `bcdt`**: the three remaining held print rows (cited by name) and the
-route C row `ES24` (one level-24 newform). -/
+/-- The cited inputs and the root-number conclusion used in the restricted converse. -/
 structure PrintsNB where
   /-- the Kolyvagin print row -/
   kolyvagin : ZInQ.Contrib.CloudB3RC53.KolyvaginThm1Printed
-  /-- the Dokchitser print row -/
-  dd : ZInQ.Contrib.CloudB3RC53.DokchitserThm18
+  /-- Selmer corank one gives functional-equation sign `-1` at each admissible curve. -/
+  dd : ZInQ.Contrib.CloudB3RC53.RootNumberNode
   /-- the CST print row -/
   cst : ZInQ.Contrib.CloudB3RC53.CST.CSTThm11Split
   /-- the route C row: one level-24 newform with the coefficients of `curve 1` -/
@@ -53,7 +49,7 @@ structure PrintsNB where
 /-- The old carrier with an `ES24` gives the new one (old ⇒ new builder). Kind: PROVED. -/
 theorem PrintsNB.ofPrints (P : ZInQ.Contrib.CloudB3RC53.Prints)
     (es24 : ZInQ.Manuscript.PoleS12.HRankV1.ES24) : PrintsNB :=
-  ⟨P.kolyvagin, P.dd, P.cst, es24⟩
+  ⟨P.kolyvagin, ZInQ.Contrib.CloudB3RC53.rootNumberNode_proof P, P.cst, es24⟩
 
 /-- **Modularity at the odd quadratic twists of `curve 1`**: `curve c` is modular for every odd
 `c ≠ 0`. Kind: definition. -/

@@ -58,10 +58,10 @@ open ZInQ.Contrib.OneProof.Ms7Mx.MQ (CoreInputsMS77GQNNBS8 torsionExclusion_subs
 attribute [local instance] ZInQ.Manuscript.RC.KatoSupport.katoK16Ell_isElliptic
 /-- **Theorem 5.3, edition MS7.7, second part, edition F** (PROVED): edition E's headline over genus
 leaves without `cmField` and leaves without `mglR`, both filled inside (`GenusLeaves77NBF.toNB`, `RCLeavesMS78N6RFGS8PA.toR`). -/
-theorem restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA (Lv : GenusLeaves77NBF)
+theorem restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA_of_bfhNonvanishing (Lv : GenusLeaves77NBF)
     (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
     (hR : AppE.RamseyAlgebraicModel)
-    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5)
+    (hBFH : Nonvanishing.BFHNonvanishing)
     (hSerre : ∀ (ℓ : ℕ) [NeZero ℓ], Adm ℓ → ZInQ.Contrib.K16Kato134IVV.SerreOpenImage2 (Ecurve ℓ))
     (hlPrint : PrintsAnalytic.HoffsteinLuoTheorem)
     (hrow : PrintsAnalytic.BFHSimpleZeroW2Plus)
@@ -104,7 +104,18 @@ theorem restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA (Lv : GenusLeaves77N
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).emb,
             (Ms7Mx.CCLIQ.cclAt Kq.toMS77GN.ccl ℓ h hadm hcf).κ))) :
     RestrictedConverseGenuine :=
-  restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA Lv.toNB hWN hW hR hA hSerre hlPrint hrow q21 q23 q28 jw nsw rloc
+  restrictedConverseGenuine_of_leavesMS78N6QEREGS8PA_of_bfhNonvanishing Lv.toNB hWN hW hR hBFH hSerre hlPrint hrow q21 q23 q28 jw nsw rloc
     rglob p51 B hPT hD hML Lf hDT Kq swC hε L.toR
+
+/-- The same theorem with the Waldspurger nonvanishing input. -/
+theorem restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA
+    (Lv : GenusLeaves77NBF)
+    (hWN : Ms7Mx.WaldNV.WaldspurgerNonvanishingAt) (hW : PrintsAnalytic.WaldspurgerCor2)
+    (hR : AppE.RamseyAlgebraicModel)
+    (hA : ∃ 𝒜 : ZInQ.Manuscript.RC.Ms7E21.AutomorphicGL2, 𝒜.PiOfNewform ∧ 𝒜.WaldspurgerThm5) :
+    type_of% (restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA_of_bfhNonvanishing Lv hWN hW hR
+      (bfhNonvanishing_of_waldspurger_existsNB Lv.toNB.toGenusLeaves hA)) :=
+  restrictedConverseGenuine_of_leavesMS78N6QEREFGS8PA_of_bfhNonvanishing Lv hWN hW hR
+    (bfhNonvanishing_of_waldspurger_existsNB Lv.toNB.toGenusLeaves hA)
 
 end ZInQ.Contrib.OneProof.Ms78Final

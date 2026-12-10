@@ -26,15 +26,9 @@ noncomputable section
 namespace ZInQ.Contrib.CloudB3RC53
 
 open ZInQ.Manuscript ZInQ.Manuscript.SelmerTwoPower
-/-- **Root number `-1`** from Dokchitser–Dokchitser Theorem 1.8 (tex L1792–1796). -/
-theorem rootNumberNode_proofNB (P : ZInQ.Contrib.OneProof.Ms7Mx.BCNB.PrintsNB) : RootNumberNode := by
-  intro ℓ hadm hSel
-  have hℓ0 : (ℓ : ℚ) ≠ 0 := by exact_mod_cast hadm.1.ne'
-  have hE := PoleRC.curve_isElliptic hℓ0
-  have h2 : 1 < Nat.card (nsmulAddMonoidHom 2 :
-      (Ecurve ℓ).toAffine.Point →+ (Ecurve ℓ).toAffine.Point).ker := by
-    rw [PoleRC.card_ker_two_nsmul_eq_four_M hℓ0]; norm_num
-  simpa using P.dd (Ecurve ℓ) hE h2 1 hSel
+/-- The sign `-1` at the admissible curves of Theorem 5.3. -/
+theorem rootNumberNode_proofNB (P : ZInQ.Contrib.OneProof.Ms7Mx.BCNB.PrintsNB) : RootNumberNode :=
+  P.dd
 
 /-- **Theorem 5.3 (`hyp:RC`) from the printed leaves and the two open nodes**, following the
 manuscript's top-level argument (tex L1792–1796, L2584–2603, L5647–5739). (`BranchPackageNode`
