@@ -211,6 +211,29 @@ jobs:
             ${{ runner.temp }}/rc53-axioms.txt
           retention-days: 7
 
+      - name: Package the compiled modules for a retry
+        if: ${{ !cancelled() && steps.build.outcome == 'failure' && steps.build.outputs.started == 'true' }}
+        env:
+          BUILD_KEY: ${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}
+        run: |
+          set -euo pipefail
+          checkpoint="$RUNNER_TEMP/rc53-checkpoint"
+          mkdir -p "$checkpoint"
+          printf '%s\n' "$BUILD_KEY" > "$checkpoint/build-key"
+          paths=(.lake/build)
+          if [ -d lean/.lake/build ]; then paths+=(lean/.lake/build); fi
+          tar -I 'zstd -1 -T2' -cf "$checkpoint/build.tar.zst" "${paths[@]}"
+
+      - name: Save the checkpoint
+        if: ${{ !cancelled() && steps.build.outcome == 'failure' && steps.build.outputs.started == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rc53-branch-reuse-checkpoint
+          path: ${{ runner.temp }}/rc53-checkpoint
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Report an unfinished or failed build
         if: ${{ !cancelled() && steps.build.outcome == 'failure' }}
         run: exit 1
