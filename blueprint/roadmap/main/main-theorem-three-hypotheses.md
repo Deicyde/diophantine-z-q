@@ -36,7 +36,7 @@ completeness alone ([the main theorem](main-theorem.md)).
 
 ## Proof depends on
 
-- [The assembly lemma](../assembly/assembly-lemma.md)
+- [The assembly lemma](assembly/assembly-lemma.md)
 - [The twenty-two-prime pattern gives the slope representation](../multiplication/completeness/slope-representation-from-pattern.md)
 - [The catalogue bound holds](../progressions/catalogue-instance.md)
 

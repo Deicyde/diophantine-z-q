@@ -20,7 +20,7 @@ good primes ([route AP](route-ap/README.md), with [Szemerédi's theorem in the p
 and [the density of good slope primes](density/README.md)).
 
 **The value relation.** A rational input $t$ comes with a code of an integer index $n$, and
-[the assembly](assembly/README.md) must force $t=n$. For six exceptional values of $n$ a branch says so
+[the assembly](main/assembly/README.md) must force $t=n$. For six exceptional values of $n$ a branch says so
 outright. Otherwise a shift $\kappa$ is chosen, and two relations share it. *Close* says that $t$ lies
 within $e^{-B(n,\kappa)}$ of $n$; it rests on [an exact precision computation](compiler/README.md) compiled
 into point-code constraints. *Test* forms six local tests from the shift; its soundness uses the pole

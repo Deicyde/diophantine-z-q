@@ -17,7 +17,7 @@ under field 2′.
 
 ## Proof depends on
 
-- [The exact ordinary-value relation](../assembly/ordinary-value-relation.md)
+- [The exact ordinary-value relation](../main/assembly/ordinary-value-relation.md)
 - [Correctness of the multiplication template under field 2′](multiplication-exact-ap.md)
 
 ## Sources

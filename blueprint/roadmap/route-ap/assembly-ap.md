@@ -22,7 +22,7 @@ involve the slope representation.
 
 ## Proof depends on
 
-- [The assembly lemma](../assembly/assembly-lemma.md)
+- [The assembly lemma](../main/assembly/assembly-lemma.md)
 - [The ordinary-value relation under field 2′](value-relation-ap.md)
 
 ## Sources

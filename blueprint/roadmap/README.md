@@ -94,7 +94,7 @@ hand-written prose.
 - [Multiplication and the finite false-triple guard](multiplication/README.md)
 - [Exact precision computation and polynomial compilation](compiler/README.md)
 - [The outer recipes and their translation](recipe-translation/README.md)
-- [Assembly and the ordinary-value relation](assembly/README.md)
+- [Assembly and the ordinary-value relation](main/assembly/README.md)
 - [The cutoff and polynomial size](size/README.md)
 - [Primes in arithmetic progressions](progressions/README.md)
 - [Long progressions of good primes replace the prime pattern (route AP)](route-ap/README.md)
