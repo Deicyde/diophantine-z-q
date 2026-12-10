@@ -155,9 +155,15 @@ jobs:
           drop_setup
           echo "started=true" >> "$GITHUB_OUTPUT"
           targets=(
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralRegularity
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralSwitch
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralRanksFromKummer
             +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.RepFromStagesS8
-            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateViews
-            +ZInQKernel.Contrib.OneProof.Ms7Mx.ThetaE.RowTorsion
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateHomotopy
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateExpansion
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.IntrinsicOuter
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.ThetaE.OddRowsFromGeometry
+            +ZInQKernel.Contrib.OneProof.Ms7Mx.WNAt.CharacterOrder
             +ZInQKernel.Contrib.OneProof.Ms78Final.AnnalsParity
             +ZInQKernel.Contrib.OneProof.Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA
           )
@@ -207,18 +213,31 @@ jobs:
           set -euo pipefail
           probe="$RUNNER_TEMP/RC53Axioms.lean"
           imports=(
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralRegularity
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralSwitch
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.CentralRanksFromKummer
             ZInQKernel.Contrib.OneProof.Ms7Mx.S8.RepFromStagesS8
-            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateViews
-            ZInQKernel.Contrib.OneProof.Ms7Mx.ThetaE.RowTorsion
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateHomotopy
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinateExpansion
+            ZInQKernel.Contrib.OneProof.Ms7Mx.S8.IntrinsicOuter
+            ZInQKernel.Contrib.OneProof.Ms7Mx.ThetaE.OddRowsFromGeometry
+            ZInQKernel.Contrib.OneProof.Ms7Mx.WNAt.CharacterOrder
             ZInQKernel.Contrib.OneProof.Ms78Final.AnnalsParity
             ZInQKernel.Contrib.OneProof.Ms7Mx.S8.Cone.Ms78Final_FitN6EREFRUGPA
           )
           declarations=(
+            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.CentralRegularity.chain
+            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.CentralRegularity.noChain
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.chainSwitchLeavesS8_of_offT
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.noChainSwitchLeaves9S8_of_offT
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.chainCentralRanks_of_kummer
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.noChainCentralRanks_of_kummer
             ZInQ.Contrib.OneProof.Ms7E6.rep_at_w6hPkgS8_withStages
-            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.ChainData.familyCoordinate_unit
-            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.ChainData.toView_of_familyExpansion
-            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.NoChainCoreV.toView_of_familyExpansion
-            ZInQ.Manuscript.RC.ThetaE.killsTranslation_thetaMult
+            ZInQ.Contrib.OneProof.Ms7Mx.SlotView.ChainData.relaxedComparison_of_homotopy
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.FamilyCoordinate.correctedChoice_of_primitive
+            ZInQ.Contrib.OneProof.Ms7Mx.S8.eq35Target_intrinsicE7_of_boundedSizes
+            ZInQ.Contrib.OneProof.Ms74Final.OddRowLeaves74NBNC.ofThetaMult
+            ZInQ.Contrib.OneProof.Ms7Mx.WaldNV.WaldspurgerNonvanishingAt.of_scalarForms
             ZInQ.Contrib.OneProof.Ms77Final.GenusLeaves77NBFR.ofAnnals419
             ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA_of_hoffsteinLuo
           )
