@@ -22,7 +22,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: lean-wip-${{ github.ref }}
+  group: lean-wip-${{ github.ref }}-${{ inputs.proof }}
   cancel-in-progress: false
 
 jobs:
