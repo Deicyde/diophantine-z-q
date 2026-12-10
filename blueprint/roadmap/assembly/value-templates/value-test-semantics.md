@@ -1,7 +1,7 @@
 # Semantics of the value-test template
 
-Assume the six-contact estimate, pole completeness and the twenty-two-prime
-pattern. Then for all $N,K\in\mathbb Q^5$ and $t\in\mathbb Q$,
+Assume the multiplication statement M in its all-input form. Then for all $N,K\in\mathbb Q^5$
+and $t\in\mathbb Q$,
 $$\mathrm{Rel}_{\mathtt{value.test}}(N,K,t)\iff\exists\,n,\kappa\in\mathbb Z:\ N=\iota(n),\ K=\iota(\kappa),\ \operatorname{Test}(n,\kappa,t).$$
 
 **Proof sketch.** The template is $\kappa(\varphi)^2$ for the conjunction $\varphi$ listed in its
@@ -40,14 +40,11 @@ relations.
 - [The value-test template](../../syntax/templates/template-value-test.md)
 - [The six local tests](six-local-tests.md)
 - [Point codes](../../curve/point-codes.md)
-- [The six-contact height estimate](../../statements/six-contact-estimate.md)
-- [Pole completeness](../../statements/pole-completeness.md)
-- [The twenty-two-prime pattern](../../statements/prime-pattern.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [Accepted inputs have unique indices](../../model/membership-indices.md)
-- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 - [Raw addition](../../model/raw-addition.md)
 - [Nonzero multiples of the generator](../../model/descent/nonzero-multiples.md)
 - [Elementary properties of codes](../../model/field/point-code-properties.md)
