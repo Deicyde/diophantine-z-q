@@ -3915,3 +3915,6 @@ import ZInQKernel.Contrib.OneProof.HeightModelM.HypersurfaceModel
 import ZInQKernel.Contrib.OneProof.HeightModelM.NoetherianFibreComponents
 import ZInQKernel.Contrib.OneProof.HeightModelM.RegularFibreLocalization
 import ZInQKernel.Contrib.OneProof.OutsideSupport.Brauer
+import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.Bridge
+import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.SplitDual
+import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.Witness
