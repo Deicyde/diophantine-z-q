@@ -228,7 +228,8 @@ theorem coordAt_relaxedDK (hφ : ∀ m : Mv q, φ • m = m) (hσ : ∀ m : Mv q
   rw [coordAt_applyK, h1, h2, map_zero]
   rfl
 
-theorem coordAt_mkK (T : TameCoordinatesTrivialK k (Mv q) I φ σ) (z : Z1K k (Gv q) (Mv q)) :
+theorem coordAt_mkK {I : Subgroup (Gv q)} (T : TameCoordinatesTrivialK k (Mv q) I φ σ)
+    (z : Z1K k (Gv q) (Mv q)) :
     coordAtK q φ σ eM (z : (contCochains (k) (Gv q) (Mv q)).X 1) =
       coordEquivK T eM (Submodule.Quotient.mk z) :=
   rfl
@@ -333,7 +334,7 @@ theorem phiAt_surjectiveK : Function.Surjective (phiAtK hsr hR) := by
   · funext v
     exact Subtype.ext rfl
 
-theorem coordC_bijectiveK (T : TameCoordinatesTrivialK k (Mv q) I φ σ) :
+theorem coordC_bijectiveK {I : Subgroup (Gv q)} (T : TameCoordinatesTrivialK k (Mv q) I φ σ) :
     Function.Bijective (coordCK hsr hR φ σ eM (T.htriv φ) (T.htriv σ)) := by
   have key : ∀ u, coordCK hsr hR φ σ eM (T.htriv φ) (T.htriv σ) (phiAtK hsr hR u) =
       coordEquivK T eM u := by
@@ -350,13 +351,14 @@ theorem coordC_bijectiveK (T : TameCoordinatesTrivialK k (Mv q) I φ σ) :
 
 /-- **The coordinates** `eR : H¹(W_rel) ≃ k² × k²` (tex L5027–5037), `[x] ↦ (eM x_q(φ), eM x_q(σ))`.
 Classification: PROVED (from the tame coordinates at `q`). -/
-def eRAtK (T : TameCoordinatesTrivialK k (Mv q) I φ σ) :
+def eRAtK {I : Subgroup (Gv q)} (T : TameCoordinatesTrivialK k (Mv q) I φ σ) :
     (relWK hsr).toCC.homology 1 ≃ₗ[k] (Fin 2 → k) × (Fin 2 → k) :=
   LinearEquiv.ofBijective _ (coordC_bijectiveK hsr hR φ σ eM T)
 
 variable {F : DerivFamily (locCxK k Gv Mv)} {c : SideCondK k (Gv q) (Mv q)}
 
-theorem eRAt_H1iK (hsr' : ∀ v n, (F.str v).S n ≤ (F.rel v).S n) (hR' : RelAtK F.str F.rel q)
+theorem eRAt_H1iK {I : Subgroup (Gv q)} (hsr' : ∀ v n, (F.str v).S n ≤ (F.rel v).S n)
+    (hR' : RelAtK F.str F.rel q)
     (T : TameCoordinatesTrivialK k (Mv q) I φ σ) (s : F.Uside.X 1)
     (hs : (Submodule.Quotient.mk s : F.W₁.X 1) ∈ LinearMap.ker (F.W₁.d 1 2 rfl)) :
     eRAtK hsr' hR' φ σ eM T (H1 F.i (cls1 F.W₁ ⟨Submodule.Quotient.mk s, hs⟩)) =
@@ -368,7 +370,8 @@ theorem eRAt_H1iK (hsr' : ∀ v n, (F.str v).S n ≤ (F.rel v).S n) (hR' : RelAt
 /-- **The plane equation from the side condition** (tex L5027–5037): if the side cocycles at `q` are
 exactly those with coordinates in `P`, the image of `H¹(W₁)` in the coordinates `eRAtK` is `P`.
 PROVED. -/
-theorem range_H1i_eRAtK (hF : SwitchedAtK F q c) (hsr' : ∀ v n, (F.str v).S n ≤ (F.rel v).S n)
+theorem range_H1i_eRAtK {I : Subgroup (Gv q)} (hF : SwitchedAtK F q c)
+    (hsr' : ∀ v n, (F.str v).S n ≤ (F.rel v).S n)
     (hR' : RelAtK F.str F.rel q)
     (T : TameCoordinatesTrivialK k (Mv q) I φ σ)
     (P : Submodule (k) ((Fin 2 → k) × (Fin 2 → k)))

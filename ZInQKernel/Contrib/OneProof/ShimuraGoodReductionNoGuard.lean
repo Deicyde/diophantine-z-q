@@ -256,7 +256,8 @@ theorem paste_iota {X Y Z : Scheme.{0}} (e : X ⟶ X) (k : X ⟶ Y) (h : Y ⟶ Z
     (ι' : Z ⟶ Z) (h1 : e ≫ k = k ≫ ι) (h2 : ι ≫ h = h ≫ ι') : e ≫ k ≫ h = (k ≫ h) ≫ ι' := by
   rw [reassoc_of% h1, h2, Category.assoc]
 
-theorem paste_eta {X S Y Z W : Scheme.{0}} (e : X ⟶ Y) (k : Y ⟶ Z) (h : Z ⟶ W) (y : X ⟶ S)
+theorem paste_eta {S' : Scheme.{0}} {X S Y Z W : Scheme.{0}} (e : X ⟶ Y) (k : Y ⟶ Z)
+    (h : Z ⟶ W) (y : X ⟶ S)
     (η : S ⟶ Z) (g : S ⟶ S') (η' : S' ⟶ W) (h1 : e ≫ k = y ≫ η) (h2 : η ≫ h = g ≫ η') :
     e ≫ k ≫ h = (y ≫ g) ≫ η' := by
   rw [reassoc_of% h1, h2, Category.assoc]

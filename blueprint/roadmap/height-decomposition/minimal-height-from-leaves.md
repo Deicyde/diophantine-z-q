@@ -1,19 +1,19 @@
-# The minimal height hypothesis from twenty-one statements
+# The minimal height hypothesis from twenty statements
 
 The [minimal height hypothesis](../multiplication/certificate/six-contact-min.md) follows from the
-twenty-one statements of this chapter taken together: theorems from the literature, grouped by the
+twenty statements of this chapter taken together: theorems from the literature, grouped by the
 theory they come from ([Shimura curves of discriminant 6](shimura-curves/README.md),
 [abelian varieties](abelian-varieties/README.md),
 [Néron models, semistable reduction and monodromy](neron-models/README.md),
 [Faltings 1983 and Faltings heights](heights/README.md),
 [p-adic Hodge theory](p-adic-hodge/README.md),
-[Galois representations of modular forms](modular-galois/README.md)). Of the twenty-one statements
-from the literature, eighteen are published statements, some of them specialized or weakened; and
-three are consequences of published theorems, which take further theorems to reach from the print.
-The project's strict convention, which counts a published statement only once its reading against
-the print and its review are complete and find it in its printed form, counts seven of the
-twenty-one as published (fourteen without the strictest reading of seven flagged statements). None
-of the twenty-one is proved here.
+[Galois representations of modular forms](modular-galois/README.md)). Of the twenty statements from
+the literature, seventeen are published statements, some of them specialized or weakened; and three
+are consequences of published theorems, which take further theorems to reach from the print. The
+project's strict convention, which counts a published statement only once its reading against the
+print and its review are complete and find it in its printed form, counts six of the twenty as
+published (thirteen without the strictest reading of seven flagged statements). None of the twenty
+is proved here.
 
 The proof follows the manuscript's proof of its Theorem 4.1 at the one instance the main theorem
 uses, which the project has split into named steps, each proved from these statements and the steps
@@ -38,7 +38,6 @@ height hypothesis.
 - [Berger's theorem: de Rham representations are potentially semistable](p-adic-hodge/berger-de-rham-potentially-semistable.md)
 - [Pan's Fontaine–Mazur theorem](p-adic-hodge/pan-fontaine-mazur.md)
 - [The isogeny theorem of Gaudron and Rémond](heights/gaudron-remond-isogeny-bound.md)
-- [The locus of geometrically connected fibres](neron-models/ega-geometrically-connected-fibres.md)
 - [Buzzard's moduli problem at level V₁(5) is a projective curve over ℤ[1/30]](shimura-curves/buzzard-v15-moduli-problem.md)
 - [An automorphism fixing a full level-5 structure is the identity](shimura-curves/buzzard-lemma-2-2-level-5.md)
 - [Complex abelian surfaces with quaternionic multiplication, in lattice form](shimura-curves/complex-qm-abelian-surfaces-voight.md)

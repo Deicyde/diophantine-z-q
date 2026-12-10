@@ -57,6 +57,13 @@ Theorem 5.3 is reduced in Lean to the results it cites (some in consequence form
 remaining hypotheses, which are not proved, so `ZInQ.OneProof.frozenTarget` still takes Theorem 5.3 as
 one hypothesis, `hRC`.
 
+The restricted converse's record
+([docs/research/hrc-one-level-ratings.md](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/research/hrc-one-level-ratings.md))
+tracks a later reduction, through successive editions of one theorem (now
+`ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA`), and says that it is
+not yet valid at the manuscript's instance (Fidelity disclosure, the clearing source of `clrIn`); the reduction
+on this page is a different theorem, which the record does not rate.
+
 - [The cited results](printed-results.md)
 - [The remaining hypotheses](remaining-hypotheses.md)
 - [The opening reduction: root number $-1$](opening-reduction.md)

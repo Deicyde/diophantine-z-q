@@ -109,6 +109,8 @@ end IsLocalRing
 
 open CategoryTheory Limits
 
+universe u
+
 namespace AlgebraicGeometry
 
 /-- A germ of a global section, pulled back. -/
