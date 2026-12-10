@@ -2,6 +2,7 @@ import ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.CalV
 import ZInQKernel.Contrib.OneProof.Ms7Mx.S8.AddrDataS8
 import ZInQKernel.Contrib.OneProof.Ms7Mx.S8.Layer.Ms7Mx_SlotView_CalV
 import ZInQKernel.Contrib.OneProof.Ms7Mx.G5.C.Ms3Interface_CalCorePA
+import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.HD.Bridge
 
 /-! S8 phase-2 copy of `ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.CalV` (generated): its declarations over the phase-2
 slot types and the S8 package (the fixed targets of `Ms7Mx.S8` and `Ms7Mx.SlotView` in place of the
@@ -30,7 +31,7 @@ open ZInQ.Contrib.RC53Assist.Calibration (GenuineKummerData DiskArith GenuineLoc
 open ZInQ.Manuscript.RC.CalPoint (CentralPointData centralClassFunctional bookDuality)
 open ZInQ.Contrib.RC53Assist.DiskOrders (MordellWeilNumberFieldPrint finite_central_torsion)
 open ZInQ.Contrib.OneProof.Ms2Calibration.Disk (UnramifiedQuotientPrint ActiveQuotientPrint
-  GoodReductionV IsArithFrobenius TwistInvariantsCount SelDualityPrint SelH1Selmer
+  GoodReductionV IsArithFrobenius TwistInvariantsCount SelH1Selmer
   MordellWeilRankOne)
 open ZInQ.Manuscript.RC.KummerMaps (localTwist)
 open ZInQ.Contrib.RC53Assist.Calibration (centralChar isLocallyQuadAt_centralChar)
@@ -46,8 +47,8 @@ open ZInQ.Contrib.OneProof.Ms6Final.EmptyChain
 attribute [local instance] Nat.fact_prime_two
 variable {ℓ : ℕ} [(Ecurve ℓ).IsElliptic] {W : WData ℓ}
 /-- **The per-address calibration inputs, shared part** (tex 3987–4141): the fields of
-`Ms6AddressInputsNB` other than Milne's identity and `hPc` (names, types, order and meaning as
-there), over the package with views. Definition (data). -/
+`Ms6AddressInputsNB` shared by the two calibration forms over the package with views.
+Finite-level Selmer duality follows from the book statements in `B`. Definition (data). -/
 structure Ms6AddressInputsCoreNBVS8PA (pkg : ZInQ.Contrib.OneProof.Ms7Mx.S8.PackageS8 W) (B : CalibrationBookProps)
     (hc : CompanionFacts W.toRCData) (vL : ℤ) (cE : ℕ)
     (hN : ∀ q : ℕ, q.Prime → q ∣ 3 * ℓ → q ∣ 2 * CST.newformLevel (Ecurve ℓ))
@@ -84,7 +85,6 @@ structure Ms6AddressInputsCoreNBVS8PA (pkg : ZInQ.Contrib.OneProof.Ms7Mx.S8.Pack
         (fam_h_ne_zero hF.1 x) one_ne_zero))
     (W.toRCData.jrc (F.h x) W.toRCData.kfin) vL
   hTw : TwistInvariantsCount (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x))
-  hD : SelDualityPrint (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x))
   hSel : SelH1Selmer (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x)) shaA
   hMWr : MordellWeilRankOne (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x))
   tie : KummerLinkTie (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x))
@@ -342,7 +342,9 @@ def Ms6AddressInputsNBVS8PA.toUTC
   finite2 := by classical exact finite_central_torsion hMW (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x))
   pt := M.pt
   link := link_of_tie M.tie M.hKc
-  arith := diskArith_of_pinned hc.neg _ M.tA M.shaA M.htA M.hTw M.hD M.hSel M.hMWr
+  arith := diskArith_of_pinned hc.neg _ M.tA M.shaA M.htA M.hTw
+    (Ms7Mx.CalB.HD.selDualityPrint_of_bookProps B (addrG W hℓ.1 x (fam_h_ne_zero hF.1 x)))
+    M.hSel M.hMWr
   blocks := (M.blockFields hTr hIn hH).blocks
   hSG := fun v hv => (mem_kummerSupport_of_dvd (h := F.h x) (ℓ := ℓ)
     (m := ((pkg.fam Co Ce F hF).Ψ.r (cE + 1) : ℤ)) (a := 6 * F.h x * ℓ * 1)
