@@ -30,8 +30,8 @@ $h_x(2R)=\log41$ and one explicit integer comparison.
 - [A multiple of a small point](small-height-bound.md)
 
 A point of such small height has its abscissa in an explicit finite set: $14{,}008$ roots of
-$7{,}004$ primitive quadratics and $111$ rationals. An exact square test leaves only the
-two-torsion abscissas and the four translates of $R$.
+$7{,}004$ primitive quadratics and $111$ rationals. A necessary condition for being an abscissa,
+checked by a computation, leaves only the two-torsion abscissas and the four translates of $R$.
 
 - [The search box for small heights](search-box.md)
 - [An exact square test in $K_0$](square-test.md)
