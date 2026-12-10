@@ -89,13 +89,39 @@ predicate. The existing ratings record the edition and the proof-reading standar
    The manuscript's selected-row witnesses and torsion multiplier still need
    to be produced at their fixed data. [Voight, *Quaternion Algebras*, Theorem 42.3.2, Corollary 42.3.7, Remark 42.3.10](https://jvoight.github.io/quat-book.pdf)
 7. **`ccl`.** `Kq.ccl : CCLG D₀ kSel` gives `CCLDataIQ` under the companion
-   guard, including `CCLThm2_15AppliedWithUnits`. The relative trace must carry
-   the unit index at conductor one. The existing source audit identifies three
-   remaining passages for the exact anchor and norm relations. These are CM
-   reciprocity at level $N$ for non-maximal orders, descent of the
-   parametrization over ℚ, and the split-prime relation. Nekovář Proposition 4.8
-   supplies the inert-prime formula, and the located split-prime source is
-   Shah's preprint, Theorem 3.29. [Cai–Chen–Liu, Trans. AMS 370 (2018), Theorem 2.15, p. 3730](https://arxiv.org/abs/1601.04415) · [Shah, arXiv:2310.14543v2](https://arxiv.org/abs/2310.14543v2) · [Earlier CCL reduction](ccl-retire.md)
+   guard, including `CCLThm2_15AppliedWithUnits`. Perrin–Riou §3.1,
+   Proposition 1(i), gives both norm relations on $J_0(N)$ under the split
+   Heegner hypothesis, with any positive old conductor $d$ prime to $N$.
+   Section 3.3, Lemma 2(ii), gives the elliptic relation for the image under
+   a ℚ-rational modular parametrization. For $q\nmid dN$ split in $K$ it is
+   $\delta \operatorname{Tr}_{H_{dq}/H_d}(e_{dq}) =
+   (a_q-\sigma_{\mathfrak q}-\sigma_{\overline{\mathfrak q}})e_d$.
+   The inert equation uses $a_q$ alone. Here $\delta$ is
+   $[\mathcal O_K^\times:\mathbf Z^\times]$ at $d=1$ and one otherwise.
+   The Artin symbol of $(q)$ identifies the two split Frobenius factors as
+   inverses. In `NormRelationsWithUnits` the manuscript's $c=d,m=1$
+   specialization uses `cclUnitFactor K 1` at every conductor. At the
+   consumed companion, `E2ChainInputsS.unitFactor_eq_one` proves
+   `cclUnitFactor K 1 = 1`, so Perrin–Riou's $\delta$ is one in both
+   conductor cases. The author version of Cai–Chen–Liu §2.3, Theorem 2.13,
+   also gives both equations.
+   [Perrin–Riou, Bull. Soc. Math. France 115 (1987), pp. 429–430 and 432](https://www.numdam.org/item/BSMF_1987__115__399_0.pdf) · [Cai–Chen–Liu journal record](https://doi.org/10.1090/tran/7053) · [Cai–Chen–Liu author version, p. 7](https://arxiv.org/pdf/1601.04415)
+
+   Howard §2.3 uses this split formula at the fixed anticyclotomic prime
+   $p$, with $p$ prime to the class number and old conductor a squarefree
+   product of Kolyvagin primes. Howard §1.7 and Bertolini–Darmon
+   Proposition 3.2 give the inert relation for their Kolyvagin primes.
+   Darmon Proposition 1.12(1) displays the two inverse terms for a new
+   split prime, with squarefree old conductor.
+   [Howard, Compos. Math. 140 (2004), §§1.7 and 2.3, pp. 1456 and 1464–1465](https://doi.org/10.1112/S0010437X04000569) · [Bertolini–Darmon, J. Reine Angew. Math. 412 (1990), Proposition 3.2](https://www.math.mcgill.ca/darmon/pub/Articles/Research/04.Kolyvagin-descent/paper.pdf) · [Darmon, CRM Proc. Lecture Notes 4, Proposition 1.12](https://doi.org/10.1090/crmp/004/04)
+
+   `FullAnchor` still needs a compatible family of proper ideal lattices at
+   the fixed level orientation, its CM reciprocity identification with
+   `ringClassField (conductorOrder K d)`, and the comparison of the
+   ℚ-rational parametrization with `phiAn` on that family. The individual
+   triples in `GenuineHeegnerAnchor` do not encode the relation between
+   the lattices at $d$ and $dq$ used in the norm theorem.
+   [Earlier CCL reduction](ccl-retire.md) · [Full anchor](../../ZInQKernel/Contrib/CloudB3E2Norm/H20DictFields.lean#L103)
 8. **`kolyvagin`.** `Lv.P.kolyvagin : KolyvaginThm1Printed` asks for the
    Mordell–Weil rank and finiteness of the full Tate–Shafarevich group for
    analytic rank $r\leq 1$. The reviewed preprint states both ranks and
