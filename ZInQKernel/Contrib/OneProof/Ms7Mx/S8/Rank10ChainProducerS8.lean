@@ -31,10 +31,13 @@ namespace ZInQ.Contrib.OneProof.Ms7Mx.S8
 open NumberField IsDedekindDomain
 open ZInQ.Contrib.CloudB3RC53
 open ZInQ.Manuscript.RC ZInQ.Manuscript.RC.Wiring ZInQ.Manuscript.RC.BaseZeroLimit
+open ZInQ.Manuscript.RC.Uniform
 open ZInQ.Contrib.OneProof.Ms7Mx.SlotView
 open ZInQ.Contrib.OneProof.Ms7Mx.SPW (chainTextInputsOf)
 open ZInQ.Contrib.OneProof.GenuineSelmerW (famU famU_le)
+open ZInQ.Contrib.OneProof.GenuineSelmerB (CentralKummerDims fourMap baseCx kummerK0)
 open ZInQ.Manuscript.RC.SelmerComplex (Places)
+open ZInQ.Contrib.OneProof.Ms7Mx.E3.CentralFibre (ConeHEquiv)
 open ZInQ.Contrib.OneProof.Ms7Mx.E3.NoChainBZ (noChainPresOfStaged kx kx_closed exists_kx_divPoint
   exists_chModelData)
 open ZInQ.Contrib.OneProof.Ms7Mx.E3.NoChainBZ.BP0 (bprimeP0 bprimeP0_quasiIso bprimeP0_hbG hβK_holds
@@ -58,22 +61,24 @@ variable {ℓ : ℕ} [(Ecurve ℓ).IsElliptic] {C : TateCoef (Ecurve ℓ)} {D : 
   (hML : MLDLevel.MilneLocalDualityPrintLevelwiseSign) (cE : ℕ)
   (hTB : ∀ s, ZInQ.Contrib.OneProof.Ms2Calibration.TraceBounds ℓ cE (G.r s))
 
-/-- **The base-zero model at the S8 chain view of the address `0`**, its point the base point of a
-conductor-one anchor at `(cp, emb, κ)`. -/
-theorem chainViewModel_produced (hG : Ms2Heegner.GrossHeegnerOrbitOrientation C.K (Ecurve ℓ) cp emb κ)
+/-- The central comparison at the retained chain core of address `0`, and the base-zero model
+at its view after choosing the expansions. Its point belongs to the anchor at `(cp, emb, κ)`. -/
+theorem chainCoreModel_produced (hG : Ms2Heegner.GrossHeegnerOrbitOrientation C.K (Ecurve ℓ) cp emb κ)
     (Mh : E3.R10Inputs.R10HeadlineInputs ℓ C.K) (h3l : ∀ q, q.Prime → q ∣ 3 * ℓ → q ∣ 2 * CST.newformLevel (Ecurve ℓ))
     (hℓ : 0 < ℓ) (h2 : Module.finrank ℚ C.K = 2) (hD : ∀ i, (G.I i).D = (D.kfin : ℚ))
     (hsp : ∀ s, 2 ≤ (placesOf C.K (G.r s)).ncard) (hrd : ∀ s, ¬ ((G.r s : ℕ) : ℤ) ∣ discr C.K)
-    (h788 : SelmerComplex.NekovarProp788ii C.K) (hT : TateWiring.FrobeniusTrace (Ecurve ℓ)) (hLf : Lf ≠ 0)
-    (D' : RCData ℓ) (hp ht) :
-    ∃ (Mv : BaseZeroChainViewModel C ((chainCoreRetargetS8 (chainWitnessS8 hI J M cp hcf hrk gap e Lf pr
-        hsplit hPT hGD hML cE hTB).toCore D').toView hp ht))
-      (Dh : PrintsArith.HeegnerPointData (Ecurve ℓ))
-      (hA : ZInQ.Contrib.CloudB3E2.NormCochain.FullAnchor (Ecurve ℓ) C.K cp emb κ Dh),
-      Mv.P = MsHeegnerStages.anchorBasePoint hA := by
-  revert hp ht
+    (h788 : SelmerComplex.NekovarProp788ii C.K) (hT : TateWiring.FrobeniusTrace (Ecurve ℓ)) (hLf : Lf ≠ 0) :
+    let T := chainWitnessS8 hI J M cp hcf hrk gap e Lf pr hsplit hPT hGD hML cE hTB
+    let V := T.toCore.toData
+    CentralKummerDims (fourMap Rings.rhoT (baseCx V.model famU_le V.f V.ps.length V.hs))
+      (kummerK0 ‹_› C.K (placesTwoN C.K ℓ) Mh.hFull) ∧
+    ∀ (D' : RCData ℓ) (hp : IsTExpansion (chainCoreRetargetS8 T.toCore D').uP (D'.uPrim F 0))
+      (ht : IsTExpansion (chainCoreRetargetS8 T.toCore D').uT (D'.uTilde F 0)),
+        ∃ (Mv : BaseZeroChainViewModel C ((chainCoreRetargetS8 T.toCore D').toView hp ht))
+          (Dh : PrintsArith.HeegnerPointData (Ecurve ℓ))
+          (hA : ZInQ.Contrib.CloudB3E2.NormCochain.FullAnchor (Ecurve ℓ) C.K cp emb κ Dh),
+          Mv.P = MsHeegnerStages.anchorBasePoint hA := by
   generalize hTd : chainWitnessS8 hI J M cp hcf hrk gap e Lf pr hsplit hPT hGD hML cE hTB = T
-  intro hp ht
   set A := SV2Chain.coreOf J M cp emb κ print hcf hrk gap e with hAdef
   have hh := ZInQ.Contrib.OneProof.Ms7Mx.E4.family_h_zero F
   have htc := J.htc
@@ -134,6 +139,17 @@ theorem chainViewModel_produced (hG : Ms2Heegner.GrossHeegnerOrbitOrientation C.
   obtain ⟨hm, c, hc, hcd⟩ := hWm
   have h' := rankCast Mh.hP hm.symm hc.symm
     ⟨Dc, hq, R10Stages.ChainP0.stagesP0 A Pt hPt hadm hspl M.hpos Jc, b₀, hJ'⟩
+  have hd := E3.R10Inputs.dims ‹_› Mh.hP
+  let V₀ := T.toCore.toData
+  have heq (s : ℕ) :
+      (V₀.model s).d0 = (c s).d0 ∧ (V₀.model s).d1 = (c s).d1 ∧ (V₀.model s).d2 = (c s).d2 :=
+    ⟨(hcd s).1, (hcd s).2.1, (hcd s).2.2.1⟩
+  refine ⟨ZInQ.Contrib.CentralQ.central_of_kummerPerfect Mh.hP V₀.model famU_le V₀.f V₀.ps.length V₀.hs
+    (ConeHEquiv.congrY (by simp only [(heq _).1]) (by simp only [(heq _).2.1])
+      (by simp only [(heq _).2.2]) h'.choose)
+    (by rw [ConeHEquiv.congrY_qd]; exact h'.choose_spec.1)
+    hd.1 hd.2.1 hd.2.2.1 hd.2.2.2, ?_⟩
+  intro D' hp ht
   have hAn := Item4.exists_anchor_eq_of_hPt A cp emb κ (fun _ _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) M.hpos hPt
   obtain ⟨Dh, hA, hAP⟩ := hAn
@@ -144,7 +160,6 @@ theorem chainViewModel_produced (hG : Ms2Heegner.GrossHeegnerOrbitOrientation C.
       hcf.2.2.2.2.2.1 hq (hcf.2.2.2.2.2.2.1 q hq (dvd_mul_of_dvd_right hqN 2)))
     (Ms2Heegner.splitsIn_of_unitSquareAt A.P.hr A.P.hgen hcf.1 hcf.2.2.2.2.2.1 Nat.prime_two
       (hcf.2.2.2.2.2.2.1 2 Nat.prime_two (dvd_mul_right 2 _)))
-  have hd := E3.R10Inputs.dims ‹_› Mh.hP
   let V := (chainCoreRetargetS8 T.toCore D').toView hp ht
   have hmodel : V.model = T.model := chainView_model_retarget T D' hp ht
   have hblocks (s : ℕ) :

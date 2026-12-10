@@ -92,10 +92,11 @@ theorem baseZeroModelAtS8_noChain_of_core (iwasawa : IwasawaGenerators)
   have hN := Ms7Mx.E9.nc_level_ne_zero G.toFamily
   have h3l := Ms71Final.Conj.producer_hNNB hM ℓ hadm
   let M := Ms7Mx.E3.R10Inputs.r10HeadlineInputs h3l hadm.1 hk hN B hSel
-  exact Ms7Mx.E3.NoChainBZ.ncViewModel_of_inputs P cd
+  have hmodel := Ms7Mx.E3.NoChainBZ.ncCoreModel_of_inputs P cd
     hcf (fun t => coreHrkKNB (D₀ := D₀) (kSel := kSel) hc t) (Lf ℓ h F 0) hLf (noChainCoreFOf I)
-    rfl hp ht M h3l hadm.1 h2 (Ms7Mx.E9.hsplitProvedNB ℓ h hadm hcf F hc) hrd
+    M h3l hadm.1 h2 (Ms7Mx.E9.hsplitProvedNB ℓ h hadm hcf F hc) hrd
     (fun s => (hOver s).1) h788 milne iwasawa (frobTrace3 hES ℓ) (fun s => (Classical.choose hc).r_trace s)
+  exact hmodel.2 rfl hp ht
 
 /-- The no-chain case of Lemma 8.11 at the original S8 package. -/
 theorem baseZeroModelAtS8_noChain (iwasawa : IwasawaGenerators)

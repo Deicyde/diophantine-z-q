@@ -3,12 +3,12 @@ import ZInQKernel.Contrib.OneProof.Ms7Mx.E3.NoChainBZ.R10HeadInputs
 import ZInQKernel.Contrib.OneProof.R10Stages.ChainP0Glue
 
 /-!
-# Rank 10: the no-chain view model at a no-chain view over any base datum `D′`
-**`ncViewModel_of_inputs`** (PROVED): the base-zero view model at `(P.toCoreVOf (zL … Lz) … Nc).toView hp ht`
-over `D′` with `D′.kfin = D.kfin` (the S8 slot's datum), from the shared headline inputs `M`, the
-level fact, the moving-prime facts and the counted rows: the stage inputs come from `R10Inputs`,
-the admissibility from the anchor (`Ms3Coherence`), the Heegner data from main's
-`heegnerDataSqrt_of_staged`. Kind: PROVED.
+# Rank 10: the no-chain model before choosing the expansions
+
+`ncCoreModel_of_inputs` gives the central comparison on the retained core, then the
+base-zero view model for each choice of expansions over a datum with the same `kfin`.
+The stage inputs come from `R10Inputs`, the admissibility from the anchor (`Ms3Coherence`),
+and the Heegner data from `heegnerDataSqrt_of_staged`.
 -/
 
 noncomputable section
@@ -23,19 +23,19 @@ open ZInQ.Contrib.OneProof.Ms7Mx.SlotView (zL zL_closed anchorU datumU StartPin0
   BaseZeroViewModel)
 open ZInQ.Contrib.OneProof.Ms7Mx.E9 (NoChainInputs noChainPresOf noChainE2InputsOf)
 open ZInQ.Contrib.OneProof.Ms4Address
+open ZInQ.Contrib.OneProof.GenuineSelmerB (CentralKummerDims fourMap baseCx kummerK0)
+open ZInQ.Contrib.OneProof.GenuineSelmerW (famU_le)
 open ZInQ.Contrib.OneProof.MsHeegnerStages
 open scoped Classical
 
-variable {ℓ : ℕ} [hE : (Ecurve ℓ).IsElliptic] {C : TateCoef (Ecurve ℓ)} {D D' : RCData ℓ}
+variable {ℓ : ℕ} [hE : (Ecurve ℓ).IsElliptic] {C : TateCoef (Ecurve ℓ)} {D : RCData ℓ}
   {F : Family} {G : GenuineFamilyMovingCharacter C.K ℓ F.Q} {I : NoChainInputs (D := D) (x := (0 : Addr F.b)) G}
 
-/-- **The no-chain view model from the shared inputs.** Kind: PROVED. -/
-theorem ncViewModel_of_inputs (P : StartPin0F I) (cd : ZInQ.Contrib.OneProof.Ms4Repair.CCLData C)
+/-- The retained no-chain core's central comparison, and its base-zero model after choosing
+expansions. -/
+theorem ncCoreModel_of_inputs (P : StartPin0F I) (cd : ZInQ.Contrib.OneProof.Ms4Repair.CCLData C)
     (hcomp : ZInQ.Contrib.OneProof.CommonCoordinateLeaf.CompanionFact D)
     (hrk : ∀ t, ¬ ((G.r (t + 1) : ℕ) : ℤ) ∣ D.kfin) (Lz : ℤ) (hL : Lz ≠ 0) (Nc : NoChainCoreF (ℓ := ℓ) C F 0)
-    (hk : D'.kfin = D.kfin)
-    (hp : IsTExpansion (P.toCoreVOf (zL I cd hcomp hrk Lz) (zL_closed I cd hcomp hrk Lz) Nc).uP (D'.uPrim F 0))
-    (ht : IsTExpansion (P.toCoreVOf (zL I cd hcomp hrk Lz) (zL_closed I cd hcomp hrk Lz) Nc).uT (D'.uTilde F 0))
     (M : R10Inputs.R10HeadlineInputs ℓ C.K)
     (h3l : ∀ q, q.Prime → q ∣ 3 * ℓ → q ∣ 2 * ZInQ.Contrib.CloudB3RC53.CST.newformLevel (Ecurve ℓ))
     (hℓ : 0 < ℓ) (h2 : Module.finrank ℚ C.K = 2) [IsTotallyComplex C.K]
@@ -43,8 +43,12 @@ theorem ncViewModel_of_inputs (P : StartPin0F I) (cd : ZInQ.Contrib.OneProof.Ms4
     (hD : ∀ i, (G.I i).D = (D.kfin : ℚ)) (h788 : NekovarProp788ii C.K) (h28 : Limits.MilneADT_I_2_8)
     (hI : IwasawaGenerators) (hT : TateWiring.FrobeniusTrace (Ecurve ℓ)) {cE : ℕ}
     (hb : ∀ s, ZInQ.Contrib.OneProof.Ms2Calibration.TraceBounds ℓ cE (G.r s)) :
-    Nonempty (BaseZeroViewModel C ((P.toCoreVOf (zL I cd hcomp hrk Lz) (zL_closed I cd hcomp hrk Lz)
-      Nc).toView hp ht)) := by
+    let N := P.toCoreVOf (zL I cd hcomp hrk Lz) (zL_closed I cd hcomp hrk Lz) Nc
+    CentralKummerDims (fourMap Rings.rhoT (baseCx N.model famU_le N.f 0 N.hs))
+      (kummerK0 hE C.K (placesTwoN C.K ℓ) M.hFull) ∧
+    ∀ {D' : RCData ℓ}, D'.kfin = D.kfin →
+      ∀ (hp : IsTExpansion N.uP (D'.uPrim F 0)) (ht : IsTExpansion N.uT (D'.uTilde F 0)),
+        Nonempty (BaseZeroViewModel C (N.toView hp ht)) := by
   have hh := ZInQ.Contrib.OneProof.Ms7Mx.E4.family_h_zero F
   have hdisc : discr C.K = D.kfin := discr_of_sqrt (noChainPresOf I).hr (noChainPresOf I).hgen
     hcomp.1 hcomp.2.1 hcomp.2.2.2.2.2.1
@@ -80,6 +84,10 @@ theorem ncViewModel_of_inputs (P : StartPin0F I) (cd : ZInQ.Contrib.OneProof.Ms4
     (Ms2Heegner.splitsIn_of_unitSquareAt (noChainPresOf I).hr (noChainPresOf I).hgen hcomp.1
       hcomp.2.2.2.2.2.1 Nat.prime_two (hcomp.2.2.2.2.2.2.1 2 Nat.prime_two (dvd_mul_right 2 _)))
   have hd := R10Inputs.dims hE M.hP
+  let N := P.toCoreVOf (zL I cd hcomp hrk Lz) (zL_closed I cd hcomp hrk Lz) Nc
+  refine ⟨ZInQ.Contrib.CentralQ.central_of_kummerPerfect M.hP N.model famU_le N.f 0 N.hs
+    Dc hq hd.1 hd.2.1 hd.2.2.1 hd.2.2.2, ?_⟩
+  intro D' hk hp ht
   exact ⟨viewModelOfCone _ M.hP M.hdiv (by rw [hk]; exact hheeg) hR Dc hq hd.1 hd.2.1 hd.2.2.1 hd.2.2.2
     κ hκ bK hbK _ b₀ hJ⟩
 
