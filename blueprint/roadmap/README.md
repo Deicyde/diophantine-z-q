@@ -103,7 +103,7 @@ hand-written prose.
 
 ### The height input
 
-- [Overview: the height input](height-input.md)
+- [Overview: the height input](height/height-input.md)
 - [The minimal height hypothesis from the literature](height-decomposition/README.md)
 - [An ineffective height estimate through von Känel's bound (nasqret/z-in-q-lean)](height-von-kanel-note.md)
 
