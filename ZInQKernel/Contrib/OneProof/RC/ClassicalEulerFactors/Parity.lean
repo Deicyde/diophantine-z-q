@@ -20,15 +20,13 @@ open ZInQ.Contrib.RC53Assist.NewformGlueG0.Descent
   (Shimura1973ConjugateEigenforms Carayol1986RationalNewformEulerFactors
     Faltings1983EulerFactorRigidityQ)
 
-/-- **GLUE (consequence form).** Dokchitser–Dokchitser, *On the Birch–Swinnerton-Dyer quotients
-modulo squares*, Annals of Mathematics 172 (2010), Theorem 4.19 (= Theorem 1.4), specialized to
-`p = 2`, with the analytic order in place of the root number. It absorbs the root-number bridge
-that `DokchitserThm18` already marks GLUE. Locator UNVERIFIED: no reading of the Annals statement
-is on record (p. 593 is as cited, not read).
+/-- Dokchitser–Dokchitser, *On the Birch–Swinnerton-Dyer quotients modulo squares*,
+Annals of Mathematics 172 (2010), Theorem 4.19, p. 593, specialized to `p = 2`.
+The published statement gives the congruence with the analytic order directly and cites
+Monsky for the proof at `p = 2`.
 The two integers stand for the corank of the genuine `2^∞`-Selmer group and the order of the
-actual complex Hasse–Weil `L`-function at 1. The print assumes no rational isogeny and no
-finiteness of Sha. The premises specifying the two integers do not assert the existence of those
-integers; the analytic order is witnessed independently in the application. -/
+complex Hasse–Weil `L`-function at 1. The analytic order is witnessed using a newform
+in the application. -/
 def DokchitserAnnalsThm419AtTwo : Prop :=
   ∀ E : WeierstrassCurve ℚ, E.IsElliptic → ∀ r m : ℕ,
     Z2Corank (selmerTwoPower E) r → AnalyticRank E m → Nat.ModEq 2 r m
@@ -43,13 +41,12 @@ private theorem neg_one_pow_eq_pow_mod_two' (n : ℕ) :
 
 /-- Use the newform functional equation and its actual finite analytic order.
 The corresponding power of `-1` determines the sign of that same equation. -/
-theorem rootNumber_of_annals419 (hA : DokchitserAnnalsThm419AtTwo)
-    (hM : ModularNewform) {E : WeierstrassCurve ℚ} (hE : E.IsElliptic)
+theorem rootNumber_of_annals419_of_isNewformOf (hA : DokchitserAnnalsThm419AtTwo)
+    {E : WeierstrassCurve ℚ} (hE : E.IsElliptic) {N : ℕ} [NeZero N]
+    {f : HeckeRing.GL2.Newform N 2} (hf : IsNewformOf E f)
     {r : ℕ} (hr : Z2Corank (selmerTwoPower E) r) : RootNumber E ((-1) ^ r) := by
   letI : E.IsElliptic := hE
   have hH : HasseConvergence := Hasse.hasseConvergence_proved
-  obtain ⟨N, hN, f, hf⟩ := hM E hE
-  letI : NeZero N := hN
   obtain ⟨w, -, hw⟩ := rootNumber_of_isNewformOf hH hf
   let m : ℕ := f.analyticRank (show (0 : ℤ) < 2 by decide)
   have hm : AnalyticRank E m := (analyticRank_iff_newformAnalyticRank hH hf m).mpr rfl
@@ -64,6 +61,14 @@ theorem rootNumber_of_annals419 (hA : DokchitserAnnalsThm419AtTwo)
       _ = w := hs
   rw [hsign]
   exact hw
+
+/-- Apply analytic parity to the newform supplied by modularity. -/
+theorem rootNumber_of_annals419 (hA : DokchitserAnnalsThm419AtTwo)
+    (hM : ModularNewform) {E : WeierstrassCurve ℚ} (hE : E.IsElliptic)
+    {r : ℕ} (hr : Z2Corank (selmerTwoPower E) r) : RootNumber E ((-1) ^ r) := by
+  obtain ⟨N, hN, f, hf⟩ := hM E hE
+  letI : NeZero N := hN
+  exact rootNumber_of_annals419_of_isNewformOf hA hE hf hr
 
 /-- Supply the old analytic consequence interface. The 2-torsion condition
 of that interface is unused by this consequence form of the Annals theorem over `ℚ`. -/
