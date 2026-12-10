@@ -21,9 +21,10 @@ theorem bfhNonvanishing_of_hoffsteinLuo (hHL : HoffsteinLuo) (hTS : BFHTwistSign
   intro A hA hM w hw S hS hbad
   obtain ⟨D, hD, -, -, hsplit, hL⟩ := (hHL A hA hM S hS hbad).nonempty
   have htw := hTS A hA hM w hw D hD (fun p hp hpbad => hsplit p (hbad p hp hpbad))
+  have hsign := congrArg Int.sign (rootNumber_eq_one_of_centralNonzero htw hL)
   refine ⟨D, hD, Int.sign_eq_one_iff_pos.mp ?_, hsplit, hL⟩
   rw [mul_comm w D, Int.sign_mul]
-  exact rootNumber_eq_one_of_centralNonzero htw hL
+  simpa only [Int.sign_mul, Int.sign_sign, Int.sign_one] using hsign
 
 /-- The genus-partner nonvanishing from the Hoffstein–Luo print already used
 by Theorem 5.3, using its existing newforms and the proved twist equation. -/
