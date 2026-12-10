@@ -75,6 +75,9 @@ theorem startStageAt_fiberDim_atT_of_centralRanks
 section Slots
 
 open ZInQ.Contrib.OneProof.Ms5Final.EmptyChain
+open ZInQ.Contrib.OneProof.Ms2Switches ZInQ.Contrib.OneProof.Ms3Switches
+open ZInQ.Manuscript.RC.SelmerComplex (Places)
+open ZInQ.Contrib.OneProof.Ms7E9 (NoChainPres noChainTieNq noChainTieQ)
 
 variable {ℓ : ℕ} [(Ecurve ℓ).IsElliptic] {C : TateCoef (Ecurve ℓ)}
   {F : Family} {x : Addr F.b} {U : Ultrafilter ℕ} {hU : (U : Filter ℕ) ≤ cofinite}
@@ -100,6 +103,50 @@ theorem noChainStartStage_atT (N : NoChainCoreV C F x U hU)
   refine ⟨lamT, hr, fun hne => ?_⟩
   exact startStageAt_fiberDim_atT_of_centralRanks (noChainXS8 N) _ _ _ lamT hr.1
     height_span_X N.m1 (card_cD1 N.m0 N.m1) (card_cD2 N.m1 N.m2) hcent hne
+
+/-- Only primes away from `(t)` need a chain witness after the central comparison. -/
+theorem chainSwitchLeavesS8_of_offT (V : ChainData C F x U hU)
+    (hcent : CentralRanks (fourMap rhoT (fcMap V.X (algebraMap Lambda LambdaT))))
+    (hoff : ∀ (P : Ideal Lambda) [P.IsPrime] (hP : P.height = 1),
+      P ≠ Ideal.span {2} → P ≠ tP →
+      ∃ (lamP : cD2 V.m1 V.m2 0 → Localization.AtPrime P) (h : IsRepAt V.X V.start.lam.lam P lamP),
+        ∀ (hne : uprimAt V.X (σV V.m0 V.m1 V.m2) V.start.z V.start.hz (Localization.AtPrime P)
+          (FractionRing Lambda) lamP h.1 ≠ 0),
+        (chainStartStageS8 V P hP h hne).fiberDim (resAt P) ≠ 1 →
+          Nonempty (BuiltNqChain P hP (chainStartStageS8 V P hP h hne) (fun _ => True)) ∨
+            Nonempty (BuiltQChain P hP (chainStartStageS8 V P hP h hne) (fun _ => True))) :
+    ChainSwitchLeavesS8 V := by
+  intro P _ hP h2
+  by_cases ht : P = tP
+  · subst P
+    obtain ⟨lamT, hr, hdim⟩ := chainStartStage_atT V hcent
+    exact ⟨lamT, hr, fun hne hbad => (hbad (hdim hne)).elim⟩
+  · exact hoff P hP h2 ht
+
+/-- The tied switching source of the no-chain core likewise needs a
+switching witness only away from `(t)`. -/
+theorem noChainSwitchLeaves9S8_of_offT {D : RCData ℓ} {Ψ : FamilyMovingCharacter C.K ℓ F.Q}
+    (Np : NoChainPres C D F x Ψ) [∀ s, DecidableEq (Places C.K (Np.S₀ s))]
+    (N : NoChainCoreV C F x U hU)
+    (hcent : CentralRanks (fourMap rhoT (fcMap (noChainXS8 N) (algebraMap Lambda LambdaT))))
+    (hoff : ∀ (P : Ideal Lambda) [P.IsPrime] (hP : P.height = 1),
+      P ≠ Ideal.span {2} → P ≠ tP →
+      ∃ (lamP : cD2 N.m1 N.m2 0 → Localization.AtPrime P)
+        (h : IsRepAt (noChainXS8 N) N.start.lam.lam P lamP),
+        ∀ (hne : uprimAt (noChainXS8 N) (σV N.m0 N.m1 N.m2) N.start.z N.start.hz
+          (Localization.AtPrime P) (FractionRing Lambda) lamP h.1 ≠ 0),
+        (noChainStartStageS8 N P hP h hne).fiberDim (resAt P) ≠ 1 →
+          Nonempty (BuiltNqChain P hP (noChainStartStageS8 N P hP h hne)
+            (noChainTieNq Np U (P := P) (hP := hP))) ∨
+          Nonempty (BuiltQChain P hP (noChainStartStageS8 N P hP h hne)
+            (noChainTieQ Np U (P := P) (hP := hP)))) :
+    NoChainSwitchLeaves9S8 Np N := by
+  intro P _ hP h2
+  by_cases ht : P = tP
+  · subst P
+    obtain ⟨lamT, hr, hdim⟩ := noChainStartStage_atT N hcent
+    exact ⟨lamT, hr, fun hne hbad => (hbad (hdim hne)).elim⟩
+  · exact hoff P hP h2 ht
 
 end Slots
 
