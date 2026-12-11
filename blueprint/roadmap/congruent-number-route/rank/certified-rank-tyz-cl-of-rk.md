@@ -23,7 +23,7 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 ## Depends on
 
 - [The class-number hypothesis in positive-rank form](certified-rank-tyz-cl-rk.md)
-- [The certified rank hypothesis with class numbers](../../redei/certified-rank-tyz-cl.md)
+- [The certified rank hypothesis with class numbers](../redei/certified-rank-tyz-cl.md)
 
 ## Proof depends on
 

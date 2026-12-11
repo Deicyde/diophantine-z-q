@@ -15,13 +15,13 @@ The 4-rank statement holds by Rédei's theorem, which gives the implication with
 
 - [The Tian–Yuan–Zhang hypothesis in positive-rank form](certified-rank-tyz-rk.md)
 - [The class-number hypothesis in positive-rank form](certified-rank-tyz-cl-rk.md)
-- [The 4-rank statement](../../redei/four-rank/four-rank-statement.md)
+- [The 4-rank statement](../redei/four-rank/four-rank-statement.md)
 
 ## Proof depends on
 
-- [Rédei's theorem on the 4-rank](../../redei/four-rank/redei-theorem.md)
-- [Rédei's formula from the 4-rank statement](../../redei/bits/formula-from-four-rank.md)
-- [The genus sum of class numbers is the genus sum of Rédei bits](../../redei/genus-sums-agree.md)
+- [Rédei's theorem on the 4-rank](../redei/four-rank/redei-theorem.md)
+- [Rédei's formula from the 4-rank statement](../redei/bits/formula-from-four-rank.md)
+- [The genus sum of class numbers is the genus sum of Rédei bits](../redei/genus-sums-agree.md)
 
 ## Sources
 

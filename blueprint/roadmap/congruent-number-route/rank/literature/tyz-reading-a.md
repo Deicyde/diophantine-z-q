@@ -32,7 +32,7 @@ is a hypothesis, not proved here.
 
 - [Entire continuations of the L-series of an elliptic curve](l-series-continuation.md)
 - [The first genus sum $T^{\rm Cl}_{5a}$](genus-sum-5a.md)
-- [The genus sum of class numbers](../../../redei/class-number-genus-sum.md)
+- [The genus sum of class numbers](../../redei/class-number-genus-sum.md)
 
 ## Sources
 

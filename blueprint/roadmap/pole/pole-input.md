@@ -26,7 +26,7 @@ converse by the [certified rank hypothesis](../congruent-number-route/certified-
 - [Pole completeness from certified rank](../congruent-number-route/README.md): an explicit descent, with the 2-Selmer groups
   written as linear systems in Legendre symbols ([Proposition 0](../selmer/README.md)), reduces pole completeness
   to certified rank.
-- [The row-5b determinant](../congruent-number-route/rank-5b/README.md), [Rédei's formula](../redei/README.md) and
+- [The row-5b determinant](../congruent-number-route/rank-5b/README.md), [Rédei's formula](../congruent-number-route/redei/README.md) and
   [the rank hypothesis as positive rank](../congruent-number-route/rank/README.md) derive certified rank from Tian–Yuan–Zhang's
   Theorem 3.5(2) in reading A and from Gross–Zagier.
 

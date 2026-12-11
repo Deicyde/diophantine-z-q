@@ -24,7 +24,7 @@ Hecke's continuation; Hecke's continuation is proved
 ## Depends on
 
 - [Entire continuations of the L-series of an elliptic curve](l-series-continuation.md)
-- [The genus sum of class numbers](../../../redei/class-number-genus-sum.md)
+- [The genus sum of class numbers](../../redei/class-number-genus-sum.md)
 
 ## Sources
 

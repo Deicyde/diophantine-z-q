@@ -16,7 +16,7 @@ differentiable everywhere, with $F(s)=L(E,s)$ whenever $\operatorname{Re}s>3/2$
 entire function at a point is its order there as an analytic function, a value in
 $\{0,1,2,\dots\}\cup\{\infty\}$. $T^{\rm Cl}_{5a}(d)$ and $T^{\rm Cl}_{5b}(d)$ in $\mathbb Z/2$ are
 the [first genus sum](../congruent-number-route/rank/literature/genus-sum-5a.md) and the
-[genus sum of class numbers](../redei/class-number-genus-sum.md) of row 5b. The hypotheses and the
+[genus sum of class numbers](../congruent-number-route/redei/class-number-genus-sum.md) of row 5b. The hypotheses and the
 intermediate conclusion are:
 
 - Theorem 3.5(2) in reading A: for every squarefree natural number $d\equiv5\pmod8$ and every
@@ -74,7 +74,7 @@ At the tag `route-k-final` the theorem is
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [Entire continuations of the L-series of an elliptic curve](../congruent-number-route/rank/literature/l-series-continuation.md)
 - [The first genus sum $T^{\rm Cl}_{5a}$](../congruent-number-route/rank/literature/genus-sum-5a.md)
-- [The genus sum of class numbers](../redei/class-number-genus-sum.md)
+- [The genus sum of class numbers](../congruent-number-route/redei/class-number-genus-sum.md)
 - [Gross–Zagier: a simple zero gives a point of infinite order](../congruent-number-route/rank/literature/gross-zagier.md)
 - [Tian–Yuan–Zhang's Theorem 3.5(2) in reading A](../congruent-number-route/rank/literature/tyz-reading-a.md)
 - [The class-number hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-tyz-cl-rk.md)

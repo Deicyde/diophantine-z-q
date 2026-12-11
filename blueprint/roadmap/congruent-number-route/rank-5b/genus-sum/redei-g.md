@@ -18,7 +18,7 @@ The definition does not assume reciprocity. Under reciprocity and $y(B)=1$ the c
 $\kappa_\rho(B)$, $\rho\in B$, are all equal (Lemma 2.2), and since $\sum_{\rho\in B}y_\rho=1$ the first
 case is their common value $\kappa(B)$; this is Rédei's form $g(B)=\kappa(B)$. For odd squarefree $n$
 and a nonempty $B$ with $d_B=\prod_{p\in B}p\equiv7,3$ or $1\pmod8$, [Rédei's
-formula](../../../redei/redei-formula.md) identifies $g_n(B)$ with the parity of the order of the
+formula](../../redei/redei-formula.md) identifies $g_n(B)$ with the parity of the order of the
 subgroup of squares $2\mathrm{Cl}$ of the class group of $\mathbb Q(\sqrt{-d_B})$.
 
 ## Depends on

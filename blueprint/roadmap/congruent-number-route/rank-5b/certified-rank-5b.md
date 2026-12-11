@@ -13,8 +13,8 @@ theorems here, the middle two are not:
 
 - *Row 5b of Smith's table* (elementary, reproved in tyz-5b §§2–3 by a forest expansion of
   determinants and Rédei's formulas for the 4-ranks of class groups; here
-  [Theorem 3.6](genus-sum/theorem-3-6.md) and [Rédei's formula](../../redei/redei-formula.md) through
-  [the agreement of the two genus sums](../../redei/genus-sums-agree.md)): for squarefree
+  [Theorem 3.6](genus-sum/theorem-3-6.md) and [Rédei's formula](../redei/redei-formula.md) through
+  [the agreement of the two genus sums](../redei/genus-sums-agree.md)): for squarefree
   $n\equiv5\pmod8$,
   $\det M_{5b}$ equals the genus sum
   $T_{5b}(n)=\sum_{d_0\equiv7,\,d_1\equiv3\,(8)}g(d_0)g(d_1)\mathcal L_1(n/d_0d_1)$ modulo $2$, where

@@ -24,7 +24,7 @@ not used.
 
 ## Depends on
 
-- [The genus sum of class numbers](../../../redei/class-number-genus-sum.md)
+- [The genus sum of class numbers](../../redei/class-number-genus-sum.md)
 - [Infinitely many rational solutions of $y^2=x^3-d^2x$](infinitely-many-points.md)
 
 ## Sources

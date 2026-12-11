@@ -18,7 +18,7 @@ are theorems here, the other two are not:
 - *Rédei's formula*: for odd squarefree $n$ and every nonempty set $B$ of primes of $n$ with
   $d_B\equiv7,3$ or $1\pmod8$, $g_n(B)$ is the parity of $\#2\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))$. So
   $T_{5b}(n)$ is the genus sum of the previous item. This is a theorem here: [Rédei's
-  formula](../../redei/redei-formula.md).
+  formula](../redei/redei-formula.md).
 - *Gross–Zagier*, over an auxiliary imaginary quadratic field $K$ that satisfies the Heegner
   hypothesis and has $L(C_n^K,1)\ne0$ (Bump–Friedberg–Hoffstein), for the curve
   $C_n$, which is modular because it has complex multiplication by $\mathbb Z[i]$: analytic rank one
@@ -33,7 +33,7 @@ CR₃^TYZ differs from the row-5b form only in its last condition: $\det M_{5b}=
 $T_{5b}(n)=1$. By [Theorem 3.6](genus-sum/theorem-3-6.md) the two conditions coincide for these $n$,
 so CR₃^TYZ implies [CR₃^5b](certified-rank-5b.md) ([CR₃^TYZ implies
 CR₃^5b](certified-rank-5b-of-tyz.md)). The form of the hypothesis with the class numbers
-$\#2\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))$ in place of $g_n(B)$ is in the [Rédei chapter](../../redei/README.md).
+$\#2\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))$ in place of $g_n(B)$ is in the [Rédei chapter](../redei/README.md).
 
 ## Depends on
 

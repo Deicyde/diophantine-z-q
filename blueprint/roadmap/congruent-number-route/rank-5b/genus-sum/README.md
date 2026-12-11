@@ -4,7 +4,7 @@ Row 5b of Smith's Table 2 says that for squarefree $n\equiv5\pmod8$ the determin
 genus sum $T_{5b}(n)$ of Tian, Yuan and Zhang (Theorem 3.6). Here Rédei's $g$ is defined from the
 bits through the cofactors $\kappa_\rho(B)$ of the Laplacian of a block, so both sides depend only on
 the bits $a_{pq}$, $y_p$, $z_p$ of the primes of $n$. That this $g$ is the parity of a class number
-is [Rédei's formula](../../../redei/redei-formula.md); it is not needed in this section.
+is [Rédei's formula](../../redei/redei-formula.md); it is not needed in this section.
 
 Most statements are about bits $a_{ij}$, $y_i$, $z_i$ on an abstract finite set $V$; for the primes of
 $n$, $V$ is the set of primes, and the odd number is still written $n$, as in the rest of the

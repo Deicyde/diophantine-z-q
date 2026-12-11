@@ -13,8 +13,8 @@ one-block partition. No identity with their printed sum is proved here.
 
 ## Depends on
 
-- [The genus class number](../../../redei/genus-class-number.md)
-- [The genus sum of class numbers](../../../redei/class-number-genus-sum.md)
+- [The genus class number](../../redei/genus-class-number.md)
+- [The genus sum of class numbers](../../redei/class-number-genus-sum.md)
 
 ## Sources
 

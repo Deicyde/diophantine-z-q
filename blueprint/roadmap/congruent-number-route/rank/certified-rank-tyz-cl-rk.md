@@ -30,7 +30,7 @@ from reading A and the Gross–Zagier statement
 
 ## Depends on
 
-- [The genus sum of class numbers](../../redei/class-number-genus-sum.md)
+- [The genus sum of class numbers](../redei/class-number-genus-sum.md)
 
 ## Sources
 
