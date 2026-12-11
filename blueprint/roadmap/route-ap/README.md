@@ -7,8 +7,8 @@ Green–Tao–Ziegler theory of linear equations in primes. Route AP replaces th
 pattern by the statement 22P_AP, that the good slope primes contain arbitrarily long arithmetic
 progressions, through a change in the completeness proof only: **the polynomial is unchanged**,
 and so are the slope predicate and soundness. Since 22P_AP follows from Szemerédi's theorem in the
-primes and the positive density of the good slope primes, both proved here, the twenty-two-prime
-pattern is no longer a hypothesis of the main theorem.
+primes and the positive relative upper density of the good slope primes, both proved here, the
+twenty-two-prime pattern is no longer a hypothesis of the main theorem.
 
 The obstacle is the common difference: a progression of many primes has a difference divisible by
 every small prime to a high power, so its slopes have poles at the old primes $S_b$, which
@@ -53,7 +53,7 @@ $u/v$ and $A+10-u/v$ gives, with the constant slope $-10$, a representation of $
 
 ## 22P_AP from Green–Tao
 
-The good slope primes have positive relative density
+The good slope primes have positive relative upper density
 ([Proposition D](../density/README.md)), and every such set of primes contains arbitrarily long
 progressions ([Szemerédi's theorem in the primes](../green-tao/README.md)).
 

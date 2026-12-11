@@ -2,11 +2,11 @@
 
 > **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
-The hypothesis CR₃^TYZ_Cl,Rk implies the class-number form CR₃^TYZ_Cl of the certified rank
-hypothesis.
+Assume that $C_d(\mathbb Q)$ is finitely generated for every natural number $d\ne0$. Then the
+hypothesis CR₃^TYZ_Cl,Rk implies the class-number form CR₃^TYZ_Cl of the certified rank hypothesis.
 
-Along the way: CR₃^TYZ_Cl,Rk implies CR₃^TYZ_Cl under the assumption that $C_d(\mathbb Q)$ is
-finitely generated for every natural number $d\ne0$.
+The implication also holds without the assumption; the Lean of that unconditional form is kept at
+the tag route-k-final.
 
 **Proof sketch.** First under the assumption. Let $d\equiv5\pmod8$ be a squarefree positive integer
 with $|\mathrm{Sel}_2(C_d)|=8$ and $T^{\mathrm{Cl}}_{5b}(d)=1$. Then $d\ne0$, so $C_d(\mathbb Q)$ is

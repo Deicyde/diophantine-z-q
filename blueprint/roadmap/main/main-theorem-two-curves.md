@@ -57,7 +57,7 @@ infinite order; CR₃^DL,Adm,Rk
 - [Proposition AP: progressions of good slope primes give the slope representation](../route-ap/proposition-ap.md)
 - [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
 - [Szemerédi's theorem in the primes holds](../green-tao/dense-theorem.md)
-- [Proposition D: the good slope primes have positive relative density](../density/proposition-d.md)
+- [Proposition D: the good slope primes have positive relative upper density](../density/proposition-d.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 
 ## Sources
