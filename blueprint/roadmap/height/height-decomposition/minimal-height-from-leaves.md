@@ -1,0 +1,57 @@
+# The minimal height hypothesis from twenty statements
+
+The [minimal height hypothesis](../../multiplication/certificate/six-contact-min.md) follows from the
+twenty statements of this chapter taken together: theorems from the literature, grouped by the
+theory they come from ([Shimura curves of discriminant 6](shimura-curves/README.md),
+[abelian varieties](abelian-varieties/README.md),
+[Néron models, semistable reduction and monodromy](neron-models/README.md),
+[Faltings 1983 and Faltings heights](heights/README.md),
+[p-adic Hodge theory](p-adic-hodge/README.md),
+[Galois representations of modular forms](modular-galois/README.md)). Of the twenty statements from
+the literature, seventeen are published statements, some of them specialized or weakened; and three
+are consequences of published theorems, which take further theorems to reach from the print. The
+project's strict convention, which counts a published statement only once its reading against the
+print and its review are complete and find it in its printed form, counts six of the twenty as
+published (thirteen without the strictest reading of seven flagged statements). None of the twenty
+is proved here.
+
+The proof follows the manuscript's proof of its Theorem 4.1 at the one instance the main theorem
+uses, which the project has split into named steps, each proved from these statements and the steps
+before it. Among them are the existence of an unramified vertical prime above each prime $p>324$ in
+the Hecke cover, along the steps of the project's Lemma NV; the inequalities between heights, from
+the analytic uniformization, the existence of Néron models, the bounds of the section on heights and
+the results on semistable reduction and Néron models; the Galois representation of a newform as a
+subrepresentation of the Tate module of $J_1(N)$, with its semisimplicity and its conductor; and the
+last stretch, from the level bound, the theta point and the height inequalities to the minimal
+height hypothesis.
+
+## Depends on
+
+- [The minimal height hypothesis](../../multiplication/certificate/six-contact-min.md)
+
+## Proof depends on
+
+- [Pazuki's comparison of the theta height with the Faltings height](heights/pazuki-bound.md)
+- [The Deligne–Serre theorem](modular-galois/deligne-serre.md)
+- [Hodge–Tate weights of the representation of a newform](modular-galois/kato-hodge-tate-weights.md)
+- [Carayol's theorem on the conductor](modular-galois/carayol-conductor.md)
+- [Berger's theorem: de Rham representations are potentially semistable](p-adic-hodge/berger-de-rham-potentially-semistable.md)
+- [Pan's Fontaine–Mazur theorem](p-adic-hodge/pan-fontaine-mazur.md)
+- [The isogeny theorem of Gaudron and Rémond](heights/gaudron-remond-isogeny-bound.md)
+- [Buzzard's moduli problem at level V₁(5) is a projective curve over ℤ[1/30]](shimura-curves/buzzard-v15-moduli-problem.md)
+- [An automorphism fixing a full level-5 structure is the identity](shimura-curves/buzzard-lemma-2-2-level-5.md)
+- [Complex abelian surfaces with quaternionic multiplication, in lattice form](shimura-curves/complex-qm-abelian-surfaces-voight.md)
+- [Complex QM abelian surfaces carry a compatible principal polarization](shimura-curves/principal-polarization-qm-surfaces.md)
+- [A model on which Galois acts as on the moduli objects is canonical](shimura-curves/moduli-model-is-canonical.md)
+- [Grothendieck's semistable reduction theorem](neron-models/semistable-reduction-theorem.md)
+- [Frobenius on the Tate module of Shimura's abelian variety](modular-galois/shimura-af-frobenius.md)
+- [The lower bound for the Faltings height](heights/bost-lower-bound.md)
+- [Von Känel's bound for the heights of modular Jacobians](heights/javanpeykar-bound.md)
+- [The moduli map of the level-three Shimura curve is holomorphic](shimura-curves/family-over-complex-shimura-curve.md)
+- [The Hodge–Tate theorem of Tate and Raynaud for abelian varieties](p-adic-hodge/fontaine-hodge-tate-abelian.md)
+- [Every abelian variety is projective](abelian-varieties/abelian-varieties-are-projective.md)
+- [Colmez's p-adic periods of an abelian variety, on a proper model](p-adic-hodge/colmez-periods-on-a-proper-model.md)
+
+## Sources
+
+- [The decomposition](../../../sources/height-decomposition-locators.md#the-decomposition)

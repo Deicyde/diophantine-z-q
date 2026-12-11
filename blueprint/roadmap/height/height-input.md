@@ -6,7 +6,7 @@ $h(u)\le H_6(D)\,M_{S_{\rm mul}}(u)^{24}$, with an explicit constant. Both headl
 published theorem: its proof combines refereed theorems and exact computations with new arguments, the
 manuscript's and this project's, reviewed only by AI models.
 
-**The manuscript's proof: the height decomposition.** [The height-decomposition chapter](../height-decomposition/README.md)
+**The manuscript's proof: the height decomposition.** [The height-decomposition chapter](height-decomposition/README.md)
 follows the manuscript's proof of Theorem 4.1 and reduces the minimal height hypothesis in Lean to open statements:
 published theorems, consequences of them, statements from unrefereed sources and a few of the manuscript's
 own claims, on a Shimura curve of discriminant 6, complex multiplication, abelian varieties,

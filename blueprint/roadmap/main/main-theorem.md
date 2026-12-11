@@ -48,7 +48,7 @@ Theorem 5.3 as a hypothesis.
 
 **The open statements.** The single proof is this theorem with the minimal height hypothesis
 replaced by the statements from the literature that imply it
-([the height-decomposition chapter](../height-decomposition/README.md)), and pole completeness replaced
+([the height-decomposition chapter](../height/height-decomposition/README.md)), and pole completeness replaced
 by its inputs: Theorem 5.3, Cassels' Theorem 1.1 and three printed theorems.
 
 **The other headline.** The congruent-number route proves the same target statement with a different

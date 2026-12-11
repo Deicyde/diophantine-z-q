@@ -28,7 +28,7 @@ flowchart TD
 
 | Route | Lean | Proved in that Lean | Assumed |
 | --- | --- | --- | --- |
-| [Elliot's route](main/main-theorem.md) | this fork's main, `ZInQ.OneProof.frozenTarget` | the construction; Theorem 1.1 from the two inputs; the height input from the open statements of [the height decomposition](height-decomposition/README.md); pole completeness from Theorem 5.3, Cassels' Theorem 1.1 and three printed theorems | the open statements of the height decomposition: published theorems and consequences of published theorems, with their counts in the chapter's overview; Theorem 5.3, the manuscript's own theorem, reduced in Lean to cited results and one structure of remaining hypotheses; Cassels' Theorem 1.1 of 1962 as printed, a pairing on Ш and its $m$-criterion for every elliptic curve over $\mathbb Q$, from which Lean proves the Cassels–Tate pairing on the curves $E_\ell$ in the form Poonen and Stoll print; three printed theorems that give a point of infinite order on each curve $E_\ell$ of analytic rank one (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms and Gross–Zagier's Theorem 7.3) |
+| [Elliot's route](main/main-theorem.md) | this fork's main, `ZInQ.OneProof.frozenTarget` | the construction; Theorem 1.1 from the two inputs; the height input from the open statements of [the height decomposition](height/height-decomposition/README.md); pole completeness from Theorem 5.3, Cassels' Theorem 1.1 and three printed theorems | the open statements of the height decomposition: published theorems and consequences of published theorems, with their counts in the chapter's overview; Theorem 5.3, the manuscript's own theorem, reduced in Lean to cited results and one structure of remaining hypotheses; Cassels' Theorem 1.1 of 1962 as printed, a pairing on Ш and its $m$-criterion for every elliptic curve over $\mathbb Q$, from which Lean proves the Cassels–Tate pairing on the curves $E_\ell$ in the form Poonen and Stoll print; three printed theorems that give a point of infinite order on each curve $E_\ell$ of analytic rank one (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms and Gross–Zagier's Theorem 7.3) |
 | [The congruent-number route](main/main-theorem-reading-a-gross-zagier.md) | the tag `route-k-final` (`ZInQ.Contrib.GaussFE.frozenTarget_of_sixContactMin_tyzThm35ReadingA_grossZagier`) | at that tag: the construction, for a variant of the pole polynomial; Theorem 1.1 from the minimal height hypothesis and the certified rank hypothesis; that hypothesis from the two statements on the right | the minimal height hypothesis, whole; Tian–Yuan–Zhang's Theorem 3.5(2) in reading A, a reading that no refereed text found by the project states (glue); the Gross–Zagier statement, a consequence of Gross–Zagier with an auxiliary field and modularity |
 
 [docs/one-proof/OPEN.md](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/one-proof/OPEN.md)
@@ -37,7 +37,7 @@ lists every open statement of Elliot's route with its Lean statement, source and
 **The height input.** Both headlines assume the minimal form of the six-contact height estimate, the one
 instance of the manuscript's Theorem 4.1 that the proof uses. It is not a published theorem: its proof
 combines refereed theorems and exact computations with new arguments, the manuscript's and this
-project's, reviewed only by AI models. [The height-decomposition chapter](height-decomposition/README.md)
+project's, reviewed only by AI models. [The height-decomposition chapter](height/height-decomposition/README.md)
 derives it from statements of the literature. It may also be assumed in its $j$-form, a bound on the height
 of the Hauptmodul value (not a published theorem) from which the minimal form is proved. A separate
 project reaches an ineffective height estimate by another route
@@ -104,7 +104,7 @@ hand-written prose.
 ### The height input
 
 - [Overview: the height input](height/height-input.md)
-- [The minimal height hypothesis from the literature](height-decomposition/README.md)
+- [The minimal height hypothesis from the literature](height/height-decomposition/README.md)
 - [An ineffective height estimate through von Känel's bound (nasqret/z-in-q-lean)](height/von-kanel-note.md)
 
 ### The pole input
