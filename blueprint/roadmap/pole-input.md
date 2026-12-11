@@ -10,6 +10,7 @@ gives a headline theorem.
 
 **Elliot's route.** This is the manuscript's own argument, for the manuscript's polynomial, whose zeros put
 points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$.
+
 - [Theorem 5.2 from Theorem 5.3](pole-completeness-from-5-3/README.md): a simultaneous 2-descent builds two
   curves $E_n$, $E_{n\theta}$ whose 2-Selmer groups have dimension $3$; Lemma 5.4 (from the Cassels–Tate
   pairing) turns that into Selmer corank one, the restricted converse gives analytic rank one, and a
@@ -23,6 +24,7 @@ points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$.
 **The congruent-number route.** A variant of the pole polynomial, for the congruent number curves
 $C_\ell:y^2=x(x-\ell)(x+\ell)$, keeps the elementary direction (Lemma 5.1) and replaces the restricted
 converse by the [certified rank hypothesis](route-k/certified-rank.md).
+
 - [Pole completeness from certified rank](route-k/README.md): an explicit descent, with the 2-Selmer groups
   written as linear systems in Legendre symbols ([Proposition 0](selmer/README.md)), reduces pole completeness
   to certified rank.

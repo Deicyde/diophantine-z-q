@@ -114,6 +114,7 @@ with Hecke's continuation and the functional equation, which are proved. The pro
 until fork issue #77. Its Lean is kept at the tag `route-k-final` and pinned upstream in
 elliotglazer/diophantine-z-q, and nasqret/z-in-q-lean builds on it; the project note
 `docs/research/rs-pole.md` records why it was adopted. Its pages are:
+
 - [the certified rank hypothesis](../route-k/certified-rank.md);
 - the [chapter on pole completeness from certified rank](../route-k/README.md), and the chapters on
   [Proposition 0](../selmer/README.md), [the row-5b determinant](../rank-5b/README.md),

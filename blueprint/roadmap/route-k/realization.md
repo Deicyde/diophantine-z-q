@@ -24,6 +24,7 @@ coordinate $(s(\beta),0,[\,\cdot\mid\beta])$ is a certificate for the product. L
 and $x=s+1$.
 
 *The first curve* ($d_1$, on $P\cup\{q_0\}\cup R_P\cup R_T$).
+
 - (1) Each $r_\ell$ has exactly one nonzero bit inside this set, at its partner $q_0$; the partner
    lemma removes all of them and identifies $\Sigma(\mathcal C_{d_1})$ with
    $\Sigma(\mathcal C_\Sigma)$, $\mathcal C_\Sigma$ the configuration on
@@ -39,6 +40,7 @@ and $x=s+1$.
    of $\beta$.
 
 *The second curve* ($d_2$, on $P\cup R_P\cup\{q_0\}\cup T\cup R_T$).
+
 - (5) The gluing lemma applies with $g=q_0$, $G=T$, glue primes $r_\ell$ and $S'=P\cup R_P$. The glued
    vertex has class $q_0\theta\equiv3\pmod8$ by (θ1). For $p\in P$,
    $\sum_{\ell\in T}[\ell/p]=[\theta/p]=0$, because $\theta=\prod_{\ell\in T}\ell$; and
