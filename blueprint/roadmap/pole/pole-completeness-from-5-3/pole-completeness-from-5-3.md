@@ -7,7 +7,7 @@ Theorem 5.2, for the manuscript's pole polynomial.
 This is the manuscript's derivation in Section 5.1. The single proof derives pole
 completeness through it from its hypotheses Theorem 5.3, Cassels' Theorem 1.1 and the three printed
 inputs, and passes the result to
-[the main theorem by Elliot's route](../main/main-theorem.md).
+[the main theorem by Elliot's route](../../main/main-theorem.md).
 
 **Proof sketch.** Lemma 5.4 at the curves $E_\ell$ follows from Cassels' theorem, through
 [the pairing in Poonen and Stoll's form](pairing-ps-form.md). With Theorem 5.3 it gives
@@ -22,8 +22,8 @@ The single proof is `ZInQ.OneProof.frozenTarget`, with Theorem 5.3 as `hRC` and 
 
 ## Depends on
 
-- [Pole completeness](../main/statements/pole-completeness.md)
-- [Theorem 5.3: the restricted converse](../restricted-converse/restricted-converse.md)
+- [Pole completeness](../../main/statements/pole-completeness.md)
+- [Theorem 5.3: the restricted converse](../../restricted-converse/restricted-converse.md)
 - [The cited input: Cassels' Theorem 1.1](cited-inputs.md)
 - [The three printed inputs for a point of infinite order](printed-rank-inputs.md)
 
@@ -38,6 +38,6 @@ The single proof is `ZInQ.OneProof.frozenTarget`, with Theorem 5.3 as `hRC` and 
 
 ## Sources
 
-- [Theorem 5.2](../../sources/manuscript.md#theorem-52)
-- [Theorem 5.3](../../sources/manuscript.md#theorem-53)
-- [Section 5.1](../../sources/manuscript.md#section-51)
+- [Theorem 5.2](../../../sources/manuscript.md#theorem-52)
+- [Theorem 5.3](../../../sources/manuscript.md#theorem-53)
+- [Section 5.1](../../../sources/manuscript.md#section-51)

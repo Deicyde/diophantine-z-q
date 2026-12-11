@@ -28,7 +28,7 @@ input $B$ as above, the descent works in four steps:
   point on each curve. Rescaled to abscissas $A$ and $Az^2$, those points give the witnesses.
 
 That derivation is formalized here (fork issue #83), with Lemma 5.4 proved from the Cassels–Tate
-pairing on the curves $E_\ell$ in the form Poonen and Stoll print ([pole completeness from the restricted converse](../../pole-completeness-from-5-3/README.md)). It leaves Theorem 5.3; Cassels' Theorem 1.1 of
+pairing on the curves $E_\ell$ in the form Poonen and Stoll print ([pole completeness from the restricted converse](../../pole/pole-completeness-from-5-3/README.md)). It leaves Theorem 5.3; Cassels' Theorem 1.1 of
 1962 as printed, from which Lean proves that form; and three printed theorems (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms
 and Gross–Zagier's Theorem 7.3). Theorem 5.3 is the manuscript's own theorem, proved in its Sections 7–9 and
 Appendices E–G ([the restricted converse](../../restricted-converse/README.md)). The [pole obstruction](../../multiplication/pole-obstruction.md),

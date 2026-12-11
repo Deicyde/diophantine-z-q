@@ -38,7 +38,7 @@ $\mathbb Z_2$-corank $1$, then its L-function vanishes to order exactly $1$ at $
 formalized (fork issue #83), from Theorem 5.3, Cassels' Theorem 1.1 (from which Lean proves the
 Cassels–Tate pairing on the curves $E_\ell$ in the form Poonen and Stoll print), and three printed
 theorems, which give a point of infinite order on each curve of analytic rank one
-([pole completeness from the restricted converse](../pole-completeness-from-5-3/README.md)). This theorem
+([pole completeness from the restricted converse](../pole/pole-completeness-from-5-3/README.md)). This theorem
 keeps pole completeness as its hypothesis, and the single proof combines the two. The proof
 of Theorem 5.3 itself (Sections 7–9 and Appendices E–G) uses Kato's Euler system, Waldspurger's formula,
 Bump–Friedberg–Hoffstein, Nekovář's Selmer complexes and Gross–Zagier–Kolyvagin. In Lean it is reduced

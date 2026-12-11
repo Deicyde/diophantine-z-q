@@ -25,4 +25,4 @@ $m\ge1$, and $x=mH$. No finiteness of $Ш/qШ$ or of $Ш[q]$ is needed.
 
 ## Sources
 
-- [Lemma 5.4](../../sources/manuscript.md#lemma-54)
+- [Lemma 5.4](../../../sources/manuscript.md#lemma-54)

@@ -22,4 +22,4 @@ So $a_n(h)=a_n(E_\ell)$ for every $n\ge1$, and Gross–Zagier at the level of $h
 
 ## Sources
 
-- [Lemma 5.5](../../sources/manuscript.md#lemma-55)
+- [Lemma 5.5](../../../sources/manuscript.md#lemma-55)

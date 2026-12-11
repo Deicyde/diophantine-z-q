@@ -29,7 +29,7 @@ order:
 
 **Why this family (Remark 7.1).** The congruence $\ell\equiv11\pmod{12}$ comes from pole completeness:
 its proof applies Theorem 5.3 to exactly two such parameters, whose Selmer coranks are one by
-[Lemma 5.4](../../pole-completeness-from-5-3/lemma-5-4.md). The fixed $\ell$ is odd, prime to $3$ and
+[Lemma 5.4](../../pole/pole-completeness-from-5-3/lemma-5-4.md). The fixed $\ell$ is odd, prime to $3$ and
 not a square. The proof uses the full rational two-torsion of $E_\ell$, the absence of complex
 multiplication, the rational two-isogeny and the roots $0,\ell,-3\ell$ (in Lemma 7.16). Constants may
 depend on the fixed curve; nothing is claimed uniformly in $\ell$. In Lean the curve is `Ecurve ℓ` and

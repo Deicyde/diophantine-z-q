@@ -31,5 +31,5 @@ None.
 
 ## Sources
 
-- [Lemma 5.4](../../sources/manuscript.md#lemma-54)
-- [Lemma 5.5](../../sources/manuscript.md#lemma-55)
+- [Lemma 5.4](../../../sources/manuscript.md#lemma-54)
+- [Lemma 5.5](../../../sources/manuscript.md#lemma-55)

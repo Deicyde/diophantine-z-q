@@ -11,7 +11,7 @@ they have no complex multiplication.
 
 ## How the theorem is used
 
-[Pole completeness from the restricted converse](../pole-completeness-from-5-3/README.md) applies
+[Pole completeness from the restricted converse](../pole/pole-completeness-from-5-3/README.md) applies
 Theorem 5.3 to the two curves $E_n$ and $E_{n\theta}$ of the simultaneous 2-descent, after Lemma 5.4 has
 turned their 2-Selmer dimension three into corank one. These are its only applications, which is why the
 theorem is stated for this family only.

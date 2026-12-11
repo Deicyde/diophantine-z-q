@@ -21,4 +21,4 @@ None.
 
 ## Sources
 
-- [Section 5.1](../../sources/manuscript.md#section-51)
+- [Section 5.1](../../../sources/manuscript.md#section-51)

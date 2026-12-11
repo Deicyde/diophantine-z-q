@@ -113,7 +113,7 @@ hand-written prose.
 
 #### Elliot's route
 
-- [Pole completeness from the restricted converse (Theorem 5.2 from Theorem 5.3)](pole-completeness-from-5-3/README.md)
+- [Pole completeness from the restricted converse (Theorem 5.2 from Theorem 5.3)](pole/pole-completeness-from-5-3/README.md)
 - [The restricted converse (Theorem 5.3)](restricted-converse/README.md)
 
 #### The congruent-number route

@@ -24,4 +24,4 @@ $\dim F[2]=0$ and $r+s=1$.
 
 ## Sources
 
-- [Lemma 5.4](../../sources/manuscript.md#lemma-54)
+- [Lemma 5.4](../../../sources/manuscript.md#lemma-54)
