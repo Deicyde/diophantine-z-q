@@ -33,7 +33,6 @@ of its factors does.
 ## Informally uses
 
 - [The multiplication-by-n formulas](../division-polynomial-multiplication.md)
-- [Fixed point codes by division polynomials](../../model/descent/fixed-point-codes.md)
 
 ## Sources
 
