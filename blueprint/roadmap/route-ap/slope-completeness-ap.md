@@ -3,6 +3,7 @@
 Assume pole completeness. Let $n_1,n_2\in\mathbb Z$, $n_3=n_1n_2$ and
 $c=(c_*,c_*n_1,c_*n_2,c_*n_3)$. If $t\in\mathbb Q$ satisfies conditions 1, 2′, 3, 4 (for some
 $B_0$), then
+
 $$\mathrm{Slope}(t,\ell_0;c).$$
 
 **Proof sketch.** As for the completeness of the slope certificate for a true triple, except for

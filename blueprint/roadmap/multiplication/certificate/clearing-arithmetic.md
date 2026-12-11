@@ -1,7 +1,9 @@
 # The clearing inequalities
 
 For every $B\in\{1,4\}$ and every $v\in\{0,1,2\}$, with $C=14B$, $D=51C$ and $E=52C+v+4$,
+
 $$2E-C-2D>v\qquad\text{and}\qquad 2E-C-2v=103C+8\ge4 .$$
+
 Moreover $52\cdot56+4=2916$, $52\cdot14+4=732$, $v_2(12)=2$, $v_3(12)=1$ and $v_p(12)=0$ for
 every prime $p\ge5$.
 

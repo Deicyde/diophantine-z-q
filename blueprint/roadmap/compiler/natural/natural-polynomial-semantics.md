@@ -3,7 +3,9 @@
 Let $\mathcal N$ be the five-input natural precision circuit, with variable count
 $1{,}305{,}811$ and polynomial $[\![\mathcal N]\!]\in\mathbb Z[X_0,\dots,X_{1305810}]$ (call nodes
 denoting literal substitution into the power template). For every $c\in\mathbb N^5$,
+
 $$\bigl(\exists z\in\mathbb N^{1305806},\ [\![\mathcal N]\!](c,z)=0\bigr)\iff\operatorname{accepts}(c),$$
+
 where $\operatorname{accepts}$ is the precision relation: with $(n,\kappa,a,l,j)$ the signed
 decoding of $c$, the early tests $n\notin\mathcal C$, $\kappa\ne0$, $a,l\ge1$, $j=na$, the
 admissibility of $l,a,j$, and the strict tests $|r(a,j)-n|<\epsilon_l$ and

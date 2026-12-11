@@ -10,12 +10,15 @@ of node $j$ of $\mathcal P$ is defined in node order by
 $\mathrm{val}(\mathrm{const}\ c)=c$, $\mathrm{val}(\mathrm{var}\ i)=y_i$,
 $\mathrm{val}(\mathrm{add}\ j\ j')=\mathrm{val}(j)+\mathrm{val}(j')$ and
 $\mathrm{val}(\mathrm{mul}\ j\ j')=\mathrm{val}(j)\,\mathrm{val}(j')$. Put
+
 $$T_{\mathcal P}(y_0,\dots,y_{V_{\mathcal P}-1})=\mathrm{val}^{\mathcal P}_y(\mathrm{root}_{\mathcal P}).$$
 
 **Values of the circuit.** For $\theta:\mathbb N\to\mathbb Z$ the value $\mathrm{val}_\theta(j)$ of node
 $j$ of $\mathcal N$ is defined in node order by the same four rules and, for a call node
 $\mathrm{call}\ (a,b,c)\ w$,
+
 $$\mathrm{val}_\theta(\mathrm{call}\ (a,b,c)\ w)=T_{\mathcal P}\bigl(\mathrm{val}_\theta(a),\mathrm{val}_\theta(b),\mathrm{val}_\theta(c),\theta_w,\theta_{w+1},\dots,\theta_{w+V_{\mathcal P}-4}\bigr).$$
+
 The value of the circuit is $\mathcal N(\theta)=\mathrm{val}_\theta(\mathrm{root})$.
 
 **Polynomial.** $[\![\mathcal N]\!]$ is the polynomial of the natural circuit defined in the natural

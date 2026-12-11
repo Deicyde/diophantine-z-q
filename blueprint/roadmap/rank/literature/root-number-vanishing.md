@@ -2,6 +2,7 @@
 
 *Vanishing at the centre* is the following assertion. For every natural number $d$ with
 $d\equiv5\pmod8$ and $d$ squarefree, and every entire continuation $F$ of $L(C_d,s)$,
+
 $$F(1)=0.$$
 
 This is what root number $-1$ gives at the centre of the functional equation: there

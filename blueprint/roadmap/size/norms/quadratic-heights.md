@@ -14,7 +14,9 @@ at most $H$. Then:
 $u\pm u'=\bigl((ac'\pm a'c)+(bc'\pm b'c)s\bigr)/(cc')$ has size at most $2H^2$;
 $uu'=\bigl((aa'+2bb')+(ab'+a'b)s\bigr)/(cc')$ has size at most $3H^2$; $2u=(2a+2bs)/c$ has size
 at most $2H$. For the quotient multiply by the conjugate:
+
 $$\frac uu'=\frac{c'\bigl((aa'-2bb')+(a'b-ab')s\bigr)}{c\,(a'^2-2b'^2)},$$
+
 where $a'^2-2b'^2\ne0$ because $a'+b's\ne0$ and $\sqrt2$ is irrational; the size is at most
 $3H^3$. All these are at most $3H^4$. For (3), reducing a fraction does not increase the
 absolute values of its numerator and denominator.

@@ -1,10 +1,12 @@
 # Fixed point codes by division polynomials
 
 For every integer $n\ge1$, $\psi_n(P_0)\ne0$ and
+
 $$\iota(n)=\bigl(0,\ \operatorname{re}x_n,\ \operatorname{im}x_n,\ \operatorname{re}y_n,\
 \operatorname{im}y_n\bigr),\qquad
 x_n=x(P_0)-\frac{\psi_{n+1}(P_0)\psi_{n-1}(P_0)}{\psi_n(P_0)^2},\quad
 y_n=\frac{\psi_{2n}(P_0)}{2\psi_n(P_0)^4},$$
+
 where $\operatorname{re}(u+vs)=u$, $\operatorname{im}(u+vs)=v$ and the $\psi_k$ are the division
 polynomials of $E$ ($A=-11243+7950s$). For $n\ge1$, $\iota(-n)$ is obtained from $\iota(n)$
 by negating its last two coordinates, and $\iota(0)=(1,0,0,0,0)$.

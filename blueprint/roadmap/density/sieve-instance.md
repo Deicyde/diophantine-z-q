@@ -5,7 +5,9 @@ $F(U,V)=(\ell U)^2+(b+\ell V)^2$ on the box $\mathcal B=[-K,K]\times[-K-1,K]$, e
 multiplicity, by the primes $q\le w$ with $q\equiv1\pmod4$ and $q\ne\ell$, with density
 $\nu(q)=(2q-1)/q^2$ and level $w^2$; the total mass is $X=(2K+1)(2K+2)$. Then the number of points of
 $\mathcal B$ whose value is coprime to all these primes is at most
+
 $$\frac XS+w^8(4K+4),$$
+
 where $S$ is the Selberg sum of the sieve, and $S\ge(\log w)/10$ if $\ell\ge5$.
 
 **Proof sketch.** The Selberg sieve bound. By the local densities, $\rho(d)=\nu(d)d^2$ for $d\mid P$, so

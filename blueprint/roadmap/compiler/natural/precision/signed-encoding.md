@@ -2,8 +2,10 @@
 
 The *signed encoding* $\operatorname{enc}:\mathbb Z\to\mathbb N$ and its *decoding*
 $\operatorname{dec}:\mathbb N\to\mathbb Z$ are
+
 $$\operatorname{enc}(n)=\begin{cases}2n,&n\ge0,\\-2n-1,&n<0,\end{cases}\qquad
 \operatorname{dec}(c)=\begin{cases}c/2,&c\text{ even},\\-(c+1)/2,&c\text{ odd}.\end{cases}$$
+
 A tuple $c=(c_0,c_1,c_2,c_3,c_4)\in\mathbb N^5$ of precision inputs decodes, in this fixed
 order, to $(n,\kappa,a,l,j)=(\operatorname{dec}c_0,\dots,\operatorname{dec}c_4)\in\mathbb Z^5$.
 

@@ -6,8 +6,10 @@ three branches:
 1. $Q=0$, $R=0$ and $P=1$;
 2. $Q=0$, $0<R$ and $P=0$;
 3. $0<Q$ and there are natural numbers $b,m,a_0,a_1,a_2$ with (C.3)
-   $$\mathrm{Alpha}(a_0,Q+4,R+1),\quad b=a_0+Q^2+2,\quad m+Q^2+1=bQ,\quad P<m,$$
-   $$\mathrm{Alpha}(a_1,b,R),\quad \mathrm{Alpha}(a_2,b,R+1),\quad P+ba_1\equiv Qa_1+a_2\pmod m .$$
+
+    $$\mathrm{Alpha}(a_0,Q+4,R+1),\quad b=a_0+Q^2+2,\quad m+Q^2+1=bQ,\quad P<m,$$
+
+    $$\mathrm{Alpha}(a_1,b,R),\quad \mathrm{Alpha}(a_2,b,R+1),\quad P+ba_1\equiv Qa_1+a_2\pmod m .$$
 
 The compiler's power macro introduces $b,m,a_0,a_1,a_2$ in this order (before the
 witnesses of the inner macros), writes the strict inequalities $0<R$, $0<Q$, $P<m$ and the

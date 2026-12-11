@@ -3,8 +3,10 @@
 Let $a,y,z$ be bits on a finite set $V$ and $L=L_V$ their Laplacian on $V$; its rows sum to zero.
 Define the $(V\sqcup V)$-square matrix $M_1$ and its bordering $M_{5b}$ from the bits as in Smith's
 matrices:
+
 $$M_1=\begin{pmatrix}L+L^{\mathsf T}&L^{\mathsf T}\\ L&D_z\end{pmatrix},\qquad
 M_{5b}=\begin{pmatrix}M_1&(0,y)\\ (0,y)^{\mathsf T}&0\end{pmatrix}.$$
+
 For the bits of a natural number $n$ these are Smith's $M_1$ and $M_{5b}$. Let
 $P(c,d)=\begin{pmatrix}D_d&L^{\mathsf T}\\ L&D_c\end{pmatrix}$ for $c,d\in\mathbb F_2^V$, the matrix
 whose determinant is [a sum over forests](../forests/det-p-forests.md), write $z[k\mapsto t]$ for $z$ with the entry at $k$ replaced by $t$, $z^S$ for
@@ -14,13 +16,19 @@ $\prod_{\rho\in S}z_\rho$, and $\mathbf 1$ for the all-ones vector on $V$.
    adjugate of $P(c,d)$ at the lower copy $k'$ of $k\in V$ is
    $\operatorname{adj}P(c,d)_{k'k'}=\det P(c[k\mapsto1],d)+\det P(c[k\mapsto0],d)$.
 2. Under reciprocity, $M_1=P(z,y)+ww^{\mathsf T}$ with $w=(y,0)$, and
-   $$\det M_1=(1+y(V))\det P(z,y).$$
+
+    $$\det M_1=(1+y(V))\det P(z,y).$$
+
 3. Under reciprocity,
-   $$\det M_{5b}=(1+y(V))\sum_{k\in V}y_k\bigl(\det P(z[k\mapsto1],y)+\det P(z[k\mapsto0],y)\bigr)$$
-   and
-   $$\det M_{5b}=(1+y(V))\sum_{F\subseteq V}\Bigl(\sum_{k\in F}y_kz^{F\setminus k}\Bigr)
-   \sum_f\mathrm{wt}(f)\prod_{\rho\in F}y(T_\rho),$$
-   the inner sum over the forests $f$ on $V$ rooted at $F$, with $T_\rho$ the tree of $\rho$.
+
+    $$\det M_{5b}=(1+y(V))\sum_{k\in V}y_k\bigl(\det P(z[k\mapsto1],y)+\det P(z[k\mapsto0],y)\bigr)$$
+
+    and
+
+    $$\det M_{5b}=(1+y(V))\sum_{F\subseteq V}\Bigl(\sum_{k\in F}y_kz^{F\setminus k}\Bigr)
+    \sum_f\mathrm{wt}(f)\prod_{\rho\in F}y(T_\rho),$$
+
+    the inner sum over the forests $f$ on $V$ rooted at $F$, with $T_\rho$ the tree of $\rho$.
 
 **Proof sketch.** (1) The rows of $L$ sum to zero, so $P(c,d)(\mathbf 1,0)=(d,0)$. Row $k'$ of
 $P(c[k\mapsto1],d)$ is row $k'$ of $P(c[k\mapsto0],d)$ plus the unit vector at $k'$; by linearity in

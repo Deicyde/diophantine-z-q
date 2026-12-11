@@ -1,7 +1,9 @@
 # The final inequality of the finite-box deduction
 
 Let $A\ge1$ be real and $N\ge0$ an integer with
+
 $$N^2<24A\,N^{48/25}+10 .$$
+
 Then $N<(48A)^{13}$.
 
 **Proof sketch.** If $N\le4$, then $N<48\le(48A)^{13}$. Let $N\ge5$ and suppose

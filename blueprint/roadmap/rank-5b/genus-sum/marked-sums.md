@@ -6,11 +6,14 @@ Let $a,y,z$ be bits on a finite set $V$, and let $w_7,w_3,w_1$ be the block weig
 $g(B)$ if $B$ has class $c$ and $0$ otherwise.
 
 1. (The genus sum.) For blocks $B_7\ne B_3$ let $m_{B_7,B_3}$ be $w_7$ on $B_7$, $w_3$ on $B_3$ and
-   $w_1$ on every other set. Then
-   $$T_{5b}=\sum_\pi\ \sum_{B_7\in\pi}\ \sum_{B_3\in\pi,\,B_3\ne B_7}\ \prod_{B\in\pi}m_{B_7,B_3}(B),$$
-   the outer sum over all set partitions $\pi$ of $V$. If a product
-   $\prod_{B\in\pi}m_{B_7,B_3}(B)$ is nonzero, then $B_7$ has class $7$, $B_3$ has class $3$ and every
-   other block of $\pi$ has class $1$.
+    $w_1$ on every other set. Then
+
+    $$T_{5b}=\sum_\pi\ \sum_{B_7\in\pi}\ \sum_{B_3\in\pi,\,B_3\ne B_7}\ \prod_{B\in\pi}m_{B_7,B_3}(B),$$
+
+    the outer sum over all set partitions $\pi$ of $V$. If a product
+    $\prod_{B\in\pi}m_{B_7,B_3}(B)$ is nonzero, then $B_7$ has class $7$, $B_3$ has class $3$ and every
+    other block of $\pi$ has class $1$.
+
 2. (One block of class $7$, the others of class $3$.) For a block $B_7$ let $m'_{B_7}$ be $w_7$ on
    $B_7$ and $w_3$ on every other set. For every set partition $\pi$ of $V$, the sum
    $\sum_{B_7\in\pi}\prod_{B\in\pi}m'_{B_7}(B)$ is $\prod_{B\in\pi}g(B)$ if $\pi$ has exactly one block of

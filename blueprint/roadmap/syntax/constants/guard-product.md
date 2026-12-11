@@ -4,7 +4,9 @@ For an integer $T$, a triple $(a,b,c)\in\mathbb Z^3$ is a false triple in the bo
 $|a|,|b|,|c|\le T$ and $ab\ne c$. For such a triple write the fifteen coordinates of
 $(\iota(a),\iota(b),\iota(c))$, in point-major order, as reduced fractions $A_j/B_j$ with
 $B_j>0$ ($j=1,\dots,15$), and put $D_{abc}=\prod_{j=1}^{15}B_j$. The guard polynomial is
+
 $$G_T(X_1,\dots,X_{15})=\prod_{\substack{(a,b,c)\in[-T,T]^3\\ ab\ne c}}\ \sum_{j=1}^{15}\Bigl(D_{abc}X_j-\frac{D_{abc}}{B_j}A_j\Bigr)^2\ \in\mathbb Z[X_1,\dots,X_{15}],$$
+
 the product over the finite set of false triples (empty product $1$). Each factor has
 integer coefficients because $B_j\mid D_{abc}$. The constructor
 $\mathrm{guard}\ e\ (a_1,\dots,a_{15})$ denotes $G_{\mathrm{val}(e)}$ at the polynomials of its

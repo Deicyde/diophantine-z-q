@@ -4,8 +4,10 @@ Let $n>0$ be squarefree with $n\equiv5\pmod8$. To a tuple $(a_0,a_1,b_0,b_1,u,v)
 primes of $n$ attach the pair $a=(-1)^{a_0}2^{a_1}\prod_pp^{u_p}$,
 $b=(-1)^{b_0}2^{b_1}\prod_pp^{v_p}$. Then $\mathrm{Sel}_2(C_n)$ is exactly the set of pairs of the
 solutions of $\Sigma(\mathcal C_n)$, and
+
 $$|\mathrm{Sel}_2(C_n)|=4\,|\ker M_1|,\qquad\text{that is}\qquad
 \dim\mathrm{Sel}_2(C_n)=2+\operatorname{corank}M_1 .$$
+
 Moreover the tuples whose pair lies in $\mathrm{Sel}_2(C_n)$ and which have $b_1=0$ ($b$ odd) and
 $a_0=y\cdot u$ ($a\equiv1\pmod4$) form a subspace $H$, and $(u,v)\mapsto(u+v,\,u)$ is a bijection
 from $H$ onto $\ker M_1$; here $u+v$ and $u$ are the indicator vectors of the primes dividing $ab$

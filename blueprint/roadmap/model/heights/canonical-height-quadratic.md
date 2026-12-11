@@ -1,6 +1,7 @@
 # The canonical height is quadratic
 
 For all $P,Q\in C(K_0)$ and $m\in\mathbb Z$,
+
 $$\widehat h(P+Q)+\widehat h(P-Q)=2\widehat h(P)+2\widehat h(Q),\qquad
 \widehat h([m]P)=m^2\,\widehat h(P).$$
 

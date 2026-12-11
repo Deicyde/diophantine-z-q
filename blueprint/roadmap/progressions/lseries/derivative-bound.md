@@ -3,7 +3,9 @@
 Let $q\ge1$, let $\chi$ be a nonprincipal Dirichlet character modulo $q$, and put
 $M=\log q+3$. For every real $\sigma>1$, the complex derivative of the $L$-function
 satisfies
+
 $$|L'(\sigma,\chi)|\le M^2 ,$$
+
 and $L'(\sigma,\chi)=-\sum_{n\ge1}\chi(n)\log n\cdot n^{-\sigma}$.
 
 **Proof sketch.** For $\sigma>1$ the series may be differentiated term by term, which gives

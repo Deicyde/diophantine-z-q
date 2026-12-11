@@ -5,9 +5,12 @@ Let $V$ be a finite set with bits $a_{ij}\in\mathbb F_2$ ($i,j\in V$) and $y_i,z
 satisfy *reciprocity* if $a_{ij}+a_{ji}=y_iy_j$ for all $i\ne j$ in $V$.
 
 For $B\subseteq V$ let $L_B$ be the Laplacian of the bits $a$ on $B$, and for $\rho\in V$ put
+
 $$\kappa_\rho(B)=\det L_B[B\setminus\{\rho\},\,B\setminus\{\rho\}],$$
+
 the principal minor of $L_B$ on the rows and columns of $B\setminus\{\rho\}$; for $B=\{\rho\}$ it is
 the empty determinant $1$. *Rédei's $g$* of $B$ is
+
 $$g(B)=\begin{cases}\sum_{\rho\in B}y_\rho\,\kappa_\rho(B)&\text{if }y(B)=1,\\
 \sum_{\rho\in B}z_\rho\,\kappa_\rho(B)&\text{if }y(B)=0.\end{cases}$$
 

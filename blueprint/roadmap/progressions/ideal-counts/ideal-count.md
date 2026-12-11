@@ -3,7 +3,9 @@
 Let $K$ be a number field with ring of integers $\mathcal O_K$. For $n\ge0$ let $a_K(n)$ be
 the number of ideals $I\subseteq\mathcal O_K$ of absolute norm $N(I)=|\mathcal O_K/I|=n$.
 This number is finite, and the Dedekind zeta function is the Dirichlet series
+
 $$\zeta_K(s)=\sum_{n\ge1}a_K(n)\,n^{-s},$$
+
 absolutely convergent for $\mathrm{Re}\,s>1$.
 
 **Proof sketch.** There are finitely many ideals of norm at most $n$, because

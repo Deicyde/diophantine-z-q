@@ -1,6 +1,7 @@
 # The precision threshold as an integer comparison
 
 Let $U,V$ be positive natural numbers, $\epsilon=U/V$, and $B\in\mathbb N$. Then
+
 $$4\epsilon<4^{-B}\iff4U\cdot4^B<V\iff4^B\le\left\lfloor\frac{V-1}{4U}\right\rfloor .$$
 
 **Proof sketch.** Multiply by the positive number $V4^B$ for the first equivalence. For the

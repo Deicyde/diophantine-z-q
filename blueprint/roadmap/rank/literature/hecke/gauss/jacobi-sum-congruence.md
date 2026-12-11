@@ -18,7 +18,9 @@ $\chi(t^{-1})=\chi(t)^3$ and $\chi(-1)^2=1$; and $t\mapsto t^{-1}$ maps $X$ to i
 point, since $t^2=1$ forces $t=\pm1$. Pairing $t$ with $t^{-1}$, the sum $\sum_{t\in X}(f(t)-1)$ is
 a sum of terms $2(f(t)-1)$, each divisible by $2+2i$ by
 [quartic characters](quartic-character.md) (2). Finally, with $p-1=4k$,
+
 $$J(\chi,\chi^2)+1=\sum_{t\in X}(f(t)-1)+(p-3)+2=\sum_{t\in X}(f(t)-1)+4k,$$
+
 and $2+2i$ divides $4=(2+2i)(1-i)$.
 
 ## Depends on

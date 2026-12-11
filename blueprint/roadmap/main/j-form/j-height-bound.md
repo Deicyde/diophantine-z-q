@@ -3,13 +3,16 @@
 Let $\mathcal C$, $D$, $E_0$, $Q_R=R^{RE_0}$ and $C_{\rm cm}$ be as in the six-contact height
 estimate, for a reduced fraction $a/b$ with $b>0$ let $h(a/b)=\log\max(|a|,b)$, and let $J$ be the
 Hauptmodul value. For real $R$ put
+
 $$X(R)=\max\bigl(1,C_{\rm cm},Q_R^{17}\bigr).$$
+
 For a finite set $S$ of natural numbers and $u\in\mathbb Q\setminus\mathcal C$, $M_S(u)$ is the
 product of the primes $p\notin S$ for which $v_p(u-c)$ is positive and odd for some
 $c\in\mathcal C$ (as in the six-contact estimate, now for any such $S$).
 
 For a finite set $S$ of natural numbers, the $j$-form of the height hypothesis at $S$ is the
 assertion that for every $u\in\mathbb Q\setminus\mathcal C$,
+
 $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\,X(D)\,M_S(u)^{24}.$$
 
 At $S=S_{\rm mul}$ it can replace the minimal height hypothesis in the main theorem.

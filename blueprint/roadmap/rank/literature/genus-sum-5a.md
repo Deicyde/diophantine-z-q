@@ -4,7 +4,9 @@ Let $d$ be a natural number. For a set $B$ of primes of $d$ write $d_B=\prod_{p\
 partition $\pi$ of the primes of $d$ is *admissible for row 5a* if exactly one block $B$ of $\pi$
 has $d_B\equiv5\pmod8$ and every block $B$ of $\pi$ has $d_B\equiv5$ or $d_B\equiv1\pmod8$. The
 *first genus sum of class numbers* is
+
 $$T^{\rm Cl}_{5a}(d)=\sum_{\pi}\prod_{B\in\pi}g(d_B)\pmod 2,$$
+
 the sum over the set partitions $\pi$ of the primes of $d$ that are admissible for row 5a, where
 $g$ is the genus class number.
 

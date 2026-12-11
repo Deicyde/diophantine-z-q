@@ -1,7 +1,9 @@
 # Row 5b of Smith's table (Theorem 3.6)
 
 Let $n$ be squarefree with $n\equiv5\pmod8$. Then
+
 $$\det M_{5b}=T_{5b}(n).$$
+
 More generally, for bits $a,y,z$ on a finite set $V$ that satisfy reciprocity and $y(V)=0$, the
 determinant of the matrix $M_{5b}$ built from the bits is the genus sum $T_{5b}$ of the bits.
 

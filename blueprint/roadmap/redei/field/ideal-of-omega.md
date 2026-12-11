@@ -1,7 +1,9 @@
 # The ideal $(\sqrt{-n})$ is the product of the ramified odd primes
 
 Let $n$ be odd and squarefree. Then
+
 $$(\omega)=\prod_{p\mid n}\mathfrak p_p$$
+
 in $\mathcal O$, the product over the primes $p$ dividing $n$. This rests on the following, for
 every $n\ge1$: if $p$ is a prime dividing $n$, then $\omega\in\mathfrak p_p$.
 

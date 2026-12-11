@@ -8,7 +8,8 @@ the set of rationals $p/q$ with $\gcd(p,q)=1$, $|p|\le9$, $1\le q\le9$. Then:
 
 1. $|\mathcal Q|=7004$, $|\mathcal X_2|=14008$ and $|\mathcal X_1|=111$;
 2. for $x\in\mathcal X_1\cup\mathcal X_2$, $f(x)$ is a square in $K_0$ if and only if
-   $$x\in\Bigl\{0,\ \delta,\ -\delta,\ 1+s,\ 23-17s,\ 2+4s,\ \tfrac{5-4s}{2}\Bigr\}.$$
+
+    $$x\in\Bigl\{0,\ \delta,\ -\delta,\ 1+s,\ 23-17s,\ 2+4s,\ \tfrac{5-4s}{2}\Bigr\}.$$
 
 Part of the proof is a finite computation over explicit finite sets.
 

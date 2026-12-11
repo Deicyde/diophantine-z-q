@@ -2,7 +2,9 @@
 
 Let $B,q,T=B^q,F_q$ be as in the masked-digit statement, let $1\le m<B$, and let
 $S_0,\dots,S_{m-1}$ be masked by $F_q$, with digits $\sigma_i(t)\in\{0,1\}$ ($t\le q$). If
+
 $$S_0+\dots+S_{m-1}=F_q\qquad\text{and}\qquad S_{m-1}=T,$$
+
 then for every $t\le q$ there is exactly one $i<m$ with $\sigma_i(t)=1$, and
 $\sigma_{m-1}(t)=1$ if and only if $t=q$. Conversely, if exactly one state digit is $1$ in
 each slot $t\le q$ and the last state's digit is $1$ exactly at $t=q$, both equations hold.

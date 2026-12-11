@@ -3,7 +3,9 @@
 Let $q\ge1$, let $\chi$ be a nonprincipal Dirichlet character modulo $q$, and let $L(s,\chi)$
 be its $L$-function, the entire continuation of $\sum_{n\ge1}\chi(n)n^{-s}$. Put
 $M=\log q+3$. For every real $\sigma\ge1$,
+
 $$|L(\sigma,\chi)|\le M ;$$
+
 in particular $|L(1,\chi)|\le M$.
 
 **Proof sketch.** For $\sigma>1$ the series converges absolutely to $L(\sigma,\chi)$. Split it

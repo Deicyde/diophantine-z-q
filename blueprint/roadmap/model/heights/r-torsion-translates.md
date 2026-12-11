@@ -1,8 +1,10 @@
 # The translates of $R$ by two-torsion
 
 On $C:y^2=x^3-\delta^2x$ with $R=(1+s,2s)$:
+
 $$x(R)=1+s,\quad x\bigl(R+(0,0)\bigr)=23-17s,\quad x\bigl(R+(\delta,0)\bigr)=2+4s,\quad
 x\bigl(R+(-\delta,0)\bigr)=\frac{5-4s}{2}.$$
+
 Each sum is computed by the chord rule with distinct abscissas. These are closed identities
 in $K_0$: a finite computation.
 

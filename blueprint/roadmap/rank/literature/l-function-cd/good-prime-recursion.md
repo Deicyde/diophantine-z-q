@@ -8,10 +8,14 @@ Let $d$ be a natural number, $p$ a prime with $p\nmid2d$, and $c_d(n)$ the numbe
 1. The [Euler polynomial](cd-euler-polynomial.md) of $C_d$ at $p$ is
    $P_{d,p}(T)=1-c_d(p)\,T+p\,T^2$.
 2. For every $k\ge0$,
-   $$c_d(p^{k+2})=c_d(p)\,c_d(p^{k+1})-p\,c_d(p^k).$$
+
+    $$c_d(p^{k+2})=c_d(p)\,c_d(p^{k+1})-p\,c_d(p^k).$$
+
 3. If $d$ is odd and squarefree, then for every $k\ge0$
-   $$a_{p^{k+2}}(C_d)=a_p(C_d)\,a_{p^{k+1}}(C_d)-p\,a_{p^k}(C_d),$$
-   with $a_n(C_d)$ as in [the coefficients at prime powers](prime-power-coefficients.md).
+
+    $$a_{p^{k+2}}(C_d)=a_p(C_d)\,a_{p^{k+1}}(C_d)-p\,a_{p^k}(C_d),$$
+
+    with $a_n(C_d)$ as in [the coefficients at prime powers](prime-power-coefficients.md).
 
 **Proof sketch.** (1) By the definition of $P_{d,p}$ at $p\nmid2d$ and
 [the coefficients for every $d$](coefficients-every-d.md) (4), $c_d(p)=p+1-N_d(p)$. (2) Let

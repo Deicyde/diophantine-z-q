@@ -2,6 +2,7 @@
 
 The catalogue bound holds: with $P_s=\prod_{p\le324}p$ and $W=4P_s$, for every integer $r$
 with $0\le r<W$ and $\gcd(r,W)=1$, at least $22$ primes $p$ satisfy
+
 $$324<p<2^{W^8}\qquad\text{and}\qquad p\equiv r\pmod W .$$
 
 This replaces the explicit progression estimate of Bennett, Martin, O'Bryant and Rechnitzer

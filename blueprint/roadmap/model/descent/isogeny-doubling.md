@@ -2,7 +2,9 @@
 
 Let $K$ be a field of characteristic different from $2$ and $b\in K^\times$. For every
 $P\in E_b(K)$,
+
 $$\lambda_b\Bigl(\varphi_{-4b}\bigl(\varphi_b(P)\bigr)\Bigr)=[2]P .$$
+
 In particular, for $b=-d^2$ over $K_0$, $\hat\varphi\circ\varphi=[2]$ on $E(K_0)$. The rescaling
 preserves the Kummer map: $\alpha_b(\lambda_b(P))=\alpha_{16b}(P)$ for every $P\in E_{16b}(K)$.
 

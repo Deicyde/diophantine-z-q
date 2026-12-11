@@ -2,7 +2,9 @@
 
 Let $p$ be a primitive program valid for $r$ registers and $1\le k\le r$. For every
 $a\in\mathbb N^k$,
+
 $$Z_{\mathcal C_{p,k}}(a)\iff p\text{ accepts }a,$$
+
 where $\mathcal C_{p,k}$ is the compiled circuit of the packed-history construction. In
 particular the compiled polynomial has a natural zero with inputs $a$ exactly when $p$
 reaches its final halt from the initial file with all registers zero. This holds for every

@@ -5,7 +5,9 @@ polynomial of a minimal model of $E$ over $\mathbb Q_p$: $1-a_pT+pT^2$ with
 $a_p=p+1-\#\tilde E(\mathbb F_p)$ (the points of the reduction, the point at infinity included) if
 the reduction is good, $1-T$ if it is split multiplicative, $1+T$ if it is nonsplit
 multiplicative, and $1$ if it is additive. The *L-series* of $E$ is the Dirichlet series
+
 $$L(E,s)=\sum_{n\ge1}a_nn^{-s},$$
+
 whose coefficients $a_n$ are those of the formal Euler product $\prod_pf_p(p^{-s})^{-1}$; its value
 at $s$ is the sum of the series where the series converges absolutely, and $0$ elsewhere. The
 recipe applies to every Weierstrass equation over $\mathbb Q$; the case that matters is an

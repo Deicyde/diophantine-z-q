@@ -3,10 +3,13 @@
 Let $K<B$ be natural numbers and $q\in\mathbb N$.
 
 1. (Registers) Let $\rho_t<K$, $\alpha_t\le1$, $\gamma_t\le1$ for $t\le q$, let $\iota<K$, and
-   put $R=\sum_{t\le q}\rho_tB^t$, $A=\sum_{t\le q}\alpha_tB^t$, $C=\sum_{t\le q}\gamma_tB^t$. Then
-   $$R+BC=\iota+BR+BA$$
-   holds if and only if $\rho_0=\iota$, $\rho_{t+1}+\gamma_t=\rho_t+\alpha_t$ for all $t<q$, and
-   $\gamma_q=\rho_q+\alpha_q$.
+    put $R=\sum_{t\le q}\rho_tB^t$, $A=\sum_{t\le q}\alpha_tB^t$, $C=\sum_{t\le q}\gamma_tB^t$. Then
+
+    $$R+BC=\iota+BR+BA$$
+
+    holds if and only if $\rho_0=\iota$, $\rho_{t+1}+\gamma_t=\rho_t+\alpha_t$ for all $t<q$, and
+    $\gamma_q=\rho_q+\alpha_q$.
+
 2. (States) Suppose $B\ge2$. Let $\sigma_t\le1$ and $\eta_t\le1$ for $t\le q$,
    $S=\sum_{t\le q}\sigma_tB^t$, $I=\sum_{t\le q}\eta_tB^t$ and $e\in\{0,1\}$. Then $S=e+BI$
    holds if and only if $\sigma_0=e$, $\sigma_{t+1}=\eta_t$ for $t<q$, and $\eta_q=0$.

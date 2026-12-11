@@ -10,7 +10,9 @@ instructions, and $1\le k\le r$. The packed-history construction of $p$ creates
 - $2k+9+41r+10m+31s$ explicit variables, the $k$ inputs included.
 
 Hence the compiled circuit $\mathcal C_{p,k}$ has variable count
+
 $$V=(2k+9+41r+10m+31s)+79\,(2+3m+12r+9s).$$
+
 These counts are independent of the order of the instructions and of the jump targets.
 The numbers of addition and multiplication nodes depend on hash-consing and on the
 targets, and are not given in closed form here.

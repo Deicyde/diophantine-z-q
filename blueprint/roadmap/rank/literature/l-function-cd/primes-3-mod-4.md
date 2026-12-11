@@ -13,9 +13,12 @@ of $L(C_d,s)$ as in [the coefficients at prime powers](prime-power-coefficients.
 3. If $d$ is odd and squarefree and $p\nmid2d$, then $a_p(C_d)=0$.
 4. If $d$ is odd and squarefree and $p\nmid d$, then $a_p(C_d)=0$.
 5. For every natural number $d$ with $p\nmid2d$: $c_d(p)=0$, and for every $k\ge0$
-   $$c_d(p^{2k})=(-p)^k,\qquad c_d(p^{2k+1})=0 .$$
+
+    $$c_d(p^{2k})=(-p)^k,\qquad c_d(p^{2k+1})=0 .$$
+
 6. If $d$ is odd and squarefree and $p\nmid2d$, then for every $k\ge0$
-   $$a_{p^{2k}}(C_d)=(-p)^k,\qquad a_{p^{2k+1}}(C_d)=0 .$$
+
+    $$a_{p^{2k}}(C_d)=(-p)^k,\qquad a_{p^{2k+1}}(C_d)=0 .$$
 
 By [the recursion at a good prime](good-prime-recursion.md) (1) and $c_d(p)=0$, the Euler
 polynomial at $p$ is $1+pT^2$.

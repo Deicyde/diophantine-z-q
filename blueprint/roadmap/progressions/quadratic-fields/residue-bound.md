@@ -2,10 +2,13 @@
 
 Let $d$ be an integer that is not the square of a rational number, $K=\mathbb Q(\sqrt d)$, and
 let
+
 $$\kappa_K=\frac{2^{r_1}(2\pi)^{r_2}h_KR_K}{w_K\sqrt{|D_K|}}$$
+
 be the residue at $s=1$ of the Dedekind zeta function $\zeta_K(s)$ (the class number
 formula), where $h_K$ is the class number, $R_K$ the regulator, $w_K$ the number of roots of
 unity and $D_K$ the discriminant. Then
+
 $$\kappa_K\ge\frac{\log\frac{1+\sqrt5}{2}}{6\sqrt{|d|}} .$$
 
 **Proof sketch.** Note $0<\log\frac{1+\sqrt5}2<1$. Use $h_K\ge1$, $w_K\le6$ and

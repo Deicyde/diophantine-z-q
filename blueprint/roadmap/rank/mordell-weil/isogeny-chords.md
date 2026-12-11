@@ -3,15 +3,20 @@
 > **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
 
 Let $K$ be a field and $b,\ell,\nu\in K$ with $\nu\ne0$. Put
+
 $$L=\frac b\nu-\ell,\qquad N=-\nu-\frac{b\ell^2}{\nu}.$$
 
 1. (The image line.) If $x\ne0$, $y=\ell x+\nu$ and $y^2=x^3+bx$, then
    $X=y^2/x^2$ and $Y=y(b-x^2)/x^2$, the formulas of the two-isogeny $\varphi_b$ at $(x,y)$,
    satisfy $Y=LX+N$.
 2. (The abscissa sum.) If $x_1,x_2,x_3\in K$ are nonzero and
-   $$x_1+x_2+x_3=\ell^2,\qquad x_1x_2+x_1x_3+x_2x_3=b-2\ell\nu,\qquad x_1x_2x_3=\nu^2,$$
-   then
-   $$\sum_{i=1}^3\frac{(\ell x_i+\nu)^2}{x_i^2}=L^2 .$$
+
+    $$x_1+x_2+x_3=\ell^2,\qquad x_1x_2+x_1x_3+x_2x_3=b-2\ell\nu,\qquad x_1x_2x_3=\nu^2,$$
+
+    then
+
+    $$\sum_{i=1}^3\frac{(\ell x_i+\nu)^2}{x_i^2}=L^2 .$$
+
 3. (Tangency.) If in 1 also $2y\ell=3x^2+b$, then $2LY=3X^2-4b$.
 
 No assumption on the characteristic of $K$ or on $b$ is needed.

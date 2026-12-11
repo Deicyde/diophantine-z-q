@@ -4,7 +4,9 @@ The *power template* $\mathcal P$ is the template obtained from the natural cons
 with $3$ inputs $P=X_0$, $Q=X_1$, $R=X_2$ consisting of the single flat macro
 $\mathrm{power}(P,Q,R)$: it has parameter count $3$, variable count $82$ (so $79$
 witnesses $X_3,\dots,X_{81}$, all explicit), and polynomial
+
 $$\mathcal P(P,Q,R,w)=\kappa(\mathrm{power}(P,Q,R)),$$
+
 the product of the three branch polynomials (each a sum of squares); it is not squared
 again. Its witnesses are, in order: $b,m,a_0,a_1,a_2$; the strict-difference witness of
 $0<R$; that of $0<Q$; the $23$ witnesses of $\mathrm{alpha}(a_0,Q+4,R+1)$ (its eight

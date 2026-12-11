@@ -2,7 +2,9 @@
 
 Let $K$ be a field with $2\ne0$, let $b\in K^\times$, and let $e\in K$ be a root of $x^3+bx$. Then
 for all $P,Q\in E_b(K)$
+
 $$\kappa_{b,e}(P+Q)=\kappa_{b,e}(P)\,\kappa_{b,e}(Q),$$
+
 so $\kappa_{b,e}$ is a group homomorphism $E_b(K)\to K^\times/K^{\times2}$.
 
 Along the way:

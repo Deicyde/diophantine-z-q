@@ -2,7 +2,9 @@
 
 For $k\in\mathbb Z/4$ let $i^k\in\mathbb Z[i]$ be $i$ raised to the least residue of $k$. For
 $n\in(\mathbb Z/4)^2$ put
+
 $$g_2(n)=\sum_{a\in\{0,1,2,3\}^2}u_G(a)\,i^{a_1n_1+a_2n_2}\in\mathbb Z[i],$$
+
 with $u_G$ the $\mathbb Z[i]$-valued [primary unit](../gaussian/primary-unit.md). Let $G_2$ be the
 2-part of [the factorization](fourier-factorization.md).
 

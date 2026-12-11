@@ -3,6 +3,7 @@
 Let $p$ be an odd prime, $\mathfrak p$ a prime of $\mathbb Z[s]$ above $p$, and $\lambda$ the
 formal logarithm of $E$ over the completion $K_{\mathfrak p}$. Let $h,u\in\mathbb Z$ with
 $h\ne0$ such that $[h]P_0$ and $[u]P_0$ lie in $E_1(K_{\mathfrak p})$. Then
+
 $$\lambda([h]P_0)\ne0\qquad\text{and}\qquad\lambda([u]P_0)=\frac uh\,\lambda([h]P_0).$$
 
 These are the manuscript's full-log ratios: the ratio of two full logarithms of multiples of

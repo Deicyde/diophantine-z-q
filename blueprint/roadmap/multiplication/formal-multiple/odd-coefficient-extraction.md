@@ -3,7 +3,9 @@
 Let $p$ be an odd prime, $k\in\mathbb Z$, and $u=u_0+u_1s\in K_0$ with $u_0,u_1\in\mathbb Q$.
 If $v_{\mathfrak p}(u)\ge k$ for every prime $\mathfrak p$ of $\mathbb Z[s]$ containing $p$
 (with $v_{\mathfrak p}(0)=+\infty$), then
+
 $$v_p(u_0)\ge k\qquad\text{and}\qquad v_p(u_1)\ge k$$
+
 (with $v_p(0)=+\infty$).
 
 **Proof sketch.** Let $\bar u=u_0-u_1s$. Conjugation permutes the primes above $p$, so

@@ -1,7 +1,9 @@
 # The continuation of $L(C_d,s)$ for every squarefree $d$, from Gauss's point count
 
 For a natural number $d$ define on $(\mathbb Z/4d)^2$
+
 $$t_d(x)=\frac14\left(\frac d{\tilde x_1^2+\tilde x_2^2}\right)u(\tilde x_1\bmod4,\ \tilde x_2\bmod4),$$
+
 where $\tilde x_1,\tilde x_2\in\{0,\dots,4d-1\}$ are the least residues of the coordinates of $x$,
 $u$ is the [primary unit](../gaussian/primary-unit.md), and $\left(\frac dn\right)$ is the Jacobi
 symbol as in [the Hecke character](../gaussian/hecke-character.md), here with $d$ as the numerator.
@@ -24,7 +26,9 @@ $\left(\frac d{\tilde n}\right)=\left(\frac dn\right)$.
 ([from Gauss's point count](../deuring/deuring-from-gauss-count.md)), so
 $c_1(n)=\frac14\sum_{\alpha\in A_n}u(\alpha)\alpha$ for $n\ge1$. By
 [the quadratic twist](quadratic-twist-coefficients.md) (5) and (1), for $n\ge1$
+
 $$c_d(n)=\left(\frac dn\right)c_1(n)=\sum_{\alpha\in A_n}t_d(\alpha\bmod4d)\,\alpha.$$
+
 [Hecke's continuation for periodic twists](../theta/twisted-series.md) (3) gives an entire $G$ with
 $G(s)=T_{t_d}(s)$ for $\operatorname{Re}s>3/2$. There,
 $L(C_d,s)=\sum_{n\ge1}c_d(n)n^{-s}$ ([$L(C_d,s)$ for every squarefree $d$](cd-coefficients-every-squarefree.md)

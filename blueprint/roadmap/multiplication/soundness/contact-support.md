@@ -3,6 +3,7 @@
 Assume the minimal height hypothesis. Let
 $n_1,n_2,n_3\in\mathbb Z$ with $f=n_1n_2-n_3\ne0$, put $c=(c_*,c_*n_1,c_*n_2,c_*n_3)$, and let
 $t\in\mathbb Q$ satisfy $\mathrm{Slope}(t,\ell_0;c)$. Then
+
 $$M_{S_{\rm mul}}(t)^{25}\mid f\qquad\text{and}\qquad h(t)\le A_{\rm ht}\,|f|^{24/25}.$$
 
 This is where the sound direction uses the six-contact estimate, in its minimal form: the

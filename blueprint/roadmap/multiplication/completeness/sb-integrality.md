@@ -3,7 +3,9 @@
 Let $n_1,n_2,n_3\in\mathbb Z$ and $h\in\mathbb Z$
 with $M_0\mid h$, $h\ne0$ and $h\ne c_*$, and let
 $\tau=\tau\bigl(h,(n_1h,n_2h,n_3h);\,c_*,c_*n_1,c_*n_2,c_*n_3\bigr)$. Then
+
 $$v_{\mathfrak p}(\tau_j)\ge0\qquad(1\le j\le12)$$
+
 for every prime $\mathfrak p$ of $\mathbb Z[s]$ above a prime of $S_b$.
 
 This is the manuscript's "the small formal subgroup in the definition of $M_0$ gives

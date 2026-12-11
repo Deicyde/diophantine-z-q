@@ -4,7 +4,9 @@ For a natural number $n$ let $\mathbb Q(\sqrt{-n})$ be the quadratic algebra
 $\mathbb Q[\omega]/(\omega^2+n)$. For $n\ge1$ the number $-n$ is not a square in $\mathbb Q$, so
 $\mathbb Q(\sqrt{-n})$ is a field, and a number field. For $n\ge1$ let $\mathrm{Cl}$ be the class
 group of the ring of integers of $\mathbb Q(\sqrt{-n})$. The *genus class number* of $n$ is
+
 $$g(n)=\bigl|\mathrm{Cl}^2\bigr|,$$
+
 the order of the subgroup of squares $\mathrm{Cl}^2=\{c^2:c\in\mathrm{Cl}\}$ of the class group.
 
 This is the number $g(n)=\#2\mathrm{Cl}(\mathbb Q(\sqrt{-n}))$ of Tian, Yuan and Zhang, who write

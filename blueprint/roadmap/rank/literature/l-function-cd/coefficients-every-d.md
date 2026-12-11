@@ -13,9 +13,12 @@ identification with $L(C_d,s)$, items (1) to (6) hold for every $d$, even or not
    arithmetic function.
 3. For a prime $p$ and $k\ge0$, $c_d(p^k)$ is the coefficient of $T^k$ in $Q_{d,p}(T)$.
 4. For a prime $p$,
-   $$c_d(p)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-N_d(p) & \text{if } p\nmid2d,\end{cases}$$
-   with $N_d(p)$ the number of points of the [model $y^2=x^3-d^2x$](cd-model.md) over
-   $\mathbb Z/p\mathbb Z$, the point at infinity included.
+
+    $$c_d(p)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-N_d(p) & \text{if } p\nmid2d,\end{cases}$$
+
+    with $N_d(p)$ the number of points of the [model $y^2=x^3-d^2x$](cd-model.md) over
+    $\mathbb Z/p\mathbb Z$, the point at infinity included.
+
 5. If $p$ is a prime with $p\mid2d$ and $k\ge1$, then $c_d(p^k)=0$.
 6. If a prime $p$ with $p\mid2d$ divides $n$, then $c_d(n)=0$. In particular $c_d(n)=0$ for every
    even $n$.

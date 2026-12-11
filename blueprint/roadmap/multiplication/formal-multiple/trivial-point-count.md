@@ -1,9 +1,12 @@
 # The trivial point count
 
 Let $k$ be a finite field of odd characteristic and $a\in k$. Then
+
 $$\#\{(x,y)\in k^2:y^2=x^3+ax\}+1\le2|k|+1,$$
+
 so every element of the nonsingular group $\widetilde W_{\rm ns}(k)$ of $y^2=x^3+ax$ has order
 at most $2|k|+1$. Moreover, for every odd prime $p$,
+
 $$2p^2+1\le p^6\qquad\text{and}\qquad(2p+1)^2\le p^6 .$$
 
 **Proof sketch.** For each $x\in k$ the equation $y^2=c$ has at most two solutions in a

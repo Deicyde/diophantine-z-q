@@ -3,14 +3,18 @@
 Let $a,y,z$ be bits on a finite set $V$. A set $B\subseteq V$ has *class* $1$, $5$, $7$ or $3$
 according as $(y(B),z(B))$ is $(0,0)$, $(0,1)$, $(1,0)$ or $(1,1)$. The *genus sum of row 5b* of the
 bits is
+
 $$T_{5b}=\sum_\pi\prod_{B\in\pi}g(B),$$
+
 the sum over the set partitions $\pi$ of $V$ (into nonempty blocks) with exactly one block of class
 $7$, exactly one block of class $3$ and no block of class $5$, so that all other blocks have class
 $1$.
 
 For a natural number $n$ with set of primes $P$ and $B\subseteq P$ put $d_B=\prod_{p\in B}p$. The
 *genus sum* of $n$ is
+
 $$T_{5b}(n)=\sum_\pi\prod_{B\in\pi}g_n(B),$$
+
 the sum over the set partitions $\pi$ of $P$ with exactly one block with $d_B\equiv7\pmod8$, exactly
 one block with $d_B\equiv3\pmod8$, and every block with $d_B\equiv7$, $3$ or $1\pmod8$. In Smith's
 notation, $T_{5b}(n)=\sum_{d_0\equiv7,\,d_1\equiv3\,(8)}g_n(d_0)g_n(d_1)\mathcal L_1(n/d_0d_1)$, where

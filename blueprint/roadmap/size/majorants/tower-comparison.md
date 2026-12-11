@@ -2,6 +2,7 @@
 
 Let $2\uparrow\uparrow0=1$ and $2\uparrow\uparrow(n+1)=2^{2\uparrow\uparrow n}$, so $2\uparrow\uparrow1=2$ and
 $2\uparrow\uparrow4=65536$. For every natural number $T<2^{2^{2^{9013}}}$,
+
 $$(T+1)^{2048}<2^{2^{2^{9014}}}<2\uparrow\uparrow7\qquad\text{and}\qquad
 2^{(T+1)^{2048}}<2\uparrow\uparrow8 .$$
 

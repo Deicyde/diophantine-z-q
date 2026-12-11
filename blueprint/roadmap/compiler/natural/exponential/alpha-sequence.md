@@ -2,10 +2,14 @@
 
 For a natural number $b$ the *alpha sequence* $U_n=\alpha_b(n)\in\mathbb Z$, $n\in\mathbb N$, is
 defined by
+
 $$U_0=0,\qquad U_1=1,\qquad U_{n+2}=b\,U_{n+1}-U_n\quad(n\ge0).$$
+
 It is integer-valued for every $b$ (its values may be negative when $b\in\{0,1\}$). The
 matrix
+
 $$M_b=\begin{pmatrix}b&-1\\1&0\end{pmatrix}$$
+
 drives the recurrence: $M_b\,(U_n,U_{n-1})^{\mathsf T}=(U_{n+1},U_n)^{\mathsf T}$ for $n\ge1$.
 When an index may be negative, the sequence is extended by $U_{-j}=-U_j$, which is
 consistent with the recurrence.

@@ -6,14 +6,17 @@ $W:y^2=x^3+Ax$, and let $W_k(K)$ and $z$ be as in the formal neighbourhood state
 the subgroup of the points with $v(z)\ge k$, that is $v(x)\le-2k$, together with $O$. Then:
 
 1. for $k\ge1$ and $P,Q\in W_k(K)$,
-   $$v\bigl(z(P+Q)-z(P)-z(Q)\bigr)\ge5k ;$$
+
+    $$v\bigl(z(P+Q)-z(P)-z(Q)\bigr)\ge5k ;$$
+
 2. for every affine $Q\in W_1(K)$, with $k=v(z(Q))$, and every $n\in\mathbb Z$,
    $v\bigl(z([n]Q)-n\,z(Q)\bigr)\ge5k$, hence $v\bigl(z([n]Q)/z(Q)-n\bigr)\ge4k$;
 3. $[p]W_k(K)\subseteq W_{k+1}(K)$ for every $k\ge1$; and if $v(p)\le4$, then
    $[n]W_k(K)\subseteq W_{k+v(n)}(K)$ for every nonzero $n\in\mathbb Z$ and every $k\ge1$;
 4. if $p$ is odd and $v(p)=1$, then for every affine $Q\in W_1(K)$, with $k=v(z(Q))$, and every
-   nonzero $m\in\mathbb Z$, the point $[m]Q$ is affine, $v(z([m]Q))=k+v_p(m)$, and
-   $$z([m]Q)=m\,z(Q)\,u_m\qquad\text{with }v(u_m-1)\ge1 .$$
+    nonzero $m\in\mathbb Z$, the point $[m]Q$ is affine, $v(z([m]Q))=k+v_p(m)$, and
+
+    $$z([m]Q)=m\,z(Q)\,u_m\qquad\text{with }v(u_m-1)\ge1 .$$
 
 On $K_0$, for a prime element $\pi$ of $\mathbb Z[s]$, write $E_k(\pi)$ for the subgroup $W_k(K_0)$
 of $E$ at $v=v_\pi$, and $\nu_\pi(P)=v_\pi(z(P))$ for affine $P\in E_1(\pi)$. The hypotheses hold at
@@ -30,7 +33,9 @@ that is used.
 statement. For affine $P_1,P_2\in W_k(K)$ with $P_2\ne-P_1$, its chord construction gives the line
 $\omega=\lambda z+\nu$ through them (the tangent if $P_1=P_2$), with $v(\lambda)\ge2k$ and
 $v(\nu)\ge3k$, and by Vieta on the cubic $(1+A\lambda^2)z^3+2A\lambda\nu z^2+(A\nu^2-\lambda)z-\nu=0$,
+
 $$z(P_1+P_2)=z(P_1)+z(P_2)+\frac{2A\lambda\nu}{1+A\lambda^2},$$
+
 where the last term has valuation at least $5k$ because $1+A\lambda^2$ is a unit. Sums involving
 $O$, and $P_2=-P_1$, are immediate since $z(-P)=-z(P)$.
 

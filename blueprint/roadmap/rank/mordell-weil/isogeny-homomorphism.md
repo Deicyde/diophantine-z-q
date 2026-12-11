@@ -4,6 +4,7 @@
 
 Let $K$ be a field of characteristic different from $2$ and $b\in K^\times$. The two-isogeny
 $\varphi_b:E_b(K)\to E_{-4b}(K)$ is a group homomorphism:
+
 $$\varphi_b(P+Q)=\varphi_b(P)+\varphi_b(Q)\qquad(P,Q\in E_b(K)).$$
 
 Along the way, with $T=(0,0)$:

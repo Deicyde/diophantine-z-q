@@ -3,11 +3,14 @@
 Let $n\in\mathbb Z\setminus\mathcal C$, let $\eta\in\{1,-1\}$ have the sign of $F(n)$, and put
 $R_0=\eta\cdot2730^6\cdot F(n)$, a positive integer. Let $\kappa\ge1$ be such that for every prime element
 $\pi$ of $\mathbb Z[s]$ dividing $R_0$,
+
 $$[\kappa]P_0\in E_N(\pi)\qquad\text{for some }N\ge\max\bigl(1,v_\pi(F(n))\bigr).$$
+
 Put $h=2\kappa$, $s_0=2\kappa n$, so that $H=[2\kappa]P_0$, $U=[2\kappa n]P_0$, $V_0=[\kappa]P_0$,
 $V_1=[\kappa n]P_0$, and let $D_1,\dots,D_6$ and $C_j=D_j/F(n)$ be the six tests at $t=n$. Let
 $q\in\mathbb Q$ with $v_p(q)\ge0$ for every prime $p\mid R_0$, and suppose that $a_0=1-R_0q^2$, $W$ and
 $\Theta=\operatorname{Tr}(W^{-1})$ (formed with $R=R_0a_0^2$) are nonzero. Then $B=R/\Theta^2$ satisfies
+
 $$v_2(B)\ge4,\qquad v_p(B)\ge6\ \ (p=3,5,7,13),\qquad\text{and the reduced denominator of }B\text{ is a square.}$$
 
 **Proof sketch.** Let $S'$ be the set of primes dividing $R_0$; it contains $2,3,5,7,13$, and

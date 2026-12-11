@@ -1,7 +1,9 @@
 # Absolute value by four squares
 
 For all $a,x\in\mathbb Q$,
+
 $$a=|x|\iff\exists\,z_1,z_2,z_3,z_4\in\mathbb Q,\quad a=z_1^2+z_2^2+z_3^2+z_4^2\ \text{ and }\ a^2=x^2 .$$
+
 Consequently, for the absolute-value template, $\mathrm{Rel}_{\mathtt{value.abs}}(x,a)\iff a=|x|$ for
 all $x,a\in\mathbb Q$.
 

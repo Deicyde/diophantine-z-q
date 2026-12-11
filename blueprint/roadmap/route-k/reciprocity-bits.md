@@ -1,8 +1,10 @@
 # Quadratic reciprocity in residue bits
 
 Let $p\ne q$ be odd primes. Then
+
 $$[q/p]+[p/q]=\lambda_p\lambda_q,\qquad\lambda_p=[p\equiv3\pmod4],\qquad
 \mu_p=[p\equiv3,5\pmod8],$$
+
 and $[ab/p]=[a/p]+[b/p]$ for integers $a,b$ prime to $p$ (so the bit of a finite product of
 integers prime to $p$ is the sum of their bits). For $a$ prime to $p$, $[a/p]=0$ if and only if
 $(a/p)=1$; more generally, for $b\in\mathbb F_2$, $[a/p]=b$ if and only if $(a/p)=(-1)^b$. A prime

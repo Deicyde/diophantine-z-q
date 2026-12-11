@@ -1,7 +1,9 @@
 # The generator certificate
 
 The point $P_0$ has infinite order and
+
 $$2E(K_0)=\mathbb ZP_0 .$$
+
 Consequently $n\mapsto[n]P_0$ is an isomorphism $\mathbb Z\to2E(K_0)=D$, the carrier $D$ is
 torsion-free, and $n\mapsto\iota(n)$ is injective.
 

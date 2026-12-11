@@ -6,8 +6,9 @@ affine point $P=(x,y)\in E(K_0)$ and every integer $n\ne0$,
 
 1. $[n]P=O$ if and only if $\psi_n(x,y)=0$;
 2. if $[n]P\ne O$, then
-$$x([n]P)=x-\frac{\psi_{n+1}(x,y)\,\psi_{n-1}(x,y)}{\psi_n(x,y)^2},\qquad
-y([n]P)=\frac{\psi_{2n}(x,y)}{2\,\psi_n(x,y)^4}.$$
+
+    $$x([n]P)=x-\frac{\psi_{n+1}(x,y)\,\psi_{n-1}(x,y)}{\psi_n(x,y)^2},\qquad
+    y([n]P)=\frac{\psi_{2n}(x,y)}{2\,\psi_n(x,y)^4}.$$
 
 Equivalently $x([n]P)=\phi_n/\psi_n^2$ and $y([n]P)=\omega_n/\psi_n^3$ with
 $\phi_n=x\psi_n^2-\psi_{n+1}\psi_{n-1}$,

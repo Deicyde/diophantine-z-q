@@ -1,10 +1,14 @@
 # The fixed Jacobian point
 
 In $\mathbb Z[s]$, $s^2=2$, with $A=-11243+7950s$, the triple
+
 $$(X_0,Y_0,Z_0)=(3282-2320s,\ -247440+174966s,\ 4)$$
+
 satisfies $Y_0^2=X_0^3+AX_0Z_0^4$, and in $K_0$
+
 $$\frac{X_0}{Z_0^2}=\frac{3282-2320s}{16}=\frac{1641-1160s}{8}=x(P_0),\qquad
 \frac{Y_0}{Z_0^3}=\frac{-247440+174966s}{64}=\frac{-123720+87483s}{32}=y(P_0).$$
+
 So the fixed projective point of the precision computation is the affine point $P_0$.
 
 This is a finite computation on six explicit integers: both sides of the curve equation

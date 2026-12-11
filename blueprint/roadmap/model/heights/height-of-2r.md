@@ -3,6 +3,7 @@
 $h_x([2]R)=h\bigl(\tfrac{57-28s}{8}\bigr)=\log41$.
 
 The proof reduces to three closed integer facts, a finite computation:
+
 $$57^2-2\cdot28^2=41^2\ (=1681),\qquad 49^2>2\cdot28^2\ (2401>1568),\qquad 57\text{ is odd}.$$
 
 **Proof sketch.** By the certificate for $R$, $x([2]R)=a/b$ with $a=57-28s$ and $b=8=s^6$. The

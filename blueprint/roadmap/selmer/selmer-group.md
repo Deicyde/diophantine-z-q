@@ -6,7 +6,9 @@ soluble (in its x-form) over $\mathbb R$ and over $\mathbb Q_p$ for every prime 
 
 For odd $d$ and unknowns $\sigma=(a_0,a_1,b_0,b_1,u,v)$ of the Selmer system on the primes of $d$,
 put
+
 $$a(\sigma)=(-1)^{a_0}2^{a_1}\prod_{p\mid d}p^{u_p},\qquad b(\sigma)=(-1)^{b_0}2^{b_1}\prod_{p\mid d}p^{v_p}.$$
+
 These integers are squarefree, and $\sigma\mapsto(a(\sigma),b(\sigma))$ is injective: the sign, $v_2$
 and the $v_p$ recover the unknowns.
 

@@ -10,10 +10,13 @@ $\mathtt{multiply.guard}$ block $\{X_{35148}\}$.
 
 With $(\Pi_0,\Pi_1,\Pi_2,\Pi_3)=(G,P_0,P_1,P_2)$ and $\ell$ the node $\mathrm{fixed}\ \ell$, the
 formula is the conjunction
+
 $$\varphi_{\rm mul}=\bigwedge\Bigl(\langle S_{c_*}[\Pi_0,S_0]\rangle,\dots,\langle S_{c_*}[\Pi_3,S_3]\rangle,\
 \langle\mathtt{height\_certificate}[P_0,P_1,P_2,\ell,S_0,S_1,S_2,S_3]\rangle,\
 \langle\mathtt{multiply.guard}[P_0,P_1,P_2]\rangle\Bigr),$$
+
 and the polynomial, including the global generator equations, is
+
 $$[\![\mathtt{multiply}]\!]=(8X_{15}-1641)^2+(4X_{16}+15465)^2+(32X_{17}-87483)^2+\kappa(\varphi_{\rm mul})^2 .$$
 
 So the four scalar shifts are $c_*G$, $c_*P_0$, $c_*P_1$, $c_*P_2$, the membership of the three

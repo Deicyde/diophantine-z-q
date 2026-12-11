@@ -12,7 +12,9 @@ Property (θ4) also holds at $p=2$, since $\theta$ is odd.
 
 **Proof sketch.** Write $B=a/k^2$ in lowest terms, so $0<2a<k^2$ and, for $p\in S_0$, $p\nmid k$
 and $p^4\mid a$. With $M=mk$ there are nonzero integers $s,c$ with
+
 $$ma=\beta s^2,\qquad\theta c^2=M^2-ma,$$
+
 the integer form of $\theta c^2=1-\beta t^2$, $\beta t^2=B/m$. The local computation is one
 lemma: if $\theta c^2=(p^eM_1)^2-X$ with $\theta$ squarefree, $p\nmid M_1$ and
 $p^{2e+j}\mid X$ for some $j\ge1$, then $p\nmid\theta$ and $\theta c_1^2\equiv M_1^2\pmod{p^j}$

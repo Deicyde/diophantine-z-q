@@ -12,10 +12,14 @@ $N,K\ge0$ and real $\sigma$:
 
 For real $\sigma>1$ the same bounds hold for the infinite tails: with $L(\sigma,\chi)$ the value
 of the $L$-function and $N\ge0$,
+
 $$\Bigl|L(\sigma,\chi)-\sum_{1\le n\le N}\frac{\chi(n)}{n^{\sigma}}\Bigr|\le q\,(N+1)^{-\sigma},$$
+
 which is at most $2q/N$ for $N\ge1$; and for $N\ge2$,
+
 $$\Bigl|\sum_{n\ge1}\frac{\chi(n)\log n}{n^{\sigma}}
 -\sum_{1\le n\le N}\frac{\chi(n)\log n}{n^{\sigma}}\Bigr|\le q\log(N+1)\,(N+1)^{-\sigma},$$
+
 which is at most $2q\log N/N$ for $N\ge3$.
 
 **Proof sketch.** Summation by parts: if every partial sum $\sum_{N<n\le m}c_n$ has absolute

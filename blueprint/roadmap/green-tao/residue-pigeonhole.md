@@ -4,6 +4,7 @@ Let $A$ be a set of natural numbers, $w$ and $N\ge1$ natural numbers, $\alpha\ge
 and $X=W\lfloor N/8\rfloor$, and suppose $w\le\lfloor X/4\rfloor$. Let $S$ be the set of primes
 $p\in A$ with $\lfloor X/4\rfloor<p\le X$. Then there is a residue $0\le b<W$ coprime to $W$ such
 that the mean of the W-tricked weight of $A$ over $\mathbb Z/N$ satisfies
+
 $$\frac1N\sum_{n\in\mathbb Z/N}\lambda^A_{\alpha,W,b}(n)\ \ge\
 \frac{\alpha}{W}\cdot\frac{\#S\cdot\log(\lfloor X/4\rfloor+1)}{N}.$$
 

@@ -2,9 +2,13 @@
 
 Assume the multiplication statement M in its
 all-input form: for all $p,q,r\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{multiply}}(p,q,r)\iff\exists\,a,b\in\mathbb Z:\ p=\iota(a),\ q=\iota(b),\ r=\iota(ab).$$
+
 Then for every $A\in\mathbb Q^5$ (an arbitrary rational $5$-tuple, not assumed to be a code)
+
 $$\mathrm{Rel}_{\mathtt{natural}}(A)\iff A=\iota(n)\ \text{for some }n\in\mathbb N .$$
+
 In words: the natural-code template accepts exactly the codes of the nonnegative indices.
 Its four square roots are typed by the multiplication calls before their squares are added,
 so the three raw additions only ever receive canonical codes.
@@ -15,6 +19,7 @@ $\sigma_0,\dots,\sigma_3,\Sigma_0,\dots,\Sigma_3,\pi_1,\pi_2$ are fresh variable
 block. By the private-block theorem,
 $\mathrm{Rel}_{\mathtt{natural}}(A)$ holds exactly when there are
 $\sigma_i,\Sigma_i,\pi_1,\pi_2\in\mathbb Q^5$ with
+
 $$\mathrm{Rel}_{\mathtt{multiply}}(\sigma_i,\sigma_i,\Sigma_i)\ (i=0,\dots,3),\quad
 \mathrm{Add}_{\rm raw}(\Sigma_0,\Sigma_1,\pi_1),\quad\mathrm{Add}_{\rm raw}(\pi_1,\Sigma_2,\pi_2),\quad
 \mathrm{Add}_{\rm raw}(\pi_2,\Sigma_3,A).$$

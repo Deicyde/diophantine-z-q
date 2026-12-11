@@ -4,6 +4,7 @@ Let $F_h$ and $G_h$ be the binary forms of the Hauptmodul value. If $a,b,m$ are 
 $|a|\le m$ and $|b|\le m$, then $|a^ib^j|\le m^{i+j}$ for all natural numbers $i,j$. Let $a,b,m$
 be integers with
 $|a|\le m$, $|b|\le m$, $m>0$, and $m=|a|$ or $m=|b|$. Then
+
 $$m^{12}\le10^{48}\max\bigl(57600F_h(a,b)^2,\ G_h(a,b)^6\bigr).$$
 
 **Proof sketch.** Suppose not. Then $57600\cdot10^{48}F_h^2<m^{12}$ and $10^{48}G_h^6<m^{12}$,
@@ -13,9 +14,13 @@ cofactor in the two identities of the cancellation bound is at most the sum of t
 of its coefficients times the matching power of $m$.
 
 If $m=|a|$, the first identity and the triangle inequality give
+
 $$3m^7\le5000\,m|F_h|+20328129\,m^5|G_h|<\Bigl(\frac{5000}{240\cdot10^{24}}+\frac{20328129}{10^8}\Bigr)m^7<3m^7,$$
+
 a contradiction. If $m=|b|$, the second identity gives
+
 $$104976000000\,m^7\le38651\,m|F_h|+184009200\,m^5|G_h|<\Bigl(\frac{38651}{240\cdot10^{24}}+\frac{184009200}{10^8}\Bigr)m^7,$$
+
 again a contradiction.
 
 ## Depends on

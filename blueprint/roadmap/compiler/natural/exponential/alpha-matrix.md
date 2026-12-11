@@ -3,7 +3,9 @@
 Let $b$ be a natural number, $U_n=\alpha_b(n)$ and $M=M_b$. Then:
 
 1. for every $n\ge1$,
-   $$M^n=\begin{pmatrix}U_{n+1}&-U_n\\U_n&-U_{n-1}\end{pmatrix},\qquad\det M^n=1;$$
+
+    $$M^n=\begin{pmatrix}U_{n+1}&-U_n\\U_n&-U_{n-1}\end{pmatrix},\qquad\det M^n=1;$$
+
 2. for every $n\in\mathbb N$, $U_n^2+U_{n+1}^2-b\,U_nU_{n+1}=1$; equivalently, for $n\ge1$,
    $U_n^2-bU_nU_{n-1}+U_{n-1}^2=1$;
 3. for every $n$, $U_n$ and $U_{n+1}$ are coprime in $\mathbb Z$ and are not both even;

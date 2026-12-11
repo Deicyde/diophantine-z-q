@@ -1,11 +1,15 @@
 # The weight-two theta kernels of a shifted lattice
 
 For $a\in\mathbb R/\mathbb Z$ and real $x>0$ the four one-variable kernels are
+
 $$E_a(x)=\sum_{n\in\mathbb Z}e^{-\pi(n+a)^2x},\qquad O_a(x)=\sum_{n\in\mathbb Z}(n+a)\,e^{-\pi(n+a)^2x},$$
+
 $$C_a(x)=\sum_{n\in\mathbb Z}\cos(2\pi an)\,e^{-\pi n^2x},\qquad S_a(x)=\sum_{n\in\mathbb Z}n\sin(2\pi an)\,e^{-\pi n^2x};$$
+
 each depends only on $a$ modulo $1$. They are real functions defined for every real $x$; only
 $x>0$ is used, where they are these sums. For $a,b\in\mathbb R/\mathbb Z$ the *theta kernel* of the
 shifted lattice $(a,b)+\mathbb Z^2$ and its *dual kernel* are the complex functions
+
 $$\theta_{a,b}(x)=O_a(x)E_b(x)+i\,E_a(x)O_b(x),\qquad
 \theta^*_{a,b}(x)=S_a(x)C_b(x)+i\,C_a(x)S_b(x).$$
 

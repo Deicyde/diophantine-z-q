@@ -9,7 +9,9 @@ their orders $d_1,d_2$ satisfy $\gcd(d_1,d_2)=4$ and $p\nmid d_1d_2$.
 The pattern assertion is that for every $A\in\mathbb Z$ and every real $B_0$ there are
 integers $u_1,u_2,v$ with $v\ne0$ such that, with $u_3=Av-u_1-u_2$, each of the
 twenty-two values
+
 $$v,\qquad u_j-bv\quad(1\le j\le3,\ b\in\{0,-15,-20,-24,-30,-60,1\})$$
+
 equals $\epsilon kp$ with $\epsilon=\pm1$, $k\in\mathcal K$ and $p>B_0$ a good prime.
 
 The manuscript proves it with the Green–Tao asymptotic for linear equations in primes. Here it

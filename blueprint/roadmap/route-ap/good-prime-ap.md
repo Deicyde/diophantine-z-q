@@ -2,7 +2,9 @@
 
 The statement 22P_AP is the assertion that for every $K\in\mathbb N$ there are integers $x\ge1$
 and $v\ge1$ such that each of the $K+1$ numbers
+
 $$x,\ x+v,\ x+2v,\ \dots,\ x+Kv$$
+
 is a good slope prime larger than every prime of $S_b=S_{\rm ht}\cup\mathcal H$.
 
 It mentions neither an integer to be represented, nor the catalogue multipliers, nor valuations

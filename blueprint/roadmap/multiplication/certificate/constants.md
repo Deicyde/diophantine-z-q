@@ -6,9 +6,11 @@ $Q=R^{RE_0}$, and $T=(48A_{\rm ht})^{13}$ are the prescribed fixed constants. In
 them define:
 
 - $S_{\rm ht}=\{p\text{ prime}:p\le324\}$; $\mathcal H$ the fixed prime catalogue (the first
-  twenty-two primes greater than $324$ in each unit class modulo $W=4P_s$);
-  $S_b=S_{\rm ht}\cup\mathcal H$; and
-  $$S_{\rm mul}=S_{\rm ht}\cup\mathcal H\cup\{p\text{ prime}:p\mid c_*\};$$
+    twenty-two primes greater than $324$ in each unit class modulo $W=4P_s$);
+    $S_b=S_{\rm ht}\cup\mathcal H$; and
+
+    $$S_{\rm mul}=S_{\rm ht}\cup\mathcal H\cup\{p\text{ prime}:p\mid c_*\};$$
+
 - for $p\in S_b$: $B_p=4$ if $p\in S_{\rm ht}$ and $B_p=1$ if $p\in\mathcal H$;
   $C_p=14B_p$, $D_p=51C_p$ and $E_p=52C_p+v_p(12)+4$;
 - the contact set $\mathcal C=\{0,-15,-20,-24,-30,-60\}$ and

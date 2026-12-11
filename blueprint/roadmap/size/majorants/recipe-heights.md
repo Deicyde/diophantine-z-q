@@ -7,8 +7,10 @@ circuit have the shape of the compiler chapter, in the form of upper bounds: fiv
 most $54{,}056$ explicit variables of which at least five are inputs, at most $125{,}327$
 additions, $98{,}382$ multiplications and $15{,}845$ calls, and constants among
 $0,1,-1,c_3,2,4,1399$. Then
+
 $$\mathrm{Maj}_B(228,[\![\mathtt{power\_value}]\!]),\quad\mathrm{Maj}_B(233,[\![\mathtt{precision}]\!]),\quad
 \mathrm{Maj}_B(235,[\![\mathtt{close}]\!]),\quad\mathrm{Maj}_B(251,[\![\mathtt{main}]\!]),$$
+
 $$\mathrm{Maj}_B(252,[\![\mathtt{value\_union}]\!]),\quad\mathrm{Maj}_B(254,[\![\mathtt{value}]\!]),\quad
 \mathrm{Maj}_B(256,[\![\mathtt{integers}]\!]).$$
 

@@ -1,7 +1,9 @@
 # Multiples of the generator approach the identity at both real places
 
 For every $M\in\mathbb R$ there is an integer $k\ge1$ such that $[k]P_0=(x_k,y_k)$ is affine and
+
 $$\sigma_+(x_k)>M\qquad\text{and}\qquad\sigma_-(x_k)>M .$$
+
 That is, positive multiples of $P_0$ approach the identity simultaneously in the two real
 embeddings.
 

@@ -1,7 +1,9 @@
 # Semantics of the exceptional values
 
 For all $N\in\mathbb Q^5$ and $t\in\mathbb Q$,
+
 $$\mathrm{Rel}_{\mathtt{value.exceptions}}(N,t)\iff\exists\,c\in\mathcal C:\ N=\iota(c)\ \text{and}\ t=c,$$
+
 where $\mathcal C=\{0,-15,-20,-24,-30,-60\}$.
 
 **Proof sketch.** The polynomial is the sum of the squares of the three generator equations

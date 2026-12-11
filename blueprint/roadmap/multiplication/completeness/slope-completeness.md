@@ -3,6 +3,7 @@
 Assume pole completeness. Let
 $n_1,n_2\in\mathbb Z$, $n_3=n_1n_2$ and $c=(c_*,c_*n_1,c_*n_2,c_*n_3)$. If $t\in\mathbb Q$
 satisfies conditions 1-4 of the slope representation (for some $B_0$), then
+
 $$\mathrm{Slope}(t,\ell_0;c).$$
 
 This is where pole completeness is used: it supplies the eleven pole witnesses once the

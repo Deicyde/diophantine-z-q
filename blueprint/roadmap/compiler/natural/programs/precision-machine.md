@@ -2,7 +2,9 @@
 
 Let $M_{\rm prec}=\mathrm{low}(S_{\rm prec})$, a primitive program valid for its register count
 $r_{\rm prec}$, with $5$ inputs. For every $c\in\mathbb N^5$:
+
 $$M_{\rm prec}\text{ halts on }c\iff M_{\rm prec}\text{ accepts }c\iff\operatorname{accepts}(c).$$
+
 When $\operatorname{accepts}(c)$ fails, the run of $M_{\rm prec}$ never halts, although the
 ideal program is total.
 

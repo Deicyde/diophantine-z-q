@@ -2,8 +2,11 @@
 
 Let $R_0>1$ be an integer and $C_1,\dots,C_6\in K_0$. There is $q\in\mathbb Q$ whose reduced denominator
 is coprime to $R_0$ such that, with
+
 $$a_0=1-R_0q^2,\qquad R=R_0a_0^2,\qquad W=\prod_{j=1}^6\bigl(1+RC_j^2\bigr),\qquad\Theta=\operatorname{Tr}(W^{-1}),$$
+
 one has $a_0\ne0$, $W\ne0$, $\Theta\ne0$ and
+
 $$0<R/\Theta^2<1/2 .$$
 
 **Proof sketch.** *Positivity.* For any $q$ with $a_0\ne0$, $R>0$. In each real embedding

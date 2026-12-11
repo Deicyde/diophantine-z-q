@@ -1,7 +1,9 @@
 # Correctness of the universal interpreter
 
 For all $e,n\in\mathbb N$:
+
 $$\mathcal U\text{ accepts }(e,n)\iff\operatorname{halts}(e,n).$$
+
 That is, the interpreter reaches its final halt with all $204$ registers zero exactly when
 the program numbered $e$ halts on $n$; the virtual final tape need not be zero.
 

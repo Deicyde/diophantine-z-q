@@ -2,6 +2,7 @@
 
 Assume pole completeness. For every $n\in\mathbb Z\setminus\mathcal C$ there is a nonzero
 $\kappa\in\mathbb Z$ with
+
 $$\operatorname{Test}(n,\kappa,n).$$
 
 **Proof sketch.** $F(n)\ne0$; choose $\eta=\pm1$ with $R_0=\eta\cdot2730^6F(n)>0$, so $R_0>1$. Let $\Pi$ be
@@ -10,7 +11,9 @@ $N=1+\max_{\pi\in\Pi}v_\pi(F(n))$. By the deep-multiples statement there is $\ka
 $[\kappa]P_0\in E_N(\pi)$ for all $\pi\in\Pi$.
 
 Take $h=2\kappa$, $s_0=2\kappa n$, so that
+
 $$H=[2\kappa]P_0,\quad U=[2\kappa n]P_0,\quad V_0=[\kappa]P_0,\quad V_1=[\kappa n]P_0 .$$
+
 Then $\kappa\ne0$, $h\ne0$ and $h-\kappa=\kappa\ne0$, and $t=n\notin\mathcal C$. The six tests
 $D_1,\dots,D_6$ and $C_j=D_j/F(n)$ are now fixed elements of $K_0$. By the real-conditions statement
 choose $q$ with reduced denominator coprime to $R_0$ (so $v_p(q)\ge0$ for $p\mid R_0$) such that

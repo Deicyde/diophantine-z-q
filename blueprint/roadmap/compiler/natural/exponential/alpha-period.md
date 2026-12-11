@@ -1,13 +1,17 @@
 # Period and reflection modulo the companion
 
 Let $b>2$ be a natural number, $U_n=\alpha_b(n)$, $m>0$, and put
+
 $$v=U_{m+1}-U_{m-1}=\operatorname{tr}(M_b^m)=bU_m-2U_{m-1}.$$
 
 1. (Folding) Every $n\in\mathbb N$ can be written as $n=2lm+j$, or as $n=2lm-j$ with
    $0<j<2lm$, for some $l\in\mathbb N$ and $0\le j\le m$.
 2. (Period and reflection) For all $l,j\in\mathbb N$,
-   $$U_{j+2lm}\equiv(-1)^lU_j\pmod v,\qquad U_{2lm-j}\equiv-(-1)^lU_j\pmod v\ \ (0<j<2lm).$$
-   Consequently, for $n$ folded as in item 1, $U_n\equiv\pm U_j\pmod v$.
+
+    $$U_{j+2lm}\equiv(-1)^lU_j\pmod v,\qquad U_{2lm-j}\equiv-(-1)^lU_j\pmod v\ \ (0<j<2lm).$$
+
+    Consequently, for $n$ folded as in item 1, $U_n\equiv\pm U_j\pmod v$.
+
 3. (Bounds) If $b>3$ then $2U_j<v$ for every $0\le j\le m$; in particular $v>2U_m$.
 
 The value sign in item 2 need not equal the index sign. In the manuscript's notation,

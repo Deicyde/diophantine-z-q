@@ -3,7 +3,9 @@
 Let $q\ge1$ and let $\chi$ be a nonprincipal Dirichlet character modulo $q$ with
 $\chi^2=\chi_0$. Then there is a squarefree integer $d\ne1$ such that $|d|$ divides $q$, $8$
 divides $q$ if $d$ is even, and
+
 $$\chi(p)=\Bigl(\frac dp\Bigr)\qquad\text{for every prime }p\nmid2q .$$
+
 In particular $|d|\le q$ and every prime factor of $d$ divides $q$.
 
 **Proof sketch.** A real character is $1$ at the square of every unit. Hensel lifting shows

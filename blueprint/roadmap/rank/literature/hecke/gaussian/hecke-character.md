@@ -7,9 +7,13 @@ empty product (for $n=0,1$) is $1$. Let $d$ be a natural number and $u$ the
 [primary unit](primary-unit.md). Gaussian integers are pairs as in
 [Gaussian integers as pairs](norm-fibres.md). The *Hecke character* $\psi_d$ is the function on
 $\mathbb Z[i]$
+
 $$\psi_d(\alpha)=\left(\frac{N(\alpha)}{d}\right)u(\alpha)\,\alpha .$$
+
 Its finite part is the function $\omega_d$ on $(\mathbb Z/4d)^2$
+
 $$\omega_d(x)=\left(\frac{\tilde x_1^2+\tilde x_2^2}{d}\right)u(\tilde x_1\bmod4,\ \tilde x_2\bmod4),$$
+
 where $\tilde x_1,\tilde x_2\in\{0,\dots,4d-1\}$ are the least residues of the coordinates of $x$.
 
 1. If $d\ne0$, then $\omega_d(\alpha\bmod4d)=\left(\frac{N(\alpha)}{d}\right)u(\alpha)$ for every
