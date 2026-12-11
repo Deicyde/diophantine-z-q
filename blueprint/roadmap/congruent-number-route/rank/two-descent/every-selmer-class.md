@@ -20,8 +20,8 @@ and the x-form of its covering holds over $\mathbb Q$.
 
 ## Depends on
 
-- [The 2-Selmer group of a congruent number curve](../../../selmer/selmer-group.md)
-- [The 2-coverings of a congruent number curve](../../../selmer/coverings.md)
+- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
+- [The 2-coverings of a congruent number curve](../../selmer/coverings.md)
 - [Squarefree representatives of rational square classes](squarefree-representatives.md)
 - [The image of the descent map lies in the 2-Selmer group](descent-image.md)
 

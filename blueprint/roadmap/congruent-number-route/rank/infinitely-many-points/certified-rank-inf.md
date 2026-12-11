@@ -20,7 +20,7 @@ not used.
 
 ## Depends on
 
-- [The 2-Selmer group of a congruent number curve](../../../selmer/selmer-group.md)
+- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
 - [Infinitely many rational solutions of $y^2=x^3-d^2x$](infinitely-many-points.md)
 
 ## Sources

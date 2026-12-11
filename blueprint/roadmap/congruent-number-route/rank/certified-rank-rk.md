@@ -5,7 +5,7 @@ $d\equiv5\pmod8$. Suppose that the 2-Selmer group $\mathrm{Sel}_2(C_d)$ has exac
 contains a pair $(a,b)$ with $|a|\equiv7\pmod8$. Then $C_d(\mathbb Q)$ has a point of infinite
 order.
 
-The premises are those of [CR₃^Sel](../../selmer/certified-rank-sel.md); only the conclusion changes,
+The premises are those of [CR₃^Sel](../selmer/certified-rank-sel.md); only the conclusion changes,
 from "every Selmer class comes from a rational point" to $\operatorname{rank}C_d(\mathbb Q)\ge1$,
 which is what the theorems below conclude. It rests on:
 
@@ -17,7 +17,7 @@ which is what the theorems below conclude. It rests on:
   Corollary 4.4, Theorem 3.6 and Rédei's formula;
 - as an alternative that is not needed, Kriz's 2-converse theorem (Theorem 10.13, a preprint whose publication status
   was not checked) for $C_d$ at $p=2$, whose standing assumption holds since $d\ge21$ (by Proposition 0,
-  as in [CR₃^Sel](../../selmer/certified-rank-sel.md)), together with the corank lemma (the
+  as in [CR₃^Sel](../selmer/certified-rank-sel.md)), together with the corank lemma (the
   Cassels–Tate pairing on $Ш/Ш_{\rm div}$ is nondegenerate and alternating, so
   $\dim(Ш/Ш_{\rm div})[2]$ is even, with no finiteness of $Ш$ assumed), giving
   $\operatorname{rank}C_d(\mathbb Q)=1$.
@@ -27,7 +27,7 @@ implies CR₃^Sel, by RK9.
 
 ## Depends on
 
-- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
+- [The 2-Selmer group of a congruent number curve](../selmer/selmer-group.md)
 
 ## Sources
 

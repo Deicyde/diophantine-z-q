@@ -119,7 +119,7 @@ hand-written prose.
 #### The congruent-number route
 
 - [Pole completeness from certified rank](congruent-number-route/README.md)
-- [The explicit system is the 2-Selmer group (Proposition 0)](selmer/README.md)
+- [The explicit system is the 2-Selmer group (Proposition 0)](congruent-number-route/selmer/README.md)
 - [The row-5b determinant](congruent-number-route/rank-5b/README.md)
 - [Rédei's formula for the 4-rank of class groups](congruent-number-route/redei/README.md)
 - [The rank hypothesis as positive rank](congruent-number-route/rank/README.md)

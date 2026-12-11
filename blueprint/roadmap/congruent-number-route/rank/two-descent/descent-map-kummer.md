@@ -16,7 +16,7 @@ nonzero off the torsion abscissas.
 ## Depends on
 
 - [The complete 2-descent map of a congruent number curve](descent-map.md)
-- [Coverings and the Kummer map](../../../selmer/kummer-map.md)
+- [Coverings and the Kummer map](../../selmer/kummer-map.md)
 
 ## Proof depends on
 

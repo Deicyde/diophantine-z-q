@@ -22,13 +22,13 @@ holds because $r$ is injective.
 
 - [The complete 2-descent map of a congruent number curve](descent-map.md)
 - [Squarefree representatives of rational square classes](squarefree-representatives.md)
-- [The 2-Selmer group of a congruent number curve](../../../selmer/selmer-group.md)
-- [The 2-coverings of a congruent number curve](../../../selmer/coverings.md)
+- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
+- [The 2-coverings of a congruent number curve](../../selmer/coverings.md)
 
 ## Proof depends on
 
 - [The descent map is the Kummer map of the coverings](descent-map-kummer.md)
-- [Coverings and the Kummer map](../../../selmer/kummer-map.md)
+- [Coverings and the Kummer map](../../selmer/kummer-map.md)
 - [The kernel of the descent map over the rationals](descent-kernel.md)
 
 ## Sources

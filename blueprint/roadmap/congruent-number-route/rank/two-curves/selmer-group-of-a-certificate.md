@@ -19,12 +19,12 @@ steps 1 and 2 of the proof of CR₃ from its Selmer form, at a single certificat
 ## Depends on
 
 - [The configuration of an odd number and Selmer certificates](../../prime-configuration.md)
-- [The 2-Selmer group of a congruent number curve](../../../selmer/selmer-group.md)
+- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
 
 ## Proof depends on
 
-- [Proposition 0](../../../selmer/proposition-0.md)
-- [The certified rank hypothesis from its Selmer form](../../../selmer/certified-rank-of-sel.md)
+- [Proposition 0](../../selmer/proposition-0.md)
+- [The certified rank hypothesis from its Selmer form](../../selmer/certified-rank-of-sel.md)
 
 ## Sources
 

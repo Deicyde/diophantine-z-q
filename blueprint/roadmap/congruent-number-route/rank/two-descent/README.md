@@ -8,13 +8,13 @@ those of the Kummer map $\alpha_b$ of the [two-isogeny descent](../../../model/d
 The Kummer map $\kappa_{b,e}$ at a general root $e$ is a homomorphism by the chord argument.
 Over $\mathbb Q$ the descent map has kernel exactly $2C_d(\mathbb Q)$, by an explicit halving
 formula. Read in square classes, it agrees with the
-[Kummer map of the coverings](../../../selmer/kummer-map.md), so over $\mathbb Q$ the pairs $s(P)$ of
+[Kummer map of the coverings](../../selmer/kummer-map.md), so over $\mathbb Q$ the pairs $s(P)$ of
 squarefree representatives $r(c)$ of its values lie in $\mathrm{Sel}_2(C_d)$. A count in finitely generated abelian groups then gives RK9: positive rank
 and a Selmer group of order $8$ make every Selmer class come from a rational point.
 
 Over a general field $K$, $d$ is a nonzero element of $K$ and $C_d:y^2=x^3-d^2x$ is the curve
 $E_{-d^2}$; over $\mathbb Q$, $d$ is a positive integer, and $C_d$ and $\mathrm{Sel}_2(C_d)$ are those
-of the [Proposition 0 chapter](../../../selmer/README.md). Throughout, $u\equiv v$ means that $u/v$ is a
+of the [Proposition 0 chapter](../../selmer/README.md). Throughout, $u\equiv v$ means that $u/v$ is a
 nonzero square.
 
 ## The Kummer map at a root

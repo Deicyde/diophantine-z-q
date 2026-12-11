@@ -24,7 +24,7 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 ## Proof depends on
 
 - [CR₃^Sel from CR₃^Rk](certified-rank-sel-of-rk.md)
-- [The certified rank hypothesis from its Selmer form](../../selmer/certified-rank-of-sel.md)
+- [The certified rank hypothesis from its Selmer form](../selmer/certified-rank-of-sel.md)
 - [Mordell–Weil for the congruent number curves](mordell-weil/finite-generation.md)
 
 ## Sources

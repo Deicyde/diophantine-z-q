@@ -22,7 +22,7 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 ## Depends on
 
 - [The certified rank hypothesis in positive-rank form](certified-rank-rk.md)
-- [The certified rank hypothesis in Selmer form](../../selmer/certified-rank-sel.md)
+- [The certified rank hypothesis in Selmer form](../selmer/certified-rank-sel.md)
 
 ## Proof depends on
 

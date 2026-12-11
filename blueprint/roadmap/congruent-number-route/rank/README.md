@@ -20,7 +20,7 @@ last section restates the positive-rank hypotheses with the conclusion that the 
 $y^2=x^3-d^2x$ has infinitely many rational solutions, which mentions no group law.
 
 Throughout, $C_d$ is the curve $E_{-d^2}$, $\mathrm{Sel}_2(C_d)$ is the Selmer group of the
-[Proposition 0 chapter](../../selmer/README.md), and $u\equiv v$ means that $u/v$ is a nonzero
+[Proposition 0 chapter](../selmer/README.md), and $u\equiv v$ means that $u/v$ is a nonzero
 square. The Mordell–Weil section writes $C_n$ for a positive integer $n$, as the row-5b chapter
 does; elsewhere in this chapter the letter is $d$.
 

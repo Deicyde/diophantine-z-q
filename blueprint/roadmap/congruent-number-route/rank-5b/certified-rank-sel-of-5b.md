@@ -11,7 +11,7 @@ applies.
 ## Depends on
 
 - [The certified rank hypothesis in row-5b form](certified-rank-5b.md)
-- [The certified rank hypothesis in Selmer form](../../selmer/certified-rank-sel.md)
+- [The certified rank hypothesis in Selmer form](../selmer/certified-rank-sel.md)
 
 ## Proof depends on
 

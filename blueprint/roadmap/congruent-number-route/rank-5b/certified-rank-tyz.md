@@ -38,7 +38,7 @@ $\#2\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))$ in place of $g_n(B)$ is in the [Rédei 
 ## Depends on
 
 - [The genus sum $T_{5b}$](genus-sum/genus-sum.md)
-- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
+- [The 2-Selmer group of a congruent number curve](../selmer/selmer-group.md)
 
 ## Sources
 

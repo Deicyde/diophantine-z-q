@@ -14,7 +14,7 @@ statement here takes the shape $|a|\equiv7\pmod8$ of the hypothesis CR₃^Sel, a
 ## Depends on
 
 - [Smith's matrices $L$, $M_1$ and $M_{5b}$](smith-matrices.md)
-- [Proposition 0](../../selmer/proposition-0.md)
+- [Proposition 0](../selmer/proposition-0.md)
 
 ## Proof depends on
 

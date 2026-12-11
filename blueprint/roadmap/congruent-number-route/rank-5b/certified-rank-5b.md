@@ -44,7 +44,7 @@ Zhang's own statement.
 ## Depends on
 
 - [Smith's matrices $L$, $M_1$ and $M_{5b}$](smith-matrices.md)
-- [The certified rank hypothesis in Selmer form](../../selmer/certified-rank-sel.md)
+- [The certified rank hypothesis in Selmer form](../selmer/certified-rank-sel.md)
 
 ## Sources
 

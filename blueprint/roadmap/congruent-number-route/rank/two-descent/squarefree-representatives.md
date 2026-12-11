@@ -15,7 +15,7 @@ the nonzero integer $uv$. Injectivity holds because $r(c)$ determines its class 
 ## Depends on
 
 - [Two-isogenies and the Kummer map](../../../model/descent/kummer-map.md)
-- [The 2-coverings of a congruent number curve](../../../selmer/coverings.md)
+- [The 2-coverings of a congruent number curve](../../selmer/coverings.md)
 
 ## Sources
 

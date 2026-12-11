@@ -20,7 +20,7 @@ $r_3=y/(r_1r_2)$; then $r_3^2=y^2/(x(x-d))=x+d$, and the halving lemma gives $Q$
 ## Proof depends on
 
 - [The halving lemma](halving.md)
-- [The certified rank hypothesis from its Selmer form](../../../selmer/certified-rank-of-sel.md)
+- [The certified rank hypothesis from its Selmer form](../../selmer/certified-rank-of-sel.md)
 
 ## Sources
 

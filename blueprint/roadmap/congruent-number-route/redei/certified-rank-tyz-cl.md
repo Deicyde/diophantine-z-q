@@ -29,8 +29,8 @@ with Rédei's $g$ ([CR₃ with class numbers is CR₃^TYZ](class-number-hypothes
 ## Depends on
 
 - [The genus sum of class numbers](class-number-genus-sum.md)
-- [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
-- [The 2-coverings of a congruent number curve](../../selmer/coverings.md)
+- [The 2-Selmer group of a congruent number curve](../selmer/selmer-group.md)
+- [The 2-coverings of a congruent number curve](../selmer/coverings.md)
 
 ## Sources
 

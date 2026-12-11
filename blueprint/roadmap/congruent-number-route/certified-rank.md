@@ -12,8 +12,8 @@ point $(x,y)$ with $x\ne0$ and $x/a$ a square in $\mathbb Q$.
 
 CR₃ is a statement about Legendre symbols and rational points only; no Selmer group enters it.
 It rests on the following theorems. Proposition 0 is proved
-([Proposition 0](../selmer/proposition-0.md)), so CR₃ follows from its Selmer form
-([CR₃ from its Selmer form](../selmer/certified-rank-of-sel.md)). So are the elementary steps of
+([Proposition 0](selmer/proposition-0.md)), so CR₃ follows from its Selmer form
+([CR₃ from its Selmer form](selmer/certified-rank-of-sel.md)). So are the elementary steps of
 route (i), namely the rule of row 5b ([Theorem 4.3](rank-5b/theorem-4-3.md)) with
 [Corollary 4.4](rank-5b/corollary-4-4.md), the identity of the row-5b determinant with the genus
 sum ([Theorem 3.6](rank-5b/genus-sum/theorem-3-6.md)) and

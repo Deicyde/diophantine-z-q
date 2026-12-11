@@ -29,7 +29,7 @@ $y=abr_1r_2r_3$ gives the point.
 - [The 2-Selmer group of a certified curve](selmer-group-of-a-certificate.md)
 - [Positive rank and a Selmer group of order eight give every Selmer class (RK9)](../two-descent/every-selmer-class.md)
 - [Mordell–Weil for the congruent number curves](../mordell-weil/finite-generation.md)
-- [The certified rank hypothesis from its Selmer form](../../../selmer/certified-rank-of-sel.md)
+- [The certified rank hypothesis from its Selmer form](../../selmer/certified-rank-of-sel.md)
 
 ## Sources
 
