@@ -22,5 +22,5 @@ None.
 
 ## Sources
 
-- [Green and Tao](../../sources/green-tao-locators.md#green-and-tao)
-- [Tao and Ziegler](../../sources/green-tao-locators.md#tao-and-ziegler)
+- [Green and Tao](../../../../sources/green-tao-locators.md#green-and-tao)
+- [Tao and Ziegler](../../../../sources/green-tao-locators.md#tao-and-ziegler)

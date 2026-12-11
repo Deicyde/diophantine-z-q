@@ -12,7 +12,7 @@ conclusion follows from Szemerédi's theorem in the primes and the uniform bad-p
 
 ## Depends on
 
-- [Szemerédi's theorem in the primes](../../green-tao/dense-form.md)
+- [Szemerédi's theorem in the primes](green-tao/dense-form.md)
 - [The statement 22P_AP](good-prime-ap.md)
 
 ## Proof depends on

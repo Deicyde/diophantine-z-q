@@ -4,7 +4,7 @@ Assume Szemerédi's theorem in the primes (every set of primes of positive relat
 contains arithmetic progressions of every finite length) and that the good slope primes have
 positive relative upper density in the primes. Then 22P_AP holds.
 
-Both assumptions are theorems here ([Szemerédi's theorem in the primes](../../green-tao/dense-theorem.md),
+Both assumptions are theorems here ([Szemerédi's theorem in the primes](green-tao/dense-theorem.md),
 [Proposition D](density/proposition-d.md)), so 22P_AP holds unconditionally.
 
 **Proof sketch.** Let $M=\max S_b$ and $G'$ the set of good slope primes larger than $M$. The good
@@ -17,7 +17,7 @@ term is a prime, so $a\ge1$.
 
 ## Depends on
 
-- [Szemerédi's theorem in the primes: the statement](../../green-tao/dense-form.md)
+- [Szemerédi's theorem in the primes: the statement](green-tao/dense-form.md)
 - [The density of good slope primes: the statement](density/good-prime-density.md)
 - [The statement 22P_AP: long progressions of good slope primes](good-prime-ap.md)
 

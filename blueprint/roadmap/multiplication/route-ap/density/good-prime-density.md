@@ -13,7 +13,7 @@ progressions of good slope primes. It is proved in this chapter
 ## Depends on
 
 - [The two-slope prime pattern](../../../main/statements/two-slope-pattern.md)
-- [Szemerédi's theorem in the primes](../../../green-tao/dense-form.md)
+- [Szemerédi's theorem in the primes](../green-tao/dense-form.md)
 
 ## Sources
 

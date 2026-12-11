@@ -40,7 +40,7 @@ theorem.
 - [Completeness under the weakened slope representation](../multiplication/route-ap/completeness-ap.md)
 - [The assembly lemma under the weakened slope representation](../multiplication/route-ap/assembly-ap.md)
 - [22P_AP from Green–Tao and Proposition D](../multiplication/route-ap/good-prime-ap-from-green-tao.md)
-- [Szemerédi's theorem in the primes](../green-tao/dense-theorem.md)
+- [Szemerédi's theorem in the primes](../multiplication/route-ap/green-tao/dense-theorem.md)
 - [Proposition D](../multiplication/route-ap/density/proposition-d.md)
 
 ## Sources

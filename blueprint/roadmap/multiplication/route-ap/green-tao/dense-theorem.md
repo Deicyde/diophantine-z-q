@@ -37,6 +37,6 @@ length $3$.
 
 ## Sources
 
-- [The proof for a dense set](../../sources/green-tao-locators.md#the-proof-for-a-dense-set)
-- [Green and Tao](../../sources/green-tao-locators.md#green-and-tao)
-- [Tao and Ziegler](../../sources/green-tao-locators.md#tao-and-ziegler)
+- [The proof for a dense set](../../../../sources/green-tao-locators.md#the-proof-for-a-dense-set)
+- [Green and Tao](../../../../sources/green-tao-locators.md#green-and-tao)
+- [Tao and Ziegler](../../../../sources/green-tao-locators.md#tao-and-ziegler)

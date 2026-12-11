@@ -16,7 +16,7 @@ $2\kappa<\eta$.
 
 ## Depends on
 
-- [Szemerédi's theorem in the primes](../../../green-tao/dense-form.md)
+- [Szemerédi's theorem in the primes](../green-tao/dense-form.md)
 - [Abel summation for $\Phi_S$](abel-summation.md)
 
 ## Sources

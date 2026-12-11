@@ -35,5 +35,5 @@ under `ThirdParty/GreenTao/` with its license and `NOTICE.md`. `ZInQ.ContainsArb
 
 ## Sources
 
-- [The vendored proof](../../sources/green-tao-locators.md#the-vendored-proof)
-- [Green and Tao](../../sources/green-tao-locators.md#green-and-tao)
+- [The vendored proof](../../../../sources/green-tao-locators.md#the-vendored-proof)
+- [Green and Tao](../../../../sources/green-tao-locators.md#green-and-tao)

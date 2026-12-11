@@ -21,5 +21,5 @@ the prime weight.
 
 ## Sources
 
-- [Where the primes enter](../../sources/green-tao-locators.md#where-the-primes-enter)
-- [The Lean statements](../../sources/green-tao-locators.md#the-lean-statements)
+- [Where the primes enter](../../../../sources/green-tao-locators.md#where-the-primes-enter)
+- [The Lean statements](../../../../sources/green-tao-locators.md#the-lean-statements)

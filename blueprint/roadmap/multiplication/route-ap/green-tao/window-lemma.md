@@ -27,5 +27,5 @@ such $N$ some window, with $Z_j\ge\lfloor\sqrt N\rfloor$, is good. Only the lowe
 
 ## Sources
 
-- [The proof for a dense set](../../sources/green-tao-locators.md#the-proof-for-a-dense-set)
-- [The Lean statements](../../sources/green-tao-locators.md#the-lean-statements)
+- [The proof for a dense set](../../../../sources/green-tao-locators.md#the-proof-for-a-dense-set)
+- [The Lean statements](../../../../sources/green-tao-locators.md#the-lean-statements)
