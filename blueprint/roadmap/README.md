@@ -109,7 +109,7 @@ hand-written prose.
 
 ### The pole input
 
-- [Overview: the pole input](pole-input.md)
+- [Overview: the pole input](pole/pole-input.md)
 
 #### Elliot's route
 
