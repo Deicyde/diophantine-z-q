@@ -37,10 +37,10 @@ the compilation theorem.
 ## Proof depends on
 
 - [Witness accounting of the specified polynomial](witness-accounting.md)
-- [Evaluation of a template call](../syntax/language/call-semantics.md)
-- [Sums of squares and products over the rationals](../syntax/language/sum-of-squares-semantics.md)
+- [Evaluation of a template call](../../syntax/language/call-semantics.md)
+- [Sums of squares and products over the rationals](../../syntax/language/sum-of-squares-semantics.md)
 
 ## Sources
 
-- [Appendix C opening](../../sources/syntax-locators.md#appendix-c-opening)
-- [Section 2 opening](../../sources/syntax-locators.md#section-2-opening)
+- [Appendix C opening](../../../sources/syntax-locators.md#appendix-c-opening)
+- [Section 2 opening](../../../sources/syntax-locators.md#section-2-opening)

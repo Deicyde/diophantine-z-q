@@ -24,12 +24,12 @@ This is a definition.
 
 ## Depends on
 
-- [Semantics of templates and recipes](../syntax/language/template-semantics.md)
+- [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 - [The outer composition recipes](outer-recipes.md)
 
 ## Sources
 
-- [Section 2 opening](../../sources/syntax-locators.md#section-2-opening)
-- [Appendix C opening](../../sources/syntax-locators.md#appendix-c-opening)
-- [Input B](../../sources/syntax-locators.md#input-b)
-- [Saved specification](../../sources/syntax-locators.md#saved-specification)
+- [Section 2 opening](../../../sources/syntax-locators.md#section-2-opening)
+- [Appendix C opening](../../../sources/syntax-locators.md#appendix-c-opening)
+- [Input B](../../../sources/syntax-locators.md#input-b)
+- [Saved specification](../../../sources/syntax-locators.md#saved-specification)

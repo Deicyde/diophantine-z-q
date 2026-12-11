@@ -35,7 +35,7 @@ inactive branch takes arbitrary witnesses.
 
 ## Proof depends on
 
-- [The natural-code predicate](../../../recipe-translation/natural-code-semantics.md)
+- [The natural-code predicate](../../../compiler/recipe-translation/natural-code-semantics.md)
 - [Accepted inputs have unique indices](../../../model/membership-indices.md)
 - [Raw addition](../../../model/raw-addition.md)
 - [Elementary properties of codes](../../../model/field/point-code-properties.md)

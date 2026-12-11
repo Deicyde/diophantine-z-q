@@ -25,12 +25,12 @@ fixed equation of the active factor.
 
 ## Depends on
 
-- [The outer composition recipes](../../../recipe-translation/outer-recipes.md)
+- [The outer composition recipes](../../../compiler/recipe-translation/outer-recipes.md)
 - [Semantics of templates and recipes](../../../syntax/language/template-semantics.md)
 
 ## Proof depends on
 
-- [Witness accounting of the specified polynomial](../../../recipe-translation/witness-accounting.md)
+- [Witness accounting of the specified polynomial](../../../compiler/recipe-translation/witness-accounting.md)
 - [Witness scope of constructed templates and recipes](../../../syntax/recipes/builder-well-formed.md)
 - [Private witness blocks](../../../syntax/language/existential-lifting.md)
 - [Evaluation of a template call](../../../syntax/language/call-semantics.md)

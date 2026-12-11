@@ -10,7 +10,7 @@ templates, and additions, multiplications and power calls get the corresponding 
 
 The power-value and precision recipes, the five composition recipes that assemble the value
 relation and the root, and the accounting of $P_*$ use the compiler's natural circuits, so they are
-in [the chapter on the outer recipes and their translation](../../recipe-translation/README.md).
+in [the chapter on the outer recipes and their translation](../../compiler/recipe-translation/README.md).
 
 The witness counts follow from the template counts, the shape of the natural circuit
 (proved in the compiler chapter:

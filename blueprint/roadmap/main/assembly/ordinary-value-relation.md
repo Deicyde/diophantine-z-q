@@ -34,7 +34,7 @@ exceptional integers are given exactly by their displayed branches.
 
 ## Depends on
 
-- [The outer composition recipes](../../recipe-translation/outer-recipes.md)
+- [The outer composition recipes](../../compiler/recipe-translation/outer-recipes.md)
 - [Point codes](../../model/curve/point-codes.md)
 - [The minimal height hypothesis](../../multiplication/certificate/six-contact-min.md)
 - [Pole completeness](../statements/pole-completeness.md)

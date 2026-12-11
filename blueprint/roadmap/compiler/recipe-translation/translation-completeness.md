@@ -35,18 +35,18 @@ choice of the output point in value mode. The relational form then gives $\mathr
 ## Depends on
 
 - [Every node point is the code of the node's value](translation-soundness.md)
-- [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Relational form of a model-evaluation recipe](../compiler/translation/model-recipe-relation.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [Values and polynomial of a natural circuit](../translation/natural-circuit-values.md)
+- [Relational form of a model-evaluation recipe](../translation/model-recipe-relation.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [The natural-code predicate](natural-code-semantics.md)
-- [Semantics of the fixed-scalar templates](../model/fixed-scalar-semantics.md)
-- [Raw addition](../model/raw-addition.md)
-- [Values of the point references](../syntax/language/generator-references.md)
+- [Semantics of the fixed-scalar templates](../../model/fixed-scalar-semantics.md)
+- [Raw addition](../../model/raw-addition.md)
+- [Values of the point references](../../syntax/language/generator-references.md)
 
 ## Sources
 
-- [Section 10.4](../../sources/compiler-translation-locators.md#section-104-typing-order)
-- [Section 10.4 parent](../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
+- [Section 10.4](../../../sources/compiler-translation-locators.md#section-104-typing-order)
+- [Section 10.4 parent](../../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)

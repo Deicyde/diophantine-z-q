@@ -41,15 +41,15 @@ This is a definition.
 
 ## Depends on
 
-- [Semantics of templates and recipes](../syntax/language/template-semantics.md)
+- [Semantics of templates and recipes](../../syntax/language/template-semantics.md)
 - [The precision recipe](recipe-precision.md)
-- [The signed-encoding template](../syntax/templates/template-signed-encode.md)
-- [The coordinate-window template](../syntax/templates/template-close-coordinates.md)
-- [The value-test template](../syntax/templates/template-value-test.md)
-- [The exceptional-values template](../syntax/templates/template-exceptions.md)
-- [The membership template](../syntax/template-member.md)
+- [The signed-encoding template](../../syntax/templates/template-signed-encode.md)
+- [The coordinate-window template](../../syntax/templates/template-close-coordinates.md)
+- [The value-test template](../../syntax/templates/template-value-test.md)
+- [The exceptional-values template](../../syntax/templates/template-exceptions.md)
+- [The membership template](../../syntax/template-member.md)
 
 ## Sources
 
-- [Appendix C.2](../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
-- [Saved specification](../../sources/syntax-locators.md#saved-specification)
+- [Appendix C.2](../../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
+- [Saved specification](../../../sources/syntax-locators.md#saved-specification)

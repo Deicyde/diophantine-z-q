@@ -21,14 +21,14 @@ $T<2^{2^{2^{9013}}}$, so the tower comparison applies.
 
 ## Depends on
 
-- [The specified polynomial](../recipe-translation/literal-polynomial.md)
+- [The specified polynomial](../compiler/recipe-translation/literal-polynomial.md)
 - [The prescribed fixed constants](../syntax/constants/fixed-constants.md)
 - [The catalogue bound](../main/statements/catalogue-bound.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 
 ## Proof depends on
 
-- [Witness accounting of the specified polynomial](../recipe-translation/witness-accounting.md)
+- [Witness accounting of the specified polynomial](../compiler/recipe-translation/witness-accounting.md)
 - [Degree and coefficient bounds for the specified polynomial](majorants/degree-coefficient-bound.md)
 - [The literal cutoff](cutoff.md)
 - [Comparison with the towers](majorants/tower-comparison.md)

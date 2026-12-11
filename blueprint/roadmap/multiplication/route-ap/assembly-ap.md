@@ -14,7 +14,7 @@ involve the slope representation.
 ## Depends on
 
 - [The target statement](../../main/statements/frozen-target.md)
-- [The specified polynomial](../../recipe-translation/literal-polynomial.md)
+- [The specified polynomial](../../compiler/recipe-translation/literal-polynomial.md)
 - [The minimal height hypothesis](../certificate/six-contact-min.md)
 - [Pole completeness](../../main/statements/pole-completeness.md)
 - [The slope representation under field 2′](slope-representation-ap.md)

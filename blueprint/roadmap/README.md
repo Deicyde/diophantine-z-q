@@ -93,7 +93,7 @@ hand-written prose.
 - [The elliptic model of integer indices](model/README.md)
 - [Multiplication and the finite false-triple guard](multiplication/README.md)
 - [Exact precision computation and polynomial compilation](compiler/README.md)
-- [The outer recipes and their translation](recipe-translation/README.md)
+- [The outer recipes and their translation](compiler/recipe-translation/README.md)
 - [Assembly and the ordinary-value relation](main/assembly/README.md)
 - [The cutoff and polynomial size](size/README.md)
 - [Primes in arithmetic progressions](progressions/README.md)

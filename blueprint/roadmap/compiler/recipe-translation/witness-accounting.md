@@ -46,15 +46,15 @@ order.
 
 ## Proof depends on
 
-- [Parameter and witness counts of the templates](../syntax/recipes/template-witness-counts.md)
-- [Shape of the natural precision circuit](../compiler/natural/universal/circuit-node-counts.md)
-- [The witness-count arithmetic](../syntax/recipes/witness-count-identity.md)
-- [Witness scope of constructed templates and recipes](../syntax/recipes/builder-well-formed.md)
+- [Parameter and witness counts of the templates](../../syntax/recipes/template-witness-counts.md)
+- [Shape of the natural precision circuit](../natural/universal/circuit-node-counts.md)
+- [The witness-count arithmetic](../../syntax/recipes/witness-count-identity.md)
+- [Witness scope of constructed templates and recipes](../../syntax/recipes/builder-well-formed.md)
 - [The precision recipe](recipe-precision.md)
 - [The power-value recipe](recipe-power-value.md)
 
 ## Sources
 
-- [Appendix C.2](../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
-- [Section 12.2](../../sources/syntax-locators.md#section-122-syntax-bounds)
-- [Appendix C opening](../../sources/syntax-locators.md#appendix-c-opening)
+- [Appendix C.2](../../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
+- [Section 12.2](../../../sources/syntax-locators.md#section-122-syntax-bounds)
+- [Appendix C opening](../../../sources/syntax-locators.md#appendix-c-opening)

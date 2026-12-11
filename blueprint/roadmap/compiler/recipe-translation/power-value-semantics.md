@@ -21,16 +21,16 @@ value of $\theta$.
 ## Depends on
 
 - [The power-value recipe](recipe-power-value.md)
-- [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Point codes](../model/curve/point-codes.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [Values and polynomial of a natural circuit](../translation/natural-circuit-values.md)
+- [Point codes](../../model/curve/point-codes.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [Semantics of the model-evaluation translation](model-evaluation-semantics.md)
-- [Scope conditions of the natural precision circuit](../compiler/translation/precision-circuit-scope.md)
+- [Scope conditions of the natural precision circuit](../translation/precision-circuit-scope.md)
 
 ## Sources
 
-- [Section 10.4 power value](../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
-- [Translation artifacts](../../sources/compiler-translation-locators.md#translation-artifacts)
+- [Section 10.4 power value](../../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
+- [Translation artifacts](../../../sources/compiler-translation-locators.md#translation-artifacts)

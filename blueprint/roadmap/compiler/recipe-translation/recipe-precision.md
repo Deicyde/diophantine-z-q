@@ -18,11 +18,11 @@ $292{,}889{,}492{,}861$ variables.
 
 ## Depends on
 
-- [Translation of a natural circuit into a model-evaluation recipe](../syntax/recipes/model-evaluation-translation.md)
+- [Translation of a natural circuit into a model-evaluation recipe](../../syntax/recipes/model-evaluation-translation.md)
 - [The power-value recipe](recipe-power-value.md)
-- [Semantics of the natural precision polynomial](../compiler/natural/natural-polynomial-semantics.md)
+- [Semantics of the natural precision polynomial](../natural/natural-polynomial-semantics.md)
 
 ## Sources
 
-- [Section 10.4](../../sources/syntax-locators.md#section-10-translation)
-- [Appendix C.2](../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
+- [Section 10.4](../../../sources/syntax-locators.md#section-10-translation)
+- [Appendix C.2](../../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)

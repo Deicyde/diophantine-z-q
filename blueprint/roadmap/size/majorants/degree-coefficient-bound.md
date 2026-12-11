@@ -14,7 +14,7 @@ and coefficients. Each coefficient is bounded by the $\ell^1$ norm.
 
 ## Depends on
 
-- [The specified polynomial](../../recipe-translation/literal-polynomial.md)
+- [The specified polynomial](../../compiler/recipe-translation/literal-polynomial.md)
 - [The prescribed fixed constants](../../syntax/constants/fixed-constants.md)
 - [The catalogue bound](../../main/statements/catalogue-bound.md)
 - [Node statistics of the halting circuit and the power template](../../compiler/natural/universal/halting-node-check.md)
@@ -23,7 +23,7 @@ and coefficients. Each coefficient is bounded by the $\ell^1$ norm.
 
 - [The cutoff is an admissible bound](admissible-cutoff.md)
 - [Recipe heights](recipe-heights.md)
-- [Witness accounting of the specified polynomial](../../recipe-translation/witness-accounting.md)
+- [Witness accounting of the specified polynomial](../../compiler/recipe-translation/witness-accounting.md)
 - [Elementary estimates for the coefficient norm](../norms/l1-norm-estimates.md)
 
 ## Sources

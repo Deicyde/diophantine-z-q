@@ -45,7 +45,7 @@ is the identity, and the coordinate window holds because $a,l\ge1$ are nonzero.
 - [The precision relation](../../../compiler/natural/precision/precision-relation.md)
 - [The signed encoding of integers](../../../compiler/natural/precision/signed-encoding.md)
 - [The local parameter z on multiples of the generator](../../../compiler/natural/precision/z-coordinate.md)
-- [The outer composition recipes](../../../recipe-translation/outer-recipes.md)
+- [The outer composition recipes](../../../compiler/recipe-translation/outer-recipes.md)
 - [Point codes](../../../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../../../multiplication/multiplication-template.md)
 
@@ -54,7 +54,7 @@ is the identity, and the coordinate window holds because $a,l\ge1$ are nonzero.
 - [Relations of the outer recipes](../value-templates/outer-recipe-relations.md)
 - [Semantics of the signed encoding](../value-templates/signed-encoding-semantics.md)
 - [Semantics of the coordinate window](../value-templates/close-coordinates-semantics.md)
-- [Semantics of the rational translation](../../../recipe-translation/rational-translation.md)
+- [Semantics of the rational translation](../../../compiler/recipe-translation/rational-translation.md)
 - [Semantics of the natural precision polynomial](../../../compiler/natural/natural-polynomial-semantics.md)
 - [The signed encoding is a bijection](../../../compiler/natural/precision/signed-encoding-bijection.md)
 - [Nonzero multiples of the generator](../../../model/descent/nonzero-multiples.md)

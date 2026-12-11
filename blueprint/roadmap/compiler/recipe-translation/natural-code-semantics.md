@@ -37,21 +37,21 @@ this predicate.
 
 ## Depends on
 
-- [The natural-code template](../syntax/templates/template-natural.md)
-- [Point codes](../model/curve/point-codes.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [The natural-code template](../../syntax/templates/template-natural.md)
+- [Point codes](../../model/curve/point-codes.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
-- [Private witness blocks](../syntax/language/existential-lifting.md)
-- [Template construction from formulas](../syntax/language/builder-soundness.md)
-- [Raw addition](../model/raw-addition.md)
-- [The generator certificate](../model/generator.md)
-- [Lagrange's four-square theorem](../compiler/translation/lagrange-four-squares.md)
-- [Mordell-Weil for $E/K_0$ from the descent](../model/descent/mordell-weil-from-descent.md)
+- [Private witness blocks](../../syntax/language/existential-lifting.md)
+- [Template construction from formulas](../../syntax/language/builder-soundness.md)
+- [Raw addition](../../model/raw-addition.md)
+- [The generator certificate](../../model/generator.md)
+- [Lagrange's four-square theorem](../translation/lagrange-four-squares.md)
+- [Mordell-Weil for $E/K_0$ from the descent](../../model/descent/mordell-weil-from-descent.md)
 
 ## Sources
 
-- [Section 3.1](../../sources/compiler-translation-locators.md#section-31-natural-predicate)
-- [Section 10.4](../../sources/compiler-translation-locators.md#section-104-typing-order)
-- [Translation artifacts](../../sources/compiler-translation-locators.md#translation-artifacts)
+- [Section 3.1](../../../sources/compiler-translation-locators.md#section-31-natural-predicate)
+- [Section 10.4](../../../sources/compiler-translation-locators.md#section-104-typing-order)
+- [Translation artifacts](../../../sources/compiler-translation-locators.md#translation-artifacts)

@@ -33,20 +33,20 @@ the final root is equated to the identity.
 
 - [The precision recipe](recipe-precision.md)
 - [The power-value recipe](recipe-power-value.md)
-- [Semantics of the natural precision polynomial](../compiler/natural/natural-polynomial-semantics.md)
-- [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Point codes](../model/curve/point-codes.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [Semantics of the natural precision polynomial](../natural/natural-polynomial-semantics.md)
+- [Values and polynomial of a natural circuit](../translation/natural-circuit-values.md)
+- [Point codes](../../model/curve/point-codes.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [Semantics of the power-value recipe](power-value-semantics.md)
 - [Semantics of the model-evaluation translation](model-evaluation-semantics.md)
-- [Scope conditions of the natural precision circuit](../compiler/translation/precision-circuit-scope.md)
+- [Scope conditions of the natural precision circuit](../translation/precision-circuit-scope.md)
 
 ## Sources
 
-- [Input C](../../sources/compiler-translation-locators.md#input-c)
-- [Section 10.4 typing order](../../sources/compiler-translation-locators.md#section-104-typing-order)
-- [Section 10.4 power value and precision parent](../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
-- [Section 10.4 primitive formulas](../../sources/compiler-translation-locators.md#section-104-primitive-formulas)
+- [Input C](../../../sources/compiler-translation-locators.md#input-c)
+- [Section 10.4 typing order](../../../sources/compiler-translation-locators.md#section-104-typing-order)
+- [Section 10.4 power value and precision parent](../../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
+- [Section 10.4 primitive formulas](../../../sources/compiler-translation-locators.md#section-104-primitive-formulas)

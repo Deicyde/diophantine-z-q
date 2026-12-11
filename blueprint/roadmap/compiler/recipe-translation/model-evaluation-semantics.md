@@ -24,19 +24,19 @@ $r=\iota(\mathcal N(\theta))$. ($\Leftarrow$) The completeness statement gives $
 
 ## Depends on
 
-- [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Well-formed natural circuits](../compiler/translation/natural-circuit-well-formed.md)
+- [Values and polynomial of a natural circuit](../translation/natural-circuit-values.md)
+- [Well-formed natural circuits](../translation/natural-circuit-well-formed.md)
 - [Every node point is the code of the node's value](translation-soundness.md)
-- [Translation of a natural circuit into a model-evaluation recipe](../syntax/recipes/model-evaluation-translation.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [Translation of a natural circuit into a model-evaluation recipe](../../syntax/recipes/model-evaluation-translation.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
-- [Relational form of a model-evaluation recipe](../compiler/translation/model-recipe-relation.md)
+- [Relational form of a model-evaluation recipe](../translation/model-recipe-relation.md)
 - [Natural solutions give rational witnesses](translation-completeness.md)
 
 ## Sources
 
-- [Section 10.4](../../sources/compiler-translation-locators.md#section-104-typing-order)
-- [Section 10.4 primitive formulas](../../sources/compiler-translation-locators.md#section-104-primitive-formulas)
-- [Appendix C.2](../../sources/compiler-translation-locators.md#appendix-c2-model-recipes)
+- [Section 10.4](../../../sources/compiler-translation-locators.md#section-104-typing-order)
+- [Section 10.4 primitive formulas](../../../sources/compiler-translation-locators.md#section-104-primitive-formulas)
+- [Appendix C.2](../../../sources/compiler-translation-locators.md#appendix-c2-model-recipes)

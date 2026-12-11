@@ -75,8 +75,8 @@ assemble the root, and the witness counts are accounted for.
 
 $P_*$ is the polynomial of the root recipe `integers`. The recipes that use the compiler's natural
 circuits, and $P_*$ itself, are stated in
-[the chapter on the outer recipes and their translation](../recipe-translation/README.md)
-([the specified polynomial](../recipe-translation/literal-polynomial.md)).
+[the chapter on the outer recipes and their translation](../compiler/recipe-translation/README.md)
+([the specified polynomial](../compiler/recipe-translation/literal-polynomial.md)).
 
 ## Inventory and correctness
 

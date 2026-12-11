@@ -15,10 +15,10 @@ and $17{,}786{,}718$ variables.
 
 ## Depends on
 
-- [Translation of a natural circuit into a model-evaluation recipe](../syntax/recipes/model-evaluation-translation.md)
-- [Semantics of the natural precision polynomial](../compiler/natural/natural-polynomial-semantics.md)
+- [Translation of a natural circuit into a model-evaluation recipe](../../syntax/recipes/model-evaluation-translation.md)
+- [Semantics of the natural precision polynomial](../natural/natural-polynomial-semantics.md)
 
 ## Sources
 
-- [Section 10.4](../../sources/syntax-locators.md#section-10-translation)
-- [Appendix C.2](../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)
+- [Section 10.4](../../../sources/syntax-locators.md#section-10-translation)
+- [Appendix C.2](../../../sources/syntax-locators.md#appendix-c2-recipes-and-counts)

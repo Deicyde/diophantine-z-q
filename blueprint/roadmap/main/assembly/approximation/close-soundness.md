@@ -18,7 +18,7 @@ the last step because $(e/4)^B\le1<2$. No height input is used here.
 
 - [The precision relation](../../../compiler/natural/precision/precision-relation.md)
 - [The precision constant is the six-contact constant](../../../compiler/natural/precision/precision-height-constant-value.md)
-- [The outer composition recipes](../../../recipe-translation/outer-recipes.md)
+- [The outer composition recipes](../../../compiler/recipe-translation/outer-recipes.md)
 - [Point codes](../../../model/curve/point-codes.md)
 - [Correctness of the multiplication template](../../../multiplication/multiplication-template.md)
 

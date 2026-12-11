@@ -3,9 +3,9 @@
 This chapter assembles the specified polynomial $P_*$ from the recipes of the specification and the
 natural circuits of the compiler, and proves that the translation of natural-number constraints into
 rational point-code constraints is exact. Its statements use both the
-[specification](../syntax/README.md) and the [compiler](../compiler/README.md), which is why they form
+[specification](../../syntax/README.md) and the [compiler](../README.md), which is why they form
 a chapter after both; the narrative of the translation is in
-[translation to rational point codes](../compiler/translation/README.md).
+[translation to rational point codes](../translation/README.md).
 
 Throughout, $\iota(n)$ is the code of $[n]P_0$ and $\mathrm{Rel}_\tau$ is the rational relation of a
 template or recipe.

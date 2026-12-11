@@ -35,7 +35,7 @@ given the multiplication statement, its relation holds exactly on the codes of n
 
 Its semantics, the natural-code predicate, is proved in the chapter on the outer recipes and their
 translation:
-[the natural-code predicate](../../recipe-translation/natural-code-semantics.md).
+[the natural-code predicate](../../compiler/recipe-translation/natural-code-semantics.md).
 
 The value templates encode signed indices, absolute values, the coordinate window, the six
 raw tests with the pole predicate, and the six exceptional values.

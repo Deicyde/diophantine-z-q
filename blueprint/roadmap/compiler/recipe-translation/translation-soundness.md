@@ -55,21 +55,21 @@ intermediate sums or products, whose values may be negative.
 
 ## Depends on
 
-- [Values and polynomial of a natural circuit](../compiler/translation/natural-circuit-values.md)
-- [Well-formed natural circuits](../compiler/translation/natural-circuit-well-formed.md)
-- [Relational form of a model-evaluation recipe](../compiler/translation/model-recipe-relation.md)
-- [Correctness of the multiplication template](../multiplication/multiplication-template.md)
+- [Values and polynomial of a natural circuit](../translation/natural-circuit-values.md)
+- [Well-formed natural circuits](../translation/natural-circuit-well-formed.md)
+- [Relational form of a model-evaluation recipe](../translation/model-recipe-relation.md)
+- [Correctness of the multiplication template](../../multiplication/multiplication-template.md)
 
 ## Proof depends on
 
 - [The natural-code predicate](natural-code-semantics.md)
-- [Semantics of the fixed-scalar templates](../model/fixed-scalar-semantics.md)
-- [Raw addition](../model/raw-addition.md)
-- [The generator certificate](../model/generator.md)
-- [Values of the point references](../syntax/language/generator-references.md)
-- [Mordell-Weil for $E/K_0$ from the descent](../model/descent/mordell-weil-from-descent.md)
+- [Semantics of the fixed-scalar templates](../../model/fixed-scalar-semantics.md)
+- [Raw addition](../../model/raw-addition.md)
+- [The generator certificate](../../model/generator.md)
+- [Values of the point references](../../syntax/language/generator-references.md)
+- [Mordell-Weil for $E/K_0$ from the descent](../../model/descent/mordell-weil-from-descent.md)
 
 ## Sources
 
-- [Section 10.4](../../sources/compiler-translation-locators.md#section-104-typing-order)
-- [Section 10.4 parent](../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
+- [Section 10.4](../../../sources/compiler-translation-locators.md#section-104-typing-order)
+- [Section 10.4 parent](../../../sources/compiler-translation-locators.md#section-104-power-value-and-precision-parent)
