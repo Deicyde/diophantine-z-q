@@ -20,8 +20,8 @@ rests on the following:
 - The step from positive rank to every Selmer class: when $|\mathrm{Sel}_2(C_d)|=8$ and $C_d$ has
   a rational point of infinite order, every 2-Selmer class of $C_d$ comes from a rational point.
   This step is proved
-  ([positive rank and a Selmer group of order eight give every Selmer class](../rank/two-descent/every-selmer-class.md)),
-  with [Mordell–Weil for the congruent number curves](../rank/mordell-weil/finite-generation.md).
+  ([positive rank and a Selmer group of order eight give every Selmer class](../congruent-number-route/rank/two-descent/every-selmer-class.md)),
+  with [Mordell–Weil for the congruent number curves](../congruent-number-route/rank/mordell-weil/finite-generation.md).
 
 By [Rédei's formula](redei-formula.md), CR₃^TYZ_Cl is equivalent to the hypothesis CR₃^TYZ stated
 with Rédei's $g$ ([CR₃ with class numbers is CR₃^TYZ](class-number-hypothesis.md)).

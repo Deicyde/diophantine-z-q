@@ -33,8 +33,8 @@ theorems here, the middle two are not:
 - Then $\dim C_n(\mathbb Q)/2C_n(\mathbb Q)=2+\operatorname{rank}C_n(\mathbb Q)\ge3=\dim\mathrm{Sel}_2(C_n)$,
   so the Kummer map is onto
   $\mathrm{Sel}_2(C_n)$ and every Selmer class comes from a rational point
-  ([RK9](../rank/two-descent/every-selmer-class.md), with [Mordell–Weil for
-  $C_n$](../rank/mordell-weil/finite-generation.md)).
+  ([RK9](../congruent-number-route/rank/two-descent/every-selmer-class.md), with [Mordell–Weil for
+  $C_n$](../congruent-number-route/rank/mordell-weil/finite-generation.md)).
 
 Compared with CR₃^Sel, only the 2-adic condition changes: "some Selmer class has
 $|a|\equiv7\pmod8$" becomes "$\det M_{5b}=1$", which it implies. So CR₃^5b is logically stronger

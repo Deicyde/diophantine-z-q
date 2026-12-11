@@ -75,4 +75,4 @@ class-number form CR₃^TYZ_Cl of the certified rank hypothesis is equivalent to
 
 The same comparison of genus sums shows that the positive-rank form of CR₃^TYZ_Cl implies the
 positive-rank form of CR₃^TYZ; that implication is stated in the positive-rank chapter
-([CR₃^TYZ_Cl,Rk implies CR₃^TYZ,Rk](../rank/certified-rank-tyz-rk-of-cl-rk.md)).
+([CR₃^TYZ_Cl,Rk implies CR₃^TYZ,Rk](../congruent-number-route/rank/certified-rank-tyz-rk-of-cl-rk.md)).

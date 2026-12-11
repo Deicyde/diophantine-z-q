@@ -13,16 +13,16 @@ satisfying [the slot conditions](../congruent-number-route/slot-conditions.md), 
 $$d_1=|\beta|\,q_0\prod_pr_p\prod_\ell r_\ell,$$
 both $C_{d_1}(\mathbb Q)$ and $C_{d_1\theta}(\mathbb Q)$ have a point of infinite order. Here $C_d$ is
 the curve $y^2=x^3-d^2x$. These are the two curves at which the proof of pole completeness uses
-the rank hypothesis. CR₃^DL,Rk follows from [CR₃^Rk](../rank/two-curves/certified-rank-dl-rk-of-rk.md)
-and from [CR₃^TYZ,Rk](../rank/two-curves/certified-rank-dl-rk-of-tyz-rk.md), so this form assumes no
+the rank hypothesis. CR₃^DL,Rk follows from [CR₃^Rk](../congruent-number-route/rank/two-curves/certified-rank-dl-rk-of-rk.md)
+and from [CR₃^TYZ,Rk](../congruent-number-route/rank/two-curves/certified-rank-dl-rk-of-tyz-rk.md), so this form assumes no
 more than [the main theorem from the positive-rank forms](main-theorem-positive-rank.md).
 
 The theorem also holds under the minimal height hypothesis and
-[CR₃^DL,Adm,Rk](../rank/two-curves/certified-rank-dl-adm-rk.md), which asks only that for every
+[CR₃^DL,Adm,Rk](../congruent-number-route/rank/two-curves/certified-rank-dl-adm-rk.md), which asks only that for every
 admissible $B$ there be a signed divisor $m$ of $2730$ with $\beta=\mathrm{sqf}(mB)$ odd and
 $|\beta|\equiv7\pmod8$, a prime $p_0\mid\beta$ and slot data whose two curves have points of
 infinite order; CR₃^DL,Adm,Rk
-[follows from CR₃^DL,Rk](../rank/two-curves/certified-rank-dl-adm-rk-of-dl-rk.md).
+[follows from CR₃^DL,Rk](../congruent-number-route/rank/two-curves/certified-rank-dl-adm-rk-of-dl-rk.md).
 
 **Proof sketch.** The proof does not pass through CR₃.
 
@@ -46,13 +46,13 @@ infinite order; CR₃^DL,Adm,Rk
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The slot conditions](../congruent-number-route/slot-conditions.md)
-- [The positive-rank hypothesis on the two curves of a slot choice](../rank/two-curves/certified-rank-dl-rk.md)
-- [The positive-rank hypothesis at the inputs of admissible numbers](../rank/two-curves/certified-rank-dl-adm-rk.md)
+- [The positive-rank hypothesis on the two curves of a slot choice](../congruent-number-route/rank/two-curves/certified-rank-dl-rk.md)
+- [The positive-rank hypothesis at the inputs of admissible numbers](../congruent-number-route/rank/two-curves/certified-rank-dl-adm-rk.md)
 
 ## Proof depends on
 
-- [Pole completeness from CR₃^DL,Rk](../rank/two-curves/pole-completeness-from-dl-rk.md)
-- [Pole completeness from CR₃^DL,Adm,Rk](../rank/two-curves/pole-completeness-from-dl-adm-rk.md)
+- [Pole completeness from CR₃^DL,Rk](../congruent-number-route/rank/two-curves/pole-completeness-from-dl-rk.md)
+- [Pole completeness from CR₃^DL,Adm,Rk](../congruent-number-route/rank/two-curves/pole-completeness-from-dl-adm-rk.md)
 - [The assembly lemma under field 2′](../multiplication/route-ap/assembly-ap.md)
 - [Proposition AP: progressions of good slope primes give the slope representation](../multiplication/route-ap/proposition-ap.md)
 - [22P_AP from Green–Tao and Proposition D](../multiplication/route-ap/good-prime-ap-from-green-tao.md)

@@ -30,11 +30,11 @@ converse is not formalized here. It rests on:
 
 Neither rank theorem is formalized here, so CR₃^Sel is a hypothesis, not proved; the step
 from positive rank to every Selmer class is a theorem
-([RK9](../rank/two-descent/every-selmer-class.md)). CR₃^Sel implies CR₃ by Proposition 0, so the
+([RK9](../congruent-number-route/rank/two-descent/every-selmer-class.md)). CR₃^Sel implies CR₃ by Proposition 0, so the
 main theorem holds with CR₃^Sel in place of CR₃. A sufficient condition in the terms of Smith's
 matrices is the [row-5b hypothesis](../rank-5b/certified-rank-5b.md). With Mordell–Weil for $C_d$,
 which is proved, CR₃^Sel also follows from its positive-rank form
-[CR₃^Rk](../rank/certified-rank-rk.md).
+[CR₃^Rk](../congruent-number-route/rank/certified-rank-rk.md).
 
 ## Depends on
 

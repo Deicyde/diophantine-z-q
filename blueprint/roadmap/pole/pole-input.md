@@ -27,7 +27,7 @@ converse by the [certified rank hypothesis](../congruent-number-route/certified-
   written as linear systems in Legendre symbols ([Proposition 0](../selmer/README.md)), reduces pole completeness
   to certified rank.
 - [The row-5b determinant](../rank-5b/README.md), [Rédei's formula](../redei/README.md) and
-  [the rank hypothesis as positive rank](../rank/README.md) derive certified rank from Tian–Yuan–Zhang's
+  [the rank hypothesis as positive rank](../congruent-number-route/rank/README.md) derive certified rank from Tian–Yuan–Zhang's
   Theorem 3.5(2) in reading A and from Gross–Zagier.
 
 The Lean of this route is kept at the tag route-k-final; each of its pages says whether its declarations

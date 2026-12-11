@@ -34,14 +34,14 @@ three cases then follow from
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The slot conditions](../congruent-number-route/slot-conditions.md)
-- [The certified rank hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-inf.md)
-- [The Tian–Yuan–Zhang hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-tyz-inf.md)
-- [The class-number hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-tyz-cl-inf.md)
-- [The infinitely-many-points hypothesis on the two curves of a slot choice](../rank/infinitely-many-points/certified-rank-dl-inf.md)
+- [The certified rank hypothesis in infinitely-many-points form](../congruent-number-route/rank/infinitely-many-points/certified-rank-inf.md)
+- [The Tian–Yuan–Zhang hypothesis in infinitely-many-points form](../congruent-number-route/rank/infinitely-many-points/certified-rank-tyz-inf.md)
+- [The class-number hypothesis in infinitely-many-points form](../congruent-number-route/rank/infinitely-many-points/certified-rank-tyz-cl-inf.md)
+- [The infinitely-many-points hypothesis on the two curves of a slot choice](../congruent-number-route/rank/infinitely-many-points/certified-rank-dl-inf.md)
 
 ## Proof depends on
 
-- [The infinitely-many-points forms are equivalent to the positive-rank forms](../rank/infinitely-many-points/inf-iff-rk.md)
+- [The infinitely-many-points forms are equivalent to the positive-rank forms](../congruent-number-route/rank/infinitely-many-points/inf-iff-rk.md)
 - [The main theorem from the positive-rank forms of the rank hypothesis](main-theorem-positive-rank.md)
 - [The main theorem from positive rank on the two curves of a slot choice](main-theorem-two-curves.md)
 

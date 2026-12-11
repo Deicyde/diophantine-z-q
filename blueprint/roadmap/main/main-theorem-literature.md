@@ -12,7 +12,7 @@ The target statement holds under each of the following three sets of hypotheses:
    statement.
 
 Here $C_d$ is the curve $y^2=x^3-d^2x$, and an
-[entire continuation](../rank/literature/l-series-continuation.md) of the L-series $L(E,s)$ of a
+[entire continuation](../congruent-number-route/rank/literature/l-series-continuation.md) of the L-series $L(E,s)$ of a
 Weierstrass curve $E$ over $\mathbb Q$ is a function $F:\mathbb C\to\mathbb C$, complex
 differentiable everywhere, with $F(s)=L(E,s)$ for $\operatorname{Re}s>3/2$. The hypotheses are:
 
@@ -37,14 +37,14 @@ differentiable everywhere, with $F(s)=L(E,s)$ for $\operatorname{Re}s>3/2$. The 
 
 The functional equation, with root number $-1$ for squarefree $d\equiv5\pmod8$, is proved here
 from Gauss's count
-([the functional equation holds](../rank/literature/hecke/functional-equation-holds.md)), and so is
+([the functional equation holds](../congruent-number-route/rank/literature/hecke/functional-equation-holds.md)), and so is
 Hecke's continuation
-([Hecke's continuation holds](../rank/literature/hecke/hecke-continuation-holds.md)); classically
+([Hecke's continuation holds](../congruent-number-route/rank/literature/hecke/hecke-continuation-holds.md)); classically
 both are due to Hecke and Deuring, with the sign from Birch–Stephens. Gross–Zagier
 (with an auxiliary imaginary quadratic field and modularity) follows from textbook theorems. Row 5b is Tian–Yuan–Zhang's Theorem 3.5(2) for
 $d\equiv5\pmod8$ in reading A, in contrapositive form and for the row $(7,3)$ only, with Hecke's
 continuation for the existence of the continuation
-([row 5b from reading A and Hecke's continuation](../rank/literature/tyz-row-5b-of-reading-a.md)).
+([row 5b from reading A and Hecke's continuation](../congruent-number-route/rank/literature/tyz-row-5b-of-reading-a.md)).
 The main theorem at the tag route-k-final replaced row 5b by reading A and Hecke's continuation,
 from which row 5b follows, and its proof went through the first form here. No refereed text found by
 the project's literature search, which AI agents carried out, states reading A explicitly; the one
@@ -64,12 +64,12 @@ new arguments, have had only automated reviews. It is not a published theorem. A
 functional equation, none of these hypotheses is proved here.
 
 **Proof sketch.** Taking $s=1$ in the functional equation gives
-[vanishing at the centre](../rank/literature/root-number-vanishing-of-functional-equation.md):
+[vanishing at the centre](../congruent-number-route/rank/literature/root-number-vanishing-of-functional-equation.md):
 every entire continuation of $L(C_d,s)$ vanishes at $1$. For squarefree $d\equiv5\pmod8$ with
 $T^{\rm Cl}_{5b}(d)=1$, row 5b gives an entire continuation of order at most $1$ at $s=1$, and
-since it vanishes there its order is [exactly $1$](../rank/literature/analytic-rank-one.md). As
+since it vanishes there its order is [exactly $1$](../congruent-number-route/rank/literature/analytic-rank-one.md). As
 $d\ne0$, $C_d$ is an elliptic curve, so the Gross–Zagier statement gives a point of infinite
-order: this is [CR₃^TYZ_Cl,Rk](../rank/literature/certified-rank-tyz-cl-rk-of-literature.md). The
+order: this is [CR₃^TYZ_Cl,Rk](../congruent-number-route/rank/literature/certified-rank-tyz-cl-rk-of-literature.md). The
 [$j$-form at $S_{\rm mul}$ implies the minimal height hypothesis](j-form/six-contact-min-of-j-height-bound.md),
 through $12h(u)\le h(J(u))+450$ for $u\notin\mathcal C$; since
 $\max(1,C_{\rm cm},Q_D^{17})\,M_{S_{\rm mul}}(u)^{24}\ge1$, the constant $450$ is absorbed, and
@@ -84,18 +84,18 @@ minimal height hypothesis and CR₃^TYZ_Cl,Rk, and the third form of
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
 - [The $j$-form of the height hypothesis](j-form/j-height-bound.md)
 - [The Hauptmodul value $J(u)$](j-form/hauptmodul-value.md)
-- [Entire continuations of the L-series of an elliptic curve](../rank/literature/l-series-continuation.md)
-- [The class-number hypothesis in positive-rank form](../rank/certified-rank-tyz-cl-rk.md)
-- [Tian–Yuan–Zhang's row 5b](../rank/literature/tyz-row-5b.md)
-- [The functional equation of $L(C_d,s)$ on the strip $0<\operatorname{Re}s<2$](../rank/literature/functional-equation.md)
-- [Gross–Zagier: a simple zero gives a point of infinite order](../rank/literature/gross-zagier.md)
+- [Entire continuations of the L-series of an elliptic curve](../congruent-number-route/rank/literature/l-series-continuation.md)
+- [The class-number hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-tyz-cl-rk.md)
+- [Tian–Yuan–Zhang's row 5b](../congruent-number-route/rank/literature/tyz-row-5b.md)
+- [The functional equation of $L(C_d,s)$ on the strip $0<\operatorname{Re}s<2$](../congruent-number-route/rank/literature/functional-equation.md)
+- [Gross–Zagier: a simple zero gives a point of infinite order](../congruent-number-route/rank/literature/gross-zagier.md)
 
 ## Proof depends on
 
 - [The main theorem from the positive-rank forms of the rank hypothesis](main-theorem-positive-rank.md)
-- [The functional equation gives vanishing at the centre](../rank/literature/root-number-vanishing-of-functional-equation.md)
-- [Analytic rank one for the curves of row 5b](../rank/literature/analytic-rank-one.md)
-- [Row 5b, vanishing at the centre and Gross–Zagier give CR₃^TYZ_Cl,Rk](../rank/literature/certified-rank-tyz-cl-rk-of-literature.md)
+- [The functional equation gives vanishing at the centre](../congruent-number-route/rank/literature/root-number-vanishing-of-functional-equation.md)
+- [Analytic rank one for the curves of row 5b](../congruent-number-route/rank/literature/analytic-rank-one.md)
+- [Row 5b, vanishing at the centre and Gross–Zagier give CR₃^TYZ_Cl,Rk](../congruent-number-route/rank/literature/certified-rank-tyz-cl-rk-of-literature.md)
 - [The $j$-form implies the minimal height hypothesis](j-form/six-contact-min-of-j-height-bound.md)
 
 ## Sources

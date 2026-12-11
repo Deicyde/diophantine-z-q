@@ -1,0 +1,38 @@
+# A point of infinite order exists iff there are infinitely many rational points
+
+> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Let $d\ne0$ be a natural number and $C_d$ the curve $y^2=x^3-d^2x$ over $\mathbb Q$. Then $C_d(\mathbb Q)$
+contains a point of infinite order if and only if $y^2=x^3-d^2x$ has infinitely many rational
+solutions $(x,y)\in\mathbb Q^2$.
+
+Along the way, for $d\ne0$:
+
+- every rational solution $(x,y)$ of $y^2=x^3-d^2x$ is a nonsingular point of $C_d$;
+- the map that sends one extra element to the point at infinity $O$ and each rational solution
+  $(x,y)$ to the affine point $(x,y)$ is a bijection from the set of rational solutions with one
+  extra element adjoined onto $C_d(\mathbb Q)$;
+- hence $y^2=x^3-d^2x$ has infinitely many rational solutions if and only if $C_d(\mathbb Q)$ is
+  infinite.
+
+**Proof sketch.** The discriminant of $C_d$ is a nonzero multiple of $d^6$, hence nonzero, so every
+solution of the equation is a nonsingular point. The points of $C_d(\mathbb Q)$ are $O$ and the
+affine points, which are exactly the rational solutions; so the map above is a bijection, and the
+solution set is infinite exactly when $C_d(\mathbb Q)$ is. If $P$ has infinite order, the multiples
+$nP$ ($n\ge0$) are pairwise distinct, so $C_d(\mathbb Q)$ is infinite. Conversely, suppose every
+point has finite order. By Mordell–Weil, $C_d(\mathbb Q)$ is finitely generated, and a finitely
+generated abelian group in which every element has finite order is finite; so $C_d(\mathbb Q)$ is
+finite, and there are only finitely many solutions.
+
+## Depends on
+
+- [Infinitely many rational solutions of $y^2=x^3-d^2x$](infinitely-many-points.md)
+
+## Proof depends on
+
+- [Mordell–Weil for the congruent number curves](../mordell-weil/finite-generation.md)
+
+## Sources
+
+- [The infinitely-many-points forms](../../../../sources/rank-locators.md#the-infinitely-many-points-forms)
+- [Mordell-Weil for the congruent number curves](../../../../sources/rank-locators.md#mordell-weil-for-the-congruent-number-curves)

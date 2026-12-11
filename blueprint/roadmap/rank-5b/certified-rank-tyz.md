@@ -26,8 +26,8 @@ are theorems here, the other two are not:
 - Then, as $C_n(\mathbb Q)[2]$ has order $4$, $\dim C_n(\mathbb Q)/2C_n(\mathbb Q)\ge3=\dim\mathrm{Sel}_2(C_n)$,
   so the Kummer map is onto $\mathrm{Sel}_2(C_n)$ and every Selmer class comes from a rational point.
   This is a theorem here: [Positive rank and a Selmer group of order eight give every Selmer class
-  (RK9)](../rank/two-descent/every-selmer-class.md), with [Mordell–Weil for the congruent number
-  curves](../rank/mordell-weil/finite-generation.md).
+  (RK9)](../congruent-number-route/rank/two-descent/every-selmer-class.md), with [Mordell–Weil for the congruent number
+  curves](../congruent-number-route/rank/mordell-weil/finite-generation.md).
 
 CR₃^TYZ differs from the row-5b form only in its last condition: $\det M_{5b}=1$ becomes
 $T_{5b}(n)=1$. By [Theorem 3.6](genus-sum/theorem-3-6.md) the two conditions coincide for these $n$,

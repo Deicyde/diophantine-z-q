@@ -117,7 +117,7 @@ elliotglazer/diophantine-z-q, and nasqret/z-in-q-lean builds on it; the project 
 - [the certified rank hypothesis](../congruent-number-route/certified-rank.md);
 - the [chapter on pole completeness from certified rank](../congruent-number-route/README.md), and the chapters on
   [Proposition 0](../selmer/README.md), [the row-5b determinant](../rank-5b/README.md),
-  [Rédei's formula](../redei/README.md) and [positive rank](../rank/README.md);
+  [Rédei's formula](../redei/README.md) and [positive rank](../congruent-number-route/rank/README.md);
 - its headline, listed above, and the forms of the main theorem below.
 
 The headline's proof passes through intermediate forms of the main theorem. In proof order:

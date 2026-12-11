@@ -18,8 +18,8 @@ route (i), namely the rule of row 5b ([Theorem 4.3](../rank-5b/theorem-4-3.md)) 
 [Corollary 4.4](../rank-5b/corollary-4-4.md), the identity of the row-5b determinant with the genus
 sum ([Theorem 3.6](../rank-5b/genus-sum/theorem-3-6.md)) and
 [Rédei's formula](../redei/redei-formula.md), and so is the last step below, from positive rank to
-every Selmer class ([RK9](../rank/two-descent/every-selmer-class.md), with
-[Mordell–Weil for $C_d$](../rank/mordell-weil/finite-generation.md)). The analytic and rank
+every Selmer class ([RK9](rank/two-descent/every-selmer-class.md), with
+[Mordell–Weil for $C_d$](rank/mordell-weil/finite-generation.md)). The analytic and rank
 theorems are not proved here.
 
 - *Proposition 0* (descent-alt §4.1; its place-2 rows for $d\equiv5\pmod8$ are rechecked in
@@ -45,7 +45,7 @@ theorems are not proved here.
   $\operatorname{rank}C_d(\mathbb Q)=1$ and $Ш(C_d)[2]=0$.
 - Then $\dim C_d(\mathbb Q)/2C_d(\mathbb Q)=2+\operatorname{rank}C_d(\mathbb Q)$ is at least
   $3=\dim\mathrm{Sel}_2(C_d)$, so the Kummer map is onto
-  $\mathrm{Sel}_2(C_d)$ ([RK9](../rank/two-descent/every-selmer-class.md)) and the class $a$ comes
+  $\mathrm{Sel}_2(C_d)$ ([RK9](rank/two-descent/every-selmer-class.md)) and the class $a$ comes
   from a point $P$, which may be taken of infinite order (replace $P$ by $P+2Q$). The torsion
   classes are $1,-1,d,-d$, which $a$ is not since
   $|a|\equiv7$ and $d\equiv5\pmod8$. A point of infinite order has $x\notin\{0,\pm d\}$, so its first
@@ -54,10 +54,10 @@ theorems are not proved here.
 The congruences $d\equiv5$, $|a|\equiv7\pmod8$ are exactly what the descent lemma produces, so
 CR₃ is as narrow as the proof allows short of naming the configurations of the slot
 construction. A form that names them, with positive rank as its conclusion, is
-[CR₃^DL,Rk](../rank/two-curves/certified-rank-dl-rk.md); it follows from the positive-rank forms
+[CR₃^DL,Rk](rank/two-curves/certified-rank-dl-rk.md); it follows from the positive-rank forms
 CR₃^Rk and CR₃^TYZ,Rk, and [the main theorem also holds](../main/main-theorem-two-curves.md) under it and
 [under the positive-rank forms](../main/main-theorem-positive-rank.md) of the hypothesis
-([the positive-rank chapter](../rank/README.md)). CR₃ is not proved here; it is a
+([the positive-rank chapter](rank/README.md)). CR₃ is not proved here; it is a
 hypothesis of [the main theorem from three hypotheses](../main/main-theorem-three-hypotheses.md) and of
 [the main theorem from two hypotheses](../main/main-theorem-two-hypotheses.md), while
 the main theorem at the tag route-k-final derived it from four statements about L-series. It implies pole

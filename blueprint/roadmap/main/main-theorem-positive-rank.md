@@ -17,8 +17,8 @@ has a point of infinite order, which is what the published theorems give:
 - CR₃^TYZ_Cl,Rk: the same with the genus sum of class numbers $T^{\mathrm{Cl}}_{5b}(d)$ odd.
 
 No condition on the Selmer group enters the last two. Since
-[CR₃^TYZ_Cl,Rk implies CR₃^TYZ,Rk](../rank/certified-rank-tyz-rk-of-cl-rk.md) and
-[CR₃^TYZ,Rk implies CR₃^Rk](../rank/certified-rank-rk-of-tyz-rk.md), the form with CR₃^Rk assumes
+[CR₃^TYZ_Cl,Rk implies CR₃^TYZ,Rk](../congruent-number-route/rank/certified-rank-tyz-rk-of-cl-rk.md) and
+[CR₃^TYZ,Rk implies CR₃^Rk](../congruent-number-route/rank/certified-rank-rk-of-tyz-rk.md), the form with CR₃^Rk assumes
 the least of the three.
 
 **Proof sketch.** Mordell–Weil for the congruent number curves holds, so each positive-rank form
@@ -34,15 +34,15 @@ CR₃^TYZ_Cl,Rk gives CR₃^TYZ_Cl, and
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [The certified rank hypothesis in positive-rank form](../rank/certified-rank-rk.md)
-- [The Tian–Yuan–Zhang hypothesis in positive-rank form](../rank/certified-rank-tyz-rk.md)
-- [The class-number hypothesis in positive-rank form](../rank/certified-rank-tyz-cl-rk.md)
+- [The certified rank hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-rk.md)
+- [The Tian–Yuan–Zhang hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-tyz-rk.md)
+- [The class-number hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-tyz-cl-rk.md)
 
 ## Proof depends on
 
-- [CR₃^Sel from CR₃^Rk](../rank/certified-rank-sel-of-rk.md)
-- [CR₃^TYZ from CR₃^TYZ,Rk](../rank/certified-rank-tyz-of-rk.md)
-- [CR₃^TYZ_Cl from CR₃^TYZ_Cl,Rk](../rank/certified-rank-tyz-cl-of-rk.md)
+- [CR₃^Sel from CR₃^Rk](../congruent-number-route/rank/certified-rank-sel-of-rk.md)
+- [CR₃^TYZ from CR₃^TYZ,Rk](../congruent-number-route/rank/certified-rank-tyz-of-rk.md)
+- [CR₃^TYZ_Cl from CR₃^TYZ_Cl,Rk](../congruent-number-route/rank/certified-rank-tyz-cl-of-rk.md)
 - [The main theorem from the Selmer form of the rank hypothesis](main-theorem-selmer.md)
 - [The main theorem from the Tian–Yuan–Zhang forms of the rank hypothesis](main-theorem-tyz.md)
 

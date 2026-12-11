@@ -78,7 +78,7 @@ $|n|$ and $|n\theta|$ to the base configuration, and the class $\beta$ survives 
 Two points with abscissas in $\beta\mathbb Q^{*2}$ on $C_N$ and $C_{N\theta}$ rescale to the
 witnesses of the pole polynomial. With CR₃ applied to the two certified curves this proves pole
 completeness, which the main theorem by the congruent-number route therefore does not assume. The proof applies CR₃ to these
-two curves only; the [two-curves section](../rank/two-curves/README.md) proves pole completeness
+two curves only; the [two-curves section](rank/two-curves/README.md) proves pole completeness
 from positive rank on curves of the same kind: the two curves of some slot choice, for every
 triple $\beta,\theta,p_0$ satisfying the hypotheses of the realization (CR₃^DL,Rk), or, for each
 admissible input, for some multiplier, prime $p_0\mid\beta$ and slot choice (CR₃^DL,Adm,Rk).

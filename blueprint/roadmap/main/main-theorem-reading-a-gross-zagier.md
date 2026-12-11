@@ -12,10 +12,10 @@ Here $C_d$ is the curve $y^2=x^3-d^2x$ over $\mathbb Q$, for a natural number $d
 the L-series of a Weierstrass curve $E$ over $\mathbb Q$, as in the main theorem at the tag route-k-final.
 An *entire continuation* of $L(E,s)$ is a function $F:\mathbb C\to\mathbb C$, complex
 differentiable everywhere, with $F(s)=L(E,s)$ whenever $\operatorname{Re}s>3/2$
-([entire continuations](../rank/literature/l-series-continuation.md)). The order of vanishing of an
+([entire continuations](../congruent-number-route/rank/literature/l-series-continuation.md)). The order of vanishing of an
 entire function at a point is its order there as an analytic function, a value in
 $\{0,1,2,\dots\}\cup\{\infty\}$. $T^{\rm Cl}_{5a}(d)$ and $T^{\rm Cl}_{5b}(d)$ in $\mathbb Z/2$ are
-the [first genus sum](../rank/literature/genus-sum-5a.md) and the
+the [first genus sum](../congruent-number-route/rank/literature/genus-sum-5a.md) and the
 [genus sum of class numbers](../redei/class-number-genus-sum.md) of row 5b. The hypotheses and the
 intermediate conclusion are:
 
@@ -34,8 +34,8 @@ intermediate conclusion are:
 
 These are three of the five hypotheses of the main theorem at the tag route-k-final; its other two, the
 functional equation of $L(C_d,s)$ on the strip $0<\operatorname{Re}s<2$ and Hecke's continuation,
-are proved ([the functional equation holds](../rank/literature/hecke/functional-equation-holds.md),
-[Hecke's continuation holds](../rank/literature/hecke/hecke-continuation-holds.md)). None of the
+are proved ([the functional equation holds](../congruent-number-route/rank/literature/hecke/functional-equation-holds.md),
+[Hecke's continuation holds](../congruent-number-route/rank/literature/hecke/hecke-continuation-holds.md)). None of the
 three hypotheses of this theorem is proved here. The Gross–Zagier statement is a textbook theorem (Gross–Zagier 1986, with an
 auxiliary imaginary quadratic field and modularity). Reading A is one reading of Tian–Yuan–Zhang's
 genus sums. No refereed text found by the project's literature search, which AI agents carried
@@ -50,9 +50,9 @@ the manuscript's and this project's, reviewed only by AI models, and it is not a
 
 **Proof sketch.** Gauss's count of the points of $y^2=x^3-x$ over $\mathbb F_p$, for primes
 $p\equiv1\pmod4$, is proved
-([Gauss's point count holds](../rank/literature/hecke/gauss/gauss-point-count-holds.md)).
+([Gauss's point count holds](../congruent-number-route/rank/literature/hecke/gauss/gauss-point-count-holds.md)).
 Reading A, the Gross–Zagier statement and Gauss's point count imply CR₃^TYZ_Cl,Rk
-([CR₃^TYZ_Cl,Rk from reading A, Gross–Zagier and Gauss's point count](../rank/literature/hecke/certified-rank-of-gauss-count.md)
+([CR₃^TYZ_Cl,Rk from reading A, Gross–Zagier and Gauss's point count](../congruent-number-route/rank/literature/hecke/certified-rank-of-gauss-count.md)
 (2)). This proves the first part. That proof uses Hecke's continuation only for squarefree
 $d\equiv5\pmod8$: from Gauss's count it obtains, for those $d$, an entire continuation of
 $L(C_d,s)$ and the functional equation on the strip; when $T^{\rm Cl}_{5b}(d)=1$, reading A
@@ -72,17 +72,17 @@ At the tag `route-k-final` the theorem is
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [Entire continuations of the L-series of an elliptic curve](../rank/literature/l-series-continuation.md)
-- [The first genus sum $T^{\rm Cl}_{5a}$](../rank/literature/genus-sum-5a.md)
+- [Entire continuations of the L-series of an elliptic curve](../congruent-number-route/rank/literature/l-series-continuation.md)
+- [The first genus sum $T^{\rm Cl}_{5a}$](../congruent-number-route/rank/literature/genus-sum-5a.md)
 - [The genus sum of class numbers](../redei/class-number-genus-sum.md)
-- [Gross–Zagier: a simple zero gives a point of infinite order](../rank/literature/gross-zagier.md)
-- [Tian–Yuan–Zhang's Theorem 3.5(2) in reading A](../rank/literature/tyz-reading-a.md)
-- [The class-number hypothesis in positive-rank form](../rank/certified-rank-tyz-cl-rk.md)
+- [Gross–Zagier: a simple zero gives a point of infinite order](../congruent-number-route/rank/literature/gross-zagier.md)
+- [Tian–Yuan–Zhang's Theorem 3.5(2) in reading A](../congruent-number-route/rank/literature/tyz-reading-a.md)
+- [The class-number hypothesis in positive-rank form](../congruent-number-route/rank/certified-rank-tyz-cl-rk.md)
 
 ## Proof depends on
 
-- [Gauss's point count holds](../rank/literature/hecke/gauss/gauss-point-count-holds.md)
-- [CR₃^TYZ_Cl,Rk from reading A, Gross–Zagier and Gauss's point count](../rank/literature/hecke/certified-rank-of-gauss-count.md)
+- [Gauss's point count holds](../congruent-number-route/rank/literature/hecke/gauss/gauss-point-count-holds.md)
+- [CR₃^TYZ_Cl,Rk from reading A, Gross–Zagier and Gauss's point count](../congruent-number-route/rank/literature/hecke/certified-rank-of-gauss-count.md)
 - [The main theorem from the positive-rank forms of the rank hypothesis](main-theorem-positive-rank.md)
 
 ## Sources

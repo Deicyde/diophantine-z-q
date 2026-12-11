@@ -54,7 +54,7 @@ $\Sigma(\mathcal C_d)$.
 
 CR₃^Sel also follows from its positive-rank form CR₃^Rk, which under the same premises asks only
 that $C_d(\mathbb Q)$ have a point of infinite order, by RK9 and Mordell–Weil for $C_d$, both proved
-([the positive-rank chapter](../rank/README.md)).
+([the positive-rank chapter](../congruent-number-route/rank/README.md)).
 
 - [The certified rank hypothesis in Selmer form](certified-rank-sel.md)
 - [The certified rank hypothesis from its Selmer form](certified-rank-of-sel.md)
