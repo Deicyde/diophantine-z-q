@@ -19,13 +19,13 @@ $\lambda(d_B)=[d_B\equiv3\pmod4]$, by the multiplicativity of $\lambda$ on odd r
 
 ## Depends on
 
-- [The genus sum $T_{5b}$](../../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 - [The ramified primes and the ideals $\mathfrak p_p$](../field/ramified-primes.md)
-- [Smith's matrices $L$, $M_1$ and $M_{5b}$](../../rank-5b/smith-matrices.md)
+- [Smith's matrices $L$, $M_1$ and $M_{5b}$](../../congruent-number-route/rank-5b/smith-matrices.md)
 
 ## Proof depends on
 
-- [The genus sum of an odd number from its bits](../../rank-5b/genus-sum/genus-sum-bits.md)
+- [The genus sum of an odd number from its bits](../../congruent-number-route/rank-5b/genus-sum/genus-sum-bits.md)
 
 ## Sources
 

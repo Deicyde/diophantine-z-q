@@ -14,8 +14,8 @@ $T_{5b}(d)=1$. CR₃^TYZ,Rk then gives a point of infinite order on $C_d$.
 
 ## Proof depends on
 
-- [A first coordinate congruent to 7 forces $\det M_{5b}=1$ (Corollary 4.4)](../../rank-5b/corollary-4-4.md)
-- [Row 5b of Smith's table (Theorem 3.6)](../../rank-5b/genus-sum/theorem-3-6.md)
+- [A first coordinate congruent to 7 forces $\det M_{5b}=1$ (Corollary 4.4)](../rank-5b/corollary-4-4.md)
+- [Row 5b of Smith's table (Theorem 3.6)](../rank-5b/genus-sum/theorem-3-6.md)
 
 ## Sources
 

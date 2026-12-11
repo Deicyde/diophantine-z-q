@@ -30,8 +30,8 @@ with $a=\beta$ applies to both curves.
 
 - [The 2-Selmer group of a certified curve](selmer-group-of-a-certificate.md)
 - [CR₃^DL,Rk from CR₃^Rk](certified-rank-dl-rk-of-rk.md)
-- [A first coordinate congruent to 7 forces $\det M_{5b}=1$ (Corollary 4.4)](../../../rank-5b/corollary-4-4.md)
-- [Row 5b of Smith's table (Theorem 3.6)](../../../rank-5b/genus-sum/theorem-3-6.md)
+- [A first coordinate congruent to 7 forces $\det M_{5b}=1$ (Corollary 4.4)](../../rank-5b/corollary-4-4.md)
+- [Row 5b of Smith's table (Theorem 3.6)](../../rank-5b/genus-sum/theorem-3-6.md)
 - [The slots exist](../../slots.md)
 - [The realization: both curves reduce to the base configuration](../../realization.md)
 

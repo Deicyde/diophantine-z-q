@@ -3,7 +3,7 @@
 > **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 For a set $B$ of primes of an odd number $d$, the genus sum $T_{5b}(d)$ of the
-[row-5b chapter](../rank-5b/README.md) uses Rédei's $g_d(B)$, a determinant in the residue bits of
+[row-5b chapter](../congruent-number-route/rank-5b/README.md) uses Rédei's $g_d(B)$, a determinant in the residue bits of
 the primes. Tian, Yuan and Zhang state their criterion for analytic rank one with the genus class
 numbers $g(d_B)=|\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))^2|$ instead, where $d_B=\prod_{p\in B}p$. This
 chapter proves Rédei's formula, $g(d_B)\equiv g_d(B)\pmod2$ for every block of a genus sum. So the

@@ -10,12 +10,12 @@ that $L(C_d,s)$ vanishes to order exactly one at $s=1$, followed by Gross–Zagi
 imaginary quadratic field, which gives $\operatorname{rank}C_d(\mathbb Q)\ge1$. Rédei's formula
 identifies $T_{5b}(d)$ with Tian, Yuan and Zhang's genus sum of class numbers. The deep theorems are
 not proved here, so CR₃^TYZ,Rk is a hypothesis. It is the
-[Tian–Yuan–Zhang form CR₃^TYZ](../../rank-5b/certified-rank-tyz.md) with the premise
+[Tian–Yuan–Zhang form CR₃^TYZ](../rank-5b/certified-rank-tyz.md) with the premise
 $|\mathrm{Sel}_2(C_d)|=8$ dropped and the conclusion replaced by positive rank.
 
 ## Depends on
 
-- [The genus sum $T_{5b}$](../../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../rank-5b/genus-sum/genus-sum.md)
 
 ## Sources
 

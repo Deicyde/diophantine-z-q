@@ -23,7 +23,7 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 ## Depends on
 
 - [The Tian–Yuan–Zhang hypothesis in positive-rank form](certified-rank-tyz-rk.md)
-- [The certified rank hypothesis in Tian–Yuan–Zhang form](../../rank-5b/certified-rank-tyz.md)
+- [The certified rank hypothesis in Tian–Yuan–Zhang form](../rank-5b/certified-rank-tyz.md)
 
 ## Proof depends on
 

@@ -19,7 +19,7 @@ not used.
 
 ## Depends on
 
-- [The genus sum $T_{5b}$](../../../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../../rank-5b/genus-sum/genus-sum.md)
 - [Infinitely many rational solutions of $y^2=x^3-d^2x$](infinitely-many-points.md)
 
 ## Sources

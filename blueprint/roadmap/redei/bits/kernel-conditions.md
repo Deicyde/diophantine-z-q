@@ -17,7 +17,7 @@ its value $e_2$ at $2$ when $2\in T_{d_B}$ (and $e_2=0$ otherwise). Then:
 - [The Rédei matrix](../redei-matrix.md)
 - [The kernel of $(L_B\mid z_B)$ through a square matrix](kernel-square-matrix.md)
 - [The ramified primes and the ideals $\mathfrak p_p$](../field/ramified-primes.md)
-- [The genus sum $T_{5b}$](../../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 
 ## Proof depends on
 

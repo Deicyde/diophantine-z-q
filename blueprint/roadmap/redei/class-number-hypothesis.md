@@ -15,7 +15,7 @@ equivalent.
 ## Depends on
 
 - [The certified rank hypothesis with class numbers](certified-rank-tyz-cl.md)
-- [The certified rank hypothesis in Tian–Yuan–Zhang form](../rank-5b/certified-rank-tyz.md)
+- [The certified rank hypothesis in Tian–Yuan–Zhang form](../congruent-number-route/rank-5b/certified-rank-tyz.md)
 - [The statement of Rédei's formula](redei-formula-statement.md)
 - [The 4-rank statement](four-rank/four-rank-statement.md)
 

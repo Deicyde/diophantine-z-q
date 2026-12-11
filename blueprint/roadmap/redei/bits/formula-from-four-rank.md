@@ -16,8 +16,8 @@ $g_d(B)=1$. Compare parities.
 - [The 4-rank statement](../four-rank/four-rank-statement.md)
 - [The statement of Rédei's formula](../redei-formula-statement.md)
 - [The genus class number](../genus-class-number.md)
-- [Rédei's $g$ from the bits](../../rank-5b/genus-sum/redei-g.md)
-- [The genus sum $T_{5b}$](../../rank-5b/genus-sum/genus-sum.md)
+- [Rédei's $g$ from the bits](../../congruent-number-route/rank-5b/genus-sum/redei-g.md)
+- [The genus sum $T_{5b}$](../../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 
 ## Proof depends on
 
@@ -25,7 +25,7 @@ $g_d(B)=1$. Compare parities.
 - [The two kernel conditions agree](kernel-conditions.md)
 - [Rédei's bit as the triviality of a kernel](kernel-and-g.md)
 - [The kernel of $(L_B\mid z_B)$ through a square matrix](kernel-square-matrix.md)
-- [Row 5b of Smith's table (Theorem 3.6)](../../rank-5b/genus-sum/theorem-3-6.md)
+- [Row 5b of Smith's table (Theorem 3.6)](../../congruent-number-route/rank-5b/genus-sum/theorem-3-6.md)
 
 ## Sources
 

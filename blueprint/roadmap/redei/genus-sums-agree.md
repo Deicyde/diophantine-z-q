@@ -15,7 +15,7 @@ $T^{\rm Cl}_{5b}(d)=T_{5b}(d)$ for every odd squarefree $d$.
 ## Depends on
 
 - [The genus sum of class numbers](class-number-genus-sum.md)
-- [The genus sum $T_{5b}$](../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 - [The statement of Rédei's formula](redei-formula-statement.md)
 
 ## Proof depends on

@@ -25,14 +25,14 @@ $\mathbb F_2$, nonzero means $1$.
 
 ## Depends on
 
-- [Rédei's $g$ from the bits](../../rank-5b/genus-sum/redei-g.md)
+- [Rédei's $g$ from the bits](../../congruent-number-route/rank-5b/genus-sum/redei-g.md)
 - [The kernel of $(L_B\mid z_B)$ through a square matrix](kernel-square-matrix.md)
 
 ## Proof depends on
 
-- [The cofactors of the Laplacian (Lemma 2.2)](../../rank-5b/genus-sum/lemma-2-2.md)
-- [Minors over $\mathbb F_2$ as permanents](../../rank-5b/forests/permanent-minors.md)
-- [Row operations on minors over $\mathbb F_2$](../../rank-5b/forests/row-operations.md)
+- [The cofactors of the Laplacian (Lemma 2.2)](../../congruent-number-route/rank-5b/genus-sum/lemma-2-2.md)
+- [Minors over $\mathbb F_2$ as permanents](../../congruent-number-route/rank-5b/forests/permanent-minors.md)
+- [Row operations on minors over $\mathbb F_2$](../../congruent-number-route/rank-5b/forests/row-operations.md)
 
 ## Sources
 

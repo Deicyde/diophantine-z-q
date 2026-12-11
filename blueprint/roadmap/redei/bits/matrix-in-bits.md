@@ -19,8 +19,8 @@ $2$ has entries $[2/q]=z_q$.
 
 - [The Rédei matrix](../redei-matrix.md)
 - [The primes of $d_B$](primes-of-d-b.md)
-- [The Laplacian of a family of bits](../../rank-5b/forests/laplacian.md)
-- [Smith's matrices $L$, $M_1$ and $M_{5b}$](../../rank-5b/smith-matrices.md)
+- [The Laplacian of a family of bits](../../congruent-number-route/rank-5b/forests/laplacian.md)
+- [Smith's matrices $L$, $M_1$ and $M_{5b}$](../../congruent-number-route/rank-5b/smith-matrices.md)
 
 ## Proof depends on
 

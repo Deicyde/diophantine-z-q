@@ -1,7 +1,7 @@
 # The kernel of $(L_B\mid z_B)$ through a square matrix
 
 Let $V$ be a finite set with bits $a_{ij},y_i,z_i\in\mathbb F_2$ on $V$ satisfying reciprocity, as in
-[Rédei's $g$ from the bits](../../rank-5b/genus-sum/redei-g.md). Let $B\subseteq V$, $\rho\in B$,
+[Rédei's $g$ from the bits](../../congruent-number-route/rank-5b/genus-sum/redei-g.md). Let $B\subseteq V$, $\rho\in B$,
 $y(B)=\sum_{i\in B}y_i$, and let $L_B$ be the Laplacian of $a$ on $B$. Say that *the kernel of $(L_B\mid z_B)$ is trivial* if
 the following holds: for every $e:V\to\mathbb F_2$ vanishing off $B$ and every $e_2\in\mathbb F_2$
 with $e_2=0$ when $y(B)=1$, if
@@ -35,12 +35,12 @@ on $B$: $e_2=0$, and $e=e_\rho$ is constant on $B$.
 
 ## Depends on
 
-- [The Laplacian of a family of bits](../../rank-5b/forests/laplacian.md)
-- [Rédei's $g$ from the bits](../../rank-5b/genus-sum/redei-g.md)
+- [The Laplacian of a family of bits](../../congruent-number-route/rank-5b/forests/laplacian.md)
+- [Rédei's $g$ from the bits](../../congruent-number-route/rank-5b/genus-sum/redei-g.md)
 
 ## Proof depends on
 
-- [The cofactors of the Laplacian (Lemma 2.2)](../../rank-5b/genus-sum/lemma-2-2.md)
+- [The cofactors of the Laplacian (Lemma 2.2)](../../congruent-number-route/rank-5b/genus-sum/lemma-2-2.md)
 
 ## Sources
 

@@ -19,8 +19,8 @@ $g$ of the empty set is $0$.
 ## Depends on
 
 - [The genus class number](genus-class-number.md)
-- [Rédei's $g$ from the bits](../rank-5b/genus-sum/redei-g.md)
-- [The genus sum $T_{5b}$](../rank-5b/genus-sum/genus-sum.md)
+- [Rédei's $g$ from the bits](../congruent-number-route/rank-5b/genus-sum/redei-g.md)
+- [The genus sum $T_{5b}$](../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 
 ## Sources
 

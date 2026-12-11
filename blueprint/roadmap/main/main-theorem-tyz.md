@@ -26,13 +26,13 @@ equivalent to CR₃^TYZ, and the first form applies.
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [The certified rank hypothesis in Tian–Yuan–Zhang form](../rank-5b/certified-rank-tyz.md)
+- [The certified rank hypothesis in Tian–Yuan–Zhang form](../congruent-number-route/rank-5b/certified-rank-tyz.md)
 - [The certified rank hypothesis with class numbers](../redei/certified-rank-tyz-cl.md)
 
 ## Proof depends on
 
-- [CR₃^TYZ implies CR₃^5b](../rank-5b/certified-rank-5b-of-tyz.md)
-- [CR₃^5b implies CR₃^Sel](../rank-5b/certified-rank-sel-of-5b.md)
+- [CR₃^TYZ implies CR₃^5b](../congruent-number-route/rank-5b/certified-rank-5b-of-tyz.md)
+- [CR₃^5b implies CR₃^Sel](../congruent-number-route/rank-5b/certified-rank-sel-of-5b.md)
 - [The main theorem from the Selmer form of the rank hypothesis](main-theorem-selmer.md)
 - [CR₃ with class numbers is CR₃^TYZ](../redei/class-number-hypothesis.md)
 - [Rédei's formula](../redei/redei-formula.md)

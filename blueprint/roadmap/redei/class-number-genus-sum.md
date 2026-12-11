@@ -13,7 +13,7 @@ Rédei's $g_d(B)$.
 ## Depends on
 
 - [The genus class number](genus-class-number.md)
-- [The genus sum $T_{5b}$](../rank-5b/genus-sum/genus-sum.md)
+- [The genus sum $T_{5b}$](../congruent-number-route/rank-5b/genus-sum/genus-sum.md)
 
 ## Sources
 
