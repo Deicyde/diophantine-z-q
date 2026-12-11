@@ -2,6 +2,7 @@
 
 Assume the minimal height hypothesis, pole completeness and the slope representation under
 field 2′. Then for every $t\in\mathbb Q$,
+
 $$\bigl(\exists\,N\in\mathbb Q^5:\ \mathrm{Rel}_{\mathtt{value}}(N,t)\bigr)\iff t\in\mathbb Z .$$
 
 **Proof sketch.** The proof of the exact ordinary-value relation uses the slope representation

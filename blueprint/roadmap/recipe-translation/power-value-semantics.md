@@ -3,8 +3,10 @@
 Assume the multiplication statement M in its all-input form.
 Let $T=T_{\mathcal P}$ be the polynomial function of the power template, of the $82$ variables
 $y_0,\dots,y_{81}$ ($y_0,y_1,y_2$ its inputs). For all $a,b,c\in\mathbb Z$ and every $r\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{power\_value}}(\iota(a),\iota(b),\iota(c),r)\iff
 \exists\,w\in\mathbb N^{79}:\ r=\iota\bigl(T(a,b,c,w_0,\dots,w_{78})\bigr).$$
+
 So $\mathtt{power\_value}$ satisfies (PV): on three canonical input codes of signed integers it
 relates exactly the codes of the values of the power-template polynomial at those integers
 and natural witnesses. The value is not required to vanish; nothing is claimed for

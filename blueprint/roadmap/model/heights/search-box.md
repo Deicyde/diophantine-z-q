@@ -4,9 +4,11 @@ Let $x\in K_0$ with $h(x)<\log9$.
 
 1. If $x\in\mathbb Q$, then $x=p/q$ with $p,q\in\mathbb Z$ coprime, $|p|\le8$ and $1\le q\le8$.
 2. If $x\notin\mathbb Q$, then there are integers $a,b,c,k$ with
-   $$1\le a\le81,\quad|b|\le162,\quad|c|\le81,\quad\gcd(a,b,c)=1,\quad b^2-4ac=2k^2,\quad
-   1\le k\le162,$$
-   such that $x=\frac{-b+ks}{2a}$ or $x=\frac{-b-ks}{2a}$, and $ax^2+bx+c=0$.
+
+    $$1\le a\le81,\quad|b|\le162,\quad|c|\le81,\quad\gcd(a,b,c)=1,\quad b^2-4ac=2k^2,\quad
+    1\le k\le162,$$
+
+    such that $x=\frac{-b+ks}{2a}$ or $x=\frac{-b-ks}{2a}$, and $ax^2+bx+c=0$.
 
 **Proof sketch.** (1) $h(p/q)=\log\max(|p|,q)<\log9$. (2) Write $x=u+vs$ with $v\ne0$ and
 $x=\alpha/\beta$ with $\alpha,\beta\in\mathbb Z[s]$ coprime and $\operatorname N(\beta)>0$

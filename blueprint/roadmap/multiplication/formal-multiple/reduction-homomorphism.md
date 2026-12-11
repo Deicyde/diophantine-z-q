@@ -6,8 +6,11 @@ the local ring and $\rho:\mathcal O_{\mathfrak p}\to k$ the residue map. Let $A\
 $W:y^2=x^3+Ax$ over $K_0$ and $\widetilde W:y^2=x^3+\rho(A)x$ over $k$. Let
 $\widetilde W_{\rm ns}(k)$ be the group of nonsingular points of $\widetilde W$ over $k$
 together with $O$, under the chord-and-tangent law. Put
+
 $$W_1(\mathfrak p)=\{O\}\cup\{(x,y)\in W(K_0):x\notin\mathcal O_{\mathfrak p}\},$$
+
 $$W_0(\mathfrak p)=W_1(\mathfrak p)\cup\{(x,y)\in W(K_0):x\in\mathcal O_{\mathfrak p},\ (\rho(x),\rho(y))\text{ is a nonsingular point of }\widetilde W\}.$$
+
 (If $x\in\mathcal O_{\mathfrak p}$ then $y\in\mathcal O_{\mathfrak p}$, since $y^2=x^3+Ax$.) Define
 $\operatorname{red}:W_0(\mathfrak p)\to\widetilde W_{\rm ns}(k)$ by $\operatorname{red}(Q)=O$ for
 $Q\in W_1(\mathfrak p)$ and $\operatorname{red}(x,y)=(\rho(x),\rho(y))$ otherwise. Then:

@@ -2,6 +2,7 @@
 
 Let $\chi_0$ be the principal Dirichlet character modulo $q$, for any modulus $q$. For every
 real $x>0$, the Dirichlet series $L(s,\chi_0)=\sum_{n\ge1}\chi_0(n)n^{-s}$ satisfies
+
 $$|L(1+x,\chi_0)|\le1+\frac1x .$$
 
 **Proof sketch.** For real $s=1+x>1$, $L(s,\chi_0)=\sum_{n\ge1}\chi_0(n)n^{-s}$ with

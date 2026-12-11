@@ -3,6 +3,7 @@
 Let $S$ and $S'$ be disjoint finite sets of primes. For $p\in S$ let $m_p\in\mathbb Z$ and
 $k_p,n_p\in\mathbb N$. Let $x_0\in\mathbb R$, $\delta>0$ and $X\subset\mathbb R$ finite. Then there
 is a nonzero $q\in\mathbb Q$ with $q\notin X$, $|q-x_0|<\delta$,
+
 $$\Bigl|q-\frac{m_p}{p^{k_p}}\Bigr|_p\le p^{-n_p}\quad(p\in S),\qquad v_p(q)\ge0\quad(p\in S').$$
 
 This generalizes the weak approximation used by the original completeness proof, where every

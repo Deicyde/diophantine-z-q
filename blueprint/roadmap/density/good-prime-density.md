@@ -2,7 +2,9 @@
 
 Let $G$ be the set of good slope primes. The *density statement* is the assertion that $G$ has
 positive relative upper density in the primes: there is $c>0$ such that
+
 $$\#\bigl(G\cap[0,N]\bigr)\ge c\,\pi(N)\qquad\text{for infinitely many }N,$$
+
 where $\pi(N)$ is the number of primes at most $N$.
 
 This is the weak form of Proposition D of the route AP note; numerically the relative density of

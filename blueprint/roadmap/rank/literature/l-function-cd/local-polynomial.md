@@ -9,7 +9,9 @@ reduction* if $v(\Delta(W))>0$ and $v(c_4(W))>0$.
 
 Every Weierstrass equation $W$ over $K$ has a minimal equation of the form $C_0\cdot W$; fix one,
 $W^{\min}$, chosen once and for all. The *local polynomial* of $W$ is
+
 $$f_W(T)=\begin{cases}1-aT+qT^2,\quad a=q+1-\#\tilde W^{\min}(\kappa), & \text{if $W^{\min}$ has good reduction},\\ 1-T & \text{if $W^{\min}$ has split multiplicative reduction},\\ 1+T & \text{if $W^{\min}$ has nonsplit multiplicative reduction},\\ 1 & \text{otherwise},\end{cases}$$
+
 where $\#\tilde W^{\min}(\kappa)$ is the number of points of the reduction over $\kappa$, the point
 at infinity included.
 
@@ -19,7 +21,8 @@ Now let $W$ be a Weierstrass equation over $K$ that is itself minimal.
    $v(c_4(W^{\min}))=v(c_4(W))$.
 2. If $\Delta(W)\ne0$ and $W$ has additive reduction, then $f_W(T)=1$.
 3. If $W$ has good reduction, then $\#\tilde W^{\min}(\kappa)=\#\tilde W(\kappa)$ and
-   $$f_W(T)=1-\bigl(q+1-\#\tilde W(\kappa)\bigr)T+qT^2 .$$
+
+    $$f_W(T)=1-\bigl(q+1-\#\tilde W(\kappa)\bigr)T+qT^2 .$$
 
 So at a place of good reduction, or of additive reduction with nonzero discriminant, the local
 polynomial can be read off any minimal equation, not only the chosen one.

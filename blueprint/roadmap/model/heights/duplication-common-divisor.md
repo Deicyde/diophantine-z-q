@@ -3,6 +3,7 @@
 Let $a,b\in\mathbb Z[s]$ be coprime and let $g$ be a greatest common divisor of $F_2(a,b)$ and
 $G_2(a,b)$ (assume they are not both zero). Then $v_\pi(g)=0$ for every prime $\pi$ associate
 to neither $s$ nor $\delta$, $v_s(g)\le6$ and $v_\delta(g)\le4$. Consequently
+
 $$|\operatorname N(g)|\le2^6\cdot7^4=392^2 .$$
 
 **Proof sketch.** It suffices to bound $v_\pi(F_2(a,b))$ whenever $\pi$ divides both forms.

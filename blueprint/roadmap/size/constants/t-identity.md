@@ -5,7 +5,8 @@ Assume the catalogue bound. Then:
 1. $Q=R^{RE_0}=D^{10G_0^2D^3}$;
 2. $C_{\rm cm}<2^{50000D^2}<Q^{17}$, so $\max(1,C_{\rm cm},Q^{17})=Q^{17}$;
 3. $A_{\rm ht}=2\cdot10^{13}\,D^{170G_0^2D^3}$ and
-$$T=(48A_{\rm ht})^{13}=(96\cdot10^{13})^{13}\,D^{2210G_0^2D^3}.$$
+
+    $$T=(48A_{\rm ht})^{13}=(96\cdot10^{13})^{13}\,D^{2210G_0^2D^3}.$$
 
 **Proof sketch.** By $R=D$ and $E_0=10D^2G_0^2$, $RE_0=10G_0^2D^3$, which is (1). For (2):
 $D^2<2^{D^2}$ and $3^{21000D^2}<4^{21000D^2}=2^{42000D^2}$ give $B_{\rm cm}\le2^{42001D^2}$, and

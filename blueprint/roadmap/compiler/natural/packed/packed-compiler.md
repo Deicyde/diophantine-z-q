@@ -4,8 +4,10 @@ Let $p=(p_0,\dots,p_{m-1})$ be a primitive program valid for $r$ registers and l
 $1\le k\le r$. The *packed-history construction* of $p$ is the natural construction in
 hierarchical mode with $k$ inputs $a_0,\dots,a_{k-1}$ ($=X_0,\dots,X_{k-1}$) which takes the
 fresh variables
+
 $$q,\ c,\ K,\ B,\ T,\ F,\ D,\qquad R_0,\dots,R_{r-1},\qquad N_0,\dots,N_{r-1},\qquad
 S_0,\dots,S_{m-1}$$
+
 in this order and returns the conjunction of the following formulas, in this order:
 
 1. $\mathrm{lt}(0,c)$, $\mathrm{power}(K,2,c)$, $B\doteq4K$, $\mathrm{lt}(m,B)$,

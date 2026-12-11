@@ -2,7 +2,9 @@
 
 For natural numbers $d$ and $p$, the *Euler polynomial* of $C_d$ at $p$ is the polynomial with
 integer coefficients
+
 $$P_{d,p}(T)=\begin{cases}1 & \text{if } p\mid2d,\\ 1-\bigl(p+1-N_d(p)\bigr)T+pT^2 & \text{if } p\nmid2d,\end{cases}$$
+
 where $N_d(p)$ is the number of points of the [model $y^2=x^3-d^2x$](cd-model.md) over
 $\mathbb Z/p\mathbb Z$: the point at infinity and the nonsingular solutions. Only prime $p$ is used
 below; for a prime $p\nmid2d$, $N_d(p)=\#C_d(\mathbb F_p)$ is the number of points of $C_d$ over

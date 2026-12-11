@@ -9,7 +9,8 @@ ring of formal power series, and $[T^k]$ takes the coefficient of $T^k$.
    constant coefficient $1$. Applying $f$ to the coefficients of $\varphi^{-1}$ gives the inverse
    of the series obtained by applying $f$ to the coefficients of $\varphi$.
 3. For complex $\varepsilon,b,q$ with $\varepsilon^2=1$ and every $k\ge0$,
-   $$[T^k]\,(1-\varepsilon bT+qT^2)^{-1}=\varepsilon^k\,[T^k]\,(1-bT+qT^2)^{-1}.$$
+
+    $$[T^k]\,(1-\varepsilon bT+qT^2)^{-1}=\varepsilon^k\,[T^k]\,(1-bT+qT^2)^{-1}.$$
 
 **Proof sketch.** (1) Compare coefficients in $(1-aT+bT^2)\cdot(1-aT+bT^2)^{-1}=1$.
 

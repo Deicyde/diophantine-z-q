@@ -3,7 +3,9 @@
 Let $n\ge1$ and let $K=\mathbb Q(\omega)=\mathbb Q[\omega]/(\omega^2+n)$, so that $\omega^2=-n$.
 Then $K$ has exactly two automorphisms over $\mathbb Q$, and a nontrivial one exists. Every
 nontrivial automorphism $\sigma$ satisfies $\sigma(\omega)=-\omega$ and is the conjugation
+
 $$\sigma(a+b\omega)=a-b\omega\qquad(a,b\in\mathbb Q).$$
+
 Hence the nontrivial automorphism $\sigma$ is unique, $\sigma\circ\sigma=1$, and every
 automorphism of $K$ is $1$ or $\sigma$. The automorphisms of $K$ act on its ring of integers
 $\mathcal O$ compatibly with the inclusion $\mathcal O\subset K$.

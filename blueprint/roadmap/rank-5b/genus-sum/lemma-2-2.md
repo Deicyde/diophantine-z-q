@@ -14,8 +14,10 @@ Under reciprocity, the column sums are $c_v=y_v\,(1+y(B))$ for every $v\in B$. M
 1. Under reciprocity, if $y(B)=1$, then $\kappa_i(B)=\kappa_j(B)$ for all $i,j\in B$.
 2. For $i,j\in B$, $\operatorname{per}L_B[B\setminus\{i\},B\setminus\{j\}]=\kappa_i(B)$.
 3. (The $\kappa$-difference.) For $i\ne j$ in $B$,
-   $$\kappa_i(B)+\kappa_j(B)=\sum_\varphi\mathrm{wt}(\varphi)\sum_{v\in T_i(\varphi)}c_v,$$
-   the sum over the forests $\varphi$ on $B$ rooted at $\{i,j\}$.
+
+    $$\kappa_i(B)+\kappa_j(B)=\sum_\varphi\mathrm{wt}(\varphi)\sum_{v\in T_i(\varphi)}c_v,$$
+
+    the sum over the forests $\varphi$ on $B$ rooted at $\{i,j\}$.
 
 Along the way: for $i\ne j$ in $B$, $v\in B$ with $v\ne j$ and a forest $\varphi$ on $B$ rooted at
 $\{i,j\}$, the set $\{j,v\}$ is a transversal of $\varphi$ if and only if $v$ lies in the tree of $i$.

@@ -6,9 +6,11 @@ set $S$ is $y_\rho+z_\rho$ if $B=B_7$ and $S=\{\rho\}$; $z_\rho$ if $B=B_3\ne B_
 $z^S$ if $B\notin\{B_7,B_3\}$ and $|S|=2$; and $0$ in all other cases.
 
 For a set partition $\pi$ of $V$ compatible with $f$,
+
 $$\sum_{B_7\in\pi}\ \sum_{B_3\in\pi,\,B_3\ne B_7}\ \prod_{B\in\pi}e_B(B\cap R)
 =\sum_{\rho_7\in R}\ \sum_{\rho_3\in R,\,\rho_3\ne\rho_7}[\pi\in A(\rho_7,\rho_3)]\,
 (y_{\rho_7}+z_{\rho_7})\,z^{R\setminus\rho_7},$$
+
 where $A(\rho_7,\rho_3)$ is the set of compatible partitions in which $\rho_7$ and $\rho_3$ are each the
 only root of their block and the block of every other root contains exactly two roots.
 

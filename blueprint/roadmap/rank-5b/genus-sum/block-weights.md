@@ -3,12 +3,17 @@
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity, and let $B\subseteq V$. Let
 $w_7(B)$, $w_3(B)$ and $w_1(B)$ be $g(B)$ if $B$ has class $7$, $3$, respectively $1$, and $0$
 otherwise. For a forest $f$ on $B$ with root set $S\subseteq B$ put
+
 $$Y(f)=\prod_{\rho\in S}y(T_\rho),$$
+
 the product of the sums of $y$ over its trees $T_\rho=\{v\in B:\text{the root of }v\text{ is }\rho\}$,
 and let $\mathrm{wt}(f)=\mathrm{wt}_{B\setminus S}(f)$. Then
+
 $$w_7(B)=\sum_{f\text{ with one root }\rho}(y_\rho+z_\rho)\,\mathrm{wt}(f)\,Y(f),\qquad
 w_3(B)=\sum_{f\text{ with one root }\rho}z_\rho\,\mathrm{wt}(f)\,Y(f),$$
+
 $$w_1(B)=\sum_{f\text{ with two roots }i,j}z_iz_j\,\mathrm{wt}(f)\,Y(f),$$
+
 the sums over the forests $f$ on $B$ with exactly one, respectively exactly two, roots in $B$.
 
 Along the way: grouping the forests on $B$ by their root sets, a sum over the forests with $k$ roots

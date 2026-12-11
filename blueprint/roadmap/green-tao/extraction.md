@@ -2,7 +2,9 @@
 
 Let $A$ be a set of natural numbers, $k\ge2$, $N\ge1$, $\alpha>0$, $W>0$ and $b$ natural. If the
 off-diagonal mass of the weight of $A$ is positive,
+
 $$\sum_{a\in\mathbb Z/N}\ \sum_{d\in\mathbb Z/N,\ d\ne0}\ \prod_{j<k}\lambda^A_{\alpha,W,b}(a+jd)>0,$$
+
 then $A$ contains a $k$-term arithmetic progression: there are natural numbers $a'$ and $d'>0$ with
 $a'+jd'\in A$ for every $j<k$.
 

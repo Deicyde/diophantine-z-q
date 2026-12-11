@@ -1,7 +1,9 @@
 # Polynomial membership in the doubled group
 
 For every $p\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{member}}(p)\iff p=\operatorname{code}(Q)\ \text{for some }Q\in2E(K_0),$$
+
 where $\mathrm{Rel}_{\mathtt{member}}(p)$ means that the polynomial of the membership template
 vanishes at $p$ and some rational values of its seven witnesses $X=(X_0,X_1)$,
 $Y=(Y_0,Y_1)$, $H=(H_0,H_1)$, $u$. This is an all-input statement: $p$ is an arbitrary
@@ -9,8 +11,10 @@ rational $5$-tuple, not assumed to be a code.
 
 Explicitly, apart from the identity branch $p=(1,0,0,0,0)$, the template asks for
 $X,Y,H\in K_0$ and $u\in\mathbb Q$ with
+
 $$p_0=0,\quad Y^2=X^3-d^2X,\quad u\operatorname N(Y)=1,\quad 2YH=3X^2-d^2,\quad x=H^2-2X,\quad
 y=H(X-x)-Y,$$
+
 where $x=p_1+p_2s$, $y=p_3+p_4s$, each field equation being two rational equations (the
 template writes the last as $y=H(X-(H^2-2X))-Y$, equivalent given the abscissa equation).
 

@@ -1,6 +1,7 @@
 # Size of the formal multiple constant
 
 Assume the catalogue bound. Then $1\le M_0\le N_s^{10}$ and
+
 $$c_*=4M_0<2^{2^{4617}} .$$
 
 **Proof sketch.** The existence of a successful formal multiple, applied to $N=N_s\ge1$,

@@ -1,6 +1,7 @@
 # Lagrange's four-square theorem
 
 For every natural number $n$ there are natural numbers $a_0,a_1,a_2,a_3$ with
+
 $$n=a_0^2+a_1^2+a_2^2+a_3^2 .$$
 
 **Proof sketch.** Classical. By Euler's four-square identity the set of sums of four

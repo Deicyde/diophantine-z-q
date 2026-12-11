@@ -1,7 +1,9 @@
 # The kernel of the descent map over the rationals
 
 Let $d$ be a positive integer. For $P\in C_d(\mathbb Q)$,
+
 $$\delta_d(P)=1\iff P=2Q\text{ for some }Q\in C_d(\mathbb Q).$$
+
 So the kernel of the homomorphism $\delta_d$ on $C_d(\mathbb Q)$ is $2C_d(\mathbb Q)$. Along the
 way: $2\ne0$ and $d\ne0$ in $\mathbb Q$, and $2$ is not a square in $\mathbb Q$.
 

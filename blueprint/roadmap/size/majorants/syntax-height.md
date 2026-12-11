@@ -15,13 +15,16 @@ The intrinsic height of $\tau$ is $H(\tau)=h(n_{\mathrm{root}})$.
 **Recipes.** For a model-evaluation recipe $\rho$ whose calls have callees $\kappa$ (the
 natural, raw-addition, multiplication and fixed-scalar templates and the power recipe that
 actually occur),
+
 $$H(\rho)=\max\Bigl(4,\ \max_\kappa\bigl(H(\kappa)+3\bigr)\Bigr)+2 .$$
+
 For a composition recipe with callees $\kappa_1,\dots,\kappa_k$,
 $H(\rho)=\max_iH(\kappa_i)+2$ for a sum of squares and $H(\rho)=\max_iH(\kappa_i)+1$ for a
 product.
 
 **Majorant.** For an integer $B\ge2$, an integer polynomial $P$ satisfies the height-$h$
 majorant, written $\mathrm{Maj}_B(h,P)$, if
+
 $$\deg P\le1\text{ and }\|P\|_1\le1\quad(h=0),\qquad
 \deg P\le B^{8h}\text{ and }\|P\|_1\le2^{B^{8h}}\quad(h\ge1).$$
 

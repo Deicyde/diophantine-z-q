@@ -2,6 +2,7 @@
 
 Let $n$ be odd and squarefree and $\mathrm{Cl}$ the class group of the ring of integers of
 $\mathbb Q(\sqrt{-n})$. Then the image of $\psi$ is the 2-torsion subgroup:
+
 $$\psi\bigl(\mathbb F_2^{T_n}\bigr)=\mathrm{Cl}[2]=\{c\in\mathrm{Cl}: c^2=1\}.$$
 
 **Proof sketch.** The values of $\psi$ have square $1$. Conversely, let $c=[I]$ with $I\ne0$ and

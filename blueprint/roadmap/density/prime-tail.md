@@ -1,7 +1,9 @@
 # The prime tail $\sum_{\ell>L}\ell^{-2}$
 
 For $L\ge2$ and every finite set $F$ of primes greater than $L$,
+
 $$\sum_{\ell\in F}\frac1{\ell^2}\le\frac{3\log4}{L\log L};$$
+
 in particular $\sum_{L<\ell\le M}\ell^{-2}\le4\log4/(L\log L)$ for every $M$, the form of the research note.
 
 **Proof sketch.** $\ell^{-2}\le(\log\ell/\log L)\,\ell^{-2}$ for $\ell>L$; Abel summation of

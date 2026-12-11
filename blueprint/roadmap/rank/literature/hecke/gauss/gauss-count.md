@@ -1,9 +1,13 @@
 # Gauss's theorem on the points of $y^2=x^3-x$
 
 Let $p\equiv1\pmod4$ be prime. There are integers $A,B$ with
+
 $$A^2+B^2=p,\qquad A\text{ odd},\qquad B\equiv A+1\pmod4,$$
+
 such that
+
 $$\#\{(x,y)\in\mathbb F_p^2:y^2=x^3-x\}=p+2A.$$
+
 The congruences say that $-(A+Bi)\equiv1\pmod{2+2i}$.
 
 **Proof sketch.** Take a character $\chi$ of order $4$

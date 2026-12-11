@@ -25,9 +25,12 @@ order. Write $\mathbf X_a=(X_a,\dots,X_{a+4})$.
    $\mathtt{value}[N,t]$ (start $6$). $1$ parameter, $292890231904$ witnesses.
 
 Thus, with call polynomials as in the semantics of recipes,
+
 $$[\![\mathtt{integers}]\!]=\mathtt{value}[X_1,\dots,X_5,X_0;6]^2,\qquad
 [\![\mathtt{value}]\!]=\mathtt{member}[\mathbf X_0;6]^2+\mathtt{value\_union}[\mathbf X_0,X_5;13]^2,$$
+
 $$[\![\mathtt{value\_union}]\!]=\mathtt{value.exceptions}[\mathbf X_0,X_5;6]\cdot\mathtt{main}[\mathbf X_0,X_5;412],$$
+
 and similarly for $\mathtt{main}$ and $\mathtt{close}$. The same coordinates of $K$ occur in
 $\mathtt{close}$ and $\mathtt{value.test}$; the exceptional branch and the main branch have
 disjoint private blocks.

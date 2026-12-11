@@ -2,6 +2,7 @@
 
 Let $q\ge1$, put $M=\log q+3$, and let $\chi$ be a nonprincipal Dirichlet character modulo
 $q$. Then
+
 $$|L(1,\chi)|\ge\min\Bigl(\frac1{256\,M^7},\ \frac1{40\,q^{3/2}}\Bigr).$$
 
 **Proof sketch.** If $\chi^2\ne\chi_0$, the lower bound at complex characters gives

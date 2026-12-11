@@ -7,7 +7,9 @@ $|\beta|\equiv7\pmod8$; $\theta>0$ is squarefree with $\theta\equiv1\pmod8$; $\b
 $\theta$ are coprime; $[\beta/\ell]=0$ for every prime $\ell\mid\theta$; and $[\theta/p]=0$ for
 every prime $p\mid\beta$. Let $p_0\in P(\beta)$, let $q_0$, $r_p$ ($p\in G=P(\beta)\setminus\{p_0\}$)
 and $r_\ell$ ($\ell\in T=P(\theta)$) satisfy [the slot conditions](slot-conditions.md), and put
+
 $$d_1=|\beta|\,q_0\prod_{p\in G}r_p\prod_{\ell\in T}r_\ell,\qquad d_2=d_1\theta .$$
+
 Then $d_1$ and $d_2$ are squarefree, $d_1\equiv5\pmod8$, $\beta\mid d_1$, and both $(d_1,\beta)$
 and $(d_2,\beta)$ carry Selmer certificates: $\Sigma(\mathcal C_{d_1})$ and
 $\Sigma(\mathcal C_{d_2})$ have exactly $8$ solutions each, and each has a solution with first

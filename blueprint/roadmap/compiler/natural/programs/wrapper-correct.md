@@ -3,6 +3,7 @@
 For every $x\in\mathbb N$, the wrapper halts on the input $x$ (reaches its final halt from
 the file with $x$ in register $0$ and all other registers zero) if and only if
 $\operatorname{accepts}(\operatorname{dec}_5(x))$. In particular, for every $c\in\mathbb N^5$,
+
 $$\mathcal W\text{ halts on }\operatorname{enc}_5(c)\iff\operatorname{accepts}(c).$$
 
 **Proof sketch.** The prefix terminates (each decoder loop decreases its remainder) and

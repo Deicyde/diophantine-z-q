@@ -3,11 +3,15 @@
 > **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
 
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity and $y(V)=0$. Then
+
 $$\sum_{\pi\text{ into blocks of class }1}\ \prod_{B\in\pi}g(B)\;=\;\sum_{\pi\text{ into blocks of class }3}\ \prod_{B\in\pi}g(B),$$
+
 both sums over set partitions of $V$.
 
 Along the way, under reciprocity alone,
+
 $$\sum_{\pi\text{ into blocks of class }1}\ \prod_{B\in\pi}g(B)=\sum_f\,p(R)\,z^R\,\mathrm{wt}(f)\prod_{\rho\in R}y(T_\rho),$$
+
 the sum over the forests $f$ on $V$ with root set $R$, where $p(R)$ is the number of
 fixed-point-free involutions of $R$.
 

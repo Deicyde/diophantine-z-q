@@ -4,7 +4,9 @@ Let $M\ge1$ be a natural number and $c:(\mathbb Z/M)^2\to\mathbb C$ any function
 $\alpha=(\alpha_1,\alpha_2)\in\mathbb Z^2$ also as the Gaussian integer $\alpha_1+\alpha_2i$, with
 norm $N(\alpha)=\alpha_1^2+\alpha_2^2$, and $c(\alpha)$ for $c(\alpha_1\bmod M,\alpha_2\bmod M)$. The
 *twisted lattice series* is
+
 $$T_c(s)=\sum_{\alpha\in\mathbb Z^2}\frac{c(\alpha)\,\alpha}{N(\alpha)^s},$$
+
 read as $0$ where the family is not summable; the term $\alpha=0$ is $0$. In the notation of
 [the lattice Dirichlet series](lattice-series.md), $\alpha=z_{0,0}(\alpha)$ and
 $N(\alpha)=N_{0,0}(\alpha)$. Let $L_{a,b}$ be the lattice Dirichlet series and $A_n$ the
@@ -14,7 +16,9 @@ $N(\alpha)=N_{0,0}(\alpha)$. Let $L_{a,b}$ be the lattice Dirichlet series and $
    bijection; for $\alpha=qM+j$, $\alpha=M\,z_{j_1/M,j_2/M}(q)$ and
    $N(\alpha)=M^2N_{j_1/M,j_2/M}(q)$.
 2. For $\operatorname{Re}s>3/2$ the family defining $T_c(s)$ is absolutely summable, and
-   $$T_c(s)=\sum_{j\in\{0,\dots,M-1\}^2}c(j)\,\frac{M}{(M^2)^s}\,L_{j_1/M,\,j_2/M}(s).$$
+
+    $$T_c(s)=\sum_{j\in\{0,\dots,M-1\}^2}c(j)\,\frac{M}{(M^2)^s}\,L_{j_1/M,\,j_2/M}(s).$$
+
 3. (Hecke's continuation for periodic twists.) There is an entire function $F$ with $F(s)=T_c(s)$
    for every $s$ with $\operatorname{Re}s>3/2$.
 4. (Grouping by the norm.) Let $a:\mathbb N\to\mathbb C$ satisfy

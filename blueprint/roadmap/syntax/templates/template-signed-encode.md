@@ -8,12 +8,17 @@ $\mathtt{natural}$ block $[39,140643)$; a $\mathtt{raw\_add}$ block $[140643,140
 rational constants $c_1=X_{140649}$, $c_2=X_{140650}$, $c_3=X_{140651}$ of the generator point
 $G=(0,c_1,-145,c_2,c_3)$; and $\mathtt{raw\_add}$ blocks $[140652,140658)$ and
 $[140658,140664)$. The formula is
+
 $$\varphi=\bigwedge\Bigl(\langle\mathtt{member}[N]\rangle,\ \langle\mathtt{member}[C]\rangle,\ \langle\mathtt{natural}[Q]\rangle,\
 \langle\mathtt{raw\_add}[Q,Q,Q_2]\rangle,\ \bigvee\bigl(\bigwedge(\mathrm{eq}(N,Q),\mathrm{eq}(C,Q_2)),\ \beta\bigr)\Bigr),$$
+
 $$\beta=\bigwedge\bigl(\langle\mathtt{raw\_add}[Q,G,Q_+]\rangle,\ \mathrm{eq}(N,\mathrm{neg}(Q_+)),\ \langle\mathtt{raw\_add}[Q_2,G,C]\rangle\bigr),$$
+
 the two calls in $\beta$ using the blocks $[140652,140658)$ and $[140658,140664)$, and the
 polynomial is
+
 $$(8c_1-1641)^2+(4c_2+15465)^2+(32c_3-87483)^2+\kappa(\varphi)^2 .$$
+
 The generator equations stay outside the internal disjunction.
 
 With $Q=\iota(q)$, $q\ge0$, the branches are $C=\iota(2q)$, $N=\iota(q)$ and

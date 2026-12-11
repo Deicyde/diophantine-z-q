@@ -9,7 +9,9 @@ and so is every construction composed of them.
 Let an allocating construction with $p$ parameters end with formula $\varphi$, global
 equations $E_1,\dots,E_r$ and counter $v$, and let $\tau$ be its template. Then $\tau$ has
 parameter count $p$ and variable count $v$,
+
 $$[\![\tau]\!]=\kappa\bigl(\textstyle\bigwedge(E_1,\dots,E_r,\varphi)\bigr),$$
+
 the variables $c_1<\dots<c_r$ of $E_1,\dots,E_r$ lie in $[p,v)$, and if every variable of
 $\kappa(\varphi)$ has index below $v$, so has every variable of $[\![\tau]\!]$.
 

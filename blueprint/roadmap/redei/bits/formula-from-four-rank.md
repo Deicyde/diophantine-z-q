@@ -2,7 +2,9 @@
 
 The 4-rank statement implies Rédei's formula. More precisely, assume the 4-rank statement. Then
 for every odd $d$ and every nonempty set $B$ of primes of $d$,
+
 $$g(d_B)\equiv g_d(B)\pmod2;$$
+
 neither the squarefreeness of $d$ nor a condition on $d_B$ modulo $8$ is needed.
 
 **Proof sketch.** The number $d_B$ is odd, squarefree and greater than $1$. By the 4-rank

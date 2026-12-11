@@ -3,7 +3,9 @@
 Let $a$ be bits on a finite set $V$, let $U\subseteq V$ with Laplacian $L_U$, and let
 $R,C\subseteq V$ with $C\subseteq U$. For a map $f:V\to V$ let $\mathrm{compat}_{R,C}(f)$ be the
 set of bijections $\sigma:R\to C$ with $\sigma(i)\in\{i,f(i)\}$ for every $i\in R$. Then
+
 $$\operatorname{per}L_U[R,C]=\sum_f\mathrm{wt}_R(f)\cdot\#\mathrm{compat}_{R,C}(f),$$
+
 the sum over the maps $f$ that move $R$ in $U$, with the counts read in $\mathbb F_2$.
 
 **Proof sketch.** Fix a bijection $\sigma:R\to C$ and expand $\prod_{i\in R}(L_U)_{i\sigma(i)}$.

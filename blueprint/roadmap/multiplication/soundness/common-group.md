@@ -5,6 +5,7 @@ and $a\ne0$), let $D_{gj}\in K_0$ ($1\le g\le6$, $1\le j\le12$) be arbitrary, an
 $C_{gj}$, $W_g$ and $\Theta$ be formed from them as in the slope predicate, with $W_g\ne0$,
 $\Theta\ne0$ and $\Phi(R/\Theta^2)$. Let $p\notin S_b$ be an odd contact prime of $t$. Then
 there are a group $g$ and a prime $\mathfrak p$ of $\mathbb Z[s]$ above $p$ such that
+
 $$v_{\mathfrak p}(D_{gj})\ge1\quad(1\le j\le8),\qquad v_{\mathfrak p}(D_{gj})\ge25\quad(9\le j\le12).$$
 
 The pole obstruction is used here, at the prime $p\notin S_0$; this is the only place where
@@ -17,7 +18,9 @@ $v_{\mathfrak q}(RC_{gj}^2)=r+2v_{\mathfrak q}(C_{gj})$ is odd (or $C_{gj}=0$), 
 $v_{\mathfrak q}(1+RC_{gj}^2)=\min(0,r+2v_{\mathfrak q}(C_{gj}))$: no cancellation occurs. So
 $v_{\mathfrak q}(W_g^{-1})=\sum_j\max(0,-r-2v_{\mathfrak q}(C_{gj}))\ge0$. Since
 $\Theta=\sum_g(W_g^{-1}+\sigma W_g^{-1})$ and $v_{\mathfrak p_0}(\sigma y)=v_{\sigma\mathfrak p_0}(y)$,
+
 $$v_p(\Theta)\ge m:=\min_{g,\mathfrak q}v_{\mathfrak q}(W_g^{-1})\ge0 .$$
+
 The pole input $B=R/\Theta^2$ is nonzero with $\Phi(B)$, and $v_p(B)=r-2v_p(\Theta)$ is odd,
 so by the pole obstruction it is positive: $v_p(\Theta)\le(r-1)/2$. In particular $r\ge1$ and
 some pair $(g,\mathfrak q)$ has $s:=v_{\mathfrak q}(W_g^{-1})\le(r-1)/2$. For each $j$, either

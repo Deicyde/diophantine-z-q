@@ -1,6 +1,7 @@
 # The integer inequalities behind the height constants
 
 The following three inequalities between natural numbers hold:
+
 $$3^{24}\cdot2^9\cdot39202\cdot676^2\cdot1000^{60}<2718^{60},\qquad
 392\cdot27183^3<41^3\cdot10^{12},\qquad 2\cdot13860^2<19601^2 .$$
 

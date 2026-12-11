@@ -5,7 +5,9 @@
 Let $n$ be a positive integer and $C_n:y^2=x^3-n^2x$ over $\mathbb Q$. Then $C_n$ is an elliptic
 curve, and for each $e\in\{0,n,-n\}$ the point $(e,0)$ is a nonsingular point of $C_n$. A point
 $P\in C_n(\mathbb Q)$ satisfies $2P=O$ if and only if
+
 $$P\in\{O,\ (0,0),\ (n,0),\ (-n,0)\}.$$
+
 In particular exactly $4$ points $P\in C_n(\mathbb Q)$ satisfy $2P=O$.
 
 **Proof sketch.** $C_n$ is the curve $E_b:y^2=x^3+bx$ with $b=-n^2\ne0$; its discriminant

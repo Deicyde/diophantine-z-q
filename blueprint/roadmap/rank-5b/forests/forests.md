@@ -29,9 +29,11 @@ These notions satisfy the following.
    acyclic. A forest on $U$ rooted at $F\subseteq U$ has exactly $F$ as its roots in $U$; so every
    forest on $U$ is rooted at exactly one $F\subseteq U$, namely its set of roots in $U$.
 5. Hence, for every $\mathbb F_2$-valued function $H$ of a set and a map,
-   $$\sum_{F\subseteq U}\ \sum_{f}H(F,f)=\sum_{g}H\bigl(R_U(g),g\bigr),$$
-   where $f$ runs over the forests on $U$ rooted at $F$, $g$ over the forests on $U$, and $R_U(g)$
-   is the set of roots of $g$ in $U$.
+
+    $$\sum_{F\subseteq U}\ \sum_{f}H(F,f)=\sum_{g}H\bigl(R_U(g),g\bigr),$$
+
+    where $f$ runs over the forests on $U$ rooted at $F$, $g$ over the forests on $U$, and $R_U(g)$
+    is the set of roots of $g$ in $U$.
 
 ## Depends on
 

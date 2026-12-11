@@ -2,6 +2,7 @@
 
 Let $S$ and $S'$ be disjoint finite sets of primes, $e_p\in\mathbb N$ for $p\in S$, $x_0\in\mathbb R$,
 $\delta>0$, and $X\subset\mathbb R$ finite. Then there is $q\in\mathbb Q\setminus X$ with
+
 $$v_p(q)\ge e_p\ (p\in S),\qquad v_p(q)\ge0\ (p\in S'),\qquad |q-x_0|<\delta .$$
 
 In the completeness argument $S=S_b$ with $e_p=C_p$, $S'$ is the set of selected odd

@@ -3,8 +3,10 @@
 For $a,b\in\mathbb R/\mathbb Z$ let $\theta_{a,b}$ and $\theta^*_{a,b}$ be the
 [theta kernels](theta-kernels.md). The *completed lattice function* and its dual are the Mellin
 transforms
+
 $$\Lambda_{a,b}(s)=\int_0^\infty\theta_{a,b}(x)\,x^{s-1}\,dx,\qquad
 \Lambda^*_{a,b}(s)=\int_0^\infty\theta^*_{a,b}(x)\,x^{s-1}\,dx\qquad(s\in\mathbb C),$$
+
 each integral read as $0$ where the integrand is not integrable.
 
 1. The pair $(\theta_{a,b},\theta^*_{a,b})$ is a functional-equation pair of weight $2$ and sign $1$

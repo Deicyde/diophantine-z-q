@@ -1,8 +1,11 @@
 # Size of $N_s$ and $\ell$
 
 Assume the catalogue bound. Then
+
 $$1\le N_s=P_sH_{\rm cat}<2^{2^{4613}}\qquad\text{(that is, }\log_2N_s<2^{4613}\text{)},$$
+
 and the pole clearing constant satisfies
+
 $$\ell=12\,P_s^{2916}H_{\rm cat}^{732}<2^{2^{4623}} .$$
 
 **Proof sketch.** All quantities are natural numbers; work with exponents of $2$. With

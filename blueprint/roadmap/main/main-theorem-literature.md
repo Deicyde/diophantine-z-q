@@ -29,11 +29,13 @@ differentiable everywhere, with $F(s)=L(E,s)$ for $\operatorname{Re}s>3/2$. The 
 - CR₃^TYZ_Cl,Rk: for every squarefree natural number $d\equiv5\pmod8$ with $T^{\rm Cl}_{5b}(d)=1$,
   $C_d(\mathbb Q)$ has a point of infinite order;
 - the $j$-form at $S_{\rm mul}$: for every $u\in\mathbb Q\setminus\mathcal C$,
-  $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\,\max\bigl(1,C_{\rm cm},Q_D^{17}\bigr)\,M_{S_{\rm mul}}(u)^{24},$$
-  where $J$ is [the Hauptmodul value](j-form/hauptmodul-value.md), and $\mathcal C$, $h$,
-  $C_{\rm cm}$, $Q_D$, $S_{\rm mul}$ and $M_S(u)$ are as in
-  [the minimal height hypothesis](../multiplication/certificate/six-contact-min.md) and
-  [the $j$-form of the height hypothesis](j-form/j-height-bound.md).
+
+    $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\,\max\bigl(1,C_{\rm cm},Q_D^{17}\bigr)\,M_{S_{\rm mul}}(u)^{24},$$
+
+    where $J$ is [the Hauptmodul value](j-form/hauptmodul-value.md), and $\mathcal C$, $h$,
+    $C_{\rm cm}$, $Q_D$, $S_{\rm mul}$ and $M_S(u)$ are as in
+    [the minimal height hypothesis](../multiplication/certificate/six-contact-min.md) and
+    [the $j$-form of the height hypothesis](j-form/j-height-bound.md).
 
 The functional equation, with root number $-1$ for squarefree $d\equiv5\pmod8$, is proved here
 from Gauss's count

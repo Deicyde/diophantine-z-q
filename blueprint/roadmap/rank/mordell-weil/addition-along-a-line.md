@@ -5,6 +5,7 @@
 Let $K$ be a field and $c,L,N\in K$, and let $E_c:Y^2=X^3+cX$, with the chord-and-tangent
 addition on its nonsingular points. Let $(X_1,Y_1)$ and $(X_3,Y_3)$ be nonsingular points of
 $E_c$ with
+
 $$Y_1=LX_1+N,\qquad Y_3=-(LX_3+N).$$
 
 1. If $(X_2,Y_2)$ is a nonsingular point of $E_c$ with $Y_2=LX_2+N$, $X_1\ne X_2$ and

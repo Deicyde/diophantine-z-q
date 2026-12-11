@@ -6,13 +6,16 @@ Let $F$ be a finite field with $q$ elements and $\chi$ its quadratic character: 
 $\chi(c)=1$ for a nonzero square $c$ and $\chi(c)=-1$ for a non-square $c$.
 
 1. If $F$ does not have characteristic $2$, then for every function $g:F\to F$
-   $$\#\{(x,y)\in F^2:\ y^2=g(x)\}=q+\sum_{x\in F}\chi\bigl(g(x)\bigr).$$
+
+    $$\#\{(x,y)\in F^2:\ y^2=g(x)\}=q+\sum_{x\in F}\chi\bigl(g(x)\bigr).$$
+
 2. If $\chi(-1)=-1$ and $g:F\to F$ is odd, that is $g(-x)=-g(x)$ for every $x$, then
    $\sum_{x\in F}\chi\bigl(g(x)\bigr)=0$.
 3. If $d$ is odd and squarefree and $p$ is a prime with $p\nmid2d$, then, with $\chi$ the quadratic
-   character of $\mathbb F_p$ and $a_p(C_d)$ as in
-   [the coefficients at prime powers](prime-power-coefficients.md),
-   $$a_p(C_d)=-\sum_{x\in\mathbb F_p}\chi\bigl(x^3-d^2x\bigr).$$
+    character of $\mathbb F_p$ and $a_p(C_d)$ as in
+    [the coefficients at prime powers](prime-power-coefficients.md),
+
+    $$a_p(C_d)=-\sum_{x\in\mathbb F_p}\chi\bigl(x^3-d^2x\bigr).$$
 
 Over $\mathbb F_p$, for $g(x)=x^3+ax$, the same count with the point at infinity added is (1)
 of [character sums for the curves $y^2=x^3+ax$](../../../density/character-sums.md).

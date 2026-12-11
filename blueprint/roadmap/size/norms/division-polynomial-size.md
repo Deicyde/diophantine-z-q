@@ -3,9 +3,12 @@
 Work in $S[s]$ with $S=\mathbb Z[x_0,x_1,y_0,y_1]$, put $x=x_0+x_1s$, $y=y_0+y_1s$ and
 $A=-11243+7950s$, and let $F_n=f_n(x)\in S[s]$ for the normalized division polynomials $f_n$ of
 $y^2=x^3+Ax$. Then for every $n\ge0$
+
 $$\deg F_n\le(n+1)^3,\qquad\|F_n\|\le2^{100(n+1)^3}.$$
+
 Consequently, for every $n\in\mathbb Z$ and $c\in\{0,1\}$, the component polynomial
 $\Psi_{n,c}\in S$ (the coefficient of $s^c$ in $\psi_n(x,y)$) satisfies
+
 $$\deg\Psi_{n,c}\le2(|n|+1)^3,\qquad\|\Psi_{n,c}\|_1\le2^{101(|n|+1)^3}.$$
 
 **Proof sketch.** Norms: $\|x\|=\|y\|=3$, $\|A\|=11243+2\cdot7950=27143<2^{15}$, and

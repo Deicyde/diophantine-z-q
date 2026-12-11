@@ -1,7 +1,9 @@
 # There are at least $2^{t-1}$ genera
 
 For $n\ge1$ the *genus map* of $\mathbb Q(\sqrt{-n})$ is the homomorphism
+
 $$\chi:\mathrm{Cl}\to\mathbb F_2^{\{q\mid n\}},\qquad c\mapsto(\chi_q(c))_q,$$
+
 indexed by the primes $q\mid n$. Let $n>1$ be odd and squarefree and $t=|T_n|$. Then the image of
 the genus map has at least $2^{t-1}$ elements.
 

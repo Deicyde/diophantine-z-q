@@ -4,6 +4,7 @@ Let $A$ be a set of natural numbers and $c_1>0$ such that
 $\#(A\cap(\lfloor Z/2\rfloor,Z])\ge c_1Z/\log Z$ for infinitely many $Z$. Then for every $W>0$ and
 every bound $Q_0$ there is a prime $q\ge Q_0$ such that $X=W\lfloor q/8\rfloor$ satisfies $X\ge Q_0$
 and
+
 $$\#\bigl(A\cap(\lfloor X/4\rfloor,X]\bigr)\ge\frac{c_1}{6}\cdot\frac{X}{\log X}.$$
 
 The scale $X=W\lfloor q/8\rfloor$ and the window $(X/4,X]$ are those that the W-trick of the

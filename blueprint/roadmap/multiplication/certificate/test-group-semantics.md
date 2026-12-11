@@ -2,8 +2,10 @@
 
 For all $c_0,c_1,c_2,c_3\in\mathbb Z$ and all
 rational pairs $D_1,\dots,D_{12}$,
+
 $$\mathrm{Rel}_{\mathtt{test\_group}}\bigl(\iota(c_0),\iota(c_1),\iota(c_2),\iota(c_3),D_1,\dots,D_{12}\bigr)
 \iff\exists\,h,z_1,z_2,z_3\in\mathbb Z:\ h\ne0,\ h\ne c_0,\ [D_j]=\tau_j(h,z;c)\ (1\le j\le12).$$
+
 (The template's output pairs $D_0,\dots,D_{11}$ are $D_1,\dots,D_{12}$ here.) The four
 inputs must be canonical codes, as they are in every use: the raw addition contract is only
 valid on canonical codes.

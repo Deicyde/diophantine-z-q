@@ -1,7 +1,9 @@
 # Strict positivity by four squares
 
 For every $s\in\mathbb Q$,
+
 $$s>0\iff\exists\,z_1,z_2,z_3,z_4\in\mathbb Q,\quad s\,(z_1^2+z_2^2+z_3^2+z_4^2)=1 .$$
+
 Hence the gadget $\mathrm{POS}(a)$ is satisfiable by a choice of its four fresh variables
 exactly when $a>0$.
 

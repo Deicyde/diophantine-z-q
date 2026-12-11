@@ -2,6 +2,7 @@
 
 Assume the minimal height hypothesis, pole completeness and the slope representation under
 field 2′. For all $Y_1,Y_2,Y_3\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{multiply}}(Y_1,Y_2,Y_3)\iff\exists\,a,b\in\mathbb Z:\quad
 (Y_1,Y_2,Y_3)=\bigl(\iota(a),\iota(b),\iota(ab)\bigr).$$
 

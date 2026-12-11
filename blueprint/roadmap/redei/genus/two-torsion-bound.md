@@ -2,6 +2,7 @@
 
 Let $n>1$ be odd and squarefree, $\mathrm{Cl}$ the class group of the ring of integers of
 $\mathbb Q(\sqrt{-n})$ and $t=|T_n|$. Then
+
 $$|\mathrm{Cl}[2]|\le2^{t-1}.$$
 
 **Proof sketch.** $|\ker\psi|\cdot|\mathrm{im}\,\psi|=|\mathbb F_2^{T_n}|=2^t$, and

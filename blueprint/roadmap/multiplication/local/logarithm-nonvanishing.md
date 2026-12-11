@@ -3,6 +3,7 @@
 For every integer $n\ne0$, the point
 $Q=[n]P_0$ is affine with $x(Q)\ne0$ and $y(Q)\ne0$, so $z(Q)=-x(Q)/y(Q)$ and $1/x(Q)$ are
 defined and nonzero, and
+
 $$L\bigl(z(Q)\bigr)\ne0 .$$
 
 The manuscript states that all denominators in the tests are guarded; this lemma shows that

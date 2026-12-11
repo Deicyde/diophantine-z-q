@@ -5,6 +5,7 @@ all-input form: $\mathrm{Rel}_{\mathtt{multiply}}(p,q,r)\iff\exists a,b\in\mathb
 r=\iota(ab)$ for all $p,q,r\in\mathbb Q^5$. Let $C\in\mathbb Z[X_0,\dots,X_{1305810}]$ be the natural
 precision polynomial, with inputs $X_0,\dots,X_4$ in the order $(n,\kappa,a,l,j)$. Then for all
 $E_0,\dots,E_4\in\mathbb Q^5$ (arbitrary rational $5$-tuples),
+
 $$\mathrm{Rel}_{\mathtt{precision}}(E_0,\dots,E_4)\iff
 \exists\,\mathbf c\in\mathbb N^5:\ E_i=\iota(c_i)\ (0\le i\le4)\ \text{and}\
 \exists\,\mathbf z\in\mathbb N^{1305806}:\ C(\mathbf c,\mathbf z)=0 .$$

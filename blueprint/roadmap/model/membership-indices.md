@@ -1,7 +1,9 @@
 # Accepted inputs have unique indices
 
 For every $p\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{member}}(p)\iff\exists n\in\mathbb Z:\ p=\iota(n),$$
+
 and the integer $n$ is then unique. In words, the canonical point codes form exactly the
 infinite cyclic group $2E(K_0)=\mathbb ZP_0$, and the membership polynomial types arbitrary
 inputs.

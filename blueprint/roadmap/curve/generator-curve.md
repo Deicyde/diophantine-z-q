@@ -1,12 +1,17 @@
 # The generator curve $E$
 
 Put $d=75-53s\in\mathbb Z[s]$, so that
+
 $$d^2=11243-7950s,\qquad A:=-d^2=-11243+7950s,\qquad \operatorname N(d)=75^2-2\cdot53^2=7 .$$
+
 The curve $E$ over $K_0$ is the short Weierstrass curve
+
 $$E:\ y^2=x^3-d^2x=x^3+Ax .$$
+
 Its discriminant $-64A^3=64d^6$ is nonzero, so $E$ is an elliptic curve. Its group of
 $K_0$-rational points, with the usual chord-and-tangent law and identity $O$, is written
 $E(K_0)$. Since $x^3-d^2x=x(x-d)(x+d)$, the points of order dividing two are
+
 $$E(K_0)[2]=\{O,\ (0,0),\ (d,0),\ (-d,0)\}.$$
 
 The group law is the standard one for $y^2=x^3+Ax$: $-(x,y)=(x,-y)$; if $x_1\ne x_2$ the

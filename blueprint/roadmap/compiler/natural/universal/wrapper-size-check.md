@@ -1,7 +1,9 @@
 # Size of the wrapper
 
 The wrapper $\mathcal W$ has $m_{\mathcal W}$ instructions with
+
 $$3\le m_{\mathcal W}\le200{,}000,$$
+
 and every register index and every target occurring in its instructions is below $2^{18}$.
 
 This is a closed decidable statement about the explicit wrapper program, a finite

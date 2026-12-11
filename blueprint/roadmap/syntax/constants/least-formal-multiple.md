@@ -6,7 +6,9 @@ of $E(K_0)$ put $\xi(Q)=1/x(Q)$ if $Q\ne O$ and $x(Q)\ne0$, and $\xi(Q)=0$ other
 
 For an integer $N\ge1$, the least formal multiple $\mathrm{LFM}(N)$ is the least $m\ge1$
 such that the normalized representation $(a,b,c)$ of $\xi([m]P_0)$ satisfies
+
 $$N^4\mid a,\qquad N^4\mid b,\qquad \gcd(c,N)=1 .$$
+
 If no such $m$ exists, $\mathrm{LFM}(N)=0$; this convention only makes the definition
 total, and the existence of a successful index for the fixed $N_s$ is proved with the
 cutoff in Section 12. The fixed constant $M_0=\mathrm{LFM}(N_s)$ is never evaluated.

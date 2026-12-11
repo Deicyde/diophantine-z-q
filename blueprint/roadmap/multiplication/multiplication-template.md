@@ -2,8 +2,10 @@
 
 Assume the minimal height hypothesis, pole completeness and the slope representation.
 For all $Y_1,Y_2,Y_3\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{multiply}}(Y_1,Y_2,Y_3)\iff\exists\,a,b\in\mathbb Z:\quad
 (Y_1,Y_2,Y_3)=\bigl(\iota(a),\iota(b),\iota(ab)\bigr),$$
+
 where $\mathrm{Rel}_{\mathtt{multiply}}(Y_1,Y_2,Y_3)$ means that the polynomial of the
 multiplication template, which has $15$ parameters and $35{,}134$ witnesses, vanishes at
 $(Y_1,Y_2,Y_3)$ and some $w\in\mathbb Q^{35134}$. The inputs are arbitrary rational

@@ -1,7 +1,9 @@
 # Ideal counts are multiplicative
 
 Let $K$ be a number field. For coprime natural numbers $m,n$,
+
 $$a_K(mn)=a_K(m)\,a_K(n),$$
+
 and $a_K(1)=1$.
 
 **Proof sketch.** The only ideal of norm $1$ is $\mathcal O_K$. The map

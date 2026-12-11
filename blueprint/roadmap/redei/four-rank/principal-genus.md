@@ -3,7 +3,9 @@
 Let $n>1$ be odd and squarefree, $\mathrm{Cl}$ the class group of $\mathbb Q(\sqrt{-n})$ and
 $t=|T_n|$. Then the subgroup of squares is the intersection of the kernels of the genus
 characters,
+
 $$\mathrm{Cl}^2=\bigcap_{q\mid n}\ker\chi_q,$$
+
 which is the kernel of the genus map, and $|\mathrm{Cl}[2]|=2^{t-1}$.
 
 Along the way:
@@ -15,7 +17,9 @@ Along the way:
 
 **Proof sketch.** The genus characters take values in $\mathbb F_2$, so
 $\mathrm{Cl}^2\subseteq\ker\chi$. Count:
+
 $$|\mathrm{Cl}^2|\cdot|\mathrm{Cl}[2]|=|\mathrm{Cl}|=|\ker\chi|\cdot|\mathrm{im}\,\chi|.$$
+
 Here $|\mathrm{Cl}^2|\le|\ker\chi|$, and $|\mathrm{Cl}[2]|\le2^{t-1}\le|\mathrm{im}\,\chi|$ by the
 bound on the 2-torsion and the number of genera. The arithmetic fact above gives
 $|\mathrm{Cl}^2|=|\ker\chi|$, hence $\mathrm{Cl}^2=\ker\chi$, and

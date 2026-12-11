@@ -1,8 +1,10 @@
 # The primary unit of a Gaussian integer modulo 4
 
 For $(a,b)\in(\mathbb Z/4)^2$ the *primary unit* $u(a,b)\in\{0,\pm1,\pm i\}$ is given by the table
+
 $$u(a,b)=\begin{cases}1&(a,b)\in\{(1,0),(3,2)\},\\-1&(a,b)\in\{(3,0),(1,2)\},\\
 i&(a,b)\in\{(0,3),(2,1)\},\\-i&(a,b)\in\{(0,1),(2,3)\},\\0&\text{otherwise.}\end{cases}$$
+
 The same table with values in $\mathbb Z[i]$ defines $u_G(a,b)$. For a Gaussian integer
 $\alpha=x+yi$, $u(\alpha)$ means $u(x\bmod4,\,y\bmod4)$. For each $\alpha$ with $x+y$ odd, the table
 lists the unit $u$ with $u\alpha\equiv1\pmod{2+2i}$; this description is motivation only, and only

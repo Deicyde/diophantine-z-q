@@ -3,7 +3,9 @@
 Assume the multiplication statement M in its all-input form. For every
 $n\in\mathbb Z\setminus\mathcal C$ and every nonzero
 $\kappa\in\mathbb Z$,
+
 $$\mathrm{Rel}_{\mathtt{close}}\bigl(\iota(n),\iota(\kappa),n\bigr).$$
+
 The shift $\kappa$ is arbitrary: this holds for every already fixed nonzero $\kappa$, whatever its
 size.
 
@@ -16,12 +18,15 @@ embedding $\tau$, $\tau(z)^2=\tau(x)/(\tau(x)^2-\tau(d)^2)$, which tends to $0$ 
 Choose $M_1$ such that $\tau(x)>M_1$ gives $|\tau(z)|<\theta/2$ for both $\tau=\sigma_\pm$, and by the
 accumulation statement choose $l\ge1$ with $\sigma_\pm(x([l]P_0))>M_1$. Since
 $u_l=(\sigma_+z_l+\sigma_-z_l)/2$ and $v_l=(\sigma_+z_l-\sigma_-z_l)/(2\sqrt2)$,
+
 $$0<\epsilon_l=|u_l|+|v_l|\le|\sigma_+z_l|+|\sigma_-z_l|<\theta,$$
+
 positivity because $z_l\ne0$. Hence $4\epsilon_l\cdot4^{B}<1$.
 
 *Choice of $a$.* Apply the real derivative statement to $n$ with $\eta=\epsilon_l$ in both
 embeddings, obtaining $M_2$, and choose $a\ge1$ by accumulation with
 $\sigma_\pm(x([a]P_0))>M_2$. With $Q=[a]P_0$ and $[n]Q=[na]P_0$,
+
 $$|r(a,na)-n|=\Bigl|\tfrac12\sum_\pm\bigl(\sigma_\pm(z_{na}/z_a)-n\bigr)\Bigr|<\epsilon_l .$$
 
 With $j=na$ all conditions of $\operatorname{Prec}(n,\kappa,a,l,j)$ hold ($n\notin\mathcal C$,

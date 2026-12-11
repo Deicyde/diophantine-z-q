@@ -3,8 +3,10 @@
 Let $V$ be a finite set with bits $a_{ij},y_i,z_i\in\mathbb F_2$ satisfying reciprocity, and let
 $B\subseteq V$ be nonempty. Then the kernel of $(L_B\mid z_B)$ is trivial (the column $z_B$
 counting only when $y(B)=0$) if and only if $g(B)=1$, where
+
 $$g(B)=\sum_{\rho\in B}y_\rho\,\kappa_\rho(B)\ \text{ if }y(B)=1,\qquad
 g(B)=\sum_{\rho\in B}z_\rho\,\kappa_\rho(B)\ \text{ if }y(B)=0,$$
+
 and $\kappa_\rho(B)=\det L_B[B\setminus\rho,B\setminus\rho]$.
 
 Along the way, without reciprocity:

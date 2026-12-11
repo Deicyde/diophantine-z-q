@@ -3,8 +3,10 @@
 For all $Y_1,Y_2,Y_3\in\mathbb Q^5$,
 $\mathrm{Rel}_{\mathtt{multiply}}(Y_1,Y_2,Y_3)$ holds if and only if there are
 $n_1,n_2,n_3\in\mathbb Z$ with $Y_i=\iota(n_i)$ such that
+
 $$\mathrm{Rel}_{\mathtt{height\_certificate}}\bigl(Y_1,Y_2,Y_3,\ell_0,\iota(c_*),\iota(c_*n_1),\iota(c_*n_2),\iota(c_*n_3)\bigr)
 \quad\text{and}\quad\mathrm{Rel}_{\mathtt{multiply.guard}}(Y_1,Y_2,Y_3).$$
+
 The part without the guard is the *unguarded certificate*.
 
 **Proof sketch.** The template polynomial is the sum of the three squared generator

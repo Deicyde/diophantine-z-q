@@ -1,8 +1,10 @@
 # The Fourier transform of $\omega_d$ splits into a 2-part and an odd part
 
 For $\nu\in\mathbb Z^2$ and a natural number $d$ define the *2-part* and the *odd part*
+
 $$G_2(\nu)=\sum_{a\in\{0,1,2,3\}^2}u(a)\,e^{2\pi i(a_1\nu_1+a_2\nu_2)/4},\qquad
 G_d(\nu)=\sum_{b\in\{0,\dots,d-1\}^2}\left(\frac{b_1^2+b_2^2}d\right)e^{2\pi i(b_1\nu_1+b_2\nu_2)/d},$$
+
 with $u$ the [primary unit](../gaussian/primary-unit.md). Let $\omega_d$ be the finite part of the
 [Hecke character](../gaussian/hecke-character.md) on $(\mathbb Z/4d)^2$ and $\hat\omega_d$ its
 Fourier transform as in [the functional equation of a periodic twist](../theta/twisted-functional-equation.md),

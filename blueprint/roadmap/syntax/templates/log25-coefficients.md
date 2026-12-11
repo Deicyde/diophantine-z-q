@@ -2,7 +2,9 @@
 
 The seven coefficients $(c_0,\dots,c_6)=(16575,-6630,11050,-25500,68250,-198900,612612)$ of the
 truncated logarithm template satisfy
+
 $$(4j+1)\,c_j=16575\,(-1)^j\binom{2j}{j}\qquad(j=0,1,\dots,6).$$
+
 Hence $L(z)=16575\sum_{j=0}^{6}\frac{(-1)^j\binom{2j}{j}}{4j+1}d^{2j}z^{4j+1}$, which is $16575$ times the
 degree-$25$ truncation of the formal logarithm
 $\sum_{j\ge0}\frac{(-1)^j\binom{2j}{j}}{4j+1}d^{2j}z^{4j+1}$ of $E$ in the parameter $z=-x/y$.

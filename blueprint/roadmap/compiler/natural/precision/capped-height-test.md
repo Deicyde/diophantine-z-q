@@ -20,7 +20,9 @@ $e_A=2\cdot10^{13}\cdot\max(1,\max(e_C,e_{Q_0}^{17}))$ (here $10^{13}$ is the li
 $10000000000000$). So $[\![e_A]\!]=A^{(0)}_{\rm ht}$.
 
 Let $L\ge1$ and $M\in\mathbb N$. Put
+
 $$\beta=\mathrm{cmul}_L\bigl(\langle e_A\rangle_L,\ \mathrm{cpow}_L(\sigma_L(M),24)\bigr)$$
+
 and run the *division-by-four loop*: $x_0=L$, $x_{i+1}=\lfloor x_i/4\rfloor$, stopping after
 $\beta$ steps. Then:
 

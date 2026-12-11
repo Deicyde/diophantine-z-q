@@ -4,7 +4,9 @@ Let $\omega_d$ be the finite part of the [Hecke character](../gaussian/hecke-cha
 $(\mathbb Z/4d)^2$. The *Fourier identity* holds for $d$ if $\omega_d$ satisfies the Fourier relation of
 [the functional equation of a periodic twist](../theta/twisted-functional-equation.md), with
 $M=4d$ and constant
+
 $$\kappa=4d\,(1+i)\left(\frac2d\right).$$
+
 That is, $\hat\omega_d((1+i)\mu)=4d(1+i)\left(\frac2d\right)\omega_d(\mu)$ for every $\mu\in\mathbb Z^2$,
 and $\hat\omega_d(\nu)=0$ whenever $\nu_1+\nu_2$ is odd.
 

@@ -3,7 +3,9 @@
 Let $n\ge1$, $\mathcal O$ the ring of integers of $K=\mathbb Q(\sqrt{-n})$ and $\sigma$ the
 nontrivial automorphism. Let $I$ be a nonzero ideal of $\mathcal O$ and $x,y\in\mathcal O$ with
 $x\ne0$ and
+
 $$(x)\,\sigma(I)=(y)\,I.$$
+
 Then there is $\nu\in\mathcal O$, $\nu\ne0$, with $\sigma\bigl((\nu)I\bigr)=(\nu)I$.
 
 Along the way, for every automorphism $\tau$ of $K$ and $x,y\in\mathcal O$:
@@ -17,9 +19,11 @@ $x\,\sigma(x)=y\,\sigma(y)$.
 - If $x+y=0$, then $(y)=(x)$, so $(x)\,\sigma I=(x)\,I$; cancelling $(x)$ gives the claim with
   $\nu=1$.
 - Otherwise put $\nu=\sigma(x)(x+y)\ne0$. Then $\sigma(\nu)=x(\sigma(x)+\sigma(y))$, and
-  $x\sigma(x)=y\sigma(y)$ gives $y\,\sigma(\nu)=x\nu$. So
-  $$(x)\,\sigma\bigl((\nu)I\bigr)=(\sigma(\nu))(y)\,I=(y\,\sigma(\nu))\,I=(x\nu)\,I=(x)(\nu)I,$$
-  and cancelling $(x)$ gives the claim.
+    $x\sigma(x)=y\sigma(y)$ gives $y\,\sigma(\nu)=x\nu$. So
+
+    $$(x)\,\sigma\bigl((\nu)I\bigr)=(\sigma(\nu))(y)\,I=(y\,\sigma(\nu))\,I=(x\nu)\,I=(x)(\nu)I,$$
+
+    and cancelling $(x)$ gives the claim.
 
 ## Depends on
 

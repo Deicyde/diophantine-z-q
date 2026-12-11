@@ -15,7 +15,9 @@ natural number such that:
 Then there are slot data $q_0$, $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$
 ($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../route-k/slot-conditions.md),
 such that, with
+
 $$d_1=|\beta|\,q_0\prod_{p}r_p\prod_{\ell}r_\ell ,$$
+
 both $C_{d_1}(\mathbb Q)$ and $C_{d_1|\theta|}(\mathbb Q)$ contain a point of infinite order. Here
 $C_d$ is the curve $y^2=x^3-d^2x$.
 

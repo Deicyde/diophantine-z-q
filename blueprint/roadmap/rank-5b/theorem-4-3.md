@@ -4,7 +4,9 @@ Let $n>0$ be squarefree with $n\equiv5\pmod8$ and $|\mathrm{Sel}_2(C_n)|=8$. Let
 $(a_0,a_1,b_0,b_1,u,v)$ be a tuple over the primes of $n$ whose pair $(a,b)$ lies in
 $\mathrm{Sel}_2(C_n)$ and which is not one of the four torsion tuples $\tau_{e,f}$ (the classes of
 $(-1,-n)^e(n,2)^f$). Then
+
 $$\det M_{5b}=y\cdot u=\sum_{p\mid a}y_p ,$$
+
 the parity of the number of primes $p\equiv3\pmod4$ dividing $a$.
 
 **Proof sketch.** By Proposition 0 the tuple solves $\Sigma(\mathcal C_n)$, which has $8$

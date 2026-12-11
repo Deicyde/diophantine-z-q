@@ -1,9 +1,12 @@
 # The Euler product of $L(\psi_d,s)$
 
 For natural numbers $d$ and $p$, the *Hecke Euler polynomial* is the complex polynomial
+
 $$H_{d,p}(T)=\begin{cases}1&p\mid2d,\\1-\lambda_d(p)T+pT^2&p\nmid2d,\end{cases}$$
+
 with $\lambda_d$ the [Hecke coefficients](hecke-coefficients.md). The Hecke coefficients have the
 *Euler product* for $d$ if for every $n\ge1$
+
 $$\lambda_d(n)=\prod_{p^k\parallel n}[T^k]\,H_{d,p}(T)^{-1}.$$
 
 1. If $d$ is odd and squarefree, the Hecke coefficients are

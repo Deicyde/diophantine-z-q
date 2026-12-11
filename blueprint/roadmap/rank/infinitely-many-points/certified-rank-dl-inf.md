@@ -15,7 +15,9 @@ natural number such that:
 Then there are slot data $q_0$, $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$
 ($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../route-k/slot-conditions.md),
 such that, with
+
 $$d_1=|\beta|\,q_0\prod_{p}r_p\prod_{\ell}r_\ell ,$$
+
 both $y^2=x^3-d_1^2x$ and $y^2=x^3-(d_1|\theta|)^2x$ have infinitely many rational solutions
 $(x,y)\in\mathbb Q^2$.
 

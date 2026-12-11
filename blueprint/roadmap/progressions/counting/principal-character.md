@@ -1,7 +1,9 @@
 # The principal character
 
 Let $q\ge1$ and let $1\le y\le x$ be real. Then
+
 $$\sum_{\substack{y<n\le x\\ \gcd(n,q)=1}}\frac{\Lambda(n)}{n}\ge\log\frac xy-6-\log q ;$$
+
 the left side is $S_{\chi_0}(x)-S_{\chi_0}(y)$ for the principal character $\chi_0$ modulo
 $q$. Moreover, for every integer $N\ge0$,
 $\sum_{n\le N,\ \gcd(n,q)>1}\Lambda(n)/n\le\log q$.

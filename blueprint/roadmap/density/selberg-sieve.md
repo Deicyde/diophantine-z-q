@@ -5,6 +5,7 @@ $X$, let $P$ be a squarefree product of primes, let $\nu$ be a multiplicative fu
 $0<\nu(q)<1$ for the primes $q\mid P$, and let $y\ge1$ be the level. Put
 $R_d=\sum_{n\in\mathcal A,\,d\mid n}a_n-\nu(d)X$, $g(l)=\nu(l)\prod_{q\mid l}(1-\nu(q))^{-1}$ and
 $S=\sum_{l\mid P,\ l^2\le y}g(l)$. Then $S>0$ and
+
 $$\sum_{\substack{n\in\mathcal A\ \gcd(n,P)=1}}a_n\;\le\;\frac XS+\sum_{\substack{d\mid P\ d\le y}}3^{\omega(d)}|R_d| .$$
 
 This is Selberg's upper bound sieve. The Lean proof is the one of the PrimeNumberTheoremAnd project

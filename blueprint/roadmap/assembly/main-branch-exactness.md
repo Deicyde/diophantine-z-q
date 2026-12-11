@@ -9,10 +9,14 @@ $|t-n|<e^{-B(n,\kappa)}$. The test gives $t\notin\mathcal C$ and, by the divisib
 $M_{S_{\rm ht}}(t)\mid\kappa F(n)$; as $\kappa F(n)\ne0$, $M_{S_{\rm ht}}(t)\le|\kappa F(n)|$. Apply the
 minimal height hypothesis at $u=t\notin\mathcal C$; since $S_{\rm ht}\subseteq S_{\rm mul}$,
 $M_{S_{\rm mul}}(t)$ divides $M_{S_{\rm ht}}(t)$, so
+
 $$h(t)\le H_6(D)\,M_{S_{\rm mul}}(t)^{24}\le H_6(D)\,M_{S_{\rm ht}}(t)^{24}\le A^{(0)}_{\rm ht}\,|\kappa F(n)|^{24}=B(n,\kappa),$$
+
 where $H_6(D)=H_6(S_{\rm ht};D)=A^{(0)}_{\rm ht}$ is the precision height constant. Suppose
 $t=a/b\ne n$ in lowest terms, $b>0$. Then $|a-nb|\ge1$, so
+
 $$|t-n|\ge1/b\ge e^{-h(t)}\ge e^{-B(n,\kappa)},$$
+
 contradicting soundness of Close. Hence $t=n$. No numerical value of $A^{(0)}_{\rm ht}$ or $D$ is needed.
 
 ## Depends on

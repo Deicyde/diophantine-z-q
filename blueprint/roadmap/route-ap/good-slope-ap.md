@@ -5,8 +5,10 @@ satisfies conditions 1, 3 and 4 of the slope representation for $B_0$ and, in pl
 condition 2:
 
 - **2′.** for every $p\in S_b$, either the bounds of condition 2 hold at $p$,
-  $$|v_p(t-1)|\le B_p\quad\text{and}\quad|v_p(F(t)/(t-1)^8)|\le8B_p,$$
-  or $F(t)>0$ and $t$ satisfies the hypotheses of Lemma P at $p$.
+
+    $$|v_p(t-1)|\le B_p\quad\text{and}\quad|v_p(F(t)/(t-1)^8)|\le8B_p,$$
+
+    or $F(t)>0$ and $t$ satisfies the hypotheses of Lemma P at $p$.
 
 Every $t$ satisfying conditions 1–4 for $B_0$ satisfies conditions 1, 2′, 3, 4 for $B_0$.
 

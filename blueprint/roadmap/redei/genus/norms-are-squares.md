@@ -7,7 +7,9 @@ $[N((x))/q]=0$ for every principal ideal $(x)$ of $\mathcal O$.
 **Proof sketch.** As $n$ is squarefree and $q\mid n$, the ideal $\mathfrak p_q$ over $q$ is
 ramified: $\mathfrak p_q^2=q\mathcal O$, so $N(\mathfrak p_q)=q$ and $\sigma\mathfrak p_q=\mathfrak p_q$.
 So $x\equiv m\pmod{\mathfrak p_q}$ for an integer $m$, and $x-\sigma(x)\in\mathfrak p_q$. Then
+
 $$N(x)-m^2=x\bigl(\sigma(x)-x\bigr)+(x-m)(x+m)\in\mathfrak p_q\cap\mathbb Z=q\mathbb Z.$$
+
 The ideal norm of $(x)$ is $|N(x)|=N(x)$, since norms are nonnegative, so its residue bit is $0$.
 No coordinates on $\mathcal O$ are needed.
 

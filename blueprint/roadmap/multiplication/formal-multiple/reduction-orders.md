@@ -2,13 +2,16 @@
 
 For every integer $N\ge1$ there is an integer $m_0$ with $1\le m_0\le N^6$ such that for
 every odd prime $p\mid N$ and every prime $\mathfrak p$ of $\mathbb Z[s]$ containing $p$,
+
 $$[m_0]P_0\in E_1(\mathfrak p),\quad\text{that is, }[m_0]P_0=O\text{ or }v_{\mathfrak p}\bigl(x([m_0]P_0)\bigr)<0 .$$
 
 **Proof sketch.** For each such $\mathfrak p$, $P_0\in E_0(\mathfrak p)$: at $(d)$ by the
 bad-place computation, elsewhere by good reduction. Let $n_{\mathfrak p}\ge1$ be the order of
 $\operatorname{red}_{\mathfrak p}(P_0)$ in the finite group $\widetilde E_{\rm ns}(k_{\mathfrak p})$;
 by the trivial point count $n_{\mathfrak p}\le2|k_{\mathfrak p}|+1$. Put
+
 $$m_0=\prod_{p\mid N,\ p\text{ odd}}\ \prod_{\mathfrak p\ni p}n_{\mathfrak p}.$$
+
 Since $n_{\mathfrak p}\mid m_0$, reduction on the nonsingular part gives
 $[m_0]P_0\in E_1(\mathfrak p)$ for every $\mathfrak p$ in the product. For a fixed odd $p$ there
 are either two primes with residue fields of $p$ elements or one with $p^2$ elements, so the

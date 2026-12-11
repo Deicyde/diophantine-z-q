@@ -4,7 +4,9 @@
 
 The hypothesis CR₃^TYZ_Cl,Inf is the following assertion. Let $d$ be a squarefree positive integer
 with $d\equiv5\pmod8$ whose genus sum of class numbers
+
 $$T^{\mathrm{Cl}}_{5b}(d)=\sum_\pi\prod_{B\in\pi}\#\bigl(2\,\mathrm{Cl}(\mathbb Q(\sqrt{-d_B}))\bigr)\pmod 2$$
+
 is $1$. Here $\pi$ runs over the set partitions of the primes of $d$ with exactly one block with
 $d_B\equiv7$, exactly one with $d_B\equiv3$, and all other blocks with $d_B\equiv1\pmod8$; $d_B$ is
 the product of the primes in $B$, and $2\,\mathrm{Cl}(K)$ is the subgroup of squares of the class
