@@ -18,12 +18,14 @@ The two hypotheses are two of the manuscript's inputs.
 
 **The other inputs.** The manuscript assembles Theorem 1.1 from six inputs (Lemma 1.2). The other four
 are proved here:
+
 - the generator statement, outright, through the Mordell–Weil theorem for $E$ over $K_0$;
 - the compiler semantics and the literal specification with its size bounds, outright;
 - multiplication, from the two hypotheses: its soundness uses the minimal height hypothesis, and its
   completeness uses pole completeness.
 
 Two of these proofs depart from the manuscript:
+
 - The manuscript's twenty-two-prime pattern (Proposition 6.2) is not used. [Route AP](../route-ap/README.md)
   proves the completeness of the multiplication template from long arithmetic progressions of good
   slope primes. Those come from Szemerédi's theorem in the primes, proved from a Lean proof of the
@@ -53,6 +55,7 @@ by its inputs: Theorem 5.3, Cassels' Theorem 1.1 and three printed theorems.
 
 **The other headline.** The congruent-number route proves the same target statement with a different
 pole input:
+
 - a different pole polynomial, whose curves are the congruent number curves $y^2=x(x-\ell)(x+\ell)$;
 - a proof of its pole completeness from the certified rank hypothesis CR₃;
 - a derivation of CR₃ from statements about L-series: Tian–Yuan–Zhang's Theorem 3.5(2) in reading A and

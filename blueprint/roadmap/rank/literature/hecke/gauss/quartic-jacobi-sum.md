@@ -5,16 +5,16 @@ For multiplicative characters $\chi,\varphi$ of $\mathbb F_p$ with values in $\m
 $J(\chi,\varphi)=\sum_{t\in\mathbb F_p}\chi(t)\varphi(1-t)$. For a prime $p$,
 $\left(\frac{\cdot}{p}\right)$ is the quadratic character of $\mathbb F_p$.
 
-1. If $p\ne2$ is prime, then
+- (1) If $p\ne2$ is prime, then
    $\#\{(x,y)\in\mathbb F_p^2:y^2=x^3-x\}=p+\sum_{x\in\mathbb F_p}\left(\frac{x^3-x}p\right)$.
 
 In (2)–(5), $p$ is prime and $\chi$ is a character of order $4$.
 
-2. If $p\ne2$, then for every $F:\mathbb F_p\to\mathbb Z[i]$,
+- (2) If $p\ne2$, then for every $F:\mathbb F_p\to\mathbb Z[i]$,
    $\sum_xF(x^2)=\sum_t(1+\chi(t)^2)F(t)$.
-3. If $p\ne2$, then $\sum_x\chi(x^3-x)^2=J(\chi,\chi^2)+J(\chi^3,\chi^2)$.
-4. $J(\chi^3,\chi^2)=\overline{J(\chi,\chi^2)}$.
-5. $J(\chi,\chi^2)\,\overline{J(\chi,\chi^2)}=p$.
+- (3) If $p\ne2$, then $\sum_x\chi(x^3-x)^2=J(\chi,\chi^2)+J(\chi^3,\chi^2)$.
+- (4) $J(\chi^3,\chi^2)=\overline{J(\chi,\chi^2)}$.
+- (5) $J(\chi,\chi^2)\,\overline{J(\chi,\chi^2)}=p$.
 
 **Proof sketch.** (1) A value $x$ contributes $1+\left(\frac{x^3-x}p\right)$ solutions $y$.
 

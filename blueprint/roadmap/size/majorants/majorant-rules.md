@@ -2,20 +2,20 @@
 
 Let $B\ge2^{20}$ be an integer and write $\mathrm{Maj}(h,P)$ for $\mathrm{Maj}_B(h,P)$.
 
-0. *Monotonicity and atoms.* $\mathrm{Maj}(h,P)$ and $h\le h'$ imply $\mathrm{Maj}(h',P)$. Every
+- (0) *Monotonicity and atoms.* $\mathrm{Maj}(h,P)$ and $h\le h'$ imply $\mathrm{Maj}(h',P)$. Every
    variable satisfies $\mathrm{Maj}(0,X_i)$, and every integer constant $c$ with $|c|\le2^{B^8}$
    satisfies $\mathrm{Maj}(1,c)$.
-1. *Operations.* $\mathrm{Maj}(h_1,P)$ and $\mathrm{Maj}(h_2,Q)$ imply
+- (1) *Operations.* $\mathrm{Maj}(h_1,P)$ and $\mathrm{Maj}(h_2,Q)$ imply
    $\mathrm{Maj}(1+\max(h_1,h_2),P+Q)$ and $\mathrm{Maj}(1+\max(h_1,h_2),PQ)$.
-2. *Substitution.* If $\mathrm{Maj}(H,P)$ and $\mathrm{Maj}(k,Q_i)$ for every $i$ such that $X_i$
+- (2) *Substitution.* If $\mathrm{Maj}(H,P)$ and $\mathrm{Maj}(k,Q_i)$ for every $i$ such that $X_i$
    occurs in $P$, then $\mathrm{Maj}(H+k+1,P(Q))$.
-3. *Constructors.* If $\deg C\le B^4$, $\|C\|_1\le2^{B^8}$ and $\mathrm{Maj}(k,Q_i)$ for all
+- (3) *Constructors.* If $\deg C\le B^4$, $\|C\|_1\le2^{B^8}$ and $\mathrm{Maj}(k,Q_i)$ for all
    arguments, then $\mathrm{Maj}(k+1,C(Q))$.
-4. *Renaming.* $\mathrm{Maj}(h,P)$ implies $\mathrm{Maj}(h,P(Y_\sigma))$ for every map $\sigma$ of
+- (4) *Renaming.* $\mathrm{Maj}(h,P)$ implies $\mathrm{Maj}(h,P(Y_\sigma))$ for every map $\sigma$ of
    variables.
-5. *Sums of squares.* If $1\le m\le B$ and $\mathrm{Maj}(h,c_i)$ for $i=1,\dots,m$, then
+- (5) *Sums of squares.* If $1\le m\le B$ and $\mathrm{Maj}(h,c_i)$ for $i=1,\dots,m$, then
    $\mathrm{Maj}(h+2,\sum_ic_i^2)$.
-6. *Products.* If $1\le m\le B$ and $\mathrm{Maj}(h,c_i)$ for $i=1,\dots,m$, then
+- (6) *Products.* If $1\le m\le B$ and $\mathrm{Maj}(h,c_i)$ for $i=1,\dots,m$, then
    $\mathrm{Maj}(h+1,\prod_ic_i)$.
 
 **Proof sketch.** Throughout, $B^{8h}\ge B\ge2^{20}$ for $h\ge1$, and the height-zero case has

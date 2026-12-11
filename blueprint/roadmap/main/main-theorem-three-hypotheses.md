@@ -6,6 +6,7 @@ $2\uparrow\uparrow7$ and with coefficients below $2\uparrow\uparrow8$, has ratio
 its first variable exactly $\mathbb Z$.
 
 This is the form of the main theorem closest to the manuscript's inputs.
+
 - The minimal height hypothesis is the one instance $S=S_{\rm mul}$, $R=D$ of the six-contact height
   estimate that the proof uses, so the theorem holds in particular under the six-contact estimate
   itself ([the six-contact estimate implies its minimal form](six-contact-min-of-estimate.md)).

@@ -8,19 +8,19 @@ Let $F$ be a finite field with $q$ elements and $\chi$ its quadratic character, 
 
 $$\varphi(a)=\sum_{x\in F}\chi\bigl(x(x^2+a)\bigr).$$
 
-1. For every $a\in F$ and $t\ne0$, $\varphi(at^2)=\chi(t)\,\varphi(a)$; hence
+- (1) For every $a\in F$ and $t\ne0$, $\varphi(at^2)=\chi(t)\,\varphi(a)$; hence
    $\varphi(at^2)^2=\varphi(a)^2$.
 
 Suppose from now on that $F$ does not have characteristic $2$.
 
-2. For $u,v\in F$,
+- (2) For $u,v\in F$,
 
     $$\sum_{a\in F}\chi\bigl((a+u)(a+v)\bigr)=\begin{cases}q-1 & \text{if } u=v,\\ -1 & \text{if } u\ne v.\end{cases}$$
 
-3. $\displaystyle\sum_{a\in F}\varphi(a)^2=q(q-1)\bigl(1+\chi(-1)\bigr)$.
-4. For every function $G:F\to\mathbb Z$ with $G\ge0$,
+- (3) $\displaystyle\sum_{a\in F}\varphi(a)^2=q(q-1)\bigl(1+\chi(-1)\bigr)$.
+- (4) For every function $G:F\to\mathbb Z$ with $G\ge0$,
    $\sum_{t\in F}G(t^2)\le2\sum_{c\in F}G(c)$.
-5. For every $a\ne0$, $\varphi(a)^2\le4q$.
+- (5) For every $a\ne0$, $\varphi(a)^2\le4q$.
 
 Over $\mathbb F_p$ the scaling (1), the sums (2) and the second moment (3) are also
 [character sums for the curves $y^2=x^3+ax$](../../../density/character-sums.md) (2), (3) and

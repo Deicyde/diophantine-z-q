@@ -17,6 +17,7 @@ This is the manuscript's Theorem 5.2, for the manuscript's polynomial, and it is
 [the main theorem](../main/main-theorem.md). The manuscript derives it from its restricted converse theorem
 (Theorem 5.3) by a simultaneous 2-descent (Section 5.1). Write $E_\ell:y^2=x(x-\ell)(x+3\ell)$. For an
 input $B$ as above, the descent works in four steps:
+
 - It chooses a positive divisor $m$ of $2730$ so that $A=mB$ is a square at $2$ and lies in a nonsquare
   unit square class at $3$. Let $\beta$ and $\theta$ be the positive squarefree parts of $A$ and $H$.
 - It builds a positive squarefree $n$ with $n\theta$ squarefree and $n,n\theta\equiv11\pmod{12}$, such that
