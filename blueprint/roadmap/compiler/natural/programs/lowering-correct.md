@@ -3,7 +3,7 @@
 Let $S$ be a program of the ideal register language with $k$ inputs, register bound
 $\rho_S$ and lowering $\mathrm{low}(S)$ with $r$ registers.
 
-0. (Open code) Say that a machine file $\sigma$ *simulates* a file $\rho$ if $\sigma(i)=\rho(i)$
+- (0) (Open code) Say that a machine file $\sigma$ *simulates* a file $\rho$ if $\sigma(i)=\rho(i)$
    for $i<\rho_S$ and $\sigma(i)=0$ for $i\ge\rho_S$ (in particular the jump register and the
    auxiliary registers are zero). Let $S'$ be a statement of $S$ and let $\sigma$ simulate
    $\rho$. If $\langle S',\rho\rangle\Downarrow\mathrm{normal}(\rho')$, the run from the entry of
