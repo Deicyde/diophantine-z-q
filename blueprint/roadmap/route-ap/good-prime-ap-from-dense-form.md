@@ -12,12 +12,12 @@ conclusion follows from Szemerédi's theorem in the primes and the uniform bad-p
 
 ## Depends on
 
-- [Szemerédi's theorem in the primes](../green-tao/dense-form.md)
+- [Szemerédi's theorem in the primes](green-tao/dense-form.md)
 - [The statement 22P_AP](good-prime-ap.md)
 
 ## Proof depends on
 
-- [Proposition D: the good slope primes have positive relative density](../density/proposition-d.md)
+- [Proposition D: the good slope primes have positive relative density](density/proposition-d.md)
 - [22P_AP from Szemerédi's theorem in the primes and the density statement](good-prime-ap-from-green-tao.md)
 
 ## Sources

@@ -2,18 +2,15 @@
 
 The construction uses one instance of the manuscript's six-contact height estimate (its Theorem 4.1), the
 [minimal height hypothesis](multiplication/certificate/six-contact-min.md): for every rational $u$ outside the six contact values,
-$h(u)\le H_6(D)\,M_{S_{\rm mul}}(u)^{24}$, with an explicit constant. Both headlines assume it. It is not a
-published theorem: its proof combines refereed theorems and exact computations with new arguments, the
-manuscript's and this project's, reviewed only by AI models.
+$h(u)\le H_6(D)\,M_{S_{\rm mul}}(u)^{24}$, with an explicit constant. The two routes to the main theorem
+both use this estimate.
 
-**The manuscript's proof: the height decomposition.** [The height-decomposition chapter](height-decomposition/README.md)
-follows the manuscript's proof of Theorem 4.1 and reduces the minimal height hypothesis in Lean to open statements:
-published theorems, consequences of them, statements from unrefereed sources and a few of the manuscript's
-own claims, on a Shimura curve of discriminant 6, complex multiplication, abelian varieties,
-Néron models, Faltings heights, $p$-adic Hodge theory and modular forms. Lean proves every step from those
-statements to the hypothesis; the statements themselves are open, and the chapter gives each one's form, its
-difference from the print and its source. The chapter is regenerated after each fold by
-`scripts/one_proof/vault_chapter/gen.py`.
+**The height decomposition.** Lean derives the estimate from open literature statements using the
+structure of the proof of Theorem 4.1. The inputs are published theorems and consequences of published
+theorems, covering Shimura curves, abelian varieties, Néron models, Faltings heights, $p$-adic Hodge theory
+and modular forms. The chapter records their exact forms, sources and reading status, and is regenerated
+after each fold by `scripts/one_proof/vault_chapter/gen.py`.
+[Height-decomposition chapter](height-decomposition/README.md)
 
 **The $j$-form.** The hypothesis may also be assumed as a bound on the height of the Hauptmodul value (not a
 published theorem), from which [the minimal form is proved](main/j-form/README.md).

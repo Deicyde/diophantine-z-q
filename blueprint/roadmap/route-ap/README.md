@@ -53,9 +53,10 @@ $u/v$ and $A+10-u/v$ gives, with the constant slope $-10$, a representation of $
 
 ## 22P_AP from Green–Tao
 
-The good slope primes have positive relative density
-([Proposition D](../density/README.md)), and every such set of primes contains arbitrarily long
-progressions ([Szemerédi's theorem in the primes](../green-tao/README.md)).
+Proposition D proves that the good slope primes have positive relative density.
+Szemerédi's theorem in the primes gives arbitrarily long progressions in any set
+of primes with positive relative density.
+[Proposition D](density/README.md) · [Szemerédi's theorem in the primes](green-tao/README.md)
 
 - [22P_AP from Green–Tao and Proposition D](good-prime-ap-from-green-tao.md)
 - [Progressions of good slope primes from Szemerédi's theorem in the primes alone](good-prime-ap-from-dense-form.md)

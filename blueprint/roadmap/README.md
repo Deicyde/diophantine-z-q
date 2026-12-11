@@ -4,14 +4,14 @@ open_statements: allowed
 
 # Z is Diophantine in Q
 
-This blueprint formalizes Theorem 1.1 of the 11/5 manuscript *ℤ is Diophantine in ℚ*:
+Theorem 1.1 of the 11/5 manuscript *ℤ is Diophantine in ℚ* asserts the existence of
 an integer polynomial in 292,890,231,905 variables, of degree below $2\uparrow\uparrow 7$
 and with coefficients below $2\uparrow\uparrow 8$, whose rational zero projection to the
 first variable is exactly $\mathbb Z$.
 
-The proof has one target, a construction and two inputs: the six-contact height estimate and pole
-completeness. There are two routes to the pole input, and each gives a headline theorem. Both are
-headlines; they are means to the same end.
+Lean checks the polynomial's construction, finite computations and size bounds. The proof
+that its zero projection is $\mathbb Z$ uses the six-contact height estimate and pole completeness.
+[The construction](construction.md)
 
 ```mermaid
 flowchart TD
@@ -19,66 +19,46 @@ flowchart TD
   C["The construction: proved"] --> T
   H["Height input: the minimal height hypothesis"] --> T
   P["Pole input"] --> T
-  HD["The manuscript's proof: the height decomposition"] --> H
+  HD["The height decomposition from literature inputs"] --> H
   PE["Elliot's route: Theorem 5.2 from Theorem 5.3"] --> P
   PK["The congruent-number route: certified rank"] --> P
 ```
 
 ## Status by route
 
-| Route | Lean | Proved in that Lean | Assumed |
-| --- | --- | --- | --- |
-| [Elliot's route](main/main-theorem.md) | this fork's main, `ZInQ.OneProof.frozenTarget` | the construction; Theorem 1.1 from the two inputs; the height input from the open statements of [the height decomposition](height-decomposition/README.md); pole completeness from Theorem 5.3, Cassels' Theorem 1.1 and three printed theorems | the open statements of the height decomposition: published theorems and consequences of published theorems, with their counts in the chapter's overview; Theorem 5.3, the manuscript's own theorem, reduced in Lean to cited results and one structure of remaining hypotheses; Cassels' Theorem 1.1 of 1962 as printed, a pairing on Ш and its $m$-criterion for every elliptic curve over $\mathbb Q$, from which Lean proves the Cassels–Tate pairing on the curves $E_\ell$ in the form Poonen and Stoll print; three printed theorems that give a point of infinite order on each curve $E_\ell$ of analytic rank one (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms and Gross–Zagier's Theorem 7.3) |
-| [The congruent-number route](main/main-theorem-reading-a-gross-zagier.md) | the tag `route-k-final` (`ZInQ.Contrib.GaussFE.frozenTarget_of_sixContactMin_tyzThm35ReadingA_grossZagier`) | at that tag: the construction, for a variant of the pole polynomial; Theorem 1.1 from the minimal height hypothesis and the certified rank hypothesis; that hypothesis from the two statements on the right | the minimal height hypothesis, whole; Tian–Yuan–Zhang's Theorem 3.5(2) in reading A, a reading that no refereed text found by the project states (glue); the Gross–Zagier statement, a consequence of Gross–Zagier with an auxiliary field and modularity |
+### Elliot's manuscript route
 
-[docs/one-proof/OPEN.md](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/one-proof/OPEN.md)
-lists every open statement of Elliot's route with its Lean statement, source and rating.
+`ZInQ.OneProof.frozenTarget` on `main` proves the target from open statements for the two
+inputs. The statement register gives the current list with Lean types, sources and ratings.
+[The main theorem](main/main-theorem.md) · [Open statements on main](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/one-proof/OPEN.md)
 
-**The height input.** Both headlines assume the minimal form of the six-contact height estimate, the one
-instance of the manuscript's Theorem 4.1 that the proof uses. It is not a published theorem: its proof
-combines refereed theorems and exact computations with new arguments, the manuscript's and this
-project's, reviewed only by AI models. [The height-decomposition chapter](height-decomposition/README.md)
-derives it from statements of the literature. It may also be assumed in its $j$-form, a bound on the height
-of the Hauptmodul value (not a published theorem) from which the minimal form is proved. A separate
-project reaches an ineffective height estimate by another route
-([a note on it](height-von-kanel-note.md)).
+- **Height.** Lean derives the required instance of Theorem 4.1 from open literature
+  statements. The generated chapter gives their current count and tracks the remaining
+  published statements and consequences. [Height decomposition](height-decomposition/README.md)
+- **Pole completeness.** Lean proves Theorem 5.2 through the manuscript's simultaneous
+  2-descent on the curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$. The proof assumes Theorem 5.3
+  (`hRC`), Cassels' Theorem 1.1 and the three results of Ligozat, Atkin–Li and
+  Gross–Zagier that supply a point of infinite order on each analytic-rank-one curve.
+  [Theorem 5.2 from Theorem 5.3](pole-completeness-from-5-3/README.md)
+- **Theorem 5.3.** The restricted-converse chapter identifies the remaining manuscript
+  arguments, including determinant clearing at the manuscript's actual data, and
+  tracks the 14 literature inputs still needing source work or reductions.
+  [Current status of Theorem 5.3](restricted-converse/README.md#current-status)
 
-**Elliot's route to the pole input.** Pole completeness is the manuscript's Theorem 5.2: an explicit
-polynomial, whose rational zeros put two points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$, has a zero for
-every suitably prepared input. The manuscript derives it from its restricted converse theorem
-(Theorem 5.3) by a simultaneous 2-descent (Section 5.1), and so does the Lean:
-`ZInQ.Manuscript.PoleS12.HRankV1.poleCompleteness_of_rows_casselsIV_cplus`. Where the manuscript's Lemma 5.5 gives
-rank one, the Lean needs only a point of infinite order on each curve of analytic rank one, and proves it
-from three printed theorems. Where the manuscript cites the
-Cassels–Tate pairing through Poonen and Stoll, the Lean assumes Cassels' Theorem 1.1 as printed and proves
-the form Poonen and Stoll print from it. `ZInQ.OneProof.frozenTarget` takes Theorem 5.3, Cassels'
-Theorem 1.1 and the three printed theorems as its hypotheses `hRC`, `hCT`, `es24`,
-`gzThm73NonTorsionAtLevel` and `atkinLiTwistNewform`.
-The roadmap tracks the manuscript arguments still open, the work on the 14 literature inputs
-and the state of the Lean checks. [Current status of Theorem 5.3](restricted-converse/README.md#current-status)
+### The congruent-number route
 
-**The congruent-number route to the pole input.** A variant of the pole polynomial, for the congruent
-number curves $C_\ell:y^2=x(x-\ell)(x+\ell)$, has pole completeness from the certified rank hypothesis,
-which follows from Tian–Yuan–Zhang's Theorem 3.5(2) in reading A and from Gross–Zagier. Its Lean is kept
-at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q, and nasqret/z-in-q-lean
-builds on it.
-
-**The construction.** [An overview](construction.md) says what the polynomial is and why its rational
-zeros project to $\mathbb Z$. Everything in it is proved, with every finite computation checked by the
-Lean kernel. Two proofs depart from the manuscript: the bound for the prime catalogue follows from an
-effective Dirichlet theorem, with a larger cutoff, and route AP replaces the manuscript's
-twenty-two-prime pattern by long arithmetic progressions of good primes (Szemerédi's theorem in the
-primes, from a Lean proof of the Green–Tao theorem, and a density theorem for those primes).
+The headline at `route-k-final` uses a variant of the pole polynomial for the curves
+$C_\ell:y^2=x(x-\ell)(x+\ell)$. It assumes the minimal height estimate, reading A of
+Tian–Yuan–Zhang's Theorem 3.5(2) and an input derived from Gross–Zagier with an auxiliary
+field and modularity. The last two give the certified rank hypothesis used for
+pole completeness. A published statement matching reading A remains unresolved.
+[The theorem at route-k-final](main/main-theorem-reading-a-gross-zagier.md)
 
 ## How to read this book
 
-Each part below opens with an overview page. Chapters are ordered as the proof uses them; within a
-chapter, every page states one result, says what it depends on, and names its Lean declaration where
-it has one. A page
-marked as belonging to the congruent-number route has its Lean at the tag `route-k-final` unless it says
-otherwise. The height-decomposition chapter is regenerated after each fold by
-`scripts/one_proof/vault_chapter/gen.py`, from the Lean's open bundles, the project's ratings and
-hand-written prose.
+Chapter overviews explain how their results fit into the proof. Individual statement pages
+name their prerequisites and give the Lean declaration where one exists. The coverage
+contract maps each manuscript section to its roadmap pages. [Coverage](../coverage/README.md)
 
 ## Chapters
 
@@ -100,8 +80,6 @@ hand-written prose.
 - [The cutoff and polynomial size](size/README.md)
 - [Primes in arithmetic progressions](progressions/README.md)
 - [Long progressions of good primes replace the prime pattern (route AP)](route-ap/README.md)
-- [Szemerédi's theorem in the primes (Green–Tao)](green-tao/README.md)
-- [The density of good slope primes (Proposition D)](density/README.md)
 
 ### The height input
 
