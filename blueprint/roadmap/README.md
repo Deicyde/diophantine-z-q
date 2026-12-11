@@ -54,6 +54,8 @@ Cassels–Tate pairing through Poonen and Stoll, the Lean assumes Cassels' Theor
 the form Poonen and Stoll print from it. `ZInQ.OneProof.frozenTarget` takes Theorem 5.3, Cassels'
 Theorem 1.1 and the three printed theorems as its hypotheses `hRC`, `hCT`, `es24`,
 `gzThm73NonTorsionAtLevel` and `atkinLiTwistNewform`.
+The roadmap tracks the manuscript arguments still open, the work on the 14 literature inputs
+and the state of the Lean checks. [Current status of Theorem 5.3](restricted-converse/README.md#current-status)
 
 **The congruent-number route to the pole input.** A variant of the pole polynomial, for the congruent
 number curves $C_\ell:y^2=x(x-\ell)(x+\ell)$, has pole completeness from the certified rank hypothesis,
