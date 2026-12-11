@@ -31,7 +31,7 @@ zero projection of $P_*$ is $\mathbb Z$.
 
 **Size.** [The size chapter](../syntax/size/README.md) bounds the constants symbolically and proves that $P_*$ has
 degree below $2\uparrow\uparrow7$ and coefficients below $2\uparrow\uparrow8$; the prime catalogue it needs
-comes from [an effective Dirichlet theorem](../progressions/README.md).
+comes from [an effective Dirichlet theorem](../syntax/size/progressions/README.md).
 
 Everything in this part is proved in Lean, with every finite computation checked by the kernel. The two
 inputs, the height estimate and pole completeness, are the subject of the next two parts.

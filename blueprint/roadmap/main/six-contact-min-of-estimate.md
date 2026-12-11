@@ -21,7 +21,7 @@ is the minimal height hypothesis.
 
 - [Properties of the multiplication constants](../multiplication/certificate/constants-properties.md)
 - [The parameter $R$ equals $D$](../syntax/size/constants/r-equals-d.md)
-- [The catalogue bound holds](../progressions/catalogue-instance.md)
+- [The catalogue bound holds](../syntax/size/progressions/catalogue-instance.md)
 - [The precision constant is the six-contact constant](../compiler/natural/precision/precision-height-constant-value.md)
 
 ## Sources

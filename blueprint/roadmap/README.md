@@ -96,7 +96,7 @@ hand-written prose.
 - [The outer recipes and their translation](compiler/recipe-translation/README.md)
 - [Assembly and the ordinary-value relation](main/assembly/README.md)
 - [The cutoff and polynomial size](syntax/size/README.md)
-- [Primes in arithmetic progressions](progressions/README.md)
+- [Primes in arithmetic progressions](syntax/size/progressions/README.md)
 - [Long progressions of good primes replace the prime pattern (route AP)](multiplication/route-ap/README.md)
 - [Szemerédi's theorem in the primes (Green–Tao)](multiplication/route-ap/green-tao/README.md)
 - [The density of good slope primes (Proposition D)](multiplication/route-ap/density/README.md)

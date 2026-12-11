@@ -47,7 +47,7 @@ shape required by the target statement.
 
 ## Proof depends on
 
-- [The catalogue bound holds](../../progressions/catalogue-instance.md)
+- [The catalogue bound holds](../../syntax/size/progressions/catalogue-instance.md)
 - [The rational zero projection of the specified polynomial](../../compiler/recipe-translation/fin-variable-form.md)
 - [The exact ordinary-value relation](ordinary-value-relation.md)
 - [Variable, degree and coefficient bounds](../../syntax/size/syntax-bounds.md)

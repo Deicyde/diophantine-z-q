@@ -14,7 +14,7 @@ This is the form of the main theorem closest to the manuscript's inputs.
   [slope representation](../multiplication/completeness/slope-representation.md).
 - The catalogue bound, a step of the manuscript's size bounds (Proposition 12.1), is replaced by a theorem
   with a larger cutoff
-  ([the catalogue bound holds](../progressions/catalogue-instance.md)): every unit class modulo $W$
+  ([the catalogue bound holds](../syntax/size/progressions/catalogue-instance.md)): every unit class modulo $W$
   contains twenty-two primes $p$ with $324<p<2^{W^8}$, by an effective Dirichlet theorem, where the
   manuscript has the cutoff $2^{W^3}$.
 - The bound on the addition and multiplication nodes of the universal halting circuit is a finite
@@ -38,7 +38,7 @@ completeness alone ([the main theorem](main-theorem.md)).
 
 - [The assembly lemma](assembly/assembly-lemma.md)
 - [The twenty-two-prime pattern gives the slope representation](../multiplication/completeness/slope-representation-from-pattern.md)
-- [The catalogue bound holds](../progressions/catalogue-instance.md)
+- [The catalogue bound holds](../syntax/size/progressions/catalogue-instance.md)
 
 ## Sources
 

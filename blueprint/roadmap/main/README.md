@@ -98,7 +98,7 @@ Green–Tao theorem ([the Green–Tao chapter](../multiplication/route-ap/green-
 of the good slope primes, [Proposition D](../multiplication/route-ap/density/README.md).
 
 The catalogue bound is no longer an assumption of substance: the
-[progressions chapter](../progressions/README.md) proves it from an effective Dirichlet
+[progressions chapter](../syntax/size/progressions/README.md) proves it from an effective Dirichlet
 theorem. Under the minimal form of the height estimate, pole completeness and the twenty-two-prime
 pattern the target holds; this is the form of the theorem closest to the manuscript's inputs.
 
