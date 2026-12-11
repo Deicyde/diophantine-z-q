@@ -35,11 +35,11 @@ theorem.
 ## Proof depends on
 
 - [Pole completeness from the certified rank hypothesis](../route-k/pole-completeness-from-cr3.md)
-- [The statement 22P_AP](../route-ap/good-prime-ap.md)
-- [Proposition AP](../route-ap/proposition-ap.md)
-- [Completeness under the weakened slope representation](../route-ap/completeness-ap.md)
-- [The assembly lemma under the weakened slope representation](../route-ap/assembly-ap.md)
-- [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
+- [The statement 22P_AP](../multiplication/route-ap/good-prime-ap.md)
+- [Proposition AP](../multiplication/route-ap/proposition-ap.md)
+- [Completeness under the weakened slope representation](../multiplication/route-ap/completeness-ap.md)
+- [The assembly lemma under the weakened slope representation](../multiplication/route-ap/assembly-ap.md)
+- [22P_AP from Green–Tao and Proposition D](../multiplication/route-ap/good-prime-ap-from-green-tao.md)
 - [Szemerédi's theorem in the primes](../green-tao/dense-theorem.md)
 - [Proposition D](../density/proposition-d.md)
 

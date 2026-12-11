@@ -24,7 +24,7 @@ are proved here:
   completeness uses pole completeness.
 
 Two of these proofs depart from the manuscript:
-- The manuscript's twenty-two-prime pattern (Proposition 6.2) is not used. [Route AP](../route-ap/README.md)
+- The manuscript's twenty-two-prime pattern (Proposition 6.2) is not used. [Route AP](../multiplication/route-ap/README.md)
   proves the completeness of the multiplication template from long arithmetic progressions of good
   slope primes. Those come from Szemerédi's theorem in the primes, proved from a Lean proof of the
   Green–Tao theorem, and from the positive relative upper density of the good slope primes (Proposition D).
@@ -85,8 +85,8 @@ adopted.
 
 ## Proof depends on
 
-- [The assembly lemma under field 2′](../route-ap/assembly-ap.md)
-- [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
+- [The assembly lemma under field 2′](../multiplication/route-ap/assembly-ap.md)
+- [22P_AP from Green–Tao and Proposition D](../multiplication/route-ap/good-prime-ap-from-green-tao.md)
 - [Szemerédi's theorem in the primes holds](../green-tao/dense-theorem.md)
 - [Proposition D: the good slope primes have positive relative density](../density/proposition-d.md)
 

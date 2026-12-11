@@ -91,7 +91,7 @@ the twenty-two-prime pattern.
 
 - [The two-slope prime pattern](statements/two-slope-pattern.md)
 
-Neither pattern is needed any more. [Route AP](../route-ap/README.md) proves the completeness of
+Neither pattern is needed any more. [Route AP](../multiplication/route-ap/README.md) proves the completeness of
 the multiplication template, for the same polynomial, from long arithmetic progressions of good
 slope primes; these come from Szemerédi's theorem in the primes, proved from the
 Green–Tao theorem ([the Green–Tao chapter](../green-tao/README.md)), and from the positive density

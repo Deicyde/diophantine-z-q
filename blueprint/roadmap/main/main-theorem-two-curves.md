@@ -53,9 +53,9 @@ infinite order; CR₃^DL,Adm,Rk
 
 - [Pole completeness from CR₃^DL,Rk](../rank/two-curves/pole-completeness-from-dl-rk.md)
 - [Pole completeness from CR₃^DL,Adm,Rk](../rank/two-curves/pole-completeness-from-dl-adm-rk.md)
-- [The assembly lemma under field 2′](../route-ap/assembly-ap.md)
-- [Proposition AP: progressions of good slope primes give the slope representation](../route-ap/proposition-ap.md)
-- [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
+- [The assembly lemma under field 2′](../multiplication/route-ap/assembly-ap.md)
+- [Proposition AP: progressions of good slope primes give the slope representation](../multiplication/route-ap/proposition-ap.md)
+- [22P_AP from Green–Tao and Proposition D](../multiplication/route-ap/good-prime-ap-from-green-tao.md)
 - [Szemerédi's theorem in the primes holds](../green-tao/dense-theorem.md)
 - [Proposition D: the good slope primes have positive relative density](../density/proposition-d.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)

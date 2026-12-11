@@ -97,7 +97,7 @@ hand-written prose.
 - [Assembly and the ordinary-value relation](main/assembly/README.md)
 - [The cutoff and polynomial size](size/README.md)
 - [Primes in arithmetic progressions](progressions/README.md)
-- [Long progressions of good primes replace the prime pattern (route AP)](route-ap/README.md)
+- [Long progressions of good primes replace the prime pattern (route AP)](multiplication/route-ap/README.md)
 - [Szemerédi's theorem in the primes (Green–Tao)](green-tao/README.md)
 - [The density of good slope primes (Proposition D)](density/README.md)
 
