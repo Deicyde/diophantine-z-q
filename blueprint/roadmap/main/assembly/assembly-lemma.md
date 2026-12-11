@@ -50,7 +50,7 @@ shape required by the target statement.
 - [The catalogue bound holds](../../progressions/catalogue-instance.md)
 - [The rational zero projection of the specified polynomial](../../compiler/recipe-translation/fin-variable-form.md)
 - [The exact ordinary-value relation](ordinary-value-relation.md)
-- [Variable, degree and coefficient bounds](../../size/syntax-bounds.md)
+- [Variable, degree and coefficient bounds](../../syntax/size/syntax-bounds.md)
 - [Witness accounting of the specified polynomial](../../compiler/recipe-translation/witness-accounting.md)
 - [Mordell-Weil for $E/K_0$ from the descent](../../model/descent/mordell-weil-from-descent.md)
 

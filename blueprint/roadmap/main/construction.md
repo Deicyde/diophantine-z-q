@@ -29,7 +29,7 @@ deep in the formal groups and uses pole completeness for the pole witness. A rat
 $e^{-B}$ of an integer is that integer, so the value relation is exactly the graph $t=n$, and the rational
 zero projection of $P_*$ is $\mathbb Z$.
 
-**Size.** [The size chapter](../size/README.md) bounds the constants symbolically and proves that $P_*$ has
+**Size.** [The size chapter](../syntax/size/README.md) bounds the constants symbolically and proves that $P_*$ has
 degree below $2\uparrow\uparrow7$ and coefficients below $2\uparrow\uparrow8$; the prime catalogue it needs
 comes from [an effective Dirichlet theorem](../progressions/README.md).
 

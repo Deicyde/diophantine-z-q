@@ -95,7 +95,7 @@ hand-written prose.
 - [Exact precision computation and polynomial compilation](compiler/README.md)
 - [The outer recipes and their translation](compiler/recipe-translation/README.md)
 - [Assembly and the ordinary-value relation](main/assembly/README.md)
-- [The cutoff and polynomial size](size/README.md)
+- [The cutoff and polynomial size](syntax/size/README.md)
 - [Primes in arithmetic progressions](progressions/README.md)
 - [Long progressions of good primes replace the prime pattern (route AP)](multiplication/route-ap/README.md)
 - [Szemerédi's theorem in the primes (Green–Tao)](multiplication/route-ap/green-tao/README.md)

@@ -20,7 +20,7 @@ remainder $r$ on division by $W$. The constant $W$ is never evaluated beyond the
 ## Proof depends on
 
 - [An effective Dirichlet theorem](effective-dirichlet.md)
-- [Small explicit bounds](../size/constants/small-constant-bounds.md)
+- [Small explicit bounds](../syntax/size/constants/small-constant-bounds.md)
 
 ## Sources
 
