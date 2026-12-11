@@ -13,13 +13,13 @@ natural number such that:
   $p\mid\beta$.
 
 Then there are slot data $q_0$, $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$
-($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../route-k/slot-conditions.md),
+($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../congruent-number-route/slot-conditions.md),
 such that, with
 $$d_1=|\beta|\,q_0\prod_{p}r_p\prod_{\ell}r_\ell ,$$
 both $C_{d_1}(\mathbb Q)$ and $C_{d_1|\theta|}(\mathbb Q)$ contain a point of infinite order. Here
 $C_d$ is the curve $y^2=x^3-d^2x$.
 
-The hypotheses on $\beta,\theta,p_0$ are those of [the realization](../../route-k/realization.md),
+The hypotheses on $\beta,\theta,p_0$ are those of [the realization](../../congruent-number-route/realization.md),
 which the multiplier lemma and (θ1)–(θ4) give for an admissible input. By the realization,
 $d_1$ and $d_1|\theta|=d_1\theta=d_2$ are squarefree and $\equiv5\pmod8$, $\beta$ divides both,
 and both $(d_1,\beta)$ and $(d_2,\beta)$ carry Selmer certificates. So these are the two curves at
@@ -34,9 +34,9 @@ refereed, and Gross–Zagier with an auxiliary field.
 
 ## Depends on
 
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
-- [The slot conditions](../../route-k/slot-conditions.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
+- [The slot conditions](../../congruent-number-route/slot-conditions.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 
 ## Sources
 

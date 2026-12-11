@@ -16,4 +16,4 @@ For a reduced fraction $a/b$ with $b>0$, $h(a/b)=\log\max(|a|,b)$.
 - [The two-slope prime pattern](two-slope-pattern.md)
 - [Pole completeness](pole-completeness.md)
 - [Mordell–Weil for the generator curve](mordell-weil.md)
-- [The certified rank hypothesis](../../route-k/certified-rank.md), stated in the congruent-number route's chapter
+- [The certified rank hypothesis](../../congruent-number-route/certified-rank.md), stated in the congruent-number route's chapter

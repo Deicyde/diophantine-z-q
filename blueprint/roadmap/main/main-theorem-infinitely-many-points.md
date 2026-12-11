@@ -33,7 +33,7 @@ three cases then follow from
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [The slot conditions](../route-k/slot-conditions.md)
+- [The slot conditions](../congruent-number-route/slot-conditions.md)
 - [The certified rank hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-inf.md)
 - [The Tian–Yuan–Zhang hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-tyz-inf.md)
 - [The class-number hypothesis in infinitely-many-points form](../rank/infinitely-many-points/certified-rank-tyz-cl-inf.md)

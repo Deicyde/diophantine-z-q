@@ -33,17 +33,17 @@ not from the descent lemma; of the descent lemma only the facts about admissible
 
 - [The positive-rank hypothesis on the two curves of a slot choice](certified-rank-dl-rk.md)
 - [Pole completeness](../../main/statements/pole-completeness.md)
-- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../route-k/squarefree-part.md)
-- [The slot conditions](../../route-k/slot-conditions.md)
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
+- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../congruent-number-route/squarefree-part.md)
+- [The slot conditions](../../congruent-number-route/slot-conditions.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
 
 ## Proof depends on
 
 - [A point of infinite order on a certified curve](point-of-infinite-order.md)
 - [CR₃^DL,Rk from CR₃^Rk](certified-rank-dl-rk-of-rk.md)
-- [Points on two congruent number curves give pole solubility](../../route-k/points-pole-solubility.md)
-- [The slots exist](../../route-k/slots.md)
-- [The descent lemma](../../route-k/descent-lemma.md)
+- [Points on two congruent number curves give pole solubility](../../congruent-number-route/points-pole-solubility.md)
+- [The slots exist](../../congruent-number-route/slots.md)
+- [The descent lemma](../../congruent-number-route/descent-lemma.md)
 
 ## Sources
 

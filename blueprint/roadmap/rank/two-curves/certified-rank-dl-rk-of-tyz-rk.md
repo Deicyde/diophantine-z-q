@@ -24,7 +24,7 @@ with $a=\beta$ applies to both curves.
 
 - [The positive-rank hypothesis on the two curves of a slot choice](certified-rank-dl-rk.md)
 - [The Tian–Yuan–Zhang hypothesis in positive-rank form](../certified-rank-tyz-rk.md)
-- [The configuration of an odd number and Selmer certificates](../../route-k/prime-configuration.md)
+- [The configuration of an odd number and Selmer certificates](../../congruent-number-route/prime-configuration.md)
 
 ## Proof depends on
 
@@ -32,8 +32,8 @@ with $a=\beta$ applies to both curves.
 - [CR₃^DL,Rk from CR₃^Rk](certified-rank-dl-rk-of-rk.md)
 - [A first coordinate congruent to 7 forces $\det M_{5b}=1$ (Corollary 4.4)](../../rank-5b/corollary-4-4.md)
 - [Row 5b of Smith's table (Theorem 3.6)](../../rank-5b/genus-sum/theorem-3-6.md)
-- [The slots exist](../../route-k/slots.md)
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
+- [The slots exist](../../congruent-number-route/slots.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
 
 ## Sources
 

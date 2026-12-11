@@ -22,7 +22,7 @@ $y=abr_1r_2r_3$ gives the point.
 
 ## Depends on
 
-- [The configuration of an odd number and Selmer certificates](../../route-k/prime-configuration.md)
+- [The configuration of an odd number and Selmer certificates](../../congruent-number-route/prime-configuration.md)
 
 ## Proof depends on
 

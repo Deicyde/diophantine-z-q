@@ -20,8 +20,8 @@ $b=\pm2^{b_1}\prod_{p\mid d}p^{v_p}$ with exponents in $\{0,1\}$, which defines 
 ## Depends on
 
 - [The 2-Selmer group of a congruent number curve](selmer-group.md)
-- [The Selmer system of a configuration](../route-k/selmer-system.md)
-- [The configuration of an odd number and Selmer certificates](../route-k/prime-configuration.md)
+- [The Selmer system of a configuration](../congruent-number-route/selmer-system.md)
+- [The configuration of an odd number and Selmer certificates](../congruent-number-route/prime-configuration.md)
 
 ## Proof depends on
 

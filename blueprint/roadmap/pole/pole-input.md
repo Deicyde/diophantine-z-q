@@ -22,8 +22,8 @@ points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$.
 
 **The congruent-number route.** A variant of the pole polynomial, for the congruent number curves
 $C_\ell:y^2=x(x-\ell)(x+\ell)$, keeps the elementary direction (Lemma 5.1) and replaces the restricted
-converse by the [certified rank hypothesis](../route-k/certified-rank.md).
-- [Pole completeness from certified rank](../route-k/README.md): an explicit descent, with the 2-Selmer groups
+converse by the [certified rank hypothesis](../congruent-number-route/certified-rank.md).
+- [Pole completeness from certified rank](../congruent-number-route/README.md): an explicit descent, with the 2-Selmer groups
   written as linear systems in Legendre symbols ([Proposition 0](../selmer/README.md)), reduces pole completeness
   to certified rank.
 - [The row-5b determinant](../rank-5b/README.md), [Rédei's formula](../redei/README.md) and

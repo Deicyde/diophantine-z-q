@@ -25,7 +25,7 @@ theorem:
 Throughout, $n\ge1$ is an integer and $K=\mathbb Q(\omega)$ with $\omega^2=-n$. We write
 $\mathcal O$ for its ring of integers, $\sigma$ for its nontrivial automorphism and $\mathrm{Cl}$ for
 the class group of $\mathcal O$. $N$ is the absolute norm of elements and ideals, and
-$[a/p]\in\mathbb F_2$ is the [residue bit](../route-k/residue-bits.md). The set $T_n$ of ramified
+$[a/p]\in\mathbb F_2$ is the [residue bit](../congruent-number-route/residue-bits.md). The set $T_n$ of ramified
 primes, $t=|T_n|$, and the prime ideals $\mathfrak p_p$ are defined in
 [the ramified primes](field/ramified-primes.md).
 

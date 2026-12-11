@@ -27,14 +27,14 @@ order on each curve.
 
 - [The positive-rank hypothesis on the two curves of a slot choice](certified-rank-dl-rk.md)
 - [The certified rank hypothesis in positive-rank form](../certified-rank-rk.md)
-- [The configuration of an odd number and Selmer certificates](../../route-k/prime-configuration.md)
-- [The slot conditions](../../route-k/slot-conditions.md)
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
+- [The configuration of an odd number and Selmer certificates](../../congruent-number-route/prime-configuration.md)
+- [The slot conditions](../../congruent-number-route/slot-conditions.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
 
 ## Proof depends on
 
 - [The 2-Selmer group of a certified curve](selmer-group-of-a-certificate.md)
-- [The slots exist](../../route-k/slots.md)
+- [The slots exist](../../congruent-number-route/slots.md)
 
 ## Sources
 

@@ -21,7 +21,7 @@ the genus sum is the same with the class numbers of Tian, Yuan and Zhang; that f
 hypothesis is in the [Rédei chapter](../redei/README.md).
 
 Throughout, $C_n$ is the congruent number curve $y^2=x^3-n^2x$, and the Selmer system and the
-configuration of $n$ are those of the [congruent-number route chapter](../route-k/README.md); the Selmer group is
+configuration of $n$ are those of the [congruent-number route chapter](../congruent-number-route/README.md); the Selmer group is
 that of the [Proposition 0 chapter](../selmer/README.md). The [Rédei chapter](../redei/README.md) and
 the [positive-rank chapter](../rank/README.md), outside its Mordell–Weil section, write $d$ and $C_d$
 for the same number and curve.

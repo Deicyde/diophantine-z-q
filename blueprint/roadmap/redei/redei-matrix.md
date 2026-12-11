@@ -14,7 +14,7 @@ $\chi_q(\psi(e))=\sum_{p\in T_n}R_{qp}e_p$
 ## Depends on
 
 - [The ramified primes and the ideals $\mathfrak p_p$](field/ramified-primes.md)
-- [Residue bits](../route-k/residue-bits.md)
+- [Residue bits](../congruent-number-route/residue-bits.md)
 
 ## Sources
 

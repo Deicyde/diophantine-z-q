@@ -23,8 +23,8 @@ genus sums](../redei/genus-sums-agree.md), by Rédei's formula).
 
 ## Depends on
 
-- [The configuration of an odd number and Selmer certificates](../route-k/prime-configuration.md)
-- [Configurations](../route-k/configuration.md)
+- [The configuration of an odd number and Selmer certificates](../congruent-number-route/prime-configuration.md)
+- [Configurations](../congruent-number-route/configuration.md)
 
 ## Sources
 

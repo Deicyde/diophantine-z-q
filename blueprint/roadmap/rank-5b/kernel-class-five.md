@@ -23,7 +23,7 @@ on $H$ because $a_1=0$ and $a_0=b_0$ on solutions. Part 3 counts $4\cdot|H|$.
 
 ## Depends on
 
-- [The Selmer system of a configuration](../route-k/selmer-system.md)
+- [The Selmer system of a configuration](../congruent-number-route/selmer-system.md)
 - [Smith's matrices $L$, $M_1$ and $M_{5b}$](smith-matrices.md)
 
 ## Sources

@@ -11,7 +11,7 @@ CR₃^Inf, CR₃^TYZ,Inf and CR₃^TYZ_Cl,Inf, fix $d$ with $d\equiv5\pmod8$; th
 [the equivalence of infinite order and infinitely many points](infinite-order-iff.md),
 $C_d(\mathbb Q)$ has a point of infinite order exactly when $y^2=x^3-d^2x$ has infinitely many
 rational solutions. For CR₃^DL,Inf, fix $\beta,\theta,p_0$ satisfying the premises and a choice of
-slot data. By [the realization](../../route-k/realization.md), $d_1\equiv5\pmod8$, and
+slot data. By [the realization](../../congruent-number-route/realization.md), $d_1\equiv5\pmod8$, and
 $d_1|\theta|\equiv5\pmod8$ as well (as in [CR₃^DL,Rk from CR₃^Rk](../two-curves/certified-rank-dl-rk-of-rk.md)),
 so both are nonzero and the same equivalence applies to each of the two curves.
 
@@ -29,7 +29,7 @@ so both are nonzero and the same equivalence applies to each of the two curves.
 ## Proof depends on
 
 - [A point of infinite order exists iff there are infinitely many rational points](infinite-order-iff.md)
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
 - [CR₃^DL,Rk from CR₃^Rk](../two-curves/certified-rank-dl-rk-of-rk.md)
 - [CR₃^Sel from CR₃^Rk](../certified-rank-sel-of-rk.md)
 

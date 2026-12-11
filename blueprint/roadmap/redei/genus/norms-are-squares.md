@@ -14,7 +14,7 @@ No coordinates on $\mathcal O$ are needed.
 ## Depends on
 
 - [Integers and norms of $\mathbb Q(\sqrt{-n})$](../field/integers-and-norms.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 
 ## Proof depends on
 

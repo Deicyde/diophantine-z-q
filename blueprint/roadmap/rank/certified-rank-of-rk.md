@@ -19,7 +19,7 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 ## Depends on
 
 - [The certified rank hypothesis in positive-rank form](certified-rank-rk.md)
-- [The certified rank hypothesis](../route-k/certified-rank.md)
+- [The certified rank hypothesis](../congruent-number-route/certified-rank.md)
 
 ## Proof depends on
 

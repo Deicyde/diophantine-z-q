@@ -9,7 +9,7 @@ $\beta$ such that $\beta$ is odd and squarefree with $|\beta|\equiv7\pmod8$; $\t
 with $\theta\equiv1\pmod8$; $\beta$ and $\theta$ are coprime; $[\beta/\ell]=0$ for every prime
 $\ell\mid\theta$; and $[\theta/p]=0$ for every prime $p\mid\beta$. Then there are slot data $q_0$,
 $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$ ($\ell\in P(\theta)$) for $\beta,\theta,p_0$,
-satisfying [the slot conditions](../route-k/slot-conditions.md), such that, with
+satisfying [the slot conditions](../congruent-number-route/slot-conditions.md), such that, with
 $$d_1=|\beta|\,q_0\prod_pr_p\prod_\ell r_\ell,$$
 both $C_{d_1}(\mathbb Q)$ and $C_{d_1\theta}(\mathbb Q)$ have a point of infinite order. Here $C_d$ is
 the curve $y^2=x^3-d^2x$. These are the two curves at which the proof of pole completeness uses
@@ -45,7 +45,7 @@ infinite order; CR₃^DL,Adm,Rk
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [The slot conditions](../route-k/slot-conditions.md)
+- [The slot conditions](../congruent-number-route/slot-conditions.md)
 - [The positive-rank hypothesis on the two curves of a slot choice](../rank/two-curves/certified-rank-dl-rk.md)
 - [The positive-rank hypothesis at the inputs of admissible numbers](../rank/two-curves/certified-rank-dl-adm-rk.md)
 

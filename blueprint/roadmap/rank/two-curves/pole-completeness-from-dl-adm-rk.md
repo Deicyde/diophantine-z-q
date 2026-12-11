@@ -19,8 +19,8 @@ from CR₃^DL,Rk, applied to the two points of infinite order, then gives $\Phi(
 ## Proof depends on
 
 - [Pole completeness from CR₃^DL,Rk](pole-completeness-from-dl-rk.md)
-- [The descent lemma](../../route-k/descent-lemma.md)
-- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../route-k/squarefree-part.md)
+- [The descent lemma](../../congruent-number-route/descent-lemma.md)
+- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../congruent-number-route/squarefree-part.md)
 
 ## Sources
 

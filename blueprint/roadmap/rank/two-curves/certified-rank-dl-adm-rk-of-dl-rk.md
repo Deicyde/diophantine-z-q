@@ -19,8 +19,8 @@ infinite order; with $m$ and $p_0$ these are the data CR₃^DL,Adm,Rk asks for.
 
 ## Proof depends on
 
-- [The slots exist](../../route-k/slots.md)
-- [The descent lemma](../../route-k/descent-lemma.md)
+- [The slots exist](../../congruent-number-route/slots.md)
+- [The descent lemma](../../congruent-number-route/descent-lemma.md)
 
 ## Sources
 

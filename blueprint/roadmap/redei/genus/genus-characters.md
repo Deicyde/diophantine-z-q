@@ -16,7 +16,7 @@ $IJ\in cd$ is prime to $q$ and $[N(IJ)/q]=[N(I)/q]+[N(J)/q]$.
 
 - [Every class has a representative of norm prime to $q$](coprime-representatives.md)
 - [The norm residue bit depends only on the class](norm-bit-class-invariant.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 
 ## Sources
 

@@ -19,7 +19,7 @@ $\prod_Bg_n(B)$ are the same by definition.
 ## Depends on
 
 - [The genus sum $T_{5b}$](genus-sum.md)
-- [Configurations](../../route-k/configuration.md)
+- [Configurations](../../congruent-number-route/configuration.md)
 - [Smith's matrices $L$, $M_1$ and $M_{5b}$](../smith-matrices.md)
 
 ## Sources

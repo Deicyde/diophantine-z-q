@@ -4,7 +4,7 @@
 
 The certified rank hypothesis CR₃, which the main theorem at the tag `route-k-final` derives from four statements about
 L-series, is stated on the explicit linear system
-$\Sigma(\mathcal C_d)$ of the [congruent-number route chapter](../route-k/README.md), built from classes modulo
+$\Sigma(\mathcal C_d)$ of the [congruent-number route chapter](../congruent-number-route/README.md), built from classes modulo
 $8$ and Legendre symbols. Proposition 0 says that for squarefree $d\equiv5\pmod8$ the solutions of
 this system are, in coordinates, the 2-Selmer group of the congruent number curve
 $C_d:y^2=x^3-d^2x$, defined by the local solubility of its 2-coverings. This chapter proves it, and

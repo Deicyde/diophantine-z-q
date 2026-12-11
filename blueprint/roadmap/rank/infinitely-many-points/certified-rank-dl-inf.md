@@ -13,7 +13,7 @@ natural number such that:
   $p\mid\beta$.
 
 Then there are slot data $q_0$, $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$
-($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../route-k/slot-conditions.md),
+($\ell\in P(\theta)$) for $\beta,\theta,p_0$, satisfying [the slot conditions](../../congruent-number-route/slot-conditions.md),
 such that, with
 $$d_1=|\beta|\,q_0\prod_{p}r_p\prod_{\ell}r_\ell ,$$
 both $y^2=x^3-d_1^2x$ and $y^2=x^3-(d_1|\theta|)^2x$ have infinitely many rational solutions
@@ -32,9 +32,9 @@ hypothesis, not proved here.
 
 ## Depends on
 
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
-- [The slot conditions](../../route-k/slot-conditions.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
+- [The slot conditions](../../congruent-number-route/slot-conditions.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 - [Infinitely many rational solutions of $y^2=x^3-d^2x$](infinitely-many-points.md)
 
 ## Sources

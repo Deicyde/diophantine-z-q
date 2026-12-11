@@ -3,7 +3,7 @@
 Pole completeness uses the rank hypothesis at two curves only. For an admissible input $B$, a
 multiplier $m$, a prime $p_0\mid\beta$ and slot data for $\beta,\theta,p_0$, these are $C_{d_1}$
 and $C_{d_1|\theta|}=C_{d_2}$, with $d_1=|\beta|\,q_0\prod r_p\prod r_\ell$ as in
-[the realization](../../route-k/realization.md). Both carry Selmer certificates for $\beta$, so
+[the realization](../../congruent-number-route/realization.md). Both carry Selmer certificates for $\beta$, so
 through Proposition 0 their 2-Selmer groups have order $8$ and contain a class with first
 coordinate $\beta$. This section states the positive-rank hypothesis for exactly these curves,
 CR₃^DL,Rk: for every triple $\beta,\theta,p_0$ satisfying the hypotheses of the realization, some

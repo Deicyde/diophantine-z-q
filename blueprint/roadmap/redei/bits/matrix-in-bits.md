@@ -24,7 +24,7 @@ $2$ has entries $[2/q]=z_q$.
 
 ## Proof depends on
 
-- [Quadratic reciprocity in residue bits](../../route-k/reciprocity-bits.md)
+- [Quadratic reciprocity in residue bits](../../congruent-number-route/reciprocity-bits.md)
 
 ## Sources
 

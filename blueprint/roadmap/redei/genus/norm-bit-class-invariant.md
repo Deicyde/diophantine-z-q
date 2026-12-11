@@ -17,13 +17,13 @@ $[N(L)/q]=[N(M)/q]$. Apply this to $L=I$ and $L=J$.
 ## Depends on
 
 - [The genus class number](../genus-class-number.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 
 ## Proof depends on
 
 - [Every class has a representative of norm prime to $q$](coprime-representatives.md)
 - [Norms are squares modulo the primes of $n$](norms-are-squares.md)
-- [Quadratic reciprocity in residue bits](../../route-k/reciprocity-bits.md)
+- [Quadratic reciprocity in residue bits](../../congruent-number-route/reciprocity-bits.md)
 
 ## Sources
 

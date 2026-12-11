@@ -20,7 +20,7 @@ textbook 2-Selmer group. That identification is used to read the definition, not
 ## Depends on
 
 - [The 2-coverings of a congruent number curve](coverings.md)
-- [The Selmer system of a configuration](../route-k/selmer-system.md)
+- [The Selmer system of a configuration](../congruent-number-route/selmer-system.md)
 
 ## Sources
 

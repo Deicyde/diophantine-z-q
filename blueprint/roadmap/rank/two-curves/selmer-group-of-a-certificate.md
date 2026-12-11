@@ -18,7 +18,7 @@ steps 1 and 2 of the proof of CR₃ from its Selmer form, at a single certificat
 
 ## Depends on
 
-- [The configuration of an odd number and Selmer certificates](../../route-k/prime-configuration.md)
+- [The configuration of an odd number and Selmer certificates](../../congruent-number-route/prime-configuration.md)
 - [The 2-Selmer group of a congruent number curve](../../selmer/selmer-group.md)
 
 ## Proof depends on

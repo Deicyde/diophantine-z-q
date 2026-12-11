@@ -9,7 +9,7 @@ The hypothesis CR₃^DL,Adm,Rk is the following assertion. For every admissible 
 - a prime $p_0$ dividing $\beta$;
 - slot data $q_0$, $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$ ($\ell\in P(\theta)$) for
   $\beta$, $\theta=\mathrm{sqf}(m(m-B))$ and $p_0$, satisfying
-  [the slot conditions](../../route-k/slot-conditions.md);
+  [the slot conditions](../../congruent-number-route/slot-conditions.md);
 
 such that, with $d_1=|\beta|\,q_0\prod_pr_p\prod_\ell r_\ell$, both $C_{d_1}(\mathbb Q)$ and
 $C_{d_1|\theta|}(\mathbb Q)$ contain a point of infinite order. Here $C_d$ is the curve
@@ -25,10 +25,10 @@ CR₃^DL,Adm,Rk is not proved here; it is a hypothesis, implied by CR₃^DL,Rk.
 
 ## Depends on
 
-- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../route-k/squarefree-part.md)
-- [The slot conditions](../../route-k/slot-conditions.md)
-- [The realization: both curves reduce to the base configuration](../../route-k/realization.md)
-- [Residue bits](../../route-k/residue-bits.md)
+- [Admissible inputs, the squarefree part, $\beta$ and $\theta$](../../congruent-number-route/squarefree-part.md)
+- [The slot conditions](../../congruent-number-route/slot-conditions.md)
+- [The realization: both curves reduce to the base configuration](../../congruent-number-route/realization.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
 
 ## Sources
 

@@ -31,9 +31,9 @@ $q\nmid\ell$ for every $q\mid n$, its class has $\chi_q([P])=[\ell/q]=\varepsilo
 ## Proof depends on
 
 - [Split primes](split-primes.md)
-- [The slot lemma](../../route-k/slot-lemma.md)
-- [Residue bits](../../route-k/residue-bits.md)
-- [Quadratic reciprocity in residue bits](../../route-k/reciprocity-bits.md)
+- [The slot lemma](../../congruent-number-route/slot-lemma.md)
+- [Residue bits](../../congruent-number-route/residue-bits.md)
+- [Quadratic reciprocity in residue bits](../../congruent-number-route/reciprocity-bits.md)
 
 ## Sources
 

@@ -21,7 +21,7 @@ primes; (iii) the minimal height hypothesis, CR₃ and that density statement al
 satisfying the weakened condition 2′, and the completeness of the multiplication template under the
 weakened slope representation (with Lemma P absorbing a pole at an old prime) replaces the
 completeness step of the assembly lemma; pole completeness comes from CR₃ ([pole completeness from
-the certified rank hypothesis](../route-k/pole-completeness-from-cr3.md)). This gives (i). The dense
+the certified rank hypothesis](../congruent-number-route/pole-completeness-from-cr3.md)). This gives (i). The dense
 form of Green–Tao and the density statement give 22P_AP, which gives (ii); Szemerédi's theorem in
 the primes is proved, which gives (iii); Proposition D proves the density statement, which gives the
 theorem.
@@ -30,11 +30,11 @@ theorem.
 
 - [The target statement](statements/frozen-target.md)
 - [The minimal height hypothesis](../multiplication/certificate/six-contact-min.md)
-- [The certified rank hypothesis](../route-k/certified-rank.md)
+- [The certified rank hypothesis](../congruent-number-route/certified-rank.md)
 
 ## Proof depends on
 
-- [Pole completeness from the certified rank hypothesis](../route-k/pole-completeness-from-cr3.md)
+- [Pole completeness from the certified rank hypothesis](../congruent-number-route/pole-completeness-from-cr3.md)
 - [The statement 22P_AP](../multiplication/route-ap/good-prime-ap.md)
 - [Proposition AP](../multiplication/route-ap/proposition-ap.md)
 - [Completeness under the weakened slope representation](../multiplication/route-ap/completeness-ap.md)

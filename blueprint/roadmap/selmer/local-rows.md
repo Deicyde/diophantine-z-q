@@ -26,7 +26,7 @@ sign lemma. Assembling the places gives the equivalence.
 ## Depends on
 
 - [The 2-Selmer group of a congruent number curve](selmer-group.md)
-- [The configuration of an odd number and Selmer certificates](../route-k/prime-configuration.md)
+- [The configuration of an odd number and Selmer certificates](../congruent-number-route/prime-configuration.md)
 
 ## Proof depends on
 
@@ -34,7 +34,7 @@ sign lemma. Assembling the places gives the equivalence.
 - [Local solubility at the real place](real-place.md)
 - [Local solubility at odd primes dividing d](bad-odd-primes.md)
 - [Local solubility at the place 2](place-two.md)
-- [Quadratic reciprocity in residue bits](../route-k/reciprocity-bits.md)
+- [Quadratic reciprocity in residue bits](../congruent-number-route/reciprocity-bits.md)
 
 ## Sources
 
