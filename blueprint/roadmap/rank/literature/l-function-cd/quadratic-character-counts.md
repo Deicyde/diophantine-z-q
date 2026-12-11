@@ -15,7 +15,7 @@ $\chi(c)=1$ for a nonzero square $c$ and $\chi(c)=-1$ for a non-square $c$.
    $$a_p(C_d)=-\sum_{x\in\mathbb F_p}\chi\bigl(x^3-d^2x\bigr).$$
 
 Over $\mathbb F_p$, for $g(x)=x^3+ax$, the same count with the point at infinity added is (1)
-of [character sums for the curves $y^2=x^3+ax$](../../../density/character-sums.md).
+of [character sums for the curves $y^2=x^3+ax$](../../../multiplication/route-ap/density/character-sums.md).
 
 **Proof sketch.** (1) In characteristic other than $2$, the equation $y^2=c$ has $1+\chi(c)$
 solutions $y\in F$; sum over $x$ with $c=g(x)$. (2) The map $x\mapsto-x$ permutes $F$, so the sum

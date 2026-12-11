@@ -95,7 +95,7 @@ Neither pattern is needed any more. [Route AP](../multiplication/route-ap/README
 the multiplication template, for the same polynomial, from long arithmetic progressions of good
 slope primes; these come from Szemerédi's theorem in the primes, proved from the
 Green–Tao theorem ([the Green–Tao chapter](../green-tao/README.md)), and from the positive density
-of the good slope primes, [Proposition D](../density/README.md).
+of the good slope primes, [Proposition D](../multiplication/route-ap/density/README.md).
 
 The catalogue bound is no longer an assumption of substance: the
 [progressions chapter](../progressions/README.md) proves it from an effective Dirichlet

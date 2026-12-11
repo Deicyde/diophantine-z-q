@@ -20,8 +20,8 @@ Suppose from now on that $F$ does not have characteristic $2$.
 5. For every $a\ne0$, $\varphi(a)^2\le4q$.
 
 Over $\mathbb F_p$ the scaling (1), the sums (2) and the second moment (3) are also
-[character sums for the curves $y^2=x^3+ax$](../../../density/character-sums.md) (2), (3) and
-[Jacobsthal's identity](../../../density/jacobsthal.md).
+[character sums for the curves $y^2=x^3+ax$](../../../multiplication/route-ap/density/character-sums.md) (2), (3) and
+[Jacobsthal's identity](../../../multiplication/route-ap/density/jacobsthal.md).
 
 **Proof sketch.** (1) Substitute $x=ty$, a permutation of $F$:
 $ty\bigl((ty)^2+at^2\bigr)=t^3\,y(y^2+a)$, and $\chi(t^3)=\chi(t)\chi(t^2)=\chi(t)$; square,
