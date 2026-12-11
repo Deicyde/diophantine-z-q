@@ -43,7 +43,7 @@ keeps pole completeness as its hypothesis, and the single proof combines the two
 of Theorem 5.3 itself (Sections 7–9 and Appendices E–G) uses Kato's Euler system, Waldspurger's formula,
 Bump–Friedberg–Hoffstein, Nekovář's Selmer complexes and Gross–Zagier–Kolyvagin. In Lean it is reduced
 to the results it cites (some in consequence form) and one structure of remaining hypotheses, which are
-not proved ([the restricted converse](../restricted-converse/README.md)), so the single proof still takes
+not proved ([the restricted converse](../pole/restricted-converse/README.md)), so the single proof still takes
 Theorem 5.3 as a hypothesis.
 
 **The open statements.** The single proof is this theorem with the minimal height hypothesis

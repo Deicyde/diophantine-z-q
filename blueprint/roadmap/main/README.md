@@ -32,7 +32,7 @@ theorems and exact computations with new arguments, the manuscript's and this pr
 by AI models. For Elliot's route, the derivation of pole completeness from Theorem 5.3 is formalized here,
 from Theorem 5.3 and two cited inputs
 ([pole completeness from the restricted converse](../pole/pole-completeness-from-5-3/README.md)), and the
-proof of Theorem 5.3 has [its own chapter](../restricted-converse/README.md). The manuscript's other
+proof of Theorem 5.3 has [its own chapter](../pole/restricted-converse/README.md). The manuscript's other
 inputs are proved, two of them by routes that differ from the manuscript's: route AP replaces the
 twenty-two-prime pattern, and the catalogue bound is proved with a larger cutoff. The rest of this
 chapter follows the manuscript's inputs, gives the form of the theorem closest to them, which also

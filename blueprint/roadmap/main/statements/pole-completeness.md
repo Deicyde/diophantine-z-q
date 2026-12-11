@@ -31,7 +31,7 @@ That derivation is formalized here (fork issue #83), with Lemma 5.4 proved from 
 pairing on the curves $E_\ell$ in the form Poonen and Stoll print ([pole completeness from the restricted converse](../../pole/pole-completeness-from-5-3/README.md)). It leaves Theorem 5.3; Cassels' Theorem 1.1 of
 1962 as printed, from which Lean proves that form; and three printed theorems (Ligozat's newform of level $24$, Atkin–Li's theorem on twists of newforms
 and Gross–Zagier's Theorem 7.3). Theorem 5.3 is the manuscript's own theorem, proved in its Sections 7–9 and
-Appendices E–G ([the restricted converse](../../restricted-converse/README.md)). The [pole obstruction](../../multiplication/pole-obstruction.md),
+Appendices E–G ([the restricted converse](../../pole/restricted-converse/README.md)). The [pole obstruction](../../multiplication/pole-obstruction.md),
 the manuscript's Lemma 5.1, is proved for this polynomial.
 
 These steps make up Elliot's route to the pole input. The congruent-number route, the other route to the

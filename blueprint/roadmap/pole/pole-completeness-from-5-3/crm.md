@@ -19,7 +19,7 @@ the Tate–Shafarevich group; this count uses only the point of infinite order.
 
 ## Depends on
 
-- [Theorem 5.3: the restricted converse](../../restricted-converse/restricted-converse.md)
+- [Theorem 5.3: the restricted converse](../restricted-converse/restricted-converse.md)
 - [A point of infinite order from analytic rank one](point-of-infinite-order.md)
 
 ## Sources

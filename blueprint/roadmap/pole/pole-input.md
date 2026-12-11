@@ -16,7 +16,7 @@ points on curves $E_\ell:y^2=x(x-\ell)(x+3\ell)$.
   point of infinite order on each curve, proved from three printed theorems, gives the rational points. This derivation is proved in Lean from Theorem 5.3, Cassels'
   Theorem 1.1 (from which Lean proves the pairing in the form Poonen and Stoll print) and those printed
   theorems.
-- [Theorem 5.3, the restricted converse](../restricted-converse/README.md): the manuscript's own theorem, proved
+- [Theorem 5.3, the restricted converse](restricted-converse/README.md): the manuscript's own theorem, proved
   in its Sections 7–9 and Appendices E–G. The Lean reduces it to the results it cites and one structure of
   remaining hypotheses, which are not proved, so the main theorem still takes Theorem 5.3 as a hypothesis.
 

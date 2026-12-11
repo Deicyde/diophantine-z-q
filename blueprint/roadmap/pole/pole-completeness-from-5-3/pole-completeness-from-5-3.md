@@ -23,7 +23,7 @@ The single proof is `ZInQ.OneProof.frozenTarget`, with Theorem 5.3 as `hRC` and 
 ## Depends on
 
 - [Pole completeness](../../main/statements/pole-completeness.md)
-- [Theorem 5.3: the restricted converse](../../restricted-converse/restricted-converse.md)
+- [Theorem 5.3: the restricted converse](../restricted-converse/restricted-converse.md)
 - [The cited input: Cassels' Theorem 1.1](cited-inputs.md)
 - [The three printed inputs for a point of infinite order](printed-rank-inputs.md)
 
