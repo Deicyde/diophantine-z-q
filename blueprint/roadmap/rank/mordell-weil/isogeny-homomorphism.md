@@ -1,7 +1,5 @@
 # The two-isogeny is a homomorphism
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $K$ be a field of characteristic different from $2$ and $b\in K^\times$. The two-isogeny
 $\varphi_b:E_b(K)\to E_{-4b}(K)$ is a group homomorphism:
 
@@ -26,6 +24,12 @@ $b/x_1=x_2$, so $Q=\pm(P+T)$. If $Q=P+T$, then
 $\varphi_b(P+Q)=\varphi_b(2P+T)=\varphi_b(2P)=2\varphi_b(P)=\varphi_b(P)+\varphi_b(Q)$; the doubling
 hypotheses hold because $P+Q\notin\{O,T\}$. If $Q=-(P+T)$, then $P+Q=T$, which is excluded. In
 the remaining case $P+Q\ne T$ has nonzero abscissa, and the chord case applies.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.mwPhi_add`, `ZInQ.RouteK.Rank.mwPhiHom`, `ZInQ.RouteK.Rank.mwPhiHom_apply`, `ZInQ.RouteK.Rank.mwPhi_neg`, `ZInQ.RouteK.Rank.mwAdd_tZero_some`, `ZInQ.RouteK.Rank.mwTZero_add_tZero`, `ZInQ.RouteK.Rank.mwNeg_tZero`, `ZInQ.RouteK.Rank.mwPhi_tZero`, `ZInQ.RouteK.Rank.mwPhi_add_tZero`.
 
 ## Depends on
 

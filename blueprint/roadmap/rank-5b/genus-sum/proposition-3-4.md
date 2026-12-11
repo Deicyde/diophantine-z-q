@@ -1,7 +1,5 @@
 # $\det M_{5b}$ as a sum over partitions into class-7 and class-3 blocks (Proposition 3.4)
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity and $y(V)=0$. Then
 
 $$\det M_{5b}=\sum_\pi\prod_{B\in\pi}g(B),$$
@@ -28,6 +26,12 @@ root in every block, the partition into the trees of $f$. If $\prod_\rho y(T_\rh
 $y(V)=0$, so $\sum_\rho z_\rho z^{R\setminus\rho}=|R|\,z^R$ vanishes and the coefficient is
 $\sum_{k\in R}y_kz^{R\setminus k}$. This is the coefficient of $f$ in the forest form of $\det M_{5b}$,
 where $1+y(V)=1$, after grouping the forests by their root sets.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank5b.Sec3.det_M5bG_eq_class73`, `ZInQ.RouteK.Rank5b.Sec3.markE'`, `ZInQ.RouteK.Rank5b.Sec3.prod_markW'_eq`, `ZInQ.RouteK.Rank5b.Sec3.sum_marked'_eq`.
 
 ## Depends on
 

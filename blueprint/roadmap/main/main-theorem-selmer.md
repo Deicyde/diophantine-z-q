@@ -1,7 +1,5 @@
 # The main theorem from the Selmer form of the rank hypothesis
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the Selmer form CR₃^Sel of the certified rank
 hypothesis. Then the target statement holds.
 
@@ -22,6 +20,12 @@ CR₃^Sel implies CR₃; then apply [the main theorem from two hypotheses](main-
 statements of route AP, its intermediate forms). Under CR₃^5b, Corollary 4.4 first gives CR₃^Sel,
 and the form with the minimal height hypothesis and CR₃^Sel applies (with the twenty-two-prime
 pattern, the form with CR₃^Sel and the pattern).
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankSel`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRank5b`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_certifiedRankSel_goodPrimeDensity`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_certifiedRankSel_greenTaoDense`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_certifiedRankSel`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_certifiedRank5b`.
 
 ## Depends on
 

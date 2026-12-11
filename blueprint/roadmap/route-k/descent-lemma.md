@@ -1,7 +1,5 @@
 # The descent lemma
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 For every admissible $B$ there are a signed divisor $m$ of $2730$ and an integer $n$ such that,
 with $\beta=\mathrm{sqf}(mB)$ and $\theta=\mathrm{sqf}(m(m-B))$:
 
@@ -26,6 +24,12 @@ then $P(\beta)\ne\emptyset$, and by (θ1)–(θ4) the pair $\beta,\theta$ satisf
 the realization (with $\beta$, $\theta$ squarefree as squarefree parts of nonzero rationals, and
 (θ3), (θ4) in residue bits). Fix $p_0\in P(\beta)$, choose the slots and take $n=d_1$. Then
 $|n\theta|=d_1\theta=d_2$, and the realization gives every assertion; $d_2\equiv5\cdot1\pmod8$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.descent_lemma`, `ZInQ.RouteK.inputs_of_admissible`.
 
 ## Depends on
 

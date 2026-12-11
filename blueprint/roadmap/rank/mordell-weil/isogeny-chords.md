@@ -1,7 +1,5 @@
 # The two-isogeny maps a chord to a chord
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $K$ be a field and $b,\ell,\nu\in K$ with $\nu\ne0$. Put
 
 $$L=\frac b\nu-\ell,\qquad N=-\nu-\frac{b\ell^2}{\nu}.$$
@@ -27,6 +25,12 @@ a multiple of $y^2-x^3-bx$. In 2, use the first two relations to eliminate
 $x_3=\ell^2-x_1-x_2$ and $b=x_1x_2+(x_1+x_2)x_3+2\ell\nu$; the difference is then a polynomial
 multiple of $x_1x_2x_3-\nu^2$. In 3, use the tangency condition to eliminate
 $b=2y\ell-3x^2$; the difference is a polynomial multiple of the curve equation.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.mwPhi_line`, `ZInQ.RouteK.Rank.mwPhi_sum_sq`, `ZInQ.RouteK.Rank.mwPhi_tangent`.
 
 ## Depends on
 

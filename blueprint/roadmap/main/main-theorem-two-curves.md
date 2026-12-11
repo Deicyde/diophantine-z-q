@@ -1,7 +1,5 @@
 # The main theorem from positive rank on the two curves of a slot choice
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the hypothesis CR₃^DL,Rk. Then the target statement holds.
 
 CR₃^DL,Rk is the following assertion. Let $\beta,\theta$ be integers and $p_0$ a prime dividing
@@ -42,6 +40,12 @@ infinite order; CR₃^DL,Adm,Rk
 3. The bound on the addition and multiplication nodes of the universal halting circuit holds.
 4. The assembly lemma under field 2′, applied to the minimal height hypothesis and steps 1–3, gives
    the target.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankDLRk`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankDLAdmRk`.
 
 ## Depends on
 

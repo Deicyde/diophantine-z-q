@@ -1,7 +1,5 @@
 # CR₃^TYZ_Cl from CR₃^TYZ_Cl,Rk
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
-
 Assume that $C_d(\mathbb Q)$ is finitely generated for every natural number $d\ne0$. Then the
 hypothesis CR₃^TYZ_Cl,Rk implies the class-number form CR₃^TYZ_Cl of the certified rank hypothesis.
 
@@ -16,6 +14,8 @@ $\mathbb Q$, which is the conclusion of CR₃^TYZ_Cl. Mordell–Weil for the con
 supplies the assumption, which gives the implication without it.
 
 ## Lean
+
+**Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
 Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
 `ZInQ.RouteK.Rank.certifiedRankTYZCl_of_certifiedRankTYZClRk'`.

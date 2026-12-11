@@ -1,7 +1,5 @@
 # Bounds for the coefficients $c_d(n)$
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $c_d(n)$ be the numbers of [the standard Euler product](l-series.md), and $\sigma_0(n)$ the
 number of divisors of $n$, with $\sigma_0(0)=0$.
 
@@ -27,6 +25,12 @@ sides are $0$, and for $n=1$ both are $1$. For $n=p^k$ with $k\ge1$, $\sigma_0(p
 applies. For coprime $m,n$ the bound for $mn$ is the product of the bounds for $m$ and for $n$,
 since $c_d$ ([the coefficients for every $d$](coefficients-every-d.md) (2)) and $\sigma_0$ are
 multiplicative.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.recurrence_bound`, `ZInQ.Contrib.PSide.cdCoeff_prime_pow_sq_le`, `ZInQ.Contrib.PSide.cdCoeff_sq_le`.
 
 ## Depends on
 

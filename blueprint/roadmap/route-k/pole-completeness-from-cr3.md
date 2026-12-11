@@ -1,7 +1,5 @@
 # Pole completeness from the certified rank hypothesis
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the certified rank hypothesis CR₃. Then pole completeness holds: every admissible $B$
 satisfies $\Phi(B)$, for the pole polynomial with the congruent number curves
 $y^2=x(x-\ell)(x+\ell)$.
@@ -14,6 +12,12 @@ hypotheses. This gives rational points with nonzero abscissas in $\beta\mathbb Q
 $C_{|n|}$ and on $C_{|n\theta|}$, which is $C_{N\theta}$ for $N=|n|$ since only $d^2$ enters.
 Since $0<B<1/2$, the integer $m$ is not $B$, so the lemma on points and pole solubility gives
 $\Phi(B)$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.poleCompleteness_of_certifiedRank`.
 
 ## Depends on
 

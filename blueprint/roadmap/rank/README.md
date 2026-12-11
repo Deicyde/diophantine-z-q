@@ -1,7 +1,5 @@
 # The rank hypothesis as positive rank
 
-> **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
-
 The forms CR₃^Sel, CR₃^5b, CR₃^TYZ and CR₃^TYZ_Cl of the certified rank hypothesis met so far
 conclude that every 2-Selmer class of $C_d:y^2=x^3-d^2x$ comes from a rational point, and CR₃
 itself that one given class does. The theorems behind them (Tian–Yuan–Zhang as completed by
@@ -23,6 +21,10 @@ Throughout, $C_d$ is the curve $E_{-d^2}$, $\mathrm{Sel}_2(C_d)$ is the Selmer g
 [Proposition 0 chapter](../selmer/README.md), and $u\equiv v$ means that $u/v$ is a nonzero
 square. The Mordell–Weil section writes $C_n$ for a positive integer $n$, as the row-5b chapter
 does; elsewhere in this chapter the letter is $d$.
+
+## Lean
+
+**The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 ## The complete 2-descent
 

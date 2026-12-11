@@ -1,7 +1,5 @@
 # CR₃^DL,Rk from CR₃^Rk
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypothesis CR₃^Rk implies CR₃^DL,Rk.
 
 Along the way: let $\beta,\theta,p_0$ satisfy the hypotheses of CR₃^DL,Rk, let $q_0$, $r_p$,
@@ -22,6 +20,12 @@ the same for $d_1|\theta|$. Since $\beta$ is squarefree, the lemma on the 2-Selm
 certified curve, with $a=\beta$, gives on each of the two curves $|\mathrm{Sel}_2|=8$ and a class
 $(\beta,b)\in\mathrm{Sel}_2$, with $|\beta|\equiv7\pmod8$. CR₃^Rk then gives a point of infinite
 order on each curve.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.certifiedRankDLRk_of_certifiedRankRk`, `ZInQ.RouteK.Rank.slots_d₂_facts`.
 
 ## Depends on
 

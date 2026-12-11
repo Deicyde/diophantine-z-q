@@ -1,7 +1,5 @@
 # Mordell–Weil for the congruent number curves
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $n$ be a positive integer. The group $C_n(\mathbb Q)$ of rational points of
 $C_n:y^2=x^3-n^2x$ is finitely generated.
 
@@ -22,6 +20,12 @@ for $x=r/s$ in lowest terms. Then:
 The descent theorem says that an abelian group $G$ with such a height, in which $2G$ has finite
 index, is finitely generated. By the weak Mordell–Weil theorem, $2C_n(\mathbb Q)$ has finite
 index in $C_n(\mathbb Q)$. The second form is the first with $n=d$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.fg_points`, `ZInQ.RouteK.Rank.fg_points_all`.
 
 ## Depends on
 

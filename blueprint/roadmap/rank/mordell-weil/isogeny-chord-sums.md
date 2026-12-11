@@ -1,7 +1,5 @@
 # The two-isogeny on chord sums and doubles
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $K$ be a field of characteristic different from $2$, $b\in K^\times$, and let
 $\varphi_b:E_b(K)\to E_{-4b}(K)$ be the two-isogeny. Write $T=(0,0)$.
 
@@ -27,6 +25,12 @@ $x_1=x_2=x$. From $x(2P)\cdot(2y)^2=(x^2-b)^2$ and $x(2P)\ne0$ we get $b\ne x^2$
 ordinate $y(b-x^2)/x^2$ is nonzero. The tangency identity and doubling along a line on
 $E_{-4b}$ give the claim. For $R=(x,y)\notin\{O,T\}$ we have $x\ne0$; $2R\ne O$ forces $y\ne0$,
 and $2R\ne T$ forces $x(2R)\ne0$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.mwPhi_add_generic`, `ZInQ.RouteK.Rank.mwPhi_double`, `ZInQ.RouteK.Rank.mwPhi_double'`.
 
 ## Depends on
 
