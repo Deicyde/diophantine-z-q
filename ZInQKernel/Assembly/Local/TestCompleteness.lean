@@ -32,7 +32,7 @@ theorem padicValRat_nonneg_of_coprime {q : ℚ} {R₀ : ℕ} (hcop : Nat.Coprime
 
 /-- **One suitable shift** (Lemma 11.2). Under pole completeness, every `n ∉ 𝒞` has a nonzero
 shift `κ` with `Test(n, κ, n)`. -/
-theorem test_complete (hPC : PoleCompleteness) (n : ℤ) (hn : (n : ℚ) ∉ contactSet) :
+theorem test_complete [PoleCurve] (hPC : PoleCompleteness) (n : ℤ) (hn : (n : ℚ) ∉ contactSet) :
     ∃ κ : ℤ, κ ≠ 0 ∧ Test n κ n := by
   classical
   set F := sixF n with hFdef

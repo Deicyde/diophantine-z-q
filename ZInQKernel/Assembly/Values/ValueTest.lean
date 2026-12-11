@@ -44,7 +44,7 @@ theorem val_slopeW (y : ℕ → ℚ) (R : Poly) {m : ℕ} (C : Fin m → Pair) :
   rfl
 
 /-- The call atom of `pole`. -/
-theorem lift_pole_call (y : ℕ → ℚ) (x : Poly) (w : ℕ) :
+theorem lift_pole_call [PoleCurve] (y : ℕ → ℚ) (x : Poly) (w : ℕ) :
     (Formula.call poleTemplate ![x] w).Lift y ↔ PoleSoluble (ev y x) := by
   refine (Formula.lift_call _ _ _ _).trans ?_
   show poleTemplate.Rel (fun k : Fin 1 => ev y (![x] k)) ↔ _
@@ -52,7 +52,8 @@ theorem lift_pole_call (y : ℕ → ℚ) (x : Poly) (w : ℕ) :
   rfl
 
 /-- The call atom of `multiply` on three codes. -/
-theorem lift_multiply_code (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (A B D : Code)
+theorem lift_multiply_code [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (A B D : Code)
     (w : ℕ) :
     (Formula.call (multiplyTemplate I cstar ell T) (Fin.append (Fin.append A B) D) w).Lift y ↔
       (multiplyTemplate I cstar ell T).Rel
@@ -84,7 +85,7 @@ theorem algebraMap_ne_zero {r : ℚ} (h : r ≠ 0) : algebraMap ℚ K0 r ≠ 0 :
 set_option maxHeartbeats 4000000 in
 /-- **Semantics of the value-test template.** Under M, for all `N, K ∈ ℚ⁵` and `t ∈ ℚ`,
 `Rel_{value.test}(N, K, t) ⟺ ∃ n κ ∈ ℤ, N = ι(n) ∧ K = ι(κ) ∧ Test(n, κ, t)`. -/
-theorem valueTest_rel_iff {I : Constructors E} {cstar ell T : ℤ}
+theorem valueTest_rel_iff [PoleCurve] {I : Constructors E} {cstar ell T : ℤ}
     (hM : MultiplicationExact I cstar ell T) (N K : Fin 5 → ℚ) (t : ℚ) :
     (valueTestTemplate I cstar ell T).Rel (Fin.append (Fin.append N K) ![t]) ↔
       ∃ n κ : ℤ, N = iota n ∧ K = iota κ ∧ Test n κ t := by

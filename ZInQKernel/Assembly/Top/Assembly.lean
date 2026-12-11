@@ -28,7 +28,8 @@ theorem c3_natAbs_lt : ((c3 : ℤ)).natAbs < 2 ^ 2 ^ 24 := by
   exact c3_lt'
 
 /-- The rational zero projection of `P_*` is the projection of `Rel_value`. -/
-theorem specPstar_zero_projection_valueRel (hB : Compiler.NodeCheck.HaltingAddMulBound) (q : ℚ) :
+theorem specPstar_zero_projection_valueRel [PoleCurve]
+    (hB : Compiler.NodeCheck.HaltingAddMulBound) (q : ℚ) :
     (∃ w : Fin 292890231904 → ℚ,
         MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) (specPstar (c3 : ℤ)) = 0) ↔
       ∃ N : Fin 5 → ℚ, ValueRel N q := by
@@ -39,7 +40,7 @@ theorem specPstar_zero_projection_valueRel (hB : Compiler.NodeCheck.HaltingAddMu
 
 /-- **The assembly lemma**, from the projection of the exact ordinary-value relation: `P_*` has
 degree below `2↑↑7`, coefficients below `2↑↑8` and rational zero projection `ℤ`. -/
-theorem Pstar_spec_of (hB : Compiler.NodeCheck.HaltingAddMulBound)
+theorem Pstar_spec_of [PoleCurve] (hB : Compiler.NodeCheck.HaltingAddMulBound)
     (hval : ∀ t : ℚ, (∃ N : Fin 5 → ℚ, ValueRel N t) ↔ ∃ z : ℤ, (z : ℚ) = t) :
     (specPstar (c3 : ℤ)).totalDegree < hyperoperation 4 2 7 ∧
       (∀ m : Fin 292890231905 →₀ ℕ, ((specPstar (c3 : ℤ)).coeff m).natAbs <
@@ -53,7 +54,8 @@ theorem Pstar_spec_of (hB : Compiler.NodeCheck.HaltingAddMulBound)
 /-- **The assembly lemma.** Under H, PC and 22P, and the addition and multiplication bound
 of the universal halting circuit, the specified polynomial `P_* ∈ ℤ[X_0, …, X_{292890231904}]` has degree below
 `2↑↑7`, coefficients below `2↑↑8`, and rational zero projection to `X_0` exactly `ℤ`. -/
-theorem Pstar_spec (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin) (hPC : PoleCompleteness)
+theorem Pstar_spec [PoleCurve]
+    (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin) (hPC : PoleCompleteness)
     (h22 : Mult.SlopeRepresentation) :
     (specPstar (c3 : ℤ)).totalDegree < hyperoperation 4 2 7 ∧
       (∀ m : Fin 292890231905 →₀ ℕ, ((specPstar (c3 : ℤ)).coeff m).natAbs <
@@ -65,7 +67,8 @@ theorem Pstar_spec (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContact
 
 /-- **The target statement** for `P_*`, under H, PC, 22P and the addition and
 multiplication bound of the universal halting circuit. -/
-theorem assembly (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin) (hPC : PoleCompleteness)
+theorem assembly [PoleCurve]
+    (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin) (hPC : PoleCompleteness)
     (h22 : Mult.SlopeRepresentation) : FrozenTarget :=
   ⟨specPstar (c3 : ℤ), Pstar_spec hB hH hPC h22⟩
 

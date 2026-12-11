@@ -8,11 +8,11 @@ The 11/5 manuscript's pole polynomial (`diophantine_zq.tex`, lines 973–1011) a
 and 5.3, in the namespace `ZInQ.Manuscript` (fork issue #74).
 
 * `Manuscript.polePoly`, `Manuscript.PoleSoluble`, `Manuscript.PoleCompleteness`: the manuscript's
-  `Q_pole`, `Φ` and **Theorem 5.2** (`hyp:PC`). Since fork issue #76 the main theorem's pole polynomial
-  `ZInQ.polePoly` (`ZInQKernel/Hypotheses/Pole.lean`) is the manuscript's, with the curves
-  `y² = x(x - ℓ)(x + 3ℓ)`, so these three are abbreviations of `ZInQ.polePoly`, `ZInQ.PoleSoluble`
-  and `ZInQ.PoleCompleteness`: there is one definition. PC is a hypothesis of the headline
-  `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_poleCompleteness`;
+  `Q_pole`, `Φ` and **Theorem 5.2** (`hyp:PC`). The main theorem's pole polynomial `ZInQ.polePoly`
+  (`ZInQKernel/Hypotheses/Pole.lean`) takes the pole curve as an instance argument; these three are
+  `ZInQ.polePoly`, `ZInQ.PoleSoluble` and `ZInQ.PoleCompleteness` at `PoleCurve.manuscript`, the
+  curves `y² = x(x - ℓ)(x + 3ℓ)` (fork issue #76): there is one definition. PC is a hypothesis of the
+  headline `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_poleCompleteness`;
   `ZInQ.OneProof.frozenTarget` proves it from Theorem 5.3 (fork issue #83).
 * `Manuscript.curve`, `Manuscript.AnalyticRankOne`, `Manuscript.RestrictedConverse`:
   **Theorem 5.3** (`hyp:RC`), the restricted converse from which the manuscript proves
@@ -24,22 +24,24 @@ namespace ZInQ.Manuscript
 
 open scoped BigOperators
 
-/-- The manuscript's pole polynomial `Q_pole` (Section 5, lines 976–982): an abbreviation of
-`ZInQ.polePoly`, which is `Q_pole` with `T₁ = A(A - e)(A + 3e)` and `T₂ = A(Az² - eH)(Az² + 3eH)`. -/
+/-- The manuscript's pole polynomial `Q_pole` (Section 5, lines 976–982): `ZInQ.polePoly` at
+`PoleCurve.manuscript`, with `T₁ = A(A - e)(A + 3e)` and `T₂ = A(Az² - eH)(Az² + 3eH)`. -/
 abbrev polePoly (B : ℚ) (b : Fin 6 → ℚ) (e z r₁ r₂ w : ℚ) : ℚ :=
-  ZInQ.polePoly B b e z r₁ r₂ w
+  @ZInQ.polePoly .manuscript B b e z r₁ r₂ w
 
-/-- The manuscript's `Φ(B)`: an abbreviation of `ZInQ.PoleSoluble`. -/
+/-- The manuscript's `Φ(B)`: `ZInQ.PoleSoluble` at `PoleCurve.manuscript`. -/
 abbrev PoleSoluble (B : ℚ) : Prop :=
-  ZInQ.PoleSoluble B
+  @ZInQ.PoleSoluble .manuscript B
 
 /-- **Theorem 5.2 of the 11/5 manuscript (pole completeness, `hyp:PC`, lines 1001–1004).** Every
 rational `B` with square reduced denominator, `0 < B < 1/2` and `v_p(B) ≥ 4` for every
-`p ∈ S₀ = {2, 3, 5, 7, 13}` satisfies `Φ(B)`. An abbreviation of `ZInQ.PoleCompleteness`. -/
+`p ∈ S₀ = {2, 3, 5, 7, 13}` satisfies `Φ(B)`. This is `ZInQ.PoleCompleteness` at
+`PoleCurve.manuscript`. -/
 abbrev PoleCompleteness : Prop :=
-  ZInQ.PoleCompleteness
+  @ZInQ.PoleCompleteness .manuscript
 
-/-- The manuscript's `Q_pole` written out (lines 976–982) is `ZInQ.polePoly`. -/
+/-- The manuscript's `Q_pole` written out (lines 976–982) is `ZInQ.polePoly` at
+`PoleCurve.manuscript`. -/
 theorem polePoly_eq (B : ℚ) (b : Fin 6 → ℚ) (e z r₁ r₂ w : ℚ) :
     polePoly B b e z r₁ r₂ w =
       let m := (1 - 2 * b 0) * (1 + b 1) * (1 + 2 * b 2) * (1 + 4 * b 3) * (1 + 6 * b 4) *

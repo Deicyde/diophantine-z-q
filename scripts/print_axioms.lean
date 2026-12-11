@@ -10,6 +10,7 @@ Each declaration should depend on `[propext, Classical.choice, Quot.sound]` only
 
 The whole proof from the open statements, `ZInQ.OneProof.frozenTarget`, is not listed here (this file imports only
 `ZInQKernel`): `lake build +ZInQKernel.OneProof.Main` prints its axioms (`ZInQKernel/OneProof/Main.lean`, last line).
+The same holds for Route K's `ZInQ.OneProof.frozenTargetRouteK` (`lake build +ZInQKernel.OneProof.MainRouteK`).
 -/
 
 -- The main theorem from H and PC (`MainGreenTao.lean`), and its variants (`Main.lean`).
@@ -19,6 +20,12 @@ The whole proof from the open statements, `ZInQ.OneProof.frozenTarget`, is not l
 #print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness_goodPrimeAP
 #print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness
 #print axioms ZInQ.sixContactMin_of_sixContactEstimate
+
+-- The main theorem on Route K: CR₃ in place of PC, for the congruent number curves (`MainRouteK.lean`).
+#print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRank
+#print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankSel
+#print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_certifiedRankSel
+#print axioms ZInQ.poleCompleteness_of_certifiedRank
 
 -- Theorems that replace former hypotheses, and the vendored Green–Tao theorem.
 #print axioms ZInQ.greenTaoDense

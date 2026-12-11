@@ -64,7 +64,8 @@ section
 variable (I : Constructors E) (cstar ell T : ℤ)
 
 /-- The power setup of the precision recipe: recipe `0` is `power_value`. -/
-theorem precision_powerSetup (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem precision_powerSetup [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     {recipes : List ExPoly} (hrec : ∃ rs, getEx recipes 0 =
       (Recipe.model powerValueRecipe).denote (templateLibrary I cstar ell T c3) rs) :
     PowerSetup recipes
@@ -88,7 +89,8 @@ theorem precision_powerSetup (hI : I.psi = psiComponent) (hM : MultiplicationExa
 /-- **Semantics of the rational translation.** Under M, for all `E₀, …, E₄ ∈ ℚ⁵`,
 `Rel_precision(E₀, …, E₄)` holds exactly when `E_i = ι(c_i)` for some `c ∈ ℕ⁵` and
 `C(c, z) = 0` for some `z ∈ ℕ^1305806`, where `C` is the natural precision polynomial. -/
-theorem precision_rel_iff (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem precision_rel_iff [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     (recipes : List ExPoly) (hrec : ∃ rs, getEx recipes 0 =
       (Recipe.model powerValueRecipe).denote (templateLibrary I cstar ell T c3) rs)
     (E : Fin 5 → Fin 5 → ℚ) :
@@ -151,7 +153,7 @@ theorem precision_rel_iff (hI : I.psi = psiComponent) (hM : MultiplicationExact 
 
 /-- With equation (C.4), the precision recipe holds at `E₀, …, E₄` exactly when `E_i = ι(c_i)`
 for some `c ∈ ℕ⁵` accepted by the precision relation. -/
-theorem precision_rel_iff_accepts_of (hI : I.psi = psiComponent)
+theorem precision_rel_iff_accepts_of [PoleCurve] (hI : I.psi = psiComponent)
     (hM : MultiplicationExact I cstar ell T)
     (hC4 : ∀ c : Fin 5 → ℕ, (∃ z : Fin 1305806 → ℕ,
       MvPolynomial.eval (fun i => (NatCircuit.natPoint 5 1305806 c z i : ℤ))

@@ -376,7 +376,7 @@ open Compiler.Natural (NatCircuit)
 
 variable {E : Type} (I : Constructors E) (cstar ell T c3 : ℤ) (Nc : NatCircuit)
 
-theorem valRel_signedEncode (N C : Fin 5 → ℚ) :
+theorem valRel_signedEncode [PoleCurve] (N C : Fin 5 → ℚ) :
     ValRel (signedEncodeTemplate I cstar ell T) (List.ofFn N ++ List.ofFn C) ↔
       (signedEncodeTemplate I cstar ell T).Rel (Fin.append N C) := by
   rw [← List.ofFn_fin_append]
@@ -389,7 +389,7 @@ theorem valRel_close (A L J : Fin 5 → ℚ) (t : ℚ) :
     ← List.ofFn_fin_append]
   exact valRel_ofFn_iff _ rfl _
 
-theorem valRel_valueTest (N K : Fin 5 → ℚ) (t : ℚ) :
+theorem valRel_valueTest [PoleCurve] (N K : Fin 5 → ℚ) (t : ℚ) :
     ValRel (valueTestTemplate I cstar ell T) (List.ofFn N ++ List.ofFn K ++ [t]) ↔
       (valueTestTemplate I cstar ell T).Rel (Fin.append (Fin.append N K) ![t]) := by
   rw [show [t] = List.ofFn ![t] from rfl, ← List.ofFn_fin_append, ← List.ofFn_fin_append]
@@ -404,7 +404,7 @@ theorem valRel_member (N : Fin 5 → ℚ) : ValRel memberTemplate (List.ofFn N) 
   valRel_ofFn_iff _ rfl _
 
 /-- `Rel_close` of the specification. -/
-theorem spec_close_rel_iff (N K : Fin 5 → ℚ) (t : ℚ) :
+theorem spec_close_rel_iff [PoleCurve] (N K : Fin 5 → ℚ) (t : ℚ) :
     ValRel (getEx (specLib I cstar ell T c3 Nc) 2) (List.ofFn N ++ (List.ofFn K ++ [t])) ↔
       ∃ A L J E₀ E₁ E₂ E₃ E₄ : Fin 5 → ℚ,
         (signedEncodeTemplate I cstar ell T).Rel (Fin.append N E₀) ∧
@@ -428,7 +428,7 @@ theorem spec_close_rel_iff (N K : Fin 5 → ℚ) (t : ℚ) :
     valRel_signedEncode, valRel_close]
 
 /-- `Rel_main` of the specification: one shared shift `K`. -/
-theorem spec_main_rel_iff (N : Fin 5 → ℚ) (t : ℚ) :
+theorem spec_main_rel_iff [PoleCurve] (N : Fin 5 → ℚ) (t : ℚ) :
     ValRel (getEx (specLib I cstar ell T c3 Nc) 3) (List.ofFn N ++ [t]) ↔
       ∃ K : Fin 5 → ℚ,
         ValRel (getEx (specLib I cstar ell T c3 Nc) 2) (List.ofFn N ++ (List.ofFn K ++ [t])) ∧
@@ -445,7 +445,7 @@ theorem spec_main_rel_iff (N : Fin 5 → ℚ) (t : ℚ) :
   simp only [List.append_assoc]
 
 /-- `Rel_{value_union}` of the specification. -/
-theorem spec_valueUnion_rel_iff (N : Fin 5 → ℚ) (t : ℚ) :
+theorem spec_valueUnion_rel_iff [PoleCurve] (N : Fin 5 → ℚ) (t : ℚ) :
     ValRel (getEx (specLib I cstar ell T c3 Nc) 4) (List.ofFn N ++ [t]) ↔
       exceptionsTemplate.Rel (Fin.append N ![t]) ∨
         ValRel (getEx (specLib I cstar ell T c3 Nc) 3) (List.ofFn N ++ [t]) := by
@@ -460,7 +460,7 @@ theorem spec_valueUnion_rel_iff (N : Fin 5 → ℚ) (t : ℚ) :
     valRel_exceptions]
 
 /-- `Rel_value` of the specification. -/
-theorem spec_value_rel_iff (N : Fin 5 → ℚ) (t : ℚ) :
+theorem spec_value_rel_iff [PoleCurve] (N : Fin 5 → ℚ) (t : ℚ) :
     ValRel (getEx (specLib I cstar ell T c3 Nc) 5) (List.ofFn N ++ [t]) ↔
       memberTemplate.Rel N ∧ ValRel (getEx (specLib I cstar ell T c3 Nc) 4) (List.ofFn N ++ [t]) := by
   rw [getEx_specLib I cstar ell T c3 Nc (by decide)]

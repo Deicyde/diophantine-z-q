@@ -27,12 +27,12 @@ variable {E : Type}
 
 /-- **The multiplication statement M** (all-input form): for all `p, q, r ∈ ℚ⁵`,
 `Rel_multiply(p, q, r) ⟺ ∃ a b ∈ ℤ, p = ι(a) ∧ q = ι(b) ∧ r = ι(ab)`. -/
-def MultiplicationExact (I : Constructors E) (cstar ell T : ℤ) : Prop :=
+def MultiplicationExact [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : Prop :=
   ∀ p q r : Fin 5 → ℚ, (multiplyTemplate I cstar ell T).Rel (Fin.append (Fin.append p q) r) ↔
     ∃ a b : ℤ, p = iota a ∧ q = iota b ∧ r = iota (a * b)
 
 /-- Under M, a multiplication call on `(p, p, r)` squares the index of `p`. -/
-theorem MultiplicationExact.rel_sq_iff {I : Constructors E} {cstar ell T : ℤ}
+theorem MultiplicationExact.rel_sq_iff [PoleCurve] {I : Constructors E} {cstar ell T : ℤ}
     (hM : MultiplicationExact I cstar ell T) (p r : Fin 5 → ℚ) :
     (multiplyTemplate I cstar ell T).Rel (Fin.append (Fin.append p p) r) ↔
       ∃ a : ℤ, p = iota a ∧ r = iota (a * a) := by
@@ -45,7 +45,7 @@ theorem MultiplicationExact.rel_sq_iff {I : Constructors E} {cstar ell T : ℤ}
     exact ⟨a, a, ha, ha, hr⟩
 
 /-- Under M, a multiplication call on canonical codes gives the code of the product. -/
-theorem MultiplicationExact.rel_iota_iff {I : Constructors E} {cstar ell T : ℤ}
+theorem MultiplicationExact.rel_iota_iff [PoleCurve] {I : Constructors E} {cstar ell T : ℤ}
     (hM : MultiplicationExact I cstar ell T) (a b : ℤ) (r : Fin 5 → ℚ) :
     (multiplyTemplate I cstar ell T).Rel (Fin.append (Fin.append (iota a) (iota b)) r) ↔
       r = iota (a * b) := by
@@ -57,7 +57,8 @@ theorem MultiplicationExact.rel_iota_iff {I : Constructors E} {cstar ell T : ℤ
   · intro hr
     exact ⟨a, b, rfl, rfl, hr⟩
 
-theorem lift_multiply_call (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (A B D : Code)
+theorem lift_multiply_call [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (A B D : Code)
     (w : ℕ) :
     (Formula.call (multiplyTemplate I cstar ell T) (Fin.append (Fin.append A B) D) w).Lift y ↔
       (multiplyTemplate I cstar ell T).Rel (Fin.append (Fin.append (fun i => ev y (A i))
@@ -78,7 +79,7 @@ theorem lift_rawAdd_call (y : ℕ → ℚ) (A B D : Code) (w : ℕ) :
 
 /-- **The natural-code predicate.** Under M, for every `A ∈ ℚ⁵` (not assumed to be a code),
 `Rel_natural(A) ⟺ A = ι(n)` for some `n ∈ ℕ`. -/
-theorem natural_rel_iff {I : Constructors E} {cstar ell T : ℤ}
+theorem natural_rel_iff [PoleCurve] {I : Constructors E} {cstar ell T : ℤ}
     (hM : MultiplicationExact I cstar ell T) (A : Fin 5 → ℚ) :
     (naturalTemplate I cstar ell T).Rel A ↔ ∃ n : ℕ, A = iota n := by
   rw [naturalTemplate_rel_iff]
