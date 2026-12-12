@@ -68,6 +68,8 @@ pass through the five-hypothesis main theorem.
 At the tag `route-k-final` the theorem is
 `ZInQ.Contrib.GaussFE.frozenTarget_of_sixContactMin_tyzThm35ReadingA_grossZagier`.
 
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.GaussFE.frozenTarget_of_sixContactMin_tyzThm35ReadingA_grossZagier`, `ZInQ.Contrib.GaussFE.certifiedRankTYZClRk_of_readingA_grossZagier`.
+
 ## Depends on
 
 - [The target statement](../statements/frozen-target.md)
