@@ -1,7 +1,9 @@
 # Semantics of the universal halting circuit
 
 For all $e,n\in\mathbb N$:
+
 $$Z_{\mathcal H}(e,n)\iff\operatorname{halts}(e,n),$$
+
 that is, $[\![\mathcal H]\!](e,n,v)=0$ for some $v\in\mathbb N^{1305802}$ exactly when the program
 numbered $e$ halts on $n$. Replacing $\mathbb N$ by $\mathbb Q$ here is not justified.
 

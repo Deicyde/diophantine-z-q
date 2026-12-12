@@ -1,8 +1,10 @@
 # Congruences for $P_0$ modulo seven
 
 The following closed statements about integers hold:
+
 $$1641-1160\cdot3-2\cdot8\equiv0,\qquad -123720+87483\cdot3-6\cdot32\equiv0,\qquad
 -11243+7950\cdot3\equiv0,\qquad 6^2-2^3\equiv0\pmod 7,$$
+
 $$2\cdot6\not\equiv0,\qquad 3\cdot2^2\not\equiv0,\qquad 8\not\equiv0,\qquad 32\not\equiv0\pmod 7 .$$
 
 This is a finite computation on integers below $3\cdot10^5$.

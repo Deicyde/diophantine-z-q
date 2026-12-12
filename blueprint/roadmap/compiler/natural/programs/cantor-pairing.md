@@ -1,9 +1,13 @@
 # Cantor pairing and its decoder
 
 The *pairing* of natural numbers is
+
 $$\operatorname{pair}(a,b)=\frac{(a+b)(a+b+1)}2+b,$$
+
 and the five-fold right-nested encoding is
+
 $$\operatorname{enc}_5(c_0,c_1,c_2,c_3,c_4)=\operatorname{pair}(c_0,\operatorname{pair}(c_1,\operatorname{pair}(c_2,\operatorname{pair}(c_3,c_4)))).$$
+
 The *decoder* runs the loop on states $(s,\varrho)$ starting at $(0,x)$: while $s<\varrho$,
 replace $(s,\varrho)$ by $(s+1,\varrho-(s+1))$; at exit return $(a,b)=(s-\varrho,\varrho)$. Write
 $\operatorname{unpair}(x)$ for the result, and $\operatorname{dec}_5(x)$ for the five numbers

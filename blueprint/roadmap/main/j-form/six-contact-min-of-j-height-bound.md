@@ -5,13 +5,16 @@ hypothesis. For every real $R$, $H_6(S;R)=2\cdot10^{13}X(R)$ for every $S$, by t
 $H_6(S;R)$ in the six-contact estimate (it does not depend on $S$); write $H_6(R)$ for it. If the
 $j$-form holds at
 $S=S_{\rm mul}$, then the minimal height hypothesis holds: for every $u\in\mathbb Q\setminus\mathcal C$,
+
 $$h(u)\le H_6(D)\,M_{S_{\rm mul}}(u)^{24}.$$
 
 **Proof sketch.** Let $u\notin\mathcal C$, write $M=M_{S_{\rm mul}}(u)$ and
 $K=40\cdot10^4\cdot2^{24}+22$. From the height of $J(u)$ to the height of $u$,
 $12h(u)\le h(J(u))+450$, and the $j$-form gives $h(J(u))\le K\,X(D)\,M^{24}$. Here $X(D)\ge1$, and
 $M\ge1$ because it is a product of primes, so $Y=X(D)M^{24}\ge1$. Then
+
 $$h(u)\le\frac{KY+450}{12}\le2\cdot10^{13}\,Y=H_6(D)\,M^{24},$$
+
 since $K+450<2.4\cdot10^{14}$ and $Y\ge1$.
 
 ## Depends on

@@ -1,10 +1,14 @@
 # The duplication forms on $C$
 
 Put
+
 $$F_2(a,b)=(a^2+\delta^2b^2)^2,\qquad G_2(a,b)=4ab(a^2-\delta^2b^2).$$
+
 Let $T=(x,y)\in C(K_0)$ with $y\ne0$, and let $a,b\in\mathbb Z[s]$ with $b\ne0$ and $x=a/b$. Then
 $G_2(a,b)\ne0$, $[2]T\ne O$ and
+
 $$x([2]T)=\frac{F_2(a,b)}{G_2(a,b)} .$$
+
 If instead $y=0$, then $[2]T=O$.
 
 **Proof sketch.** With the tangent slope $\lambda=(3x^2-\delta^2)/(2y)$,

@@ -65,4 +65,4 @@ $C_L$ from below, and a positive lower Dirichlet density gives a positive relati
 - [Abel summation for $\Phi_S$](abel-summation.md)
 - [Dirichlet density gives relative upper density](dirichlet-density.md)
 - [Theorem D: the density statement from the uniform bound](theorem-d.md)
-- [Proposition D: the good slope primes have positive relative density](proposition-d.md)
+- [Proposition D: the good slope primes have positive relative upper density](proposition-d.md)

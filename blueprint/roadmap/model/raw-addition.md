@@ -1,7 +1,9 @@
 # Raw addition
 
 For all $a,b\in\mathbb Z$ and every $R\in\mathbb Q^5$,
+
 $$\operatorname{Add}_{\rm raw}(\iota(a),\iota(b),R)\iff R=\iota(a+b),$$
+
 where $\operatorname{Add}_{\rm raw}(p,q,r)$ is $\mathrm{Rel}_{\mathtt{raw\_add}}(p,q,r)$: the polynomial of the raw
 addition template vanishes at $(p,q,r)$ and some rational values of its six witnesses.
 The branches of the template cover both identities, opposite points, distinct abscissas and

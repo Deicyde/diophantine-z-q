@@ -1,7 +1,9 @@
 # Sums of squares and products over the rationals
 
 For every formula $\varphi$ and every $x:\mathbb N\to\mathbb Q$,
+
 $$\kappa(\varphi)(x)=0\iff\varphi\text{ holds at }x .$$
+
 In particular, for polynomials $f_1,\dots,f_k$,
 $\sum_i f_i(x)^2=0\iff f_1(x)=\dots=f_k(x)=0$ and
 $\prod_i f_i(x)=0\iff f_i(x)=0$ for some $i$.

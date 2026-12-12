@@ -2,9 +2,12 @@
 
 Let $K$ be a number field of degree $2$ and $p$ a prime. Put $\varepsilon_p=a_K(p)-1$. Then
 $\varepsilon_p\in\{-1,0,1\}$, and for every $k\ge0$
+
 $$a_K(p^k)=\sum_{j=0}^k\varepsilon_p^{\,j} ;$$
+
 conversely, $\varepsilon_p$ is the only integer with this property. Equivalently, for every
 complex $s$ with $\mathrm{Re}\,s>0$,
+
 $$\sum_{k\ge0}a_K(p^k)p^{-ks}=(1-p^{-s})^{-1}(1-\varepsilon_pp^{-s})^{-1}.$$
 
 **Proof sketch.** The ideals of norm $p^k$ are the products $\prod_i\mathfrak p_i^{a_i}$ of the

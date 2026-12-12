@@ -13,7 +13,7 @@ Let $V$ be a finite set with $N$ elements and $f:V\to V$ a map.
 - Given bits $a_{ij}\in\mathbb F_2$ ($i,j\in V$), the *weight* of $f$ on $R\subseteq V$ is
   $\mathrm{wt}_R(f)=\prod_{i\in R}a_{if(i)}$; for a forest on $U$ rooted at $F$ we write
   $\mathrm{wt}(f)=\mathrm{wt}_{U\setminus F}(f)$.
-- The *roots of $g$ in $U$* are its fixed points in $U$, and a *forest on $U$* is a forest on $U$
+- The *roots of $f$ in $U$* are its fixed points in $U$, and a *forest on $U$* is a forest on $U$
   rooted at some $F\subseteq U$.
 
 These notions satisfy the following.
@@ -29,9 +29,11 @@ These notions satisfy the following.
    acyclic. A forest on $U$ rooted at $F\subseteq U$ has exactly $F$ as its roots in $U$; so every
    forest on $U$ is rooted at exactly one $F\subseteq U$, namely its set of roots in $U$.
 5. Hence, for every $\mathbb F_2$-valued function $H$ of a set and a map,
-   $$\sum_{F\subseteq U}\ \sum_{f}H(F,f)=\sum_{g}H\bigl(R_U(g),g\bigr),$$
-   where $f$ runs over the forests on $U$ rooted at $F$, $g$ over the forests on $U$, and $R_U(g)$
-   is the set of roots of $g$ in $U$.
+
+    $$\sum_{F\subseteq U}\ \sum_{f}H(F,f)=\sum_{g}H\bigl(R_U(g),g\bigr),$$
+
+    where $f$ runs over the forests on $U$ rooted at $F$, $g$ over the forests on $U$, and $R_U(g)$
+    is the set of roots of $g$ in $U$.
 
 ## Depends on
 

@@ -2,6 +2,7 @@
 
 For all $t,\ell\in\mathbb Q$ and
 $c=(c_0,c_1,c_2,c_3)\in\mathbb Z^4$,
+
 $$\mathrm{Rel}_{\mathtt{slope}}\bigl(t,\ell,\iota(c_0),\iota(c_1),\iota(c_2),\iota(c_3)\bigr)\iff\mathrm{Slope}(t,\ell;c).$$
 
 **Proof sketch.** The slope template polynomial is the square of the compilation of its

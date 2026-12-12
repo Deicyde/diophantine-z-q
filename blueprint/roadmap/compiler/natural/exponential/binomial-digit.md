@@ -3,8 +3,10 @@
 For natural numbers $C,N,K$ the following are equivalent:
 
 1. there are natural numbers $\beta,\tau,\pi,q,r$ with
-   $$\beta=2^{N+1},\quad\tau=(\beta+1)^N,\quad\pi=\beta^K,\quad C<\beta,\quad r<\pi,\quad
-   \tau=\pi(\beta q+C)+r;$$
+
+    $$\beta=2^{N+1},\quad\tau=(\beta+1)^N,\quad\pi=\beta^K,\quad C<\beta,\quad r<\pi,\quad
+    \tau=\pi(\beta q+C)+r;$$
+
 2. $C=\binom NK$ (with $\binom NK=0$ for $K>N$).
 
 In particular, with $\beta=2^{N+1}$, the $K$-th base-$\beta$ digit of $(1+\beta)^N$ is

@@ -2,6 +2,7 @@
 
 For a set $S$ of natural numbers and real $x>1$ put $\Phi_S(x)=\sum_{n\in S}(\log n)/n^x$. For every
 $L$ there is a constant $K_L$ such that
+
 $$\Phi_{C_L}(x)\ge\frac{\delta_L}{x-1}-K_L\qquad\text{for all }x\in(1,2].$$
 
 **Proof sketch.** This is Dirichlet's theorem in residue classes, in the form Mathlib proves it:

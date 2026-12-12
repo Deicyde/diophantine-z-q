@@ -7,9 +7,11 @@ $\mathtt{multiply}$ blocks $[45+35134i,\ 35179+35134i)$; the point
 $\pi_1=(X_{140581},\dots,X_{140585})$ and a $\mathtt{raw\_add}$ block $[140586,140592)$; the point
 $\pi_2=(X_{140592},\dots,X_{140596})$ and a $\mathtt{raw\_add}$ block $[140597,140603)$; and a
 $\mathtt{raw\_add}$ block $[140603,140609)$. The formula is
+
 $$\bigwedge\Bigl(\langle\mathtt{multiply}[\sigma_i,\sigma_i,\Sigma_i]\rangle_{i=0,\dots,3},\
 \langle\mathtt{raw\_add}[\Sigma_0,\Sigma_1,\pi_1]\rangle,\ \langle\mathtt{raw\_add}[\pi_1,\Sigma_2,\pi_2]\rangle,\
 \langle\mathtt{raw\_add}[\pi_2,\Sigma_3,A]\rangle\Bigr),$$
+
 and the polynomial is $\kappa$ of it, squared.
 
 It says that $A$ is the sum of four squares of indices; that, given the multiplication

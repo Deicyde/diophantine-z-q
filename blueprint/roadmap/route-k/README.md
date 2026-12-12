@@ -1,7 +1,5 @@
 # Pole completeness from certified rank (the congruent-number route)
 
-> **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
-
 The manuscript's pole polynomial puts two points on curves $y^2=x(x-\ell)(x+3\ell)$, and the
 manuscript derives pole completeness from its restricted converse theorem, whose proof uses
 Kato's Euler system, Waldspurger's formula, Bump–Friedberg–Hoffstein and Nekovář's Selmer
@@ -16,6 +14,10 @@ $\beta$. CR₃ turns these certificates into rational points, and two such point
 the pole polynomial.
 
 Throughout, $C_d$ is the curve $y^2=x^3-d^2x$; it depends only on $d^2$.
+
+## Lean
+
+**The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 ## Configurations and the Selmer system
 

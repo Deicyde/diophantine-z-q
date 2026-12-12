@@ -1,11 +1,15 @@
 # The lattice Dirichlet series and its entire continuation
 
 For real $a,b$ and $(m,n)\in\mathbb Z^2$ put
+
 $$z_{a,b}(m,n)=(m+a)+i(n+b),\qquad N_{a,b}(m,n)=(m+a)^2+(n+b)^2,\qquad
 e_{a,b}(m,n)=e^{2\pi i(am+bn)}.$$
+
 For $N\ge0$ real and $s\in\mathbb C$, $N^s$ is the complex power ($e^{s\log N}$ for $N>0$, and
 $0^s=0$ for $s\ne0$). The *lattice Dirichlet series* is
+
 $$L_{a,b}(s)=\sum_{(m,n)\in\mathbb Z^2}\frac{z_{a,b}(m,n)}{N_{a,b}(m,n)^s},$$
+
 read as $0$ where the family is not summable. The lattice $\mathbb Z+\mathbb Zi\subset\mathbb C$ has
 the basis $1,i$. Let $\theta_{a,b},\theta^*_{a,b}$ be the [theta kernels](theta-kernels.md) and
 $\Lambda_{a,b},\Lambda^*_{a,b}$ the [completed lattice functions](theta-mellin.md), with $a,b$ taken
@@ -17,8 +21,10 @@ modulo $1$.
    families summable.
 3. For real $r<-2$, $\sum_{(m,n)}|z_{a,b}(m,n)|^r<\infty$ (a term with $z_{a,b}(m,n)=0$ is $0$).
 4. For $\operatorname{Re}s>3/2$: the family $z_{a,b}/N_{a,b}^s$ is absolutely summable, and
-   $$\Lambda_{a,b}(s)=\sum_{(m,n)}\pi^{-s}\Gamma(s)\frac{z_{a,b}(m,n)}{N_{a,b}(m,n)^s},\qquad
-   \Lambda^*_{a,b}(s)=\sum_{(m,n)}\pi^{-s}\Gamma(s)\frac{-i\,(m+in)\,e_{a,b}(m,n)}{(m^2+n^2)^s}.$$
+
+    $$\Lambda_{a,b}(s)=\sum_{(m,n)}\pi^{-s}\Gamma(s)\frac{z_{a,b}(m,n)}{N_{a,b}(m,n)^s},\qquad
+    \Lambda^*_{a,b}(s)=\sum_{(m,n)}\pi^{-s}\Gamma(s)\frac{-i\,(m+in)\,e_{a,b}(m,n)}{(m^2+n^2)^s}.$$
+
 5. (Hecke.) There is an entire function $F$ with $F(s)=L_{a,b}(s)$ for every $s$ with
    $\operatorname{Re}s>3/2$.
 

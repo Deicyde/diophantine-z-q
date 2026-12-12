@@ -1,7 +1,9 @@
 # Parameter congruence of the alpha sequence
 
 Let $b,b',d$ be natural numbers with $b\equiv b'\pmod d$. Then for every $n\in\mathbb N$
+
 $$\alpha_b(n)\equiv\alpha_{b'}(n)\pmod d .$$
+
 In particular $\alpha_2(n)=n$ for every $n$, and therefore
 $\alpha_b(n)\equiv n\pmod d$ whenever $b\equiv2\pmod d$.
 

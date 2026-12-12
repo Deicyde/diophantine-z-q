@@ -2,6 +2,7 @@
 
 Let $d$ be an integer that is not the square of a rational number, and let $D_K$ be the
 discriminant of the ring of integers of $K=\mathbb Q(\sqrt d)$. Then
+
 $$|D_K|\le4|d| .$$
 
 **Proof sketch.** The trace of $x+y\sqrt d$ is $2x$, so the basis $1,\sqrt d$ has

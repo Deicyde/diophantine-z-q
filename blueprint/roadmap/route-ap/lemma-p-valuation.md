@@ -3,9 +3,13 @@
 Let $p$ be a prime, $\eta\in\{1,-1\}$, $\ell\in\mathbb Q$ nonzero with $v_p(\ell)\ge0$, and
 $t\in\mathbb Q\setminus(\mathcal C\cup\{1\})$ with $R_0=\eta F(t)/(t-1)^8$. Suppose that for some
 $e\in\mathbb N$
+
 $$v_p(R_0)=2e,\qquad v_p(t-1)=-e .$$
+
 Let $q\in\mathbb Q$ with $a=1-R_0q^2\ne0$ and
+
 $$v_p(a)\ge23e+v_p(12)+2,$$
+
 and let $D_{gj}\in K_0$ ($1\le g\le6$, $1\le j\le12$) be integral at every prime of
 $\mathbb Z[\sqrt2]$ above $p$. Form $R=\ell^2a^2R_0$, $C_{gj}$, $W_g$ and $\Theta$ as in the
 slope predicate, and assume $\Theta\ne0$. Then the pole input $B=R/\Theta^2$ has

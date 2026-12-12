@@ -2,13 +2,16 @@
 
 Let $\mathcal C$, $h$, $M_S$, $D$, $E_0$ and $C_{\rm cm}$ be as in the six-contact height
 estimate, and put
+
 $$H_6(D)=2\cdot10^{13}\max\bigl(1,C_{\rm cm},Q_D^{17}\bigr),\qquad Q_D=D^{DE_0}.$$
+
 Let $S_{\rm mul}=S_{\rm ht}\cup\mathcal H\cup\{p\text{ prime}:p\mid c_*\}$ be the prime set of the
 multiplication certificate: $S_{\rm ht}$ is the set of primes at most $324$, $\mathcal H$ is the
 prime catalogue (the first twenty-two primes greater than $324$ in each unit class modulo
 $W=4P_s$), and $c_*=4M_0$, where $M_0$ is the least formal multiple of $N_s$.
 
 The minimal height hypothesis is the assertion that for every $u\in\mathbb Q\setminus\mathcal C$,
+
 $$h(u)\le H_6(D)\,M_{S_{\rm mul}}(u)^{24}.$$
 
 This is the instance $S=S_{\rm mul}$, $R=D$ of the six-contact estimate, and it is the only

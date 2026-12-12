@@ -1,7 +1,5 @@
 # Pole completeness from CR₃^DL,Rk
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume CR₃^DL,Rk. Then pole completeness holds: every admissible $B$ satisfies $\Phi(B)$.
 
 For a single input: let $B$ be admissible, $m$ a signed divisor of $2730$,
@@ -28,6 +26,12 @@ about admissible inputs, which rest on (θ1)–(θ4), the triple $\beta,\theta,p
 hypotheses of CR₃^DL,Rk. CR₃^DL,Rk gives slot data whose two curves have points of infinite order, and the
 first part gives $\Phi(B)$. Unlike the proof from CR₃, the slot data come from the hypothesis,
 not from the descent lemma; of the descent lemma only the facts about admissible inputs are used.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.poleCompleteness_of_certifiedRankDLRk`, `ZInQ.RouteK.Rank.poleSoluble_of_slots_infinite_order`.
 
 ## Depends on
 

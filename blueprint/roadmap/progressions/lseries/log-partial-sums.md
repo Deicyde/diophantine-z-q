@@ -2,7 +2,9 @@
 
 Let $q\ge1$, let $\chi$ be a nonprincipal Dirichlet character modulo $q$, and put
 $M=\log q+3$. For every real $x$,
+
 $$\Bigl|\sum_{1\le n\le x}\frac{\chi(n)\log n}{n}\Bigr|\le M^2 .$$
+
 (For $x<1$ the sum is empty.)
 
 **Proof sketch.** Since $\chi$ is nonprincipal, $q\ge2$. Let $N=\lfloor x\rfloor$. For every

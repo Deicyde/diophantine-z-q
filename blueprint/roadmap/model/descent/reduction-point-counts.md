@@ -6,10 +6,11 @@ The following closed statements hold:
 2. modulo $17$ with $s\mapsto6$: $d\mapsto75-53\cdot6\equiv12$ and $-d^2\mapsto-144\equiv-8\ne0$;
    modulo $23$ with $s\mapsto5$: $d\mapsto75-53\cdot5\equiv17$ and $-d^2\mapsto-289\equiv-13\ne0$;
 3. the curve $y^2=x^3-8x$ over $\mathbb F_{17}$ has exactly $20$ points, and the curve
-   $y^2=x^3-13x$ over $\mathbb F_{23}$ has exactly $24$ points, counting the point at
-   infinity; that is,
-   $$\#\{(x,y)\in\mathbb F_{17}^2:y^2=x^3-8x\}=19,\qquad
-   \#\{(x,y)\in\mathbb F_{23}^2:y^2=x^3-13x\}=23 .$$
+    $y^2=x^3-13x$ over $\mathbb F_{23}$ has exactly $24$ points, counting the point at
+    infinity; that is,
+
+    $$\#\{(x,y)\in\mathbb F_{17}^2:y^2=x^3-8x\}=19,\qquad
+    \#\{(x,y)\in\mathbb F_{23}^2:y^2=x^3-13x\}=23 .$$
 
 So $E$ has good reduction at the primes $(17,s-6)$ and $(23,s-5)$, with $20$ and $24$ points.
 This is a finite computation.

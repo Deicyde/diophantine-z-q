@@ -2,6 +2,7 @@
 
 Let $G_d$ be the odd part of [the factorization](fourier-factorization.md). The *odd Gauss sum
 identity* holds for a natural number $d$ if
+
 $$G_d(\nu)=d\left(\frac{\nu_1^2+\nu_2^2}d\right)\qquad\text{for every }\nu\in\mathbb Z^2.$$
 
 1. The identity holds for every odd prime $p$, and for $d=1$.

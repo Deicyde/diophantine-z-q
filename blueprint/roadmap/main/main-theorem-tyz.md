@@ -1,7 +1,5 @@
 # The main theorem from the Tian–Yuan–Zhang forms of the rank hypothesis
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the Tian–Yuan–Zhang form CR₃^TYZ of the certified rank
 hypothesis. Then the target statement holds. The theorem also holds under the minimal height hypothesis and
 the class-number form CR₃^TYZ_Cl.
@@ -21,6 +19,12 @@ CR₃^TYZ implies CR₃^5b; CR₃^5b implies CR₃^Sel by Corollary 4.4; then ap
 with the minimal height hypothesis and CR₃^Sel alone. For the second form, Rédei's formula, which is
 proved, gives $T^{\mathrm{Cl}}_{5b}(d)=T_{5b}(d)$ for squarefree $d\equiv5\pmod8$, so CR₃^TYZ_Cl is
 equivalent to CR₃^TYZ, and the first form applies.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankTYZ`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankTYZCl`.
 
 ## Depends on
 

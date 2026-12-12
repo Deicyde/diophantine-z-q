@@ -1,7 +1,5 @@
 # Rédei's formula for the 4-rank of class groups
 
-> **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
-
 For a set $B$ of primes of an odd number $d$, the genus sum $T_{5b}(d)$ of the
 [row-5b chapter](../rank-5b/README.md) uses Rédei's $g_d(B)$, a determinant in the residue bits of
 the primes. Tian, Yuan and Zhang state their criterion for analytic rank one with the genus class
@@ -33,6 +31,10 @@ On notation: the letter $n$ is reserved for the field $\mathbb Q(\sqrt{-n})$, wh
 number whose primes carry the bits $a_{pq}$, $y_p$, $z_p$, and $g_d(B)$ is Rédei's $g$ of a set $B$
 of its primes. The row-5b chapter writes $n$ and $C_n$ for that number; here, as in the Selmer
 chapter, the congruent number curve is $C_d$.
+
+## Lean
+
+**The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 ## The genus class number and Rédei's formula
 

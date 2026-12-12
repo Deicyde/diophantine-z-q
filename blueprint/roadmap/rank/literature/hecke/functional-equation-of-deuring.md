@@ -6,8 +6,10 @@ $\Lambda_N(s)=N^{s/2}(2\pi)^{-s}\Gamma(s)F(s)$ for a given $F$.
 1. If $d\equiv5\pmod8$, then $\left(\frac2d\right)=-1$.
 2. For real $r>0$ and complex $z$, $r^z=e^{z\log r}$.
 3. For $d>0$, with $N=32d^2$ and $M=4d$, and every complex $s$,
-   $$N^{(2-s)/2}\,2^{-(2-s)}\,M\,(M^2)^{-(2-s)}\cdot(-8d)\cdot2^{-s}\,M\,(M^2)^{-s}
-   =-N^{s/2}\,2^{-s}\,M\,(M^2)^{-s}.$$
+
+    $$N^{(2-s)/2}\,2^{-(2-s)}\,M\,(M^2)^{-(2-s)}\cdot(-8d)\cdot2^{-s}\,M\,(M^2)^{-s}
+    =-N^{s/2}\,2^{-s}\,M\,(M^2)^{-s}.$$
+
 4. Let $d\equiv5\pmod8$ be squarefree, and suppose that [Deuring's identity](gaussian/deuring-identity.md)
    and [the Fourier identity](fourier/fourier-identity.md) hold for $d$. Then for every entire
    continuation $F$ of $L(C_d,s)$ and every $s$ with $0<\operatorname{Re}s<2$,

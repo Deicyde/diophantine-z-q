@@ -2,8 +2,11 @@
 
 Assume the minimal height hypothesis, pole completeness and the slope
 representation. Then for every $N\in\mathbb Q^5$ and every $t\in\mathbb Q$,
+
 $$\mathrm{Rel}_{\mathtt{value}}(N,t)\iff\exists\,n\in\mathbb Z:\ N=\iota(n)\ \text{and}\ t=n .$$
+
 Consequently, for every $t\in\mathbb Q$,
+
 $$\bigl(\exists\,N\in\mathbb Q^5:\ \mathrm{Rel}_{\mathtt{value}}(N,t)\bigr)\iff t\in\mathbb Z .$$
 
 In the manuscript's notation, $\operatorname{Val}(N,t)$ is membership of $N$ together with

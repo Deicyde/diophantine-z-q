@@ -1,16 +1,18 @@
 # $\det M_1$ as a sum over partitions into class-3 blocks (Proposition 3.3)
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity. Then
+
 $$\det P(z,y)=\sum_{\pi}\prod_{B\in\pi}g(B)=\sum_f z^R\,\mathrm{wt}(f)\prod_{\rho\in R}y(T_\rho),$$
+
 the first sum over the set partitions $\pi$ of $V$ into blocks of class $3$, the second over the
 forests $f$ on $V$, with $R$ the root set of $f$. If $y(V)=0$, then $\det M_1$ is the same sum over
 the partitions into blocks of class $3$; if $y(V)=1$, then $\det M_1=0$.
 
 The forest sum behind it: for every $k$,
+
 $$\sum_\pi\prod_{B\in\pi}\ \sum_{h\text{ with }k\text{ roots}}z^{S(h)}\,\mathrm{wt}(h)\,Y(h)
 =\sum_fN_k(f)\,z^R\,\mathrm{wt}(f)\prod_{\rho\in R}y(T_\rho),$$
+
 where $h$ runs over the forests on the block $B$ with exactly $k$ roots, $S(h)$ is the root set of
 $h$, $Y(h)$ is the product of the sums of $y$ over its trees, and $N_k(f)$ is the number of set
 partitions compatible with $f$ in which every block contains exactly $k$ roots.
@@ -27,6 +29,12 @@ $\sum_fN_1(f)\,z^R\,\mathrm{wt}(f)\prod_\rho y(T_\rho)$, and $N_1(f)=1$, since e
 compatible with $f$ has one root in every block, the partition into the trees of $f$. Grouping
 the forests by their root sets, the forest expansion of $\det P(z,y)$ is the same sum. Finally
 $\det M_1=(1+y(V))\det P(z,y)$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank5b.Sec3.det_M1G_eq_class3`, `ZInQ.RouteK.Rank5b.Sec3.det_M1G_eq_zero`, `ZInQ.RouteK.Rank5b.Sec3.det_Pmat_eq_class3`, `ZInQ.RouteK.Rank5b.Sec3.sum_class3_eq_forest`, `ZInQ.RouteK.Rank5b.Sec3.blockH_restrict`, `ZInQ.RouteK.Rank5b.Sec3.prod_blockH_restrict`, `ZInQ.RouteK.Rank5b.Sec3.sum_prod_uniform`.
 
 ## Depends on
 

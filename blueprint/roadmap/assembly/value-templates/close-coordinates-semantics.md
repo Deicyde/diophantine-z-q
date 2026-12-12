@@ -3,7 +3,9 @@
 For all $A,L,J\in\mathbb Q^5$ and $t\in\mathbb Q$,
 $\mathrm{Rel}_{\mathtt{value.close\_coordinates}}(A,L,J,t)$ holds exactly when there are
 $a,l,j\in\mathbb Z$ with
+
 $$A=\iota(a),\quad L=\iota(l),\quad J=\iota(j),\quad a\ne0,\quad l\ne0,\quad |t-r(a,j)|<\epsilon_l ,$$
+
 with $r(a,j)=\frac12\operatorname{Tr}(z_j/z_a)$ and $\epsilon_l$ formed from the local parameter $z$ on
 multiples of the generator, extended by $z_0=0$ (so $r(a,0)=0$); $a,l$ and every nonzero $j$ are
 admissible by the nonzero-multiples lemma.

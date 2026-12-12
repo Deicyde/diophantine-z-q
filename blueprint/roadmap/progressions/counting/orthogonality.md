@@ -2,12 +2,17 @@
 
 Let $q\ge1$ and let $a$ be a unit modulo $q$, with inverse $a^{-1}$ modulo $q$. For real $x$
 put
+
 $$S_a(x)=\sum_{\substack{n\le x\\ n\equiv a\ (\mathrm{mod}\ q)}}\frac{\Lambda(n)}{n},\qquad
 S_\chi(x)=\sum_{n\le x}\frac{\chi(n)\Lambda(n)}{n}$$
+
 for each Dirichlet character $\chi$ modulo $q$. Then
+
 $$S_a(x)=\frac1{\varphi(q)}\sum_{\chi\bmod q}\chi(a^{-1})\,S_\chi(x),$$
+
 the sum running over the $\varphi(q)$ Dirichlet characters modulo $q$, where
 $\chi(a^{-1})=\chi(a)^{-1}=\overline{\chi(a)}$. Consequently, for all real $x,y$,
+
 $$S_a(x)-S_a(y)=\frac1{\varphi(q)}\,\mathrm{Re}\sum_{\chi\bmod q}\chi(a^{-1})
 \bigl(S_\chi(x)-S_\chi(y)\bigr).$$
 

@@ -11,7 +11,9 @@ coefficient at $n$ of the finite partial products is eventually constant, and $a
 value.
 
 Let $d$ be an odd squarefree natural number, $p$ a prime and $k\ge0$. Then
+
 $$a_{p^k}(C_d)=\text{the coefficient of }T^k\text{ in }P_{d,p}(T)^{-1},$$
+
 where $P_{d,p}$ is the [Euler polynomial](cd-euler-polynomial.md) of $C_d$ at $p$ (its constant
 coefficient is $1$, so it is invertible as a power series).
 

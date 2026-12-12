@@ -21,9 +21,13 @@ $X_9,\dots,X_{404}$.
 
 **Formula.** With $\beta_c=\bigwedge(\text{chain formula},\ \mathrm{eq}(N,\text{chain value}),\
 t\doteq c)$, the formula is
+
 $$\varphi=\bigwedge\Bigl(\langle\mathtt{member}[N]\rangle,\ \bigvee(\beta_0,\beta_{-15},\beta_{-20},\beta_{-24},\beta_{-30},\beta_{-60})\Bigr),$$
+
 and the polynomial is
+
 $$(8c_1-1641)^2+(4c_2+15465)^2+(32c_3-87483)^2+\kappa(\varphi)^2 .$$
+
 The generator equations stay outside the disjunction. The template expresses exactly the
 six branches $N=\iota(c)$ and $t=c$ for $c\in\{0,-15,-20,-24,-30,-60\}$.
 

@@ -2,7 +2,9 @@
 
 Let $x:\mathbb N\to\mathbb Q$ satisfy the three generator constraints of a model-evaluation
 recipe, $8x_{g_0}=1641$, $4x_{g_1}=-15465$ and $32x_{g_2}=87483$. Then
+
 $$\mathrm{ref}(-1)(x)=\iota(0),\qquad\mathrm{ref}(-2)(x)=\iota(1),\qquad\mathrm{ref}(-3)(x)=\iota(-1),$$
+
 that is, the codes of $O$, $P_0$ and $-P_0$. Explicitly
 $\iota(1)=(0,\ 1641/8,\ -145,\ -15465/4,\ 87483/32)$ and
 $\iota(-1)=(0,\ 1641/8,\ -145,\ 15465/4,\ -87483/32)$.

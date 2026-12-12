@@ -3,10 +3,13 @@
 *Rédei's formula* is the following assertion. Let $d$ be odd and squarefree, and let $B$ be a
 nonempty set of primes of $d$ whose product $d_B=\prod_{p\in B}p$ satisfies
 $d_B\equiv7$, $3$ or $1\pmod8$. Then
+
 $$g(d_B)\equiv g_d(B)\pmod 2,$$
+
 where $g(d_B)$ is the genus class number of $d_B$, the order of the subgroup of squares of the
 class group of $\mathbb Q(\sqrt{-d_B})$, and $g_d(B)\in\mathbb F_2$ is Rédei's $g$ of $B$ for the
 bits $a_{pq}$, $y_p$, $z_p$ of the primes of $d$:
+
 $$g_d(B)=\sum_{\rho\in B}y_\rho\,\kappa_\rho(B)\ \text{ if }y(B)=1,\qquad
 g_d(B)=\sum_{\rho\in B}z_\rho\,\kappa_\rho(B)\ \text{ if }y(B)=0.$$
 

@@ -3987,3 +3987,9 @@ import ZInQKernel.Contrib.OneProof.Ms3StageInverseD2.SwitchStage
 import ZInQKernel.Contrib.OneProof.Ms7Mx.CalB.Local.GoodRed
 import ZInQKernel.Contrib.OneProof.Ms7Mx.Shared.GCxTools
 import ZInQKernel.Contrib.OneProof.Ms7Mx.SlotView.Clr.FrobBaseChange
+import ZInQKernel.Contrib.OneProof.CasselsTate.FiniteSelmerPairing
+import ZInQKernel.Contrib.OneProof.CasselsTate.FromFiniteSelmer
+import ZInQKernel.Contrib.OneProof.CasselsTate.PrimaryFiniteLayer
+import ZInQKernel.Contrib.OneProof.CasselsTate.PrimaryPairingSum
+import ZInQKernel.Contrib.OneProof.CasselsTate.SelmerLayerDescent
+import ZInQKernel.Contrib.OneProof.CasselsTate.SelmerMultiplication

@@ -3,7 +3,9 @@
 Let $\pi$ be a set partition of a finite set $V$, and write $\pi(i)$ for the block containing $i$.
 For a map $f:V\to V$ and $B\subseteq V$ let $f|_B$ be the map equal to $f$ on $B$ and to the
 identity off $B$. For each block $B$ and each map $g$ let $h_B(g)\in\mathbb F_2$. Then
+
 $$\prod_{B\in\pi}\ \sum_{g}h_B(g)=\sum_f\ \prod_{B\in\pi}h_B(f|_B),$$
+
 where in the factor of $B$, $g$ runs over the forests on $B$, and $f$ runs over the forests on $V$
 with $f(i)\in\pi(i)$ for every $i$, that is, those that map every block into itself.
 

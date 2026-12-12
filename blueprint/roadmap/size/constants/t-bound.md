@@ -1,7 +1,9 @@
 # The cutoff is below a triple tower
 
 With $D$ and $G_0$ as defined,
+
 $$(96\cdot10^{13})^{13}\,D^{2210G_0^2D^3}<2^{D^8}<2^{2^{2^{9013}}} .$$
+
 With the closed form of $T$ this is the bound on $T$ in the literal cutoff.
 
 **Proof sketch.** Write $D$ symbolically and use $2^{2^{8008}}<D<2^{2^{9010}}$ and

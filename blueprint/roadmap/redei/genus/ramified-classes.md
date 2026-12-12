@@ -4,7 +4,9 @@ Let $n$ be odd and squarefree. Then $[\mathfrak p_p]^2=1$, so $c_p=[\mathfrak p_
 $p\in T_n$; and $\psi$ sends the basis vector $\delta_p$ (equal to $1$ at $p$ and $0$ elsewhere)
 to $[\mathfrak p_p]$. Let $e_n\in\mathbb F_2^{T_n}$ be $1$ at the primes dividing $n$ and $0$
 elsewhere (that is, at $2$ when $n\equiv1\pmod4$), the exponent vector of $(\omega)$. Then
+
 $$\psi(e_n)=1.$$
+
 This uses the following, for every $n\ge1$: for every finite set $S$ of natural numbers, the
 class of $\prod_{p\in S}\mathfrak p_p$ is $\prod_{p\in S}[\mathfrak p_p]$.
 

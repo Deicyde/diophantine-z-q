@@ -2,6 +2,7 @@
 
 Let $q\ge2^{16}$ be an integer and $a$ an integer coprime to $q$. Then at least $22$ primes
 $p\equiv a\pmod q$ satisfy
+
 $$q^2<p<2^{q^8} .$$
 
 **Proof sketch.** Put $M=\log q+3$ and $c=\min\bigl(1/(256M^7),1/(40q^{3/2})\bigr)$. By the

@@ -3,7 +3,9 @@
 For a natural number $d$ and a set $B$ of primes of $d$, the product $d_B=\prod_{p\in B}p$ is a
 positive integer, so its genus class number $g(d_B)$ is defined. The *genus sum of class numbers*
 of row 5b is
+
 $$T^{\rm Cl}_{5b}(d)=\sum_{\pi}\prod_{B\in\pi}g(d_B)\pmod 2,$$
+
 the sum over the set partitions $\pi$ of the primes of $d$ with exactly one block $B$ having
 $d_B\equiv7\pmod8$, exactly one having $d_B\equiv3\pmod8$, and every block having
 $d_B\equiv7$, $3$ or $1\pmod8$. These are the set partitions of the genus sum $T_{5b}(d)$; the

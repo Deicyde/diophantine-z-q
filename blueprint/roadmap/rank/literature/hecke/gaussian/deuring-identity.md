@@ -3,7 +3,9 @@
 For natural numbers $d$ and $n$ let $c_d(n)$ be the coefficients of
 [the standard Euler product](../../l-function-cd/l-series.md) of $C_d$ and $\lambda_d(n)$ the
 [Hecke coefficients](hecke-coefficients.md). *Deuring's identity* holds for $d$ if
+
 $$c_d(n)=\lambda_d(n)\qquad\text{for every }n\ge1.$$
+
 It says that $L(C_d,s)$ and the Hecke L-series $L(\psi_d,s)$ have the same coefficients; it is
 proved below for every squarefree $d\equiv1\pmod4$, from Gauss's point count.
 

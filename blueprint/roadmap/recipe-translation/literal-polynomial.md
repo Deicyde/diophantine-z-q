@@ -1,11 +1,15 @@
 # The specified polynomial
 
 The specified polynomial is
+
 $$P_*\in\mathbb Z[X_0,X_1,\dots,X_{292890231904}],$$
+
 the polynomial $[\![\mathtt{integers}]\!]$ of the root recipe of the construction, with every
 variable of index above $292890231904$ replaced by $0$ (by the witness accounting, no such
 variable occurs, so nothing is replaced). Unfolding the root,
+
 $$P_*=\mathtt{value}[X_1,X_2,X_3,X_4,X_5,X_0;6]^2 ,$$
+
 where $\mathtt{value}$ is the composition $\mathtt{member}$ and
 $\mathtt{value.exceptions}\times\mathtt{main}$, $\mathtt{main}$ combines $\mathtt{close}$ and
 $\mathtt{value.test}$, and $\mathtt{close}$ combines five signed encodings, the precision

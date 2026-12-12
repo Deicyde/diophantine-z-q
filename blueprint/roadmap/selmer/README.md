@@ -1,7 +1,5 @@
 # Proposition 0: the explicit system is the 2-Selmer group
 
-> **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
-
 The certified rank hypothesis CR₃, which the main theorem at the tag `route-k-final` derives from four statements about
 L-series, is stated on the explicit linear system
 $\Sigma(\mathcal C_d)$ of the [congruent-number route chapter](../route-k/README.md), built from classes modulo
@@ -13,6 +11,10 @@ $\mathrm{Sel}_2(C_d)$ has dimension $3$ and contains a class with $|a|\equiv7\pm
 class comes from a rational point.
 
 Throughout, $C_d$ is $y^2=x(x-d)(x+d)$, and $u\equiv v$ means that $u/v$ is a nonzero square.
+
+## Lean
+
+**The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 ## Coverings
 

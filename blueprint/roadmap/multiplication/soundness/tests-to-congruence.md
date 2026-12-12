@@ -4,7 +4,9 @@ Let $p>324$ be a prime, $\mathfrak p$ a prime of
 $\mathbb Z[s]$ above $p$, and $c\in\mathbb Z$ with $p\nmid c$. Let $n_1,n_2,n_3\in\mathbb Z$ and
 $h,z_1,z_2,z_3\in\mathbb Z$ with $h\ne0$, $h\ne c$, and let
 $\tau=\tau(h,z;\,c,cn_1,cn_2,cn_3)$ be the twelve test values. If
+
 $$v_{\mathfrak p}(\tau_j)\ge1\quad(1\le j\le8)\qquad\text{and}\qquad v_{\mathfrak p}(\tau_j)\ge25\quad(9\le j\le12),$$
+
 then $p^{25}\mid n_1n_2-n_3$.
 
 In the certificate $c=c_*$, and $p\nmid c_*$ holds for every $p\notin S_{\rm mul}$.

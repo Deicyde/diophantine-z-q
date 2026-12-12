@@ -2,7 +2,9 @@
 
 Let $\epsilon=1+s$, $\delta=3-s$ and $C=E_{-\delta^2}:y^2=x^3-\delta^2x$ over $K_0$. Then
 $\epsilon^4=17+12s$, $\epsilon^6=99+70s$, $\delta=\epsilon^4d$, and the map
+
 $$\theta:E(K_0)\to C(K_0),\qquad \theta(O)=O,\quad \theta(x,y)=(\epsilon^4x,\ \epsilon^6y)$$
+
 is an isomorphism of groups, with inverse $(x,y)\mapsto(\epsilon^{-4}x,\epsilon^{-6}y)$. It maps
 $E(K_0)[2]$ onto $C(K_0)[2]=\{O,(0,0),(\delta,0),(-\delta,0)\}$ and satisfies
 $\alpha_{-\delta^2}(\theta(P))=\alpha_{-d^2}(P)$ for every $P\in E(K_0)$.

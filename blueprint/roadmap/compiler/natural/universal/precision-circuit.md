@@ -9,13 +9,16 @@ circuit with $5$ inputs obtained from the universal halting circuit $\mathcal H$
    are listed as $0,\dots,8$ followed by the shifted explicit witnesses of $\mathcal H$, and
    the variable count is that of $\mathcal H$ plus $7$.
 2. *Nodes.* The node list of $\mathcal H$, in order, with the variable node of $X_0$ ($e$)
-   replaced by the constant node $c_3$, the variable node of $X_1$ ($n$) replaced by the
-   variable node of $X_5$, every other variable node and every call block start shifted by
-   $7$; followed by the variable nodes of $X_0,\dots,X_4$ and $X_6,X_7,X_8$, the constant
-   nodes $1,2,-1$, and, for $i=0,1,2,3$ with $t_4=X_4$ and $c_i=X_i$, the eight nodes of
-   $$\pi_i=2t_i+(-1)\cdot\bigl((c_i+t_{i+1})(c_i+t_{i+1}+1)+2t_{i+1}\bigr)$$
-   (no hash-consing in this appended part); finally the left-nested sum of squares
-   $\rho^2+\pi_0^2+\pi_1^2+\pi_2^2+\pi_3^2$, where $\rho$ is the root of $\mathcal H$, as root.
+    replaced by the constant node $c_3$, the variable node of $X_1$ ($n$) replaced by the
+    variable node of $X_5$, every other variable node and every call block start shifted by
+    $7$; followed by the variable nodes of $X_0,\dots,X_4$ and $X_6,X_7,X_8$, the constant
+    nodes $1,2,-1$, and, for $i=0,1,2,3$ with $t_4=X_4$ and $c_i=X_i$, the eight nodes of
+
+    $$\pi_i=2t_i+(-1)\cdot\bigl((c_i+t_{i+1})(c_i+t_{i+1}+1)+2t_{i+1}\bigr)$$
+
+    (no hash-consing in this appended part); finally the left-nested sum of squares
+    $\rho^2+\pi_0^2+\pi_1^2+\pi_2^2+\pi_3^2$, where $\rho$ is the root of $\mathcal H$, as root.
+
 3. *Power template.* The calls refer to the power template $\mathcal P$.
 
 This is the pinned five-input natural polynomial of input $\mathsf C$, defined by

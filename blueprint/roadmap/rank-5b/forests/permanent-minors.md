@@ -2,7 +2,9 @@
 
 Let $V$ be a finite set and $M$ a $V\times V$ matrix over $\mathbb F_2$. For $R,C\subseteq V$
 put
+
 $$\operatorname{per}M[R,C]=\sum_{\sigma}\prod_{i\in R}M_{i\sigma(i)},$$
+
 the sum over the bijections $\sigma:R\to C$. This is the minor of $M$ with rows $R$ and columns
 $C$ used below; it needs no signs and no ordering of $R$ and $C$. Then:
 

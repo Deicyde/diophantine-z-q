@@ -2,10 +2,13 @@
 
 Let $q\ge1$ and let $\chi$ be a Dirichlet character modulo $q$ with $\chi^2\ne\chi_0$ (so
 $\chi$ takes a nonreal value). Put $M=\log q+3$. Then
+
 $$|L(1,\chi)|\ge\frac1{256\,M^7}.$$
 
 **Proof sketch.** For every real $x>0$ the Euler product gives the classical inequality
+
 $$|L(1+x,\chi_0)|^3\,|L(1+x,\chi)|^4\,|L(1+x,\chi^2)|\ge1,$$
+
 from $3+4\cos\theta+\cos2\theta\ge0$. Take $0<x\le1$. Then $|L(1+x,\chi_0)|\le1+1/x\le2/x$,
 $|L(1+x,\chi^2)|\le M$ since $\chi^2$ is nonprincipal, and
 $|L(1+x,\chi)|\le|L(1,\chi)|+xM^2$ by the variation bound. If $|L(1,\chi)|\le xM^2$, then

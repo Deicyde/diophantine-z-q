@@ -2,20 +2,26 @@
 
 Let $\mathcal C$ be a configuration on $S=S'\sqcup\{g\}\sqcup G\sqcup R$, where
 $R=\{r_\ell:\ell\in G\}$ consists of glue primes ($c_{r_\ell}=1$) with
+
 $$[r_\ell/\ell]=[r_\ell/g]=1,\qquad[r_\ell/z]=0\text{ for every other }z\in S .$$
+
 Put $X=G\cup\{g\}$. Let $\mathcal C^*$ be the configuration on $S'\sqcup\{g^*\}$ that agrees with
 $\mathcal C$ on $S'$ and has
+
 $$c_{g^*}=c_g\prod_{\ell\in G}c_\ell,\qquad[y/g^*]=\sum_{x\in X}[y/x],\qquad
 [g^*/y]=\sum_{x\in X}[x/y]\qquad(y\in S');$$
+
 it satisfies reciprocity because $\lambda$ is additive on odd classes, and
 $c(\mathcal C^*)=c(\mathcal C)$. Then the map $\Phi$ that keeps $a_0,a_1,b_0,b_1$ and
 $u|_{S'}$, $v|_{S'}$ and sends $u_g,v_g$ to $u_{g^*},v_{g^*}$ is a bijection from the solutions
 of $\Sigma(\mathcal C)$ onto those of $\Sigma(\mathcal C^*)$. Its inverse sets $u_x=u_{g^*}$,
 $v_x=v_{g^*}$ for $x\in X$ and, for $\ell\in G$,
+
 $$\begin{aligned}
 u_{r_\ell}&=\sum_{y\in S'}[y/\ell](u_y+u_{g^*})+u_{g^*}+\lambda_\ell(v_{g^*}+a_0),&&(2.1)\\
 v_{r_\ell}&=\sum_{y\in S'}[y/\ell](v_y+v_{g^*})+v_{g^*}+\mu_\ell u_{g^*}+\lambda_\ell(v_{g^*}+b_0)+b_1\mu_\ell.&&(2.2)
 \end{aligned}$$
+
 In particular the two systems have the same number of solutions.
 
 **Proof sketch.** (1) For $\ell\in G$ the row $\mathrm{E1}_{r_\ell}$ reads

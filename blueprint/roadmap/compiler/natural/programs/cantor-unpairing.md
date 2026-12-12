@@ -9,9 +9,11 @@
 3. For natural $a,b,t$: $2t-(a+b)(a+b+1)-2b=0$ (in $\mathbb Z$) if and only if
    $t=\operatorname{pair}(a,b)$.
 4. Consequently, for $c\in\mathbb N^5$ and $t_4=c_4$, the four pairing equations
-   $$2t_i=(c_i+t_{i+1})(c_i+t_{i+1}+1)+2t_{i+1}\qquad(0\le i<4)$$
-   have exactly one natural solution $(t_0,t_1,t_2,t_3)$, namely
-   $t_i=\operatorname{pair}(c_i,t_{i+1})$, and then $t_0=\operatorname{enc}_5(c)$.
+
+    $$2t_i=(c_i+t_{i+1})(c_i+t_{i+1}+1)+2t_{i+1}\qquad(0\le i<4)$$
+
+    have exactly one natural solution $(t_0,t_1,t_2,t_3)$, namely
+    $t_i=\operatorname{pair}(c_i,t_{i+1})$, and then $t_0=\operatorname{enc}_5(c)$.
 
 **Proof sketch.** (1) $(a+b)(a+b+1)$ is even; the interval bounds follow from $0\le b\le a+b$,
 and disjointness of consecutive intervals gives injectivity (equal pairs have equal

@@ -1,7 +1,5 @@
 # The main theorem from the $j$-form and the L-series statements
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The target statement holds under each of the following three sets of hypotheses:
 
 1. the minimal height hypothesis, Tian–Yuan–Zhang's row 5b, the functional equation of $L(C_d,s)$
@@ -29,11 +27,13 @@ differentiable everywhere, with $F(s)=L(E,s)$ for $\operatorname{Re}s>3/2$. The 
 - CR₃^TYZ_Cl,Rk: for every squarefree natural number $d\equiv5\pmod8$ with $T^{\rm Cl}_{5b}(d)=1$,
   $C_d(\mathbb Q)$ has a point of infinite order;
 - the $j$-form at $S_{\rm mul}$: for every $u\in\mathbb Q\setminus\mathcal C$,
-  $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\,\max\bigl(1,C_{\rm cm},Q_D^{17}\bigr)\,M_{S_{\rm mul}}(u)^{24},$$
-  where $J$ is [the Hauptmodul value](j-form/hauptmodul-value.md), and $\mathcal C$, $h$,
-  $C_{\rm cm}$, $Q_D$, $S_{\rm mul}$ and $M_S(u)$ are as in
-  [the minimal height hypothesis](../multiplication/certificate/six-contact-min.md) and
-  [the $j$-form of the height hypothesis](j-form/j-height-bound.md).
+
+    $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\,\max\bigl(1,C_{\rm cm},Q_D^{17}\bigr)\,M_{S_{\rm mul}}(u)^{24},$$
+
+    where $J$ is [the Hauptmodul value](j-form/hauptmodul-value.md), and $\mathcal C$, $h$,
+    $C_{\rm cm}$, $Q_D$, $S_{\rm mul}$ and $M_S(u)$ are as in
+    [the minimal height hypothesis](../multiplication/certificate/six-contact-min.md) and
+    [the $j$-form of the height hypothesis](j-form/j-height-bound.md).
 
 The functional equation, with root number $-1$ for squarefree $d\equiv5\pmod8$, is proved here
 from Gauss's count
@@ -77,6 +77,12 @@ $(40\cdot10^4\cdot2^{24}+22+450)/12\le2\cdot10^{13}$ gives the bound
 $H_6(D)\,M_{S_{\rm mul}}(u)^{24}$. In each of the three cases this yields the
 minimal height hypothesis and CR₃^TYZ_Cl,Rk, and the third form of
 [the main theorem from the positive-rank forms](main-theorem-positive-rank.md) applies.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_tyzRow5b_functionalEquation5_grossZagier`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_jHeightBound_certifiedRankTYZClRk`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_jHeightBound_tyzRow5b_functionalEquation5_grossZagier`.
 
 ## Depends on
 

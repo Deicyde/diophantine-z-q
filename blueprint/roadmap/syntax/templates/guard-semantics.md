@@ -1,8 +1,10 @@
 # Semantics of the guard template
 
 For all $P_0,P_1,P_2\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{multiply.guard}}(P_0,P_1,P_2)\iff\neg\,\exists\,(a,b,c)\in\mathbb Z^3:\
 |a|,|b|,|c|\le T,\ ab\ne c,\ (P_0,P_1,P_2)=(\iota(a),\iota(b),\iota(c)).$$
+
 That is, the zero set of $G_T$ over $\mathbb Q$ is exactly the finite set of false triples
 of codes in the box, and the guard holds exactly off that set. Nothing here bounds or
 evaluates $T$.

@@ -3,8 +3,10 @@
 Let $K$ be a field, $b,e\in K$, and $E_b:y^2=x^3+bx$. Write $K^\times/K^{\times2}$
 multiplicatively, and let the class of $0$ be $1$. The *Kummer map at $e$* is the map
 $\kappa_{b,e}:E_b(K)\to K^\times/K^{\times2}$ given by
+
 $$\kappa_{b,e}(O)=1,\qquad
 \kappa_{b,e}\bigl((x,y)\bigr)=\begin{cases}3e^2+b, & x=e,\\ x-e, & x\ne e,\end{cases}$$
+
 with the values read modulo squares.
 
 Suppose that $e$ is a root of the cubic, $e^3+be=0$. Then $(e,0)$ satisfies the equation of $E_b$,

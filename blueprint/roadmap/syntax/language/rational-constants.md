@@ -8,7 +8,9 @@ $x_{c_i}=u_i/q_i$ for every $i$ and $\varphi$ holds at $x$. The equations are co
 whole template, outside every disjunction of $\varphi$, so they constrain every branch.
 
 For the cached coordinates of the generator, the three equations
+
 $$8g_0=1641,\qquad 4g_1=-15465,\qquad 32g_2=87483$$
+
 hold exactly when $(g_0,g_1,g_2)=(1641/8,\,-15465/4,\,87483/32)$, and then
 $(0,g_0,-145,g_1,g_2)$ has $x$-coordinate $1641/8-145s=(1641-1160s)/8$ and $y$-coordinate
 $-15465/4+(87483/32)s=(-123720+87483s)/32$, the coordinates of $P_0$.

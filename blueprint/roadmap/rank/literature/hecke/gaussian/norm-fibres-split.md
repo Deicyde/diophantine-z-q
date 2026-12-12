@@ -8,6 +8,7 @@ Let $p\equiv1\pmod4$ be prime and $a,b$ natural numbers with $a^2+b^2=p$; put $\
 $\bar\pi$ are prime elements of $\mathbb Z[i]$; (e) $p=\pi\bar\pi$; (f) every
 $\gamma\in\mathbb Z[i]$ with $p\mid N(\gamma)$ is divisible by $\pi$ or by $\bar\pi$, and by both
 exactly when $p\mid\gamma$; (g) for every $f:\mathbb Z^2\to\mathbb C$,
+
 $$\sum_{\alpha\in A_p}f(\alpha)=\sum_{e\in U}f(e\pi)+\sum_{e\in U}f(e\bar\pi).$$
 
 **Proof sketch.** (a) $a=0$ or $b=0$ makes $p$ a square; $a=b$ makes $p=2a^2$ even. (b), (e) Direct. (c) If

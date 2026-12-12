@@ -1,8 +1,10 @@
 # Raw addition on canonical codes
 
 For all $P,Q\in E(K_0)$ and every $r\in\mathbb Q^5$,
+
 $$\mathrm{Rel}_{\mathtt{raw\_add}}\bigl(\operatorname{code}(P),\operatorname{code}(Q),r\bigr)\iff
 r=\operatorname{code}(P+Q),$$
+
 where $\mathrm{Rel}_{\mathtt{raw\_add}}(p,q,r)$ means that the polynomial of the raw addition
 template vanishes at $(p,q,r)$ and some rational values of its six witnesses (two slope
 pairs $m_g,m_d$ and two inverse witnesses $u_g,u_d$). No assumption beyond $P,Q\in E(K_0)$

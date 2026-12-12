@@ -1,19 +1,24 @@
 # The coefficients of $L(C_d,s)$ at primes as point counts
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem.
-
 With $a_n(C_d)$ the coefficients of $L(C_d,s)$ as in
 [the coefficients at prime powers](prime-power-coefficients.md), and $p$ a prime:
 
 1. If $d$ is odd and squarefree, then
-   $$a_p(C_d)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-\#C_d(\mathbb F_p) & \text{if } p\nmid2d,\end{cases}$$
-   where $\#C_d(\mathbb F_p)$ is the number of points of $y^2=x^3-d^2x$ over $\mathbb F_p$, the point
-   at infinity included.
+
+    $$a_p(C_d)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-\#C_d(\mathbb F_p) & \text{if } p\nmid2d,\end{cases}$$
+
+    where $\#C_d(\mathbb F_p)$ is the number of points of $y^2=x^3-d^2x$ over $\mathbb F_p$, the point
+    at infinity included.
+
 2. If $d$ is odd and squarefree and $p\mid2d$, then $a_p(C_d)=0$.
 3. For every natural number $d$ with $p\nmid2d$,
-   $$\#C_d(\mathbb F_p)=\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}+1 .$$
+
+    $$\#C_d(\mathbb F_p)=\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}+1 .$$
+
 4. If $d$ is odd and squarefree and $p\nmid2d$, then
-   $$a_p(C_d)=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}.$$
+
+    $$a_p(C_d)=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}.$$
+
 5. For every field $F$, the map $t\mapsto(t^2,t^3)$ is a bijection from $F$ onto the solutions of
    $y^2=x^3$ in $F^2$, with inverse $(x,y)\mapsto y/x$ for $x\ne0$ and $(0,0)\mapsto0$; so
    $\#\{(x,y)\in F^2:\ y^2=x^3\}=\#F$.
@@ -23,7 +28,8 @@ With $a_n(C_d)$ the coefficients of $L(C_d,s)$ as in
 8. If $d$ is odd and squarefree and $p\mid2d$, then
    $a_p(C_d)=0=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}$.
 9. If $d$ is odd and squarefree, then for every prime $p$
-   $$a_p(C_d)=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}.$$
+
+    $$a_p(C_d)=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}.$$
 
 So the point-count formula (4) holds at every prime (9): at the primes $p\mid2d$ both sides are
 $0$ (8).
@@ -43,6 +49,8 @@ $(1,0)$. (8) By (2), $a_p(C_d)=0$. A prime dividing $2d$ divides $2$ or $d$: if 
 the count $2=p$; if $p\mid d$, (6) gives $p$. (9) Split on whether $p\mid2d$: (8) and (4).
 
 ## Lean
+
+**Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem.
 
 Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
 `ZInQ.Contrib.PSide.cuspEquiv`, `ZInQ.Contrib.PSide.natCard_cusp`, `ZInQ.Contrib.PSide.natCard_cd_of_dvd`, `ZInQ.Contrib.PSide.natCard_cd_two`, `ZInQ.Contrib.PSide.LFunction_cd_apply_prime_eq_sub_card_of_dvd`, `ZInQ.Contrib.PSide.LFunction_cd_apply_prime_eq_sub_card_all`.

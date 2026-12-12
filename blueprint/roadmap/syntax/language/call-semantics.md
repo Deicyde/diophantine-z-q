@@ -3,9 +3,12 @@
 Let $\tau$ be a template or recipe with $p$ parameters, $v$ variables and $m=v-p$
 witnesses, all of whose variables have index below $v$. Let $g_0,\dots,g_{p-1}$ be
 polynomials, $w\in\mathbb N$ and $x:\mathbb N\to\mathbb Q$. Then
+
 $$\tau[g;w]\,(x)=[\![\tau]\!]\,(g_0(x),\dots,g_{p-1}(x),x_w,x_{w+1},\dots,x_{w+m-1}).$$
+
 Consequently, if none of the variables $X_w,\dots,X_{w+m-1}$ occurs in any $g_i$, then for
 every assignment $x$ of the remaining variables
+
 $$\bigl(\exists\,y_0,\dots,y_{m-1}\in\mathbb Q:\ \tau[g;w]\,(x[X_{w+j}\mapsto y_j])=0\bigr)
 \iff\mathrm{Rel}_\tau(g_0(x),\dots,g_{p-1}(x)).$$
 

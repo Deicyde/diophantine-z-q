@@ -2,9 +2,13 @@
 
 Let $K$ be a field, $I$ a finite index set, $A$ an $I\times I$ matrix over $K$ and
 $u,w\in K^I$. Write $A^{(j\leftarrow u)}$ for $A$ with column $j$ replaced by $u$. Then
+
 $$\det(A+uw^{\mathsf T})=\det A+\sum_{j\in I}w_j\det A^{(j\leftarrow u)}.$$
+
 If moreover $Ax=u$ for some $x\in K^I$, then
+
 $$\det(A+uw^{\mathsf T})=\det A\,(1+w\cdot x).$$
+
 No invertibility is assumed. The determinant is additive in a column over finite sums: if column
 $j$ of $A$ is replaced by $\sum_{u\in T}f_u$, the determinant is
 $\sum_{u\in T}\det A^{(j\leftarrow f_u)}$.

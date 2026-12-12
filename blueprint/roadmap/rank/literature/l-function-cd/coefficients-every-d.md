@@ -1,7 +1,5 @@
 # The coefficients $c_d(n)$ for every $d$
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $d$ be a natural number and $c_d(n)$ the numbers of
 [the standard Euler product](l-series.md). For a prime $p$ let $Q_{d,p}(T)=P_{d,p}(T)^{-1}$ be the
 inverse, as a power series with integer coefficients, of the
@@ -13,9 +11,12 @@ identification with $L(C_d,s)$, items (1) to (6) hold for every $d$, even or not
    arithmetic function.
 3. For a prime $p$ and $k\ge0$, $c_d(p^k)$ is the coefficient of $T^k$ in $Q_{d,p}(T)$.
 4. For a prime $p$,
-   $$c_d(p)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-N_d(p) & \text{if } p\nmid2d,\end{cases}$$
-   with $N_d(p)$ the number of points of the [model $y^2=x^3-d^2x$](cd-model.md) over
-   $\mathbb Z/p\mathbb Z$, the point at infinity included.
+
+    $$c_d(p)=\begin{cases}0 & \text{if } p\mid2d,\\ p+1-N_d(p) & \text{if } p\nmid2d,\end{cases}$$
+
+    with $N_d(p)$ the number of points of the [model $y^2=x^3-d^2x$](cd-model.md) over
+    $\mathbb Z/p\mathbb Z$, the point at infinity included.
+
 5. If $p$ is a prime with $p\mid2d$ and $k\ge1$, then $c_d(p^k)=0$.
 6. If a prime $p$ with $p\mid2d$ divides $n$, then $c_d(n)=0$. In particular $c_d(n)=0$ for every
    even $n$.
@@ -33,6 +34,12 @@ $Q_{d,p}=1$, whose coefficient of $T^k$ is $0$ for $k\ge1$; apply (3). (6) If $n
 Otherwise write $n=p^km$ with $p\nmid m$; $k\ge1$ since $p\mid n$. By (2) and (5),
 $c_d(n)=c_d(p^k)c_d(m)=0$. For even $n$ take $p=2$, which divides $2d$. (7) For $n\ne0$ both sides
 are the same product, by [every coefficient](coefficients.md) (2); at $n=0$ both are $0$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.cdLocalSeries`, `ZInQ.Contrib.PSide.cdCoeff_zero`, `ZInQ.Contrib.PSide.cdCoeff_one`, `ZInQ.Contrib.PSide.cdArith`, `ZInQ.Contrib.PSide.cdCoeff_mul`, `ZInQ.Contrib.PSide.isMultiplicative_cdArith`, `ZInQ.Contrib.PSide.cdCoeff_prime_pow`, `ZInQ.Contrib.PSide.cdCoeff_prime`, `ZInQ.Contrib.PSide.cdCoeff_prime_pow_of_dvd`, `ZInQ.Contrib.PSide.cdCoeff_eq_zero_of_dvd`, `ZInQ.Contrib.PSide.cdCoeff_eq_zero_of_even`, `ZInQ.Contrib.PSide.LFunction_cd_eq_cdCoeff`.
 
 ## Depends on
 

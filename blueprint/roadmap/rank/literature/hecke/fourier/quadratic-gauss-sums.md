@@ -13,7 +13,8 @@ $g=\sum_{t\in\mathbb F_p}\chi(t)e(t)$ the quadratic Gauss sum.
    $n\in\mathbb F_p$.
 5. If $p\ne2$, then $g^2=\chi(-1)\,p$ and $g\ne0$.
 6. (The two-dimensional quadratic Gauss sum.) If $p\ne2$, then for all $n_1,n_2\in\mathbb F_p$
-   $$\sum_{x,y\in\mathbb F_p}\chi(x^2+y^2)\,e(xn_1+yn_2)=p\,\chi(n_1^2+n_2^2).$$
+
+    $$\sum_{x,y\in\mathbb F_p}\chi(x^2+y^2)\,e(xn_1+yn_2)=p\,\chi(n_1^2+n_2^2).$$
 
 **Proof sketch.** (1) Properties of the quadratic character; for $w\ne0$,
 $\chi(w^{-1})\chi(w)=1$ and $\chi(w)^2=1$. For prime $p$ the Jacobi symbol is the Legendre symbol.

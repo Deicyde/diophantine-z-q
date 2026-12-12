@@ -2,7 +2,9 @@
 
 Let $q\ge1$ and let $\chi$ be a nonprincipal Dirichlet character modulo $q$. For every real
 $x$,
+
 $$\Bigl|\sum_{1\le n\le x}\chi(n)\Bigr|\le q .$$
+
 More generally $\bigl|\sum_{a\le n<b}\chi(n)\bigr|\le q$ and
 $\bigl|\sum_{a<n\le b}\chi(n)\bigr|\le q$ for all integers $a,b\ge0$ (the sums are empty
 when $b\le a$). The sum of $\chi$ over any $q$ consecutive integers $a\le n<a+q$ is $0$.

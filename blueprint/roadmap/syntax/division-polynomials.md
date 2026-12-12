@@ -2,13 +2,19 @@
 
 Let $R$ be a commutative ring and $A\in R$. The normalized division polynomials
 $f_n\in R[x]$, $n\ge0$, of $y^2=x^3+Ax$ are defined by
+
 $$f_0=0,\quad f_1=f_2=1,\quad f_3=3x^4+6Ax^2-A^2,\quad f_4=2(x^6+5Ax^4-5A^2x^2-A^3),$$
+
 and, for larger indices,
+
 $$f_{2m}=f_m\bigl(f_{m+2}f_{m-1}^2-f_{m-2}f_{m+1}^2\bigr)\qquad(m\ge3),$$
+
 $$f_{2m+1}=\begin{cases}D_0L-R_m,& m\text{ even},\\ L-D_0R_m,& m\text{ odd},\end{cases}\qquad(m\ge2),$$
+
 where $L=f_{m+2}f_m^3$, $R_m=f_{m-1}f_{m+1}^3$ and $D_0=16(x^3+Ax)^2$. The recursion
 terminates because every index on the right is smaller than the index on the left for
 $n\ge5$. The division polynomials $\psi_n\in R[x,y]$, $n\in\mathbb Z$, are
+
 $$\psi_n=f_n\ (n\ge0\text{ odd}),\qquad\psi_n=2y\,f_n\ (n\ge0\text{ even}),\qquad\psi_{-n}=-\psi_n .$$
 
 **Components.** Take $R=\mathbb Z[x_0,x_1,y_0,y_1][s]/(s^2-2)$, whose elements are pairs

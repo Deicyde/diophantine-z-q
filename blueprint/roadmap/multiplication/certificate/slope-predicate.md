@@ -5,16 +5,22 @@ $\mathrm{Slope}(t,\ell;c)$ holds when all of the following hold:
 
 1. $t\notin\mathcal C\cup\{1\}$ and $\ell\ne0$;
 2. there are $\eta\in\{1,-1\}$ and $q\in\mathbb Q$ such that, with
-   $$R_0=\frac{\eta F(t)}{(t-1)^8},\qquad a=1-R_0q^2,\qquad R=\ell^2a^2R_0,$$
-   one has $a\ne0$;
+
+    $$R_0=\frac{\eta F(t)}{(t-1)^8},\qquad a=1-R_0q^2,\qquad R=\ell^2a^2R_0,$$
+
+    one has $a\ne0$;
+
 3. there are, for $g=1,\dots,6$, integers $h_g,z_{g,1},z_{g,2},z_{g,3}$ with $h_g\ne0$ and
-   $h_g\ne c_0$ such that, with the test values $D_{gj}=\tau_j(h_g,z_g;c)\in K_0$ and the
-   normalized values
-   $$C_{gj}=\frac{D_{gj}}{R_0^{k_j}(t-1)^{k_j+1}}\qquad(k_j=1\text{ for }j\le8,\ k_j=25\text{ for }j\ge9),$$
-   the elements $W_g=\prod_{j=1}^{12}\bigl(1+RC_{gj}^2\bigr)$ of $K_0$ and
-   $\Theta=\operatorname{Tr}\sum_{g=1}^6W_g^{-1}\in\mathbb Q$ satisfy $W_g\ne0$ for every $g$,
-   $\Theta\ne0$, and
-   $$\Phi\bigl(R/\Theta^2\bigr).$$
+    $h_g\ne c_0$ such that, with the test values $D_{gj}=\tau_j(h_g,z_g;c)\in K_0$ and the
+    normalized values
+
+    $$C_{gj}=\frac{D_{gj}}{R_0^{k_j}(t-1)^{k_j+1}}\qquad(k_j=1\text{ for }j\le8,\ k_j=25\text{ for }j\ge9),$$
+
+    the elements $W_g=\prod_{j=1}^{12}\bigl(1+RC_{gj}^2\bigr)$ of $K_0$ and
+    $\Theta=\operatorname{Tr}\sum_{g=1}^6W_g^{-1}\in\mathbb Q$ satisfy $W_g\ne0$ for every $g$,
+    $\Theta\ne0$, and
+
+    $$\Phi\bigl(R/\Theta^2\bigr).$$
 
 Here $F(t)=t(t+15)(t+20)(t+24)(t+30)(t+60)$, $\Phi$ is the rational solubility of the pole
 polynomial, and $\operatorname{Tr}(u+vs)=2u$. Since $F(t)\ne0$, $\ell\ne0$ and $a\ne0$, the pole

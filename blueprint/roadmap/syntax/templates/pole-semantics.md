@@ -1,7 +1,9 @@
 # Semantics of the pole template
 
 For every $B\in\mathbb Q$,
+
 $$\mathrm{Rel}_{\mathtt{pole}}(B)\iff\Phi(B),$$
+
 where $\Phi(B)$ is the statement that the pole polynomial $Q_{\rm pole}$ of pole completeness
 has a rational zero with input $B$: there are $b_0,\dots,b_5,e,z,r_1,r_2,w\in\mathbb Q$ with
 $Q_{\rm pole}(B;b,e,z,r_1,r_2,w)=0$.

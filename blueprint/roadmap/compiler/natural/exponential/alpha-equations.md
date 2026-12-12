@@ -2,11 +2,13 @@
 
 For natural numbers $X,b,N$, the *alpha formula* $\mathrm{Alpha}(X,b,N)$ is the statement that
 there are natural numbers $r,s,t,u,v,w,x,y$ satisfying the fifteen conditions (C.2):
+
 $$\begin{gathered}
 b>3,\quad u^2+t^2=1+but,\quad s^2+r^2=1+bsr,\quad r<s,\quad u^2\mid s,\quad v+2r=bs,\\
 w\equiv b\pmod v,\quad w\equiv2\pmod u,\quad w>2,\quad x^2+y^2=1+wxy,\\
 2X<u,\quad 2X<v,\quad x\equiv X\pmod v,\quad 2N<u,\quad x\equiv N\pmod u .
 \end{gathered}$$
+
 Here $p\equiv q\pmod M$ means $p\bmod M=q\bmod M$ for natural numbers (so for $M=0$ it
 means $p=q$), and $p\mid q$ is divisibility in $\mathbb N$.
 

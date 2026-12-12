@@ -3,6 +3,7 @@
 Assume [Cassels' Theorem 1.1](cited-inputs.md). Let $\ell$ be a positive squarefree integer with
 $\ell\equiv11\pmod{12}$ and $E_\ell:y^2=x(x-\ell)(x+3\ell)$. Then there is a biadditive pairing
 $b:Ш(E_\ell/\mathbb Q)\times Ш(E_\ell/\mathbb Q)\to\mathbb Q/\mathbb Z$ such that:
+
 - $b(x,x)=0$ for every $x$;
 - $b(x,y)=0$ for every $y$ whenever $x$ lies in the maximal divisible subgroup;
 - if $b(x,y)=0$ for every $y$, then $x$ is infinitely divisible: for every $n\ge1$ there is $g$ with

@@ -5,11 +5,15 @@ Let $E:y^2=x^3+Ax$ over $K_0$ with $A=-d^2$, and $P_0$ the fixed point.
 1. For an affine point $P=(x,y)\in E(K_0)$ with $y\ne0$ put $z(P)=-x/y\in K_0$. Such a point
    has $x\ne0$ (if $x=0$ then $y^2=0$), so $z(P)\ne0$; and $z(-P)=-z(P)$.
 2. An index $k\in\mathbb Z$ is *admissible* if $[k]P_0$ is an affine point with nonzero
-   ordinate. For admissible $k$ write
-   $$z_k=z([k]P_0)=u_k+v_ks\quad(u_k,v_k\in\mathbb Q),\qquad \epsilon_k=|u_k|+|v_k|>0 .$$
+    ordinate. For admissible $k$ write
+
+    $$z_k=z([k]P_0)=u_k+v_ks\quad(u_k,v_k\in\mathbb Q),\qquad \epsilon_k=|u_k|+|v_k|>0 .$$
+
 3. For admissible $a$ and $j$ put
-   $$r(a,j)=\tfrac12\operatorname{Tr}_{K_0/\mathbb Q}\frac{z_j}{z_a}\in\mathbb Q,$$
-   the rational component of $z_j/z_a$.
+
+    $$r(a,j)=\tfrac12\operatorname{Tr}_{K_0/\mathbb Q}\frac{z_j}{z_a}\in\mathbb Q,$$
+
+    the rational component of $z_j/z_a$.
 
 This is a definition. The manuscript defines $z$ on nonzero multiples of $P_0$, where it is
 well defined because $P_0$ has infinite order (no nonzero multiple is the identity or a

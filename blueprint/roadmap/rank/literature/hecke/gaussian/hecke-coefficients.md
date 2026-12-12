@@ -1,8 +1,10 @@
 # The coefficients of the Hecke L-series $L(\psi_d,s)$
 
 For natural numbers $d$ and $n$ the *Hecke coefficient* is
+
 $$\lambda_d(n)=\frac14\sum_{\alpha\in A_n}\left(\frac{N(\alpha)}{d}\right)u(\alpha)\,\alpha
 =\frac14\sum_{\alpha\in A_n}\psi_d(\alpha),$$
+
 with $A_n$ the [Gaussian integers of norm $n$](norm-fibres.md), $u$ the
 [primary unit](primary-unit.md) and $\psi_d$ the [Hecke character](hecke-character.md). The factor
 $\frac14$ accounts for the four generators of each ideal of $\mathbb Z[i]$; the Dirichlet series

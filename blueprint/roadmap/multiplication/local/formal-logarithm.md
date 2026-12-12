@@ -2,7 +2,9 @@
 
 In the setting of the formal group law $F$ of $W:y^2=x^3+Ax$ over the complete field $K$, let
 $p>0$ be the residue characteristic and $e=v(p)\ge1$. There is a power series
+
 $$\log(T)=\sum_{r\ge1}\frac{b_{r-1}}{r}\,T^r\in K[[T]],\qquad b_i\in\mathcal O,\ b_0=1,$$
+
 such that:
 
 1. $\log(F(T_1,T_2))=\log(T_1)+\log(T_2)$ in $K[[T_1,T_2]]$, and $\frac{d}{dT}\log(T)\,dT$ is the

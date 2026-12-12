@@ -3,7 +3,8 @@
 1. Let $A,B\in\mathbb Q$ with $v_2(A)=0$ and $v_2(B)\ge0$ (so $A+Bs$ is a unit at the prime
    $(s)$). Then $v_s\bigl((A+Bs)^2+1\bigr)=2$ if $v_2(B)\ge1$, and $=3$ if $v_2(B)=0$.
 2. Consequently, for $a,b\in\mathbb Z[s]$ with $s\nmid a$ and $s\nmid b$,
-   $$v_s\bigl(a^2+\delta^2b^2\bigr)\in\{2,3\}.$$
+
+    $$v_s\bigl(a^2+\delta^2b^2\bigr)\in\{2,3\}.$$
 
 **Proof sketch.** (1) $(A+Bs)^2+1=(A^2+2B^2+1)+2ABs$. A $2$-adic unit has
 $A^2\equiv1\pmod 8$. If $B$ is even, the rational part is $\equiv2\pmod8$, of $2$-adic

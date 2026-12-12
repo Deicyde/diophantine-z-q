@@ -6,9 +6,11 @@ With $a_n(E)$ the coefficients of $L(E,s)$ as in
 1. For every Weierstrass equation $E$ over $\mathbb Q$, the function $n\mapsto a_n(E)$ is
    multiplicative: $a_1(E)=1$ and $a_{mn}(E)=a_m(E)a_n(E)$ for coprime $m$ and $n$.
 2. If $d$ is odd and squarefree and $n\ne0$, then
-   $$a_n(C_d)=\prod_{p^k\parallel n}\bigl(\text{the coefficient of }T^k\text{ in }P_{d,p}(T)^{-1}\bigr),$$
-   the product over the primes $p$ dividing $n$, with $p^k$ the exact power of $p$ dividing $n$,
-   and $P_{d,p}$ the [Euler polynomial](cd-euler-polynomial.md) of $C_d$ at $p$.
+
+    $$a_n(C_d)=\prod_{p^k\parallel n}\bigl(\text{the coefficient of }T^k\text{ in }P_{d,p}(T)^{-1}\bigr),$$
+
+    the product over the primes $p$ dividing $n$, with $p^k$ the exact power of $p$ dividing $n$,
+    and $P_{d,p}$ the [Euler polynomial](cd-euler-polynomial.md) of $C_d$ at $p$.
 
 **Proof sketch.** (1) The factor at a place $v$ has coefficient $1$ at $1$ (the constant coefficient
 of $f_v(T)^{-1}$ is $1$) and is supported on the powers of $q_v=p_v$, a prime, so it is

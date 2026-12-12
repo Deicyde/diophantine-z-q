@@ -1,6 +1,7 @@
 # Size of the guard polynomial
 
 For every integer $T\ge0$, the false-triple product $G_T\in\mathbb Z[X_1,\dots,X_{15}]$ satisfies
+
 $$\deg G_T\le16(T+1)^3,\qquad\|G_T\|_1\le2^{2^{39}(T+1)^6}.$$
 
 **Proof sketch.** $G_T$ is a product of at most $(2T+1)^3\le8(T+1)^3$ factors, one for each

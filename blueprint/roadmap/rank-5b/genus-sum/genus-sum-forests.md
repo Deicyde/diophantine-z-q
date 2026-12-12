@@ -1,7 +1,9 @@
 # The genus sum as a forest sum
 
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity, with $y(V)=0$. Then
+
 $$T_{5b}=\sum_f\Bigl(\sum_{k\in R}y_kz^{R\setminus k}\Bigr)\mathrm{wt}(f)\prod_{\rho\in R}y(T_\rho),$$
+
 the sum over the forests $f$ on $V$, with $R$ the root set of $f$, $z^S=\prod_{\rho\in S}z_\rho$
 and $T_\rho$ the tree of $\rho$.
 

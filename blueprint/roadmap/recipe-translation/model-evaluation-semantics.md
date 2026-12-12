@@ -7,11 +7,14 @@ nodes, and let $\rho$ be its translation, with a table of nontrivial constants t
 $(4,2,3,c_3,1399)$ containing the constants of $\mathcal N$.
 
 1. *Zero mode, natural inputs.* For all $E_0,\dots,E_{k-1}\in\mathbb Q^5$,
-   $$\mathrm{Rel}_\rho(E_0,\dots,E_{k-1})\iff\exists\,\theta\ \text{admissible for }\mathcal N\text{ with }
-   \theta_0,\dots,\theta_{k-1}\in\mathbb N,\ E_i=\iota(\theta_i)\ (i<k)\ \text{and}\ \mathcal N(\theta)=0 .$$
+
+    $$\mathrm{Rel}_\rho(E_0,\dots,E_{k-1})\iff\exists\,\theta\ \text{admissible for }\mathcal N\text{ with }
+    \theta_0,\dots,\theta_{k-1}\in\mathbb N,\ E_i=\iota(\theta_i)\ (i<k)\ \text{and}\ \mathcal N(\theta)=0 .$$
+
 2. *Value mode, unconstrained inputs.* For all $c_0,\dots,c_{k-1}\in\mathbb Z$ and $r\in\mathbb Q^5$,
-   $$\mathrm{Rel}_\rho(\iota(c_0),\dots,\iota(c_{k-1}),r)\iff\exists\,\theta\ \text{admissible for }\mathcal N\text{ with }
-   \theta_i=c_i\ (i<k)\ \text{and}\ r=\iota(\mathcal N(\theta)) .$$
+
+    $$\mathrm{Rel}_\rho(\iota(c_0),\dots,\iota(c_{k-1}),r)\iff\exists\,\theta\ \text{admissible for }\mathcal N\text{ with }
+    \theta_i=c_i\ (i<k)\ \text{and}\ r=\iota(\mathcal N(\theta)) .$$
 
 In the first case the input points need not be assumed to be codes: the natural calls on the
 inputs type them. In the second case nothing is claimed for non-canonical inputs.

@@ -4,7 +4,9 @@ Let $K$ be a number field of degree $2$ and $d$ an integer that is not a square,
 $\mathcal O_K$ contains an element $\alpha$ with $\alpha^2=d$; for instance
 $K=\mathbb Q(\sqrt d)$ and $\alpha=\sqrt d$. Let $p$ be an odd prime with $p\nmid d$. Then
 the local sign $\varepsilon_p=a_K(p)-1$ is the Legendre symbol:
+
 $$\varepsilon_p=\Bigl(\frac dp\Bigr),$$
+
 so $a_K(p)=1+(d/p)$ and $a_K(p^k)=\sum_{j=0}^k(d/p)^j$ for every $k\ge0$.
 
 The hypothesis that $d$ is not a square cannot be dropped: in $K=\mathbb Q(i)$ with

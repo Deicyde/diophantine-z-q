@@ -1,7 +1,5 @@
 # The main theorem from the infinitely-many-points forms of the rank hypothesis
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the hypothesis CR₃^Inf. Then the target statement holds,
 as in [the main theorem from three hypotheses](main-theorem-three-hypotheses.md). The theorem
 also holds under the
@@ -28,6 +26,12 @@ CR₃^TYZ,Inf to CR₃^TYZ,Rk, CR₃^TYZ_Cl,Inf to CR₃^TYZ_Cl,Rk, and CR₃^DL
 three cases then follow from
 [the main theorem from the positive-rank forms](main-theorem-positive-rank.md), and the last from
 [the main theorem from positive rank on the two curves of a slot choice](main-theorem-two-curves.md).
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankInf`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankTYZInf`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankTYZClInf`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankDLInf`.
 
 ## Depends on
 

@@ -94,8 +94,8 @@ the twenty-two-prime pattern.
 Neither pattern is needed any more. [Route AP](../route-ap/README.md) proves the completeness of
 the multiplication template, for the same polynomial, from long arithmetic progressions of good
 slope primes; these come from Szemerédi's theorem in the primes, proved from the
-Green–Tao theorem ([the Green–Tao chapter](../route-ap/green-tao/README.md)), and from the positive density
-of the good slope primes, [Proposition D](../route-ap/density/README.md).
+Green–Tao theorem ([the Green–Tao chapter](../route-ap/green-tao/README.md)), and from the positive
+relative upper density of the good slope primes, [Proposition D](../route-ap/density/README.md).
 
 The catalogue bound is no longer an assumption of substance: the
 [progressions chapter](../progressions/README.md) proves it from an effective Dirichlet
@@ -114,6 +114,7 @@ with Hecke's continuation and the functional equation, which are proved. The pro
 until fork issue #77. Its Lean is kept at the tag `route-k-final` and pinned upstream in
 elliotglazer/diophantine-z-q, and nasqret/z-in-q-lean builds on it; the project note
 `docs/research/rs-pole.md` records why it was adopted. Its pages are:
+
 - [the certified rank hypothesis](../route-k/certified-rank.md);
 - the [chapter on pole completeness from certified rank](../route-k/README.md), and the chapters on
   [Proposition 0](../selmer/README.md), [the row-5b determinant](../rank-5b/README.md),

@@ -2,8 +2,11 @@
 
 Let $q\ge1$ and let $\chi$ be a nonprincipal Dirichlet character modulo $q$. For every integer
 $N\ge0$,
+
 $$\Bigl|\sum_{1\le n\le N}\frac{\chi(n)}{n}-L(1,\chi)\Bigr|\le\frac{q}{N+1},$$
+
 and hence, for every real $x>0$,
+
 $$\Bigl|\sum_{1\le n\le x}\frac{\chi(n)}{n}-L(1,\chi)\Bigr|\le\frac{2q}{x}.$$
 
 **Proof sketch.** For real $\sigma>1$ the series for $L(\sigma,\chi)$ converges absolutely,

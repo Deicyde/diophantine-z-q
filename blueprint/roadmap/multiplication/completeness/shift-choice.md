@@ -2,7 +2,9 @@
 
 Let $M\ge1$ and $d_1,d_2\ge1$ be integers with $\gcd(d_1,d_2)=4$. Then there is an integer
 $h>4M$ with
+
 $$h\equiv0\pmod{\operatorname{lcm}(M,d_1)},\qquad h\equiv4M\pmod{d_2}.$$
+
 In the application $M=M_0$, $4M=c_*$, and $d_1,d_2$ are the orders of the two reduced curve
 groups at a selected prime; then $h\ne0$, $h\ne c_*$, $M_0\mid h$, $d_1\mid h$ and
 $d_2\mid h-c_*$.

@@ -2,12 +2,15 @@
 
 Let $p>324$ be a prime with good reduction at a split pair of places: $p$ is odd,
 $r\in\mathbb Z$ satisfies $r^2\equiv2\pmod p$, $75\mp53r\not\equiv0\pmod p$, and
+
 $$d_1=\#\widetilde E_r(\mathbb F_p),\qquad d_2=\#\widetilde E_{-r}(\mathbb F_p),\qquad
 \widetilde E_{\pm r}:y^2=x^3-(75\mp53r)^2x,$$
+
 counting the point at infinity. Let $\mathfrak p_1=(p,s-r)$ and $\mathfrak p_2=(p,s+r)=\sigma\mathfrak p_1$.
 Let $h\in\mathbb Z$ with $h\ne0$, $h\ne c_*$, $d_1\mid h$ and $d_2\mid h-c_*$, let
 $n_1,n_2\in\mathbb Z$, $n_3=n_1n_2$, and
 $\tau=\tau\bigl(h,(n_1h,n_2h,n_3h);\,c_*,c_*n_1,c_*n_2,c_*n_3\bigr)$. Then
+
 $$v_{\mathfrak p_1}(\tau_j)\ge1\quad(1\le j\le8),\qquad v_{\mathfrak p_1}(\tau_j)\ge28\quad(9\le j\le12).$$
 
 **Proof sketch.** Reduction modulo $\mathfrak p_1$ is a homomorphism

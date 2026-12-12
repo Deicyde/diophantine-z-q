@@ -11,6 +11,7 @@ This is the part of the manuscript's Lemma 5.5 that the derivation of Theorem 5.
 newform $f$ of level $24$ by the quadratic character $\chi_\ell$ of $\mathbb Q(\sqrt\ell)$ is a newform $h$
 of weight $2$ and trivial character with $a_n(h)=\chi_\ell(n)\,a_n(E_1)$ for every $n\ge1$. The curve
 $E_\ell$ is the quadratic twist of $E_1$ by $\ell$ (proved), so:
+
 - at odd $n$, $\chi_\ell(n)=(\ell/n)$ and $a_n(E_\ell)=(\ell/n)\,a_n(E_1)$ (proved);
 - at even $n$, $a_n(E_1)=0$ (proved), so both sides are $0$.
 

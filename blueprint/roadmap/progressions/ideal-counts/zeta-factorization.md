@@ -3,7 +3,9 @@
 Let $K$ be a number field of degree $2$, with $\varepsilon_p=a_K(p)-1$, let $q\ge1$, and let
 $\chi$ be a Dirichlet character modulo $q$ with $\varepsilon_p=\chi(p)$ for every prime
 $p\nmid2q$. Then for every real $s>1$,
+
 $$\zeta_K(s)=\zeta(s)\,L(s,\chi)\prod_{p\mid2q}\frac{1-\chi(p)p^{-s}}{1-\varepsilon_pp^{-s}},$$
+
 the product running over the primes dividing $2q$, and $L(s,\chi)=\sum_{n\ge1}\chi(n)n^{-s}$.
 More generally, for any finite set $P$ of primes with $\varepsilon_p=\chi(p)$ for every prime
 $p\notin P$, the same identity holds for every complex $s$ with $\mathrm{Re}\,s>1$, with the

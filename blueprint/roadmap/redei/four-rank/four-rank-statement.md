@@ -2,7 +2,9 @@
 
 The *4-rank statement* is the following assertion. For every odd squarefree $n>1$, the genus
 class number $g(n)$ is odd if and only if every $e\in\mathbb F_2^{T_n}$ with
+
 $$\sum_{p\in T_n}R_{qp}\,e_p=0\quad\text{for every prime }q\mid n$$
+
 is $0$ or $e_n$. Here $R$ is the Rédei matrix of $n$, and $e_n\in\mathbb F_2^{T_n}$ is $1$ at the
 primes of $n$ and $0$ at $2$; it is the exponent vector of the ideal $(\sqrt{-n})$.
 

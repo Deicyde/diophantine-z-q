@@ -3,7 +3,9 @@
 Let $S_{\rm ht}$ be the set of primes at most $324$. Then
 $\max(D,\max S_{\rm ht},10^{12})=D$, and the six-contact constant at this argument is the
 precision constant:
+
 $$H_6(S_{\rm ht})=H_6(S_{\rm ht};D)=2\cdot10^{13}\max(1,C_{\rm cm},Q_D^{17})=A^{(0)}_{\rm ht},$$
+
 where $Q_D=D^{DE_0}$ is computed as a real power. Consequently, for all
 $(n,\kappa)\in\mathbb Z^2$, $\mathcal B(n,\kappa)=H_6(S_{\rm ht})\,|\kappa F(n)|^{24}$ is the bound
 $B(n,\kappa)$ of the ordinary-value relation, and $R=D$ is an admissible argument of the

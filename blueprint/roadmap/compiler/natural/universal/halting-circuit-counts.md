@@ -3,7 +3,9 @@
 The universal halting circuit $\mathcal H$ has $54{,}049$ explicit variables (the two inputs
 $X_0,X_1$ and $54{,}047$ witnesses), $15{,}845$ calls of the power template with private
 blocks of $79$ variables, and variable count
+
 $$54{,}049+79\cdot15{,}845=1{,}305{,}804,$$
+
 so a natural zero with inputs $(e,n)$ has $1{,}305{,}802$ witness coordinates. Its
 construction contains $1{,}603$ mask macros, $1{,}226$ bitAnd macros, $3{,}678$ orthogonal
 macros, $5{,}281$ binomial macros and $10{,}770$ strict-inequality gadgets. Moreover

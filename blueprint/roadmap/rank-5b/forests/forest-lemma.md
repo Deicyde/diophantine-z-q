@@ -2,7 +2,9 @@
 
 Let $a$ be bits on a finite set $V$, let $U\subseteq V$ with Laplacian $L_U$, and let
 $F,W\subseteq U$ with $|F|=|W|$. Then
+
 $$\operatorname{per}L_U[U\setminus F,\,U\setminus W]=\sum_f\mathrm{wt}(f),$$
+
 the sum over the forests $f$ on $U$ rooted at $F$ of which $W$ is a transversal, that is, in which
 every tree contains exactly one element of $W$. This is the case over $\mathbb F_2$ of the
 all-minors matrix-tree theorem.

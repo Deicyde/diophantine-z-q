@@ -3,7 +3,9 @@
 Let $p$ be a primitive program with $m$ instructions, valid for $r$ registers. Then
 $\mu_{\operatorname{code}(p)}(i)=p_i$ for every $i<m$ and $\mu_{\operatorname{code}(p)}(i)=\mathrm{halt}$ for
 $i\ge m$. Consequently, for every $n\in\mathbb N$,
+
 $$\operatorname{halts}(\operatorname{code}(p),n)\iff p\text{ halts on the one input }n .$$
+
 Moreover $\operatorname{code}(p)<2^{w(p)(4m+1)+1}$, and if $m\ge2$ then
 $\operatorname{code}(p)+1\ge2^{w(p)(4m-7)+1}$.
 

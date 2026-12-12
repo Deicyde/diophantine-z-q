@@ -4,6 +4,7 @@ Let $n_1,n_2,n_3\in\mathbb Z$, put
 $c=(c_*,c_*n_1,c_*n_2,c_*n_3)$, and let $t\in\mathbb Q$ satisfy $\mathrm{Slope}(t,\ell_0;c)$. If
 $p\notin S_{\rm mul}$ is a prime such that $v_p(t-c')$ is positive and odd for some
 $c'\in\mathcal C$, then
+
 $$n_1n_2\equiv n_3\pmod{p^{25}} .$$
 
 This is the local divisibility statement of Section 6. It uses the pole obstruction, but

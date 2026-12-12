@@ -4,7 +4,9 @@ Let $n\ge1$, $\mathrm{Cl}$ the class group of the ring of integers $\mathcal O$ 
 $\mathbb Q(\sqrt{-n})$, and $q$ a prime dividing $n$. For each class $c\in\mathrm{Cl}$ fix a
 nonzero ideal $I_c\in c$ with $q\nmid N(I_c)$; one exists by the choice of representatives prime to
 $q$. If $n$ is squarefree, the *genus character* $\chi_q:\mathrm{Cl}\to\mathbb F_2$ is
+
 $$\chi_q(c)=[N(I_c)/q];$$
+
 if $n$ is not squarefree, $\chi_q=0$.
 
 For squarefree $n$ the value does not depend on the choice: $\chi_q([I])=[N(I)/q]$ for every

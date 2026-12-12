@@ -9,7 +9,8 @@ $P_*\in\mathbb Z[X_0,\dots,X_{292890231904}]$ satisfies:
 1. $\deg P_*<2\uparrow\uparrow7$;
 2. every coefficient of $P_*$ has absolute value less than $2\uparrow\uparrow8$;
 3. for every $q\in\mathbb Q$,
-   $$\bigl(\exists\,w\in\mathbb Q^{292890231904}:\ P_*(q,w)=0\bigr)\iff q\in\mathbb Z .$$
+
+    $$\bigl(\exists\,w\in\mathbb Q^{292890231904}:\ P_*(q,w)=0\bigr)\iff q\in\mathbb Z .$$
 
 In particular $P_*$ witnesses the target statement, from which the main theorem follows
 at once.

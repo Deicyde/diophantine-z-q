@@ -2,6 +2,7 @@
 
 Let $d>0$ be an integer that is not the square of a rational number and
 $K=\mathbb Q(\sqrt d)$. The regulator of $K$ satisfies
+
 $$R_K\ge\log\frac{1+\sqrt5}{2}.$$
 
 **Proof sketch.** By the signature, the unit rank is $1$, and $R_K=|\log|\sigma(\varepsilon_0)||$

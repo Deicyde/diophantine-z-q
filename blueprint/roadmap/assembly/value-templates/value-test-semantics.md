@@ -2,6 +2,7 @@
 
 Assume the multiplication statement M in its all-input form. Then for all $N,K\in\mathbb Q^5$
 and $t\in\mathbb Q$,
+
 $$\mathrm{Rel}_{\mathtt{value.test}}(N,K,t)\iff\exists\,n,\kappa\in\mathbb Z:\ N=\iota(n),\ K=\iota(\kappa),\ \operatorname{Test}(n,\kappa,t).$$
 
 **Proof sketch.** The template is $\kappa(\varphi)^2$ for the conjunction $\varphi$ listed in its

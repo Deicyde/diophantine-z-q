@@ -7,7 +7,9 @@ $(\beta,e,\pi)$ starting from $(x,e,1)$: if $e=0$ return $\pi$; if $\beta>L$ ret
 $\pi'=\mathrm{cmul}_L(\pi,\beta)$ if $e$ is odd and $\pi'=\pi$ otherwise; if $e$ is odd and
 $\pi'=L+1$ return $L+1$; if $\lfloor e/2\rfloor=0$ return $\pi'$; else continue with
 $(\mathrm{cmul}_L(\beta,\beta),\lfloor e/2\rfloor,\pi')$. Then for all natural $L,a,b,x,e$:
+
 $$\mathrm{cmul}_L(a,b)=\sigma_L(ab),\qquad\mathrm{cpow}_L(x,e)=\sigma_L(x^e),$$
+
 and $\mathrm{cpow}_L(x,e)\le L\iff x^e\le L$. The loop terminates because $e$ halves.
 
 **Proof sketch.** For $b>0$, $a>\lfloor L/b\rfloor\iff ab>L$. For the loop, prove by strong

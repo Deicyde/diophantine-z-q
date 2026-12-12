@@ -1,7 +1,9 @@
 # The genus sum of class numbers is the genus sum of Rédei bits
 
 Let $d$ be odd and squarefree. Then
+
 $$T^{\rm Cl}_{5b}(d)=T_{5b}(d):$$
+
 the genus sum of row 5b with the genus class numbers $g(d_B)$ equals the genus sum with Rédei's
 $g_d(B)$. Along the way, the same identity is proved for every odd squarefree $d$ from Rédei's
 formula taken as an assumption.

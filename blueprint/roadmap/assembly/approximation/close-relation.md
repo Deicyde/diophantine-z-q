@@ -3,7 +3,9 @@
 Assume the multiplication statement M in its all-input form. Then for all $N,K\in\mathbb Q^5$
 and $t\in\mathbb Q$,
 $\mathrm{Rel}_{\mathtt{close}}(N,K,t)$ holds exactly when there are $n,\kappa,a,l\in\mathbb Z$ with
+
 $$N=\iota(n),\quad K=\iota(\kappa),\quad\operatorname{Prec}(n,\kappa,a,l,na),\quad |t-r(a,na)|<\epsilon_l ,$$
+
 where, for integers $n,\kappa,a,l,j$, $\operatorname{Prec}(n,\kappa,a,l,j)$ abbreviates the precision
 relation $\operatorname{accepts}(\operatorname{enc}n,\operatorname{enc}\kappa,\operatorname{enc}a,\operatorname{enc}l,\operatorname{enc}j)$
 at the signed encodings, and $r(a,j)$ and $\epsilon_l$ are the quantities of the local parameter
@@ -27,6 +29,7 @@ equivalences. Let $C$ be the natural precision polynomial. For all $E_0,\dots,E_
   $\operatorname{Prec}(\operatorname{dec}c_0,\dots,\operatorname{dec}c_4)$.
 
 Hence
+
 $$\mathrm{Rel}_{\mathtt{precision}}(E_0,\dots,E_4)\iff\exists\,c\in\mathbb N^5:\ E_i=\iota(c_i)\ (0\le i\le4)\ \text{and}\
 \operatorname{Prec}(\operatorname{dec}c_0,\dots,\operatorname{dec}c_4).$$
 

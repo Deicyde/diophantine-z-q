@@ -3,6 +3,7 @@
 *Theorem 3.5(2) in reading A* is the following assertion. For every natural number $d$ with
 $d\equiv5\pmod8$ and $d$ squarefree, and every entire continuation $F$ of $L(C_d,s)$ whose order
 of vanishing at $s=1$ is at least $2$, both genus sums are even:
+
 $$T^{\rm Cl}_{5a}(d)=0\quad\text{and}\quad T^{\rm Cl}_{5b}(d)=0\quad\text{in }\mathbb Z/2.$$
 
 This is a consequence of Theorem 3.5(2) of Tian, Yuan and Zhang for $n=d\equiv5\pmod8$, under one

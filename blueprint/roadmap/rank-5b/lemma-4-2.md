@@ -2,6 +2,7 @@
 
 Let $M$ be a symmetric square matrix over $\mathbb F_2$ of corank one, whose kernel is
 $\{0,k\}$ with $k\ne0$. Then for every vector $v$,
+
 $$\det\begin{pmatrix}M&v\\ v^{\mathsf T}&0\end{pmatrix}=v\cdot k .$$
 
 **Proof sketch.** If $v\cdot k=0$, the vector $(k,0)$ is a nonzero kernel vector of the bordered

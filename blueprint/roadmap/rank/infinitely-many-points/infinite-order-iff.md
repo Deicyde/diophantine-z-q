@@ -1,7 +1,5 @@
 # A point of infinite order exists iff there are infinitely many rational points
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $d\ne0$ be a natural number and $C_d$ the curve $y^2=x^3-d^2x$ over $\mathbb Q$. Then $C_d(\mathbb Q)$
 contains a point of infinite order if and only if $y^2=x^3-d^2x$ has infinitely many rational
 solutions $(x,y)\in\mathbb Q^2$.
@@ -23,6 +21,12 @@ $nP$ ($n\ge0$) are pairwise distinct, so $C_d(\mathbb Q)$ is infinite. Conversel
 point has finite order. By Mordell–Weil, $C_d(\mathbb Q)$ is finitely generated, and a finitely
 generated abelian group in which every element has finite order is finite; so $C_d(\mathbb Q)$ is
 finite, and there are only finitely many solutions.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.exists_infinite_order_iff_infinitelyManyPoints`, `ZInQ.RouteK.Rank.infinitelyManyPoints_iff_infinite_points`, `ZInQ.RouteK.Rank.infPtsMap_bijective`, `ZInQ.RouteK.Rank.infPtsMap`, `ZInQ.RouteK.Rank.infPts_nonsingular`.
 
 ## Depends on
 

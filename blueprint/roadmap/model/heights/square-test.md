@@ -2,10 +2,14 @@
 
 For $u,v\in\mathbb Q$ say that $\mathrm{Sq}(u,v)$ holds if there are a sign $\eta\in\{1,-1\}$ and
 rationals $t,y_0$ with
+
 $$t^2=u^2-2v^2,\qquad y_0^2=\frac{u+\eta t}{2},$$
+
 such that either $y_0\ne0$ and $\bigl(y_0+\tfrac{v}{2y_0}s\bigr)^2=u+vs$, or $y_0=0$, $v=0$ and
 $u/2=y_1^2$ for some $y_1\in\mathbb Q$. Then
+
 $$u+vs\ \text{is a square in }K_0\iff\mathrm{Sq}(u,v),$$
+
 including the case $u+vs=0$. Since a rational number has a rational square root exactly when
 its reduced numerator and denominator are perfect squares (and it is nonnegative),
 $\mathrm{Sq}$ is decidable by finitely many integer square-root extractions.

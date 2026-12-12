@@ -1,8 +1,8 @@
 # CR_M from Theorem 5.3, Lemma 5.4 and a point of infinite order
 
-$\mathrm{CR}_M$ is the statement: for every positive squarefree $\ell\equiv11\pmod{12}$, if the explicit
-2-Selmer system of $E_\ell:y^2=x(x-\ell)(x+3\ell)$ has eight elements and contains $(\beta,1)$, then
-$(\beta,1)$ is the Kummer class of a rational point of $E_\ell$.
+$\mathrm{CR}_M$ is the statement: for every positive squarefree $\ell\equiv11\pmod{12}$ and every
+integer $\beta$, if the explicit 2-Selmer system of $E_\ell:y^2=x(x-\ell)(x+3\ell)$ has eight elements
+and contains $(\beta,1)$, then $(\beta,1)$ is the Kummer class of a rational point of $E_\ell$.
 
 Let $P$ be a property of elliptic curves over $\mathbb Q$, standing for $2^\infty$-Selmer corank one.
 Assume Theorem 5.3 for $P$, Lemma 5.4 at the curves $E_\ell$ for $P$, and that each such $E_\ell$ whose

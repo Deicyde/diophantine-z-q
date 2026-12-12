@@ -1,7 +1,9 @@
 # The coordinates of $P_0$ satisfy the curve equation
 
 Let $x_0=\frac{1641-1160s}{8}$ and $y_0=\frac{-123720+87483s}{32}$ in $K_0$. Then
+
 $$y_0^2=x_0^3-d^2x_0\qquad(d^2=11243-7950s),$$
+
 and $y_0\ne0$.
 
 This is a closed identity between explicit elements of $K_0$: after expanding with

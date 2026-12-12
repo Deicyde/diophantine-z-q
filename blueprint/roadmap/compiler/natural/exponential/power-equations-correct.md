@@ -1,7 +1,9 @@
 # The power formula expresses exponentiation
 
 For all natural numbers $P,Q,R$:
+
 $$\mathrm{Pow}(P,Q,R)\iff P=Q^R,$$
+
 with $0^0=1$. This includes $R=0$, $Q=1$ and the base $Q=0$.
 
 **Proof sketch.** If $Q=0$ the third branch is excluded and the first two say exactly

@@ -2,7 +2,9 @@
 
 Let a Selberg sieve have level $w^2$ ($w\ge1$) and satisfy $g(q)\ge(1-1/q)^{-2}-1$ at the primes
 $q\mid P$. Then its Selberg sum satisfies
+
 $$S\ge\sum_{\substack{m\le w\ \mathrm{rad}(m)\mid P}}\frac{\tau(m)}m,$$
+
 where $\tau$ is the number of divisors. Moreover, with $r(n)=\sum_{d\mid n}\chi_4(d)$ and
 $h(n)=\tau(n)/n$ if every prime factor of $n$ is $\equiv1\pmod4$, $h(n)=0$ otherwise:
 

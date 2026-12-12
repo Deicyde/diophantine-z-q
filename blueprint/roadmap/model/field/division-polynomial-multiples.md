@@ -5,8 +5,9 @@ $P=(x,y)\in E(K_0)$ and every integer $n\ne0$,
 
 1. $[n]P=O$ if and only if $\psi_n(P)=0$;
 2. if $[n]P\ne O$, then
-$$x([n]P)=x-\frac{\psi_{n+1}(P)\,\psi_{n-1}(P)}{\psi_n(P)^2},\qquad
-y([n]P)=\frac{\psi_{2n}(P)}{2\,\psi_n(P)^4},$$
+
+    $$x([n]P)=x-\frac{\psi_{n+1}(P)\,\psi_{n-1}(P)}{\psi_n(P)^2},\qquad
+    y([n]P)=\frac{\psi_{2n}(P)}{2\,\psi_n(P)^4},$$
 
 where $\psi_k$ are the normalized division polynomials of $y^2=x^3+Ax$ with
 $A=-d^2=-11243+7950s$. More generally the same holds for $y^2=x^3+Ax$ over any field of

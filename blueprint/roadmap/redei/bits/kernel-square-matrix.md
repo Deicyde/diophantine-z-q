@@ -5,7 +5,9 @@ Let $V$ be a finite set with bits $a_{ij},y_i,z_i\in\mathbb F_2$ on $V$ satisfyi
 $y(B)=\sum_{i\in B}y_i$, and let $L_B$ be the Laplacian of $a$ on $B$. Say that *the kernel of $(L_B\mid z_B)$ is trivial* if
 the following holds: for every $e:V\to\mathbb F_2$ vanishing off $B$ and every $e_2\in\mathbb F_2$
 with $e_2=0$ when $y(B)=1$, if
+
 $$\sum_{p\in B}(L_B)_{qp}e_p+e_2z_q=0\quad\text{for every }q\in B,$$
+
 then $e_2=0$ and $e$ is constant on $B$ (identically $0$ or identically $1$ there). So the column
 $z_B$ counts only when $y(B)=0$.
 

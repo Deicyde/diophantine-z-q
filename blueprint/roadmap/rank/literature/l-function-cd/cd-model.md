@@ -2,9 +2,13 @@
 
 For a commutative ring $S$ and a natural number $d$, the *model $y^2=x^3-d^2x$ over $S$* is the
 Weierstrass equation with coefficients
+
 $$a_1=a_2=a_3=a_6=0,\qquad a_4=-d^2$$
+
 in $S$. Its invariants are
+
 $$\Delta=(2d)^6=64d^6,\qquad c_4=48d^2,$$
+
 the integers $(2d)^6$ and $48d^2$ read in $S$. For a ring homomorphism $S\to S'$, applying it to
 the coefficients gives the model $y^2=x^3-d^2x$ over $S'$. Over a field $F$ the model is the short
 Weierstrass curve $y^2=x^3+Ax$ with $A=-d^2$; over $\mathbb Q$ it is the curve $C_d$.

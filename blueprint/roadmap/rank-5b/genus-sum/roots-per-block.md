@@ -1,7 +1,5 @@
 # Compatible partitions with one or two roots per block
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $f$ be a forest on a finite set $V$ with root set $R$, and let $E\subseteq R$. The set
 partitions compatible with $f$ in which every root in $E$ is the only root of its block and every
 block containing a root outside $E$ contains exactly two roots are as many as the fixed-point-free
@@ -18,6 +16,12 @@ $s(\rho)$; this is a bijection onto the partitions described. For $E=R$ the only
 empty set gives the partition into the trees of $f$. Since every block of a compatible partition
 contains a root, "every block has exactly $k$ roots" is the condition of the count with $E=R$ for
 $k=1$ and with $E=\emptyset$ for $k=2$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank5b.Sec3.card_setAgen`, `ZInQ.RouteK.Rank5b.Sec3.setAgen`, `ZInQ.RouteK.Rank5b.Sec3.card_setAgen_roots`, `ZInQ.RouteK.Rank5b.Sec3.resp_blocks_iff`, `ZInQ.RouteK.Rank5b.Sec3.card_uniform_eq`.
 
 ## Depends on
 

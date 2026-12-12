@@ -5,8 +5,9 @@ characteristic $p$ and $e=v(p)$:
 
 1. if $t\in K$ and $v(t)>e/(p-1)$, then $v(\log(t)-t)>v(t)$, so $v(\log(t))=v(t)$;
 2. consequently, on the subgroup of $P\in W_1(K)$ with $v(z(P))>e/(p-1)$ (together with $O$),
-   $\lambda$ is injective, $v(\lambda(P))=v(z(P))$, and for $n\in\mathbb Z\setminus\{0\}$,
-   $$v\bigl(z([n]P)\bigr)=v\bigl(z(P)\bigr)+v(n).$$
+    $\lambda$ is injective, $v(\lambda(P))=v(z(P))$, and for $n\in\mathbb Z\setminus\{0\}$,
+
+    $$v\bigl(z([n]P)\bigr)=v\bigl(z(P)\bigr)+v(n).$$
 
 In particular, if $p$ is odd and $e=1$, then $e/(p-1)<1$, so (2) holds on all of $W_1(K)$:
 $W_1(K)$ is torsion-free and $\lambda$ is injective on it.

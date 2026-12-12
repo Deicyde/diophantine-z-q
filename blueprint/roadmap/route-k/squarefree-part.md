@@ -12,6 +12,7 @@ squarefree integer with this property; $\mathrm{sqf}(0)=0$.
 
 A *signed divisor* of $2730=2\cdot3\cdot5\cdot7\cdot13$ is an integer $m$, of either sign, with
 $m\mid2730$. For a rational $B$ and such an $m$ put
+
 $$\beta=\mathrm{sqf}(mB),\qquad\theta=\mathrm{sqf}\bigl(m(m-B)\bigr).$$
 
 ## Depends on

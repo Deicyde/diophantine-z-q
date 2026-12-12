@@ -9,7 +9,9 @@ $(\Psi_2^{\rm Sq})^2$, where $\Psi_2^{\rm Sq}=4x^3+b_2x^2+2b_4x+b_6$,
 $\Psi_3=3x^4+b_2x^3+3b_4x^2+3b_6x+b_8$, and
 $\mathrm{pre}\Psi_4=2x^6+b_2x^5+5b_4x^4+10b_6x^3+10b_8x^2+(b_2b_8-b_4b_6)x+(b_4b_8-b_6^2)$; and
 $\Psi_n=\mathrm{pre}\Psi_n\cdot2y$ for even $n$, $\Psi_n=\mathrm{pre}\Psi_n$ for odd $n$. Then
+
 $$f_n=\mathrm{pre}\Psi_n\ \ (n\ge0),\qquad \psi_n=\Psi_n\ \ (n\in\mathbb Z).$$
+
 Moreover $\Psi_n$ agrees with the classical bivariate division polynomial modulo the
 curve equation, so the two take the same values at every point of $W_A$.
 

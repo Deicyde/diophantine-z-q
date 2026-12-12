@@ -1,14 +1,18 @@
 # The height hypothesis in its $j$-form
 
 The proof of the six-contact estimate passes through the Hauptmodul value
+
 $$J(u)=-57600\,\frac{F(u)^2}{G(u)^6},\qquad F(u)=u(u+15)(u+20)(u+24)(u+30)(u+60),\quad G(u)=7u^2+300u+3600.$$
+
 For $j=J(u)$, the manuscript bounds $h(j)$ through the projective height $h([z_m])$ of the even
 theta constants of an abelian surface $A$ and the Faltings height $h_F(A)$. Combining three of its
 bounds, $h(j)\le40h([z_m])+22$,
 $h([z_m])\le10^4\cdot2^{24}\max(1,h_F(A))$ and
 $\max(1,h_F(A))\le\max(1,C_{\rm cm},Q_R^{17})M_S(u)^{24}$, gives, for $S$ and $R$ as in the
 six-contact estimate,
+
 $$h(J(u))\le(40\cdot10^4\cdot2^{24}+22)\max(1,C_{\rm cm},Q_R^{17})\,M_S(u)^{24}.$$
+
 The manuscript does not display this combined bound; it returns from $J(u)$ to $u$ by the
 rational-root theorem. This section proves the return as a different inequality,
 $12h(u)\le h(J(u))+450$ for $u\notin\mathcal C$, from two explicit polynomial identities that bound

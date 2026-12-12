@@ -5,11 +5,13 @@ unknowns $a_0,a_1,b_0,b_1\in\mathbb F_2$ and $u,v\in\mathbb F_2^S$. Write
 $(Ku)_x=\sum_{y\ne x}[y/x](u_y+u_x)$ (Monsky's matrix) and
 $\lambda\cdot u=\sum_x\lambda_xu_x$, and likewise $\mu\cdot u$, $\lambda\cdot v$. The equations
 are
+
 $$\begin{aligned}
 (\mathrm{E1}_x)\quad&(Ku)_x+\lambda_xv_x=a_0\lambda_x+a_1\mu_x&&(x\in S),\\
 (\mathrm{E2}_x)\quad&\mu_xu_x+(Kv)_x+\lambda_xv_x=b_0\lambda_x+b_1\mu_x&&(x\in S),\\
 (\mathrm R)\quad&a_0=b_0,
 \end{aligned}$$
+
 and the two rows (D) for the product class $c=c(\mathcal C)$:
 
 | $c$ | rows (D) |

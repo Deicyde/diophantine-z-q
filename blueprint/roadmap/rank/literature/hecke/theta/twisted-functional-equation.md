@@ -3,8 +3,10 @@
 Let $M\ge1$, $c:(\mathbb Z/M)^2\to\mathbb C$, and $T_c$ the
 [twisted lattice series](twisted-series.md), with the notation there; $j$ runs over
 $\{0,\dots,M-1\}^2$. Define
+
 $$\hat c(\nu)=\sum_jc(j)\,e^{2\pi i(j_1\nu_1+j_2\nu_2)/M}\quad(\nu\in\mathbb Z^2),\qquad
 \Lambda_c(s)=\sum_jc(j)\,\Lambda_{j_1/M,\,j_2/M}(s),$$
+
 with $\Lambda_{a,b}$, $\Lambda^*_{a,b}$ the [completed lattice functions](theta-mellin.md). For
 $\mu\in\mathbb Z^2$ let $(1+i)\mu=(\mu_1-\mu_2,\mu_1+\mu_2)$, the product with $1+i$ in
 $\mathbb Z[i]$. For $\kappa\in\mathbb C$, $c$ satisfies the *Fourier relation with constant
@@ -20,9 +22,12 @@ every $\nu$ with $\nu_1+\nu_2$ odd.
    $r\in\mathbb C$, with the same $\kappa$.
 5. $\mu\mapsto(1+i)\mu$ is injective on $\mathbb Z^2$.
 6. If $c$ satisfies the Fourier relation with constant $\kappa$, then for every $s\in\mathbb C$
-   $$\sum_{\nu\in\mathbb Z^2}\frac{\hat c(\nu)\,\nu}{N(\nu)^s}=\kappa(1+i)\,2^{-s}\,T_c(s).$$
+
+    $$\sum_{\nu\in\mathbb Z^2}\frac{\hat c(\nu)\,\nu}{N(\nu)^s}=\kappa(1+i)\,2^{-s}\,T_c(s).$$
+
 7. If $c$ satisfies the Fourier relation with constant $\kappa$, then for every $s\in\mathbb C$
-   $$\Lambda_c(2-s)=-i\kappa(1+i)\,2^{-s}\,M\,(M^2)^{-s}\,\Lambda_c(s).$$
+
+    $$\Lambda_c(2-s)=-i\kappa(1+i)\,2^{-s}\,M\,(M^2)^{-s}\,\Lambda_c(s).$$
 
 **Proof sketch.** (1) A finite linear combination of the entire functions
 $\Lambda_{j_1/M,j_2/M}$ ([completed lattice functions](theta-mellin.md) (3)).

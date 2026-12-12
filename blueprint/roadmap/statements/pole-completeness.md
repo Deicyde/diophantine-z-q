@@ -3,7 +3,9 @@
 For $B\in\mathbb Q$ and witnesses $b_0,\ldots,b_5,e,z,r_1,r_2,w\in\mathbb Q$ put
 $m=(1-2b_0)(1+b_1)(1+2b_2)(1+4b_3)(1+6b_4)(1+12b_5)$, $A=mB$, $H=A(A-B^2)$,
 $T_1=A(A-e)(A+3e)$, $T_2=A(Az^2-eH)(Az^2+3eH)$ and
+
 $$Q_{\rm pole}=B\Bigl(\sum_{i=0}^5(b_i^2-b_i)^2+(eHzw-1)^2+(r_1^2-T_1)^2+(r_2^2-T_2)^2\Bigr).$$
+
 Write $\Phi(B)$ when $Q_{\rm pole}$ has a rational zero with input $B$. For $B\ne0$, a zero makes
 every $b_i$ equal to $0$ or $1$, so $m$ is a signed divisor of $2730$, and it gives $eHz\ne0$. It puts
 $(A,r_1)$ on the curve $y^2=x(x-e)(x+3e)$ and $(Az^2,zr_2)$ on $y^2=x(x-eH)(x+3eH)$.
@@ -15,6 +17,7 @@ This is the manuscript's Theorem 5.2, for the manuscript's polynomial, and it is
 [the main theorem](../main/main-theorem.md). The manuscript derives it from its restricted converse theorem
 (Theorem 5.3) by a simultaneous 2-descent (Section 5.1). Write $E_\ell:y^2=x(x-\ell)(x+3\ell)$. For an
 input $B$ as above, the descent works in four steps:
+
 - It chooses a positive divisor $m$ of $2730$ so that $A=mB$ is a square at $2$ and lies in a nonsquare
   unit square class at $3$. Let $\beta$ and $\theta$ be the positive squarefree parts of $A$ and $H$.
 - It builds a positive squarefree $n$ with $n\theta$ squarefree and $n,n\theta\equiv11\pmod{12}$, such that

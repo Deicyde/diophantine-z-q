@@ -12,7 +12,9 @@ $B_i=\{w_i,\dots,w_i+m_i-1\}$ and assume:
 Let $\varphi^\ast(x)$ be the statement obtained from $\varphi$ by replacing each call atom by
 $\mathrm{Rel}_{\tau_i}(g_i(x))$ and each atom $a\doteq b$ by $a(x)=b(x)$. Then for every
 $x:\mathbb N\to\mathbb Q$,
+
 $$\bigl(\exists\,y:\textstyle\bigcup_iB_i\to\mathbb Q,\ \ \kappa(\varphi)(x[y])=0\bigr)\iff\varphi^\ast(x),$$
+
 where $x[y]$ agrees with $y$ on $\bigcup_iB_i$ and with $x$ elsewhere; both sides depend only
 on $x$ outside the blocks. In particular a conjunction of calls with disjoint blocks has a
 rational zero exactly when every callee relation holds, a product of calls has one exactly

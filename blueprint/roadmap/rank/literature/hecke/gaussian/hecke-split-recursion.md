@@ -3,11 +3,14 @@
 Let $d$ be a natural number and $\lambda_d$ the [Hecke coefficients](hecke-coefficients.md).
 
 - The *Hecke relation at the split primes* holds for $d$ if for every prime $p\equiv1\pmod4$ with
-  $p\nmid d$ and every $k\ge0$,
-  $$\lambda_d(p^{k+2})=\lambda_d(p)\lambda_d(p^{k+1})-p\,\lambda_d(p^k).$$
+    $p\nmid d$ and every $k\ge0$,
+
+    $$\lambda_d(p^{k+2})=\lambda_d(p)\lambda_d(p^{k+1})-p\,\lambda_d(p^k).$$
+
 - The *Hecke relation at all primes* holds for $d$ if for every prime $p$ and every $k\ge0$,
-  $$\lambda_d(p^{k+2})=\lambda_d(p)\lambda_d(p^{k+1})-b_p\,\lambda_d(p^k),\qquad
-  b_p=\begin{cases}0&p\mid2d,\\p&p\nmid2d.\end{cases}$$
+
+    $$\lambda_d(p^{k+2})=\lambda_d(p)\lambda_d(p^{k+1})-b_p\,\lambda_d(p^k),\qquad
+    b_p=\begin{cases}0&p\mid2d,\\p&p\nmid2d.\end{cases}$$
 
 1. The Hecke relation at the split primes holds for every natural number $d$.
 2. If $d$ is odd and squarefree and the Hecke relation at the split primes holds for $d$, then the
@@ -23,8 +26,10 @@ divisible by $\pi$ or $\bar\pi$, by both exactly when it is divisible by $p$ (th
 (f)), and the elements divisible by $p$ are $p\delta$, $\delta\in A_{p^k}$ (norm fibres at primes
 (4) with $z=p$, of norm $p^2$), with $\psi_d(p\delta)=p\,\psi_d(\delta)$ (Hecke character (4)). Inclusion–exclusion
 gives
+
 $$\Bigl(\sum_{A_p}\psi_d\Bigr)\Bigl(\sum_{A_{p^{k+1}}}\psi_d\Bigr)
 =4\Bigl(\sum_{A_{p^{k+2}}}\psi_d+p\sum_{A_{p^k}}\psi_d\Bigr),$$
+
 and dividing by $16$ gives the relation.
 
 (2) Let $p$ be prime. If $p\mid2d$, then $\lambda_d(p)=0$ and $\lambda_d(p^{k+2})=0$

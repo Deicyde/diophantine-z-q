@@ -2,7 +2,9 @@
 
 The uniform bad-prime bound holds. More precisely, there is $N_1$ such that for every $N\ge N_1$ and
 every prime $\ell\equiv1\pmod4$ with $5\le\ell$ and $\ell^4\le N$,
+
 $$\#\bigl(\mathrm{GB}_\ell\cap[0,N]\bigr)\le\frac{14402\,N}{\ell^2\log N},$$
+
 and $\mathrm{Bad}_\ell\subseteq\mathrm{GB}_\ell$.
 
 The research note proves the bound with $A_1=16003$ and $N_1=e^{1920}$; the Lean proof has

@@ -7,9 +7,11 @@ $\psi_{e'}=(\Psi_{\mathrm{val}(e'),0},\Psi_{\mathrm{val}(e'),1})(p_1,p_2,p_3,p_4
 $\mathrm{psi}$ nodes at $x(p),y(p)$. With $g=\psi_e$, $g_+=\psi_{e+1}$, $g_-=\psi_{e+(-1)}$,
 $g_2=\psi_{2\cdot e}$ (index expressions $\mathrm{add}(e,1)$, $\mathrm{add}(e,-1)$,
 $\mathrm{mul}(2,e)$), the formula is
+
 $$\bigvee\Bigl(\bigwedge(\mathrm{isO}(p),\mathrm{isO}(r)),\ \
 \bigwedge\bigl(\mathrm{fin}(p),\ \mathrm{fin}(r),\ N(g)\,u\doteq1,\ g^2\cdot x(r)\doteq x(p)\cdot g^2-g_+\cdot g_-,\
 \bigl(2(g^2)^2\bigr)\cdot y(r)\doteq g_2\bigr)\Bigr)$$
+
 in pair arithmetic, and the polynomial of $S_e$ is $\kappa$ of this formula, squared.
 
 The library contains six instances: $\mathtt{multiply.scalar}=S_{c_*}$ (template index $9$)

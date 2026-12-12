@@ -1,7 +1,9 @@
 # Dirichlet density gives relative upper density
 
 Let $S$ be a set of natural numbers, and let $\eta>0$ and $K$ be reals with
+
 $$\Phi_S(x)\ge\frac\eta{x-1}-K\qquad\text{for all }x\in(1,2].$$
+
 Then $S$ has positive relative upper density in the primes: there is $c>0$ with
 $\#(S\cap[0,N])\ge c\,\pi(N)$ for infinitely many $N$.
 

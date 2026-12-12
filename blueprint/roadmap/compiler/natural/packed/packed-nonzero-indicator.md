@@ -2,7 +2,9 @@
 
 Let $c>0$, $K=2^c$, $B=4K$, $F_q$, $D=(K-1)F_q$ be as in the masked-digit statement and
 $R=\sum_{t=0}^q\rho_tB^t$ with all $\rho_t<K$. Then
+
 $$(R+D)\mathbin{\mathrm{AND}}(KF_q)=K\cdot\sum_{t=0}^q[\rho_t>0]\,B^t .$$
+
 Consequently, for $N\in\mathbb N$, $KN=(R+D)\mathbin{\mathrm{AND}}(KF_q)$ holds if and only if
 $N=\sum_{t\le q}[\rho_t>0]B^t$, the packed nonzero indicator of $R$; no separate mask
 condition on $N$ is needed.

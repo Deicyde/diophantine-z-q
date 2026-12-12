@@ -3,7 +3,9 @@
 Let $V$ be a finite set and $a=(a_{ij})_{i,j\in V}$ a family of bits $a_{ij}\in\mathbb F_2$. For
 $U\subseteq V$ the *Laplacian* of $a$ on $U$ is the $V\times V$ matrix $L_U$ over $\mathbb F_2$
 with
+
 $$(L_U)_{ij}=a_{ij}\quad(i\ne j),\qquad (L_U)_{ii}=\sum_{k\in U,\,k\ne i}a_{ik}.$$
+
 Only the diagonal depends on $U$: the diagonal entry in row $i$ is the sum of the bits of that row
 over the columns in $U$ other than $i$, also when $i\notin U$. The bits $a_{ii}$ are never used.
 We write $L=L_V$.

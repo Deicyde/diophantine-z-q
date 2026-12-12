@@ -2,8 +2,10 @@
 
 Let $a,b\in\mathbb Z[s]$ with $b\ne0$, and let $g$ be a greatest common divisor
 of $a$ and $b$ in $\mathbb Z[s]$. Then
+
 $$h(a/b)=\frac12\Bigl(\log\max(|\sigma_+a|,|\sigma_+b|)+\log\max(|\sigma_-a|,|\sigma_-b|)
 -\log|\operatorname N(g)|\Bigr).$$
+
 In particular, for coprime $a,b$,
 $\exp(2h(a/b))=\max(|\sigma_+a|,|\sigma_+b|)\cdot\max(|\sigma_-a|,|\sigma_-b|)$; for a rational
 $p/q$ in lowest terms with $q>0$, $h(p/q)=\log\max(|p|,q)$; and $h\ge0$.

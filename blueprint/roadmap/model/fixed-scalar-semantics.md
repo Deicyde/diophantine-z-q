@@ -3,7 +3,9 @@
 Let $e$ be a fixed integer expression with
 $n=\mathrm{val}(e)\ge1$, let $p$ be the code of a point $P\in2E(K_0)$ and $r\in\mathbb Q^5$.
 Then
+
 $$\mathrm{Rel}_{S_e}(p,r)\iff r\text{ is the code of }[n]P .$$
+
 In particular, on codes of $2E(K_0)=\mathbb ZP_0$, $\mathrm{Rel}_{S_e}(\iota(a),r)\iff r=\iota(na)$.
 
 **Proof sketch.** By the compilation theorem the polynomial vanishes exactly when one of

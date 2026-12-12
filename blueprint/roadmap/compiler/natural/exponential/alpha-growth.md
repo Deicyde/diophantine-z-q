@@ -1,10 +1,14 @@
 # Growth of the alpha sequence
 
 Let $b\ge2$ be a natural number and $U_n=\alpha_b(n)$. Then for every $n\in\mathbb N$
+
 $$0\le U_n,\qquad U_n+1\le U_{n+1},\qquad n\le U_n .$$
+
 In particular the sequence is strictly increasing and $U_n\ge1$ for $n\ge1$. Moreover, for
 all natural $c\ge1$ and $n$,
+
 $$c^n\le\alpha_{c+1}(n+1),$$
+
 and for $b\ge3$, $\alpha_b(n+1)\le b^n$.
 
 The manuscript states the first group of inequalities for $b\ge3$; the proof works for

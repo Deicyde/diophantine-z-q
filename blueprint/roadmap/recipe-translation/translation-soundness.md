@@ -6,7 +6,9 @@ power template $\mathcal P$ if it has call nodes, and let $\rho$ be its translat
 with or without natural constraints on the inputs, with power recipe $\pi$ if $\mathcal N$ has call
 nodes. If $\mathcal N$ has call nodes, assume that $\pi$ computes the power template on canonical
 codes:
+
 $$(\mathrm{PV})\qquad\mathrm{Rel}_\pi(\iota(a),\iota(b),\iota(c),r)\iff\exists\,w\in\mathbb N^{V_{\mathcal P}-3}:\ r=\iota\bigl(T_{\mathcal P}(a,b,c,w)\bigr)\qquad(a,b,c\in\mathbb Z,\ r\in\mathbb Q^5).$$
+
 Let $x:\mathbb N\to\mathbb Q$ satisfy conditions 1-4 of the relational form of $\rho$ (all
 conditions except the root equality), and assume that either the inputs carry natural
 constraints, or the input points are canonical: $\mathrm{ref}(5i)(x)=\iota(c_i)$ with

@@ -2,6 +2,7 @@
 
 Let $K$ be a field of characteristic different from $2$ and $b\in K^\times$. For
 $Q\in E_{-4b}(K)$,
+
 $$\alpha_{-4b}(Q)=1\iff Q\in\varphi_b\bigl(E_b(K)\bigr).$$
 
 **Proof sketch.** (Silverman, Proposition X.4.9; Silverman-Tate, Section III.5.)

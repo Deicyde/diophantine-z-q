@@ -1,9 +1,12 @@
 # The primes bad at a large $\ell$
 
 For every prime $\ell$ and every $N$,
+
 $$\#\bigl(\mathrm{Bad}_\ell\cap[0,N]\bigr)\le\frac{8N}{\ell^2}+\frac{4\sqrt N}{\ell},$$
+
 and the left side is $0$ when $\ell>\sqrt N$. Consequently, for $N\ge1$ and every finite set $F$ of
 primes $\ell$ with $\ell^4>N$,
+
 $$\sum_{\ell\in F}\#\bigl(\mathrm{Bad}_\ell\cap[0,N]\bigr)\le20\,N^{3/4}.$$
 
 The Lean statement takes for $c_p$ any function with $p=c_p^2+e^2$ for some $e$, for the primes in

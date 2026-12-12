@@ -1,10 +1,13 @@
 # Higher prime powers contribute little
 
 For every integer $N\ge0$,
+
 $$\sum_{\substack{n\le N\\ n\text{ not prime}}}\frac{\Lambda(n)}{n}\le2 ,$$
+
 that is, the prime powers $p^k$ with $k\ge2$ contribute at most $2$ to
 $\sum_{n\le N}\Lambda(n)/n$. Moreover, for all integers $Y\ge1$ and $M\ge0$, with
 $s=\lfloor\sqrt Y\rfloor$,
+
 $$\sum_{\substack{Y<n\le M\\ n\text{ not prime}}}\frac{\Lambda(n)}{n}
 \le\frac{\log s+2+2\log4}{s}.$$
 

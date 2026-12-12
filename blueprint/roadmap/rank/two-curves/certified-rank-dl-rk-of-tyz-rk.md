@@ -1,7 +1,5 @@
 # CR₃^DL,Rk from CR₃^TYZ,Rk
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypothesis CR₃^TYZ,Rk implies CR₃^DL,Rk.
 
 For a single curve: assume CR₃^TYZ,Rk, let $d$ be a squarefree natural number with
@@ -19,6 +17,12 @@ $d_1$ is squarefree with $d_1\equiv5\pmod8$, $\beta\mid d_1$, and $(d_1,\beta)$ 
 certificate; by the facts proved along the way to CR₃^DL,Rk from CR₃^Rk, the same holds for
 $d_1|\theta|$. Since $\beta$ is squarefree with $|\beta|\equiv7\pmod8$, the one-curve statement
 with $a=\beta$ applies to both curves.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.certifiedRankDLRk_of_certifiedRankTYZRk`, `ZInQ.RouteK.Rank.exists_infinite_order_of_certifiedRankTYZRk_of_selmerCertified`.
 
 ## Depends on
 

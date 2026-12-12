@@ -1,7 +1,9 @@
 # Size of the program literal
 
 Let $c_3=\operatorname{code}(\mathcal W)$ be the code of the wrapper. Then
+
 $$1399<c_3<2^{14400019}<2^{2^{24}}.$$
+
 The value of $c_3$ is never computed; only these bounds are used: by the size chapter, which
 needs every literal constant of the specification, $c_3$ included, to be far below the
 cutoff (it uses $|c_3|<2^{2^{24}}$), and by the shape of the natural precision circuit, which

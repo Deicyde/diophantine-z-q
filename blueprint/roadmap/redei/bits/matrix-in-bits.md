@@ -3,8 +3,10 @@
 Let $d$ be odd, $B$ a set of primes of $d$, $R$ the Rédei matrix of $d_B$, and $L_B$ the Laplacian
 on $B$ of the bits $a_{qp}=[p/q]$ of $d$. For $q\in B$ and every function $F$ from the natural
 numbers to $\mathbb F_2$,
+
 $$\sum_{p\in T_{d_B}}R_{qp}F(p)=\sum_{p\in B}(L_B)_{qp}F(p)+\begin{cases}0,&d_B\equiv3\pmod4,\\
 z_qF(2),&\text{otherwise.}\end{cases}$$
+
 More precisely, for $q\in B$ and every prime $p$ of $d$, the entry given by the formula of the
 Rédei matrix of $d_B$, namely $[p/q]$ for $p\ne q$ and $[(d_B/q)/q]$ for $p=q$, equals
 $(L_B)_{qp}$.

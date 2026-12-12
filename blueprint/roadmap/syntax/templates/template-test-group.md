@@ -14,7 +14,9 @@ $D_0,\dots,D_{11}$ ($D_j=(X_{20+2j},X_{21+2j})$). Witnesses in allocation order:
 - ratio pairs $q_{0,1},q_{0,2},q_{0,3},q_{1,1},q_{1,2},q_{1,3}$ at $X_{194},\dots,X_{205}$.
 
 Let $\Pi_i=F_i$ and $\Pi_{4+i}=V_i$ ($i=0,\dots,3$), and let the twelve tests be
+
 $$\tau=\bigl(\rho_0,\rho_1,\rho_2,\rho_3,\ \bar\rho_4,\bar\rho_5,\bar\rho_6,\bar\rho_7,\ q_{0,1}-\bar q_{1,1},\ q_{0,2}-\bar q_{1,2},\ q_{0,3}-\bar q_{1,3},\ q_{0,1}\cdot q_{0,2}-q_{0,3}\bigr).$$
+
 The formula is the conjunction of the following items, in this order:
 
 1. for $i=0,\dots,3$: $\langle\mathtt{member}[F_i]\rangle$ and

@@ -2,7 +2,8 @@
 
 1. $\widehat h(R)>0$; more precisely $8\widehat h(R)=2\widehat h([2]R)\ge\log41-\frac{\log392}{3}>0$.
 2. If $R=[m]S+T$ with $S\in C(K_0)$, $T\in C(K_0)[2]$ and $m\in\mathbb Z$, $|m|\ge3$, then
-   $$h_x(S)\le\frac{\log(41^3\cdot676)}{108}+\frac{\log392}{3}<\log9 .$$
+
+    $$h_x(S)\le\frac{\log(41^3\cdot676)}{108}+\frac{\log392}{3}<\log9 .$$
 
 **Proof sketch.** By the basic properties and the height of $2R$,
 $2\widehat h([2]R)\ge h_x([2]R)-\frac{\log392}3=\log41-\frac{\log392}3$, positive by the comparison

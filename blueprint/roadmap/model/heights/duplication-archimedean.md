@@ -2,7 +2,9 @@
 
 Let $\Delta$ be a real number with $1\le\Delta\le5$, let $a,b\in\mathbb R$, $M=\max(|a|,|b|)$,
 $F=(a^2+\Delta^2b^2)^2$ and $G=4ab(a^2-\Delta^2b^2)$. Then
+
 $$M^4\le\max(|F|,|G|)\le676\,M^4 .$$
+
 Since $\sigma_\pm(\delta)=3\mp\sqrt2\in[1,5]$, at either real embedding of $K_0$ the values of the
 duplication forms satisfy
 $\max(|\sigma a|,|\sigma b|)^4\le\max(|\sigma F_2(a,b)|,|\sigma G_2(a,b)|)\le676\max(|\sigma a|,|\sigma b|)^4$.

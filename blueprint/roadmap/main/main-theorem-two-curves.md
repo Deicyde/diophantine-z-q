@@ -1,7 +1,5 @@
 # The main theorem from positive rank on the two curves of a slot choice
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the hypothesis CR₃^DL,Rk. Then the target statement holds.
 
 CR₃^DL,Rk is the following assertion. Let $\beta,\theta$ be integers and $p_0$ a prime dividing
@@ -10,7 +8,9 @@ with $\theta\equiv1\pmod8$; $\beta$ and $\theta$ are coprime; $[\beta/\ell]=0$ f
 $\ell\mid\theta$; and $[\theta/p]=0$ for every prime $p\mid\beta$. Then there are slot data $q_0$,
 $r_p$ ($p\in P(\beta)\setminus\{p_0\}$) and $r_\ell$ ($\ell\in P(\theta)$) for $\beta,\theta,p_0$,
 satisfying [the slot conditions](../route-k/slot-conditions.md), such that, with
+
 $$d_1=|\beta|\,q_0\prod_pr_p\prod_\ell r_\ell,$$
+
 both $C_{d_1}(\mathbb Q)$ and $C_{d_1\theta}(\mathbb Q)$ have a point of infinite order. Here $C_d$ is
 the curve $y^2=x^3-d^2x$. These are the two curves at which the proof of pole completeness uses
 the rank hypothesis. CR₃^DL,Rk follows from [CR₃^Rk](../rank/two-curves/certified-rank-dl-rk-of-rk.md)
@@ -41,6 +41,12 @@ infinite order; CR₃^DL,Adm,Rk
 4. The assembly lemma under field 2′, applied to the minimal height hypothesis and steps 1–3, gives
    the target.
 
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankDLRk`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRankDLAdmRk`.
+
 ## Depends on
 
 - [The target statement](../statements/frozen-target.md)
@@ -57,7 +63,7 @@ infinite order; CR₃^DL,Adm,Rk
 - [Proposition AP: progressions of good slope primes give the slope representation](../route-ap/proposition-ap.md)
 - [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
 - [Szemerédi's theorem in the primes holds](../route-ap/green-tao/dense-theorem.md)
-- [Proposition D: the good slope primes have positive relative density](../route-ap/density/proposition-d.md)
+- [Proposition D: the good slope primes have positive relative upper density](../route-ap/density/proposition-d.md)
 - [Node statistics of the halting circuit and the power template](../compiler/natural/universal/halting-node-check.md)
 
 ## Sources

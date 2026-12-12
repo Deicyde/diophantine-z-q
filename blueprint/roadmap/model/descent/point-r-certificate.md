@@ -4,8 +4,10 @@ In $K_0$, with $\delta=3-s$:
 
 1. $(2s)^2=(1+s)^3-\delta^2(1+s)$, so $R=(1+s,2s)\in C(K_0)$, and $2s\ne0$;
 2. the tangent slope at $R$ is $\lambda=\frac{3(1+s)^2-\delta^2}{2\cdot2s}=\frac{12-s}{4}$, and
-   $$[2]R=\Bigl(\lambda^2-2(1+s),\ \lambda\bigl((1+s)-x(2R)\bigr)-2s\Bigr)
-   =\Bigl(\frac{57-28s}{8},\ \frac{-660+417s}{32}\Bigr);$$
+
+    $$[2]R=\Bigl(\lambda^2-2(1+s),\ \lambda\bigl((1+s)-x(2R)\bigr)-2s\Bigr)
+    =\Bigl(\frac{57-28s}{8},\ \frac{-660+417s}{32}\Bigr);$$
+
 3. $\epsilon^{-4}\cdot\frac{57-28s}{8}=\frac{1641-1160s}{8}$ and
    $\epsilon^{-6}\cdot\frac{-660+417s}{32}=\frac{-123720+87483s}{32}$, that is
    $\theta^{-1}([2]R)=P_0$.

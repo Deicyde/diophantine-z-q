@@ -1,7 +1,9 @@
 # Divisibility from the six local tests
 
 Let $n,\kappa\in\mathbb Z$ and $t\in\mathbb Q$. If $\operatorname{Test}(n,\kappa,t)$ holds, then
+
 $$M_{S_{\rm ht}}(t)\ \big|\ \kappa F(n),$$
+
 where $M_{S_{\rm ht}}(t)$ is the product of the primes $p>324$ for which $v_p(t-c)$ is positive and
 odd for some $c\in\mathcal C$. No unit assumption on $\kappa$ is used, and no hypothesis is
 needed.

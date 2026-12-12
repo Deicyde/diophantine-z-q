@@ -3,6 +3,7 @@
 For a prime $\ell$ let $\mathrm{GB}_\ell$ be the set of primes $p=c^2+e^2$ ($c,e\in\mathbb Z$) with
 $\ell\mid c$ and $\ell\mid p+1$; by the description it contains $\mathrm{Bad}_\ell$. Let $\ell\ge5$,
 $N\ge0$, $w\ge2$ and $K=\lfloor\lfloor\sqrt N\rfloor/\ell\rfloor$. Then
+
 $$\#\bigl(\mathrm{GB}_\ell\cap[0,N]\bigr)\le(w+1)+2\Bigl(\frac{10(2K+1)(2K+2)}{\log w}+w^8(4K+4)\Bigr).$$
 
 **Proof sketch.** For $p\in\mathrm{GB}_\ell\cap[0,N]$, $c=\ell U$ and $e^2\equiv-1\pmod\ell$, so

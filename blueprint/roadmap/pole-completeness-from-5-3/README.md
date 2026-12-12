@@ -28,6 +28,7 @@ theorem that `ZInQ.OneProof.frozenTarget` uses is
 `ZInQKernel/Contrib/OneProof/HRankV1/RouteC/`). It leaves Theorem 5.3, Cassels' Theorem 1.1 of 1962 and three
 printed theorems, the hypotheses `hRC`, `hCT`, `es24`, `gzThm73NonTorsionAtLevel` and `atkinLiTwistNewform`.
 Four steps differ from the manuscript's text:
+
 - the manuscript cites the Cassels–Tate pairing through Poonen and Stoll; the Lean proof assumes Cassels'
   Theorem 1.1 as printed and proves from it the form Poonen and Stoll print, which is all Lemma 5.4 uses;
 - the manuscript leaves the construction of $n$ to its supplementary files S11 and S12; the Lean proof

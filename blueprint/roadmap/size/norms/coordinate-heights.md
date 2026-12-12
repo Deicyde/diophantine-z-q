@@ -7,8 +7,10 @@ absolute value at most $2^K$ and whose positive reduced denominator is at most $
 **Proof sketch.** For $n=0$, $\iota(0)=(1,0,0,0,0)$. Let $1\le|n|\le T$. By the fixed point codes
 (which use that $P_0$ has infinite order and the multiplication-by-$n$ formulas), for $n\ge1$,
 $\psi_n(P_0)\ne0$ and
+
 $$x([n]P_0)=x(P_0)-\frac{\psi_{n+1}(P_0)\psi_{n-1}(P_0)}{\psi_n(P_0)^2},\qquad
 y([n]P_0)=\frac{\psi_{2n}(P_0)}{2\psi_n(P_0)^4},$$
+
 and $\iota(-n)$ differs from $\iota(n)$ only in the signs of the ordinate coordinates.
 
 *Values of $\psi_m(P_0)$.* The coordinates of $P_0$ over the denominator $32$ are

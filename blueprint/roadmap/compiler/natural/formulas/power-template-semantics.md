@@ -1,7 +1,9 @@
 # Semantics of the power template
 
 For all natural numbers $P,Q,R$:
+
 $$\bigl(\exists w\in\mathbb N^{79},\ \mathcal P(P,Q,R,w)=0\bigr)\iff P=Q^R,$$
+
 with $0^0=1$. Consequently, in any natural construction in hierarchical mode, a power call
 whose argument polynomials take natural values at every natural point and whose block is
 private (pairwise disjoint from the other blocks and occurring in no other atom or argument)

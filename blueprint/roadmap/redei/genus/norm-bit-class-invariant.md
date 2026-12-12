@@ -3,7 +3,9 @@
 Let $n\ge1$ be squarefree, $\mathcal O$ the ring of integers of $\mathbb Q(\sqrt{-n})$ and $q$ a
 prime dividing $n$. If $I$ and $J$ are nonzero ideals of $\mathcal O$ in the same ideal class,
 with $q\nmid N(I)$ and $q\nmid N(J)$, then
+
 $$[N(I)/q]=[N(J)/q].$$
+
 Along the way, for every $n\ge1$, every prime $q$ and ideals $I,J$ of $\mathcal O$ with
 $q\nmid N(I)$ and $q\nmid N(J)$: $q\nmid N(IJ)$ and $[N(IJ)/q]=[N(I)/q]+[N(J)/q]$. (A natural
 number not divisible by $q$ is nonzero modulo $q$.)

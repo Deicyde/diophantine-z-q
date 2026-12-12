@@ -2,7 +2,9 @@
 
 Assume the two-slope pattern. Then the slope representation holds: every integer $A$ is the
 sum of the three good slopes
+
 $$\frac uv+\Bigl(A+10-\frac uv\Bigr)+(-10)=A,$$
+
 with $u,v$ given by the pattern for $A$.
 
 **Proof sketch.** The twelve numbers $u-cv$ and $u-(A+10-c)v$ ($c\in\mathcal C$) are, up to

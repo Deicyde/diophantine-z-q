@@ -2,7 +2,9 @@
 
 Rédei's formula holds. Let $d$ be odd and squarefree, and let $B$ be a nonempty set of primes of
 $d$ with $d_B=\prod_{p\in B}p\equiv7$, $3$ or $1\pmod8$. Then
+
 $$g(d_B)\equiv g_d(B)\pmod 2:$$
+
 the parity of the order of the subgroup of squares of the class group of $\mathbb Q(\sqrt{-d_B})$
 is Rédei's $g$ of $B$, computed from the residue bits of the primes of $d$.
 

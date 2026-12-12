@@ -1,7 +1,5 @@
 # The infinitely-many-points forms are equivalent to the positive-rank forms
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypotheses CR₃^Inf and CR₃^Rk are equivalent. Likewise CR₃^TYZ,Inf is equivalent to CR₃^TYZ,Rk,
 CR₃^TYZ_Cl,Inf to CR₃^TYZ_Cl,Rk, and CR₃^DL,Inf to CR₃^DL,Rk.
 
@@ -14,6 +12,12 @@ rational solutions. For CR₃^DL,Inf, fix $\beta,\theta,p_0$ satisfying the prem
 slot data. By [the realization](../../route-k/realization.md), $d_1\equiv5\pmod8$, and
 $d_1|\theta|\equiv5\pmod8$ as well (as in [CR₃^DL,Rk from CR₃^Rk](../two-curves/certified-rank-dl-rk-of-rk.md)),
 so both are nonzero and the same equivalence applies to each of the two curves.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.certifiedRankInf_iff_certifiedRankRk`, `ZInQ.RouteK.Rank.certifiedRankTYZInf_iff_certifiedRankTYZRk`, `ZInQ.RouteK.Rank.certifiedRankTYZClInf_iff_certifiedRankTYZClRk`, `ZInQ.RouteK.Rank.certifiedRankDLInf_iff_certifiedRankDLRk`.
 
 ## Depends on
 

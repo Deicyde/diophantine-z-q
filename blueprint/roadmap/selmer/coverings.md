@@ -2,7 +2,9 @@
 
 Let $K$ be a field and $d,a,b\in K$. The *2-covering* of $C_d:y^2=x^3-d^2x$ attached to $(a,b)$
 is the curve in $\mathbb P^3$
+
 $$D_{a,b}:\qquad az_1^2-bz_2^2=dw^2,\qquad az_1^2-abz_3^2=-dw^2 .$$
+
 Say that $D_{a,b}$ is *soluble over $K$* when it has a $K$-point, that is a solution
 $(z_1,z_2,z_3,w)\ne(0,0,0,0)$ in $K$.
 

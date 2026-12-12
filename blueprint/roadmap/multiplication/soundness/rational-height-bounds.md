@@ -2,7 +2,9 @@
 
 For a rational number $x=a/b$ in lowest terms with $b>0$ let $h(x)=\log\max(|a|,b)$. For all
 $x_1,x_2,x_3,x,y\in\mathbb Q$ with $y\ne0$:
+
 $$h(x_1+x_2+x_3)\le h(x_1)+h(x_2)+h(x_3)+\log3,\qquad h(x/y)\le h(x)+h(y),$$
+
 and $h(-x)=h(x)\ge0$, $h(1/y)=h(y)$.
 
 **Proof sketch.** Write $x_i=a_i/b_i$ in lowest terms. The sum is

@@ -6,9 +6,12 @@ Let $v$ be a finite place of $\mathbb Q$ with prime $p=p_v$, $C_{d,v}$ the
 once and for all).
 
 1. For every natural number $d$ with $p\nmid2d$,
-   $$f_{C_{d,v}}(T)=1-\bigl(p+1-\#C_d(\mathbb F_p)\bigr)T+pT^2,$$
-   where $\#C_d(\mathbb F_p)$ is the number of points of $y^2=x^3-d^2x$ over $\mathbb F_p$, the point
-   at infinity included.
+
+    $$f_{C_{d,v}}(T)=1-\bigl(p+1-\#C_d(\mathbb F_p)\bigr)T+pT^2,$$
+
+    where $\#C_d(\mathbb F_p)$ is the number of points of $y^2=x^3-d^2x$ over $\mathbb F_p$, the point
+    at infinity included.
+
 2. If $d$ is odd and squarefree and $p\mid2d$, then $f_{C_{d,v}}(T)=1$.
 3. If $d$ is odd and squarefree, then $f_{C_{d,v}}=P_{d,p}$, the
    [Euler polynomial](cd-euler-polynomial.md) of $C_d$ at $p$, for every $v$.

@@ -3,6 +3,7 @@
 Let $p$ be an odd prime. Every $\varphi_p(a)$ is even, and
 $\sum_{a\in\mathbb F_p}\varphi_p(a)^2=p(p-1)(1+\chi(-1))$. If $p\equiv1\pmod4$ and $r\in\mathbb F_p$ is
 not a square, then
+
 $$\varphi_p(1)^2+\varphi_p(r)^2=4p .$$
 
 **Proof sketch.** *Evenness:* for $x\ne0$, $\chi(x^3+ax)=\chi(x)\chi(x^2+a)$, and the involution

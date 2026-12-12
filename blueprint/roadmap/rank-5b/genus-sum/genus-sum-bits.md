@@ -2,11 +2,14 @@
 
 Let $n$ be odd with set of primes $P$ and bits $a_{pq}$, $y_p$, $z_p$, and let $B\subseteq P$. Then
 $d_B=\prod_{p\in B}p$ is odd, $y_p=\lambda(p)$ and $z_p=\mu(p)$ for every $p\in P$, and
+
 $$y(B)=\lambda(d_B),\qquad z(B)=\mu(d_B),$$
+
 where $\lambda(c)=[c\equiv3\pmod4]$ and $\mu(c)=[c\equiv3,5\pmod8]$. Consequently $d_B\equiv7\pmod8$ if
 and only if $B$ has class $7$, $d_B\equiv3\pmod8$ if and only if $B$ has class $3$, and
 $d_B\equiv7,3$ or $1\pmod8$ if and only if $B$ does not have class $5$. So a set partition of $P$ is
 counted by $T_{5b}(n)$ if and only if it is counted by the genus sum $T_{5b}$ of the bits of $n$, and
+
 $$T_{5b}(n)=T_{5b}\quad\text{for the bits }a_{pq},\,y_p,\,z_p\text{ of }n.$$
 
 **Proof sketch.** For a prime $p\mid n$, $y_p=(-1/p)_+=\lambda(p)$ and $z_p=(2/p)_+=\mu(p)$. The maps

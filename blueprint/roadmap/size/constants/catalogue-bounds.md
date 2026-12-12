@@ -3,8 +3,11 @@
 Assume the catalogue bound. Let $W=4P_s$ and $X=2^{W^8}$. For every residue $r$ with
 $1\le r<W$ and $\gcd(r,W)=1$ and every $j$ with $1\le j\le22$, the catalogue prime
 $p_{r,j}$ (the $j$-th prime $p>324$ with $p\equiv r\pmod W$) satisfies
+
 $$324<p_{r,j}<X .$$
+
 Consequently
+
 $$H_{\max}=\mathrm{catalogue\_max}(W,22,324)<X,\qquad
 1\le H_{\rm cat}=\mathrm{catalogue\_product}(W,22,324)\le X^{22W}.$$
 

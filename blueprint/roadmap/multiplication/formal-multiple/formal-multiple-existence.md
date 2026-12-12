@@ -4,7 +4,9 @@ For a point $Q\in E(K_0)$ let $\xi(Q)=1/x(Q)$ if $Q\ne O$ and $x(Q)\ne0$, and $\
 otherwise. For every integer $N\ge1$ there is an integer $m$ with $1\le m\le N^{10}$ such
 that the normalized representation $\xi([m]P_0)=(a+bs)/c$ ($a,b,c\in\mathbb Z$, $c>0$,
 $\gcd(a,b,c)=1$) satisfies
+
 $$N^4\mid a,\qquad N^4\mid b,\qquad \gcd(c,N)=1 .$$
+
 Consequently $1\le\mathrm{LFM}(N)\le N^{10}$ and $\mathrm{LFM}(N)$ itself satisfies these three
 conditions. In particular, whenever $N_s\ge1$ (which holds under the catalogue bound, and also by
 Dirichlet's theorem, since every catalogue entry is then a prime), $1\le M_0\le N_s^{10}$ and $M_0$

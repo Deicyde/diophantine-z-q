@@ -1,6 +1,7 @@
 # Completeness of the multiplication template under field 2′
 
 Assume pole completeness and the slope representation under field 2′. For all $a,b\in\mathbb Z$,
+
 $$\mathrm{Rel}_{\mathtt{multiply}}\bigl(\iota(a),\iota(b),\iota(ab)\bigr).$$
 
 This is the completeness of the multiplication template with the slope representation weakened

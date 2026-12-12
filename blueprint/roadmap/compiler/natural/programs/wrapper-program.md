@@ -2,7 +2,9 @@
 
 Let $M_{\rm prec}$ have $m_{\rm prec}$ instructions and register count $r_{\rm prec}$. The
 *wrapper* $\mathcal W$ is the primitive program
+
 $$\mathcal W=\Pi\ \|\ (M_{\rm prec}\text{ with every target increased by }|\Pi|),$$
+
 where the *prefix* $\Pi$ is the open code (the lowering without its termination stage) of
 the following program of the ideal register language, with all its registers other than $0,\dots,4$ (working registers, auxiliary registers and
 its own jump register) at indices at least $r_{\rm prec}$: starting with the input $x$ in register $0$, compute

@@ -1,7 +1,5 @@
 # The row-5b determinant
 
-> **The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
-
 The certified rank hypothesis CR₃ rests, through Proposition 0, on the Selmer form CR₃^Sel:
 for squarefree $n\equiv5\pmod8$ with $|\mathrm{Sel}_2(C_n)|=8$ and a Selmer class with
 $|a|\equiv7\pmod8$, every 2-Selmer class of $C_n$ comes from a rational point. The route
@@ -25,6 +23,10 @@ configuration of $n$ are those of the [congruent-number route chapter](../route-
 that of the [Proposition 0 chapter](../selmer/README.md). The [Rédei chapter](../redei/README.md) and
 the [positive-rank chapter](../rank/README.md), outside its Mordell–Weil section, write $d$ and $C_d$
 for the same number and curve.
+
+## Lean
+
+**The congruent-number route.** This chapter belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. The route's Lean is kept at the tag `route-k-final` and pinned upstream in elliotglazer/diophantine-z-q. Pages whose Lean is not on this fork's main (fork issue #77) say so; the Lean of the other pages is still in the tree.
 
 ## The matrices
 

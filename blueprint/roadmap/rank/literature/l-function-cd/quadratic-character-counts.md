@@ -1,18 +1,19 @@
 # Point counts by the quadratic character
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $F$ be a finite field with $q$ elements and $\chi$ its quadratic character: $\chi(0)=0$,
 $\chi(c)=1$ for a nonzero square $c$ and $\chi(c)=-1$ for a non-square $c$.
 
 1. If $F$ does not have characteristic $2$, then for every function $g:F\to F$
-   $$\#\{(x,y)\in F^2:\ y^2=g(x)\}=q+\sum_{x\in F}\chi\bigl(g(x)\bigr).$$
+
+    $$\#\{(x,y)\in F^2:\ y^2=g(x)\}=q+\sum_{x\in F}\chi\bigl(g(x)\bigr).$$
+
 2. If $\chi(-1)=-1$ and $g:F\to F$ is odd, that is $g(-x)=-g(x)$ for every $x$, then
    $\sum_{x\in F}\chi\bigl(g(x)\bigr)=0$.
 3. If $d$ is odd and squarefree and $p$ is a prime with $p\nmid2d$, then, with $\chi$ the quadratic
-   character of $\mathbb F_p$ and $a_p(C_d)$ as in
-   [the coefficients at prime powers](prime-power-coefficients.md),
-   $$a_p(C_d)=-\sum_{x\in\mathbb F_p}\chi\bigl(x^3-d^2x\bigr).$$
+    character of $\mathbb F_p$ and $a_p(C_d)$ as in
+    [the coefficients at prime powers](prime-power-coefficients.md),
+
+    $$a_p(C_d)=-\sum_{x\in\mathbb F_p}\chi\bigl(x^3-d^2x\bigr).$$
 
 Over $\mathbb F_p$, for $g(x)=x^3+ax$, the same count with the point at infinity added is (1)
 of [character sums for the curves $y^2=x^3+ax$](../../../route-ap/density/character-sums.md).
@@ -24,6 +25,12 @@ $S$ equals $\sum_x\chi\bigl(g(-x)\bigr)=\sum_x\chi(-1)\chi\bigl(g(x)\bigr)=-S$, 
 $a_p(C_d)=p-\#\{(x,y)\in\mathbb F_p^2:\ y^2=x^3-d^2x\}$. Since $p\nmid2d$, $p\ne2$, so
 $\mathbb F_p$ does not have characteristic $2$; (1) with $g(x)=x^3-d^2x$ and $q=p$ gives the
 claim.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.card_solutions_eq`, `ZInQ.Contrib.PSide.charSum_odd_eq_zero`, `ZInQ.Contrib.PSide.LFunction_cd_apply_prime_eq_neg_charSum`.
 
 ## Depends on
 

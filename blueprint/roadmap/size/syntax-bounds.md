@@ -4,12 +4,18 @@ Assume the catalogue bound (a theorem of the progressions chapter) and the node 
 list of the universal halting circuit has at most $125{,}307$ additions and at most $98{,}361$
 multiplications (a finite check proved in the compiler chapter). Let the program literal satisfy
 $|c_3|<2^{2^{24}}$ (as it does, by the size of the program literal). The specified polynomial
+
 $$P_*\in\mathbb Z[X_0,X_1,\dots,X_{292890231904}]$$
+
 has $292{,}890{,}231{,}905$ variables (the input $X_0$ and $292{,}890{,}231{,}904$ witnesses), total
 degree
+
 $$\deg P_*\le(T+1)^{2048}<2\uparrow\uparrow7,$$
+
 and every coefficient satisfies
+
 $$|[X^\alpha]P_*|\le2^{(T+1)^{2048}}<2\uparrow\uparrow8,$$
+
 where $2\uparrow\uparrow0=1$ and $2\uparrow\uparrow(n+1)=2^{2\uparrow\uparrow n}$.
 
 This is the quantitative part of input B. The constants $T$ and $D$ are never evaluated.

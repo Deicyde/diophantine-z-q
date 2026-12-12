@@ -8,8 +8,9 @@ norm $n$.
    $p\mid b$. For every $k\ge0$, $A_{p^{k+2}}=\{p\beta:\beta\in A_{p^k}\}$.
 3. A Gaussian integer whose norm is a prime number is a prime element of $\mathbb Z[i]$.
 4. Let $p>0$ be a natural number, $z$ a Gaussian integer of norm $p$, $n$ a natural number and
-   $f:\mathbb Z^2\to\mathbb C$. Then
-   $$\sum_{\beta\in A_n}f(z\beta)=\sum_{\gamma\in A_{pn},\ z\mid\gamma}f(\gamma).$$
+    $f:\mathbb Z^2\to\mathbb C$. Then
+
+    $$\sum_{\beta\in A_n}f(z\beta)=\sum_{\gamma\in A_{pn},\ z\mid\gamma}f(\gamma).$$
 
 **Proof sketch.** (1) Squares are $0$ or $1$ modulo $4$, so $a^2+b^2\not\equiv3$.
 

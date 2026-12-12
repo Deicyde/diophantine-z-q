@@ -2,9 +2,13 @@
 
 Let $\theta$ be the substitution $X_0\mapsto c_3$, $X_1\mapsto X_5$, $X_i\mapsto X_{i+7}$ for $i\ge2$.
 Then
+
 $$[\![\mathcal N]\!]=\theta\bigl([\![\mathcal H]\!]\bigr)^2+\sum_{i=0}^3\Bigl(2X_{5+i}-(X_i+t_{i+1})(X_i+t_{i+1}+1)-2t_{i+1}\Bigr)^2,$$
+
 with $t_{i+1}=X_{6+i}$ for $i<3$ and $t_4=X_4$. Consequently, for every $c\in\mathbb N^5$,
+
 $$Z_{\mathcal N}(c)\iff Z_{\mathcal H}(c_3,\operatorname{enc}_5(c)).$$
+
 Moreover $\mathcal N$ is well scoped: the pairing variables $X_5,\dots,X_8$ are disjoint from
 the inputs and from the shifted variables and blocks of $\mathcal H$, the shifted blocks are
 pairwise disjoint and disjoint from the explicit variables, and no variable node of

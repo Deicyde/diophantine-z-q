@@ -4,7 +4,9 @@ Let $q\ge3$ and $B\ge1$ be such that
 $\bigl|\sum_{n\le t}\chi(n)\Lambda(n)/n\bigr|\le B$ for every nonprincipal Dirichlet character
 $\chi$ modulo $q$ and every real $t\ge1$. Let $a\ge0$ be an integer coprime to $q$. Then at
 least $22$ primes $p\equiv a\pmod q$ satisfy
+
 $$q^8<p\le q^8e^{5qB}.$$
+
 In particular, if $c>0$ and $|L(1,\chi)|\ge c$ for every nonprincipal character $\chi$
 modulo $q$, then this holds with $B=((\log q+3)^2+6q)/c$.
 
@@ -12,7 +14,9 @@ modulo $q$, then this holds with $B=((\log q+3)^2+6q)/c$.
 $x=q^8e^{5qB}$, so $\log(x/y)=5qB$. Detecting the class by characters, the principal
 character contributes at least $\log(x/y)-6-\log q$ to $\varphi(q)(S_a(x)-S_a(y))$, and each
 of the other $\varphi(q)-1$ characters at most $2B$ in absolute value. So
+
 $$S_a(x)-S_a(y)\ge\frac{\log(x/y)-6-\log q-2B(\varphi(q)-1)}{\varphi(q)}\ge1,$$
+
 using $\varphi(q)\le q$, $\log q\le q-1$, $B\ge1$ and $q\ge3$. On the other hand, each prime
 $p>y$ contributes $\log p/p\le\log y/y\le16/6561$ (as $y\ge3^8=6561$ and $\log t/t$
 decreases for $t\ge3$), and the prime powers $p^k$ with $k\ge2$ above $y$ contribute at most

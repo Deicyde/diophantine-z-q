@@ -1,7 +1,7 @@
 # Szemerédi's theorem in the primes (Green–Tao)
 
 Route AP replaces the twenty-two-prime pattern by long arithmetic progressions of good slope
-primes. They come from two theorems: the good slope primes have positive relative density
+primes. They come from two theorems: the good slope primes have positive relative upper density
 (Proposition D), and every set of primes of positive relative upper density contains arithmetic
 progressions of every finite length (Green and Tao, Theorem 1.2). This chapter proves the second in
 Lean. It is the only part of the formalization that rests on code not written in this project: the

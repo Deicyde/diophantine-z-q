@@ -6,10 +6,13 @@ For the generator curve $E:y^2=x^3-d^2x$ ($A=-d^2$, $d=75-53s$), with $z=-x/y$:
    $z^2(1-d^2u^2)=u$, and $1+2d^2z^2u(z)=\sqrt{1+4d^2z^4}$ (the square root with constant
    term $1$); in particular $u(z)=z^2$ times a unit of $\mathbb Z[s][[z]]$;
 2. the invariant differential is
-   $$\frac{dx}{2y}=\frac{dz}{\sqrt{1+4d^2z^4}},\qquad
-   (1+4d^2z^4)^{-1/2}=\sum_{j\ge0}(-1)^j\binom{2j}{j}d^{2j}z^{4j};$$
+
+    $$\frac{dx}{2y}=\frac{dz}{\sqrt{1+4d^2z^4}},\qquad
+    (1+4d^2z^4)^{-1/2}=\sum_{j\ge0}(-1)^j\binom{2j}{j}d^{2j}z^{4j};$$
+
 3. hence the formal logarithm of $E$ is
-   $$\log(T)=\sum_{j\ge0}\frac{(-1)^j\binom{2j}{j}\,d^{2j}}{4j+1}\,T^{4j+1}.$$
+
+    $$\log(T)=\sum_{j\ge0}\frac{(-1)^j\binom{2j}{j}\,d^{2j}}{4j+1}\,T^{4j+1}.$$
 
 These are identities of formal power series with coefficients in $K_0$; they hold over every
 completion of $K_0$.

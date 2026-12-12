@@ -9,7 +9,9 @@ $\Lambda_k(f)=\mathbb E_{a,d\in\mathbb Z/N}\prod_{j<k}f(a+jd)$.
 For every $k\ge3$ and every $\delta>0$ there are a natural number $w$ and a real $c>0$ such that,
 with $W=\prod_{p\le w}p$, for every sufficiently large $M$ with $N=M+1$ prime, every residue
 $0\le b<W$ coprime to $W$ and every $f:\mathbb Z/N\to\mathbb R$ with
+
 $$0\le f\le\lambda_{\alpha_k,W,b}\qquad\text{and}\qquad\mathbb Ef\ge\delta,$$
+
 the count satisfies $\Lambda_k(f)\ge c$.
 
 The Green–Tao proof for the set of all primes shows this only for the prime weight itself, at one

@@ -2,7 +2,9 @@
 
 For a natural number $N$, a function $F:\mathbb C\to\mathbb C$ and a complex number $s$, the
 *completed function* is
+
 $$\Lambda_N(s)=N^{s/2}\,(2\pi)^{-s}\,\Gamma(s)\,F(s),$$
+
 where $\Gamma$ is the gamma function, given the value $0$ at its poles $0,-1,-2,\dots$;
 $(2\pi)^{-s}=e^{-s\log2\pi}$; $N^{s/2}=e^{(s/2)\log N}$ if $N>0$; and $0^{s/2}$ is $0$ for
 $s\ne0$ and $1$ for $s=0$. Below, only $N=32d^2$ with $d>0$ is used, and only at points $s$ and
@@ -11,6 +13,7 @@ $2-s$ with $0<\operatorname{Re}s<2$.
 The *functional equation on the critical strip* is the following assertion. For every natural
 number $d$ with $d\equiv5\pmod8$ and $d$ squarefree, every entire continuation $F$ of $L(C_d,s)$,
 and every complex number $s$ with $0<\operatorname{Re}s<2$,
+
 $$\Lambda_{32d^2}(2-s)=-\Lambda_{32d^2}(s).$$
 
 For every $s$ in the strip, neither $s$ nor $2-s$ is a pole of $\Gamma$, so there $\Gamma(s)$

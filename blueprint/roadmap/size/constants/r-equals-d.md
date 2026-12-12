@@ -1,6 +1,7 @@
 # The parameter $R$ equals $D$
 
 Assume the catalogue bound. Then $H_{\max}<D$, $c_*<D$ and $10^{12}<D$; consequently
+
 $$R=\max(D,H_{\max},c_*,10^{12})=D .$$
 
 **Proof sketch.** $H_{\max}<2^{W^8}$ and $W^8<2^{8\cdot512}=2^{4096}$, so

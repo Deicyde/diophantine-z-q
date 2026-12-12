@@ -1,11 +1,15 @@
 # The coefficients of the truncated logarithm
 
 For $j=0,1,\dots,6$,
+
 $$16575\cdot\frac{(-1)^j\binom{2j}{j}}{4j+1}=c_j,\qquad
 (c_0,\dots,c_6)=(16575,\,-6630,\,11050,\,-25500,\,68250,\,-198900,\,612612),$$
+
 as an identity of rational numbers; moreover $16575=3\cdot5^2\cdot13\cdot17$ and
 $d^2=11243-7950s$. Consequently the polynomial
+
 $$L(z)=16575z-6630d^2z^5+11050d^4z^9-25500d^6z^{13}+68250d^8z^{17}-198900d^{10}z^{21}+612612d^{12}z^{25}$$
+
 of the truncated logarithm template is $16575$ times the degree-$25$ truncation
 $\sum_{j=0}^{6}(-1)^j\binom{2j}{j}d^{2j}z^{4j+1}/(4j+1)$ of the formal logarithm of $E$.
 

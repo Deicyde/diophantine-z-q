@@ -2,7 +2,9 @@
 
 Let $n$ be odd and squarefree, $q$ a prime dividing $n$ and $R$ the Rédei matrix of $n$. For every
 $e\in\mathbb F_2^{T_n}$,
+
 $$\chi_q\bigl(\psi(e)\bigr)=\chi_q\Bigl(\prod_{p\in T_n}[\mathfrak p_p]^{e_p}\Bigr)=\sum_{p\in T_n}R_{qp}\,e_p .$$
+
 In particular $\chi_q([\mathfrak p_p])=R_{qp}$ for every $p\in T_n$, and
 $\chi_q([\mathfrak p_q])=\bigl[(n/q)/q\bigr]$.
 

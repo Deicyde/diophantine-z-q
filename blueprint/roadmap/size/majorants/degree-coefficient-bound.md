@@ -4,6 +4,7 @@ Assume the catalogue bound (a theorem of the progressions chapter) and the node 
 list of the universal halting circuit has at most $125{,}307$ additions and at most $98{,}361$
 multiplications (a finite check proved in the compiler chapter). Let the program literal satisfy
 $|c_3|<2^{2^{24}}$ (as it does, by the size of the program literal). Then
+
 $$\deg P_*\le(T+1)^{2048},\qquad|[X^\alpha]P_*|\le\|P_*\|_1\le2^{(T+1)^{2048}}\ \text{ for every monomial }X^\alpha .$$
 
 **Proof sketch.** $B=T+1$ is admissible, so the recipe heights give

@@ -2,6 +2,7 @@
 
 Let $q\ge1$, let $\chi$ be a nonprincipal Dirichlet character modulo $q$, and put
 $M=\log q+3$. For every real $\sigma\ge1$,
+
 $$|L(\sigma,\chi)-L(1,\chi)|\le(\sigma-1)M^2 .$$
 
 **Proof sketch.** The function $t\mapsto L(t,\chi)$ on $[1,\sigma]$ is the restriction of an

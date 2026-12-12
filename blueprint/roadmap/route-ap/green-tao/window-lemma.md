@@ -3,7 +3,9 @@
 Let $A$ be a set of natural numbers of positive relative upper density in the primes, with
 $c\,\pi(N)\le\#(A\cap[0,N])$ for infinitely many $N$, where $c>0$. Put $c_1=c\log2/24$. Then for
 infinitely many $Z$,
+
 $$\#\bigl(A\cap(\lfloor Z/2\rfloor,Z]\bigr)\ge\frac{c_1Z}{\log Z}.$$
+
 In particular some $c_1>0$ has this property.
 
 The set $A$ need not consist of primes. The point is that the density hypothesis, which counts all

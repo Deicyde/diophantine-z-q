@@ -3,14 +3,17 @@
 1. For every formula $\varphi$ and every $x:\mathbb N\to\mathbb N$,
    $\kappa(\varphi)(x)=0\iff\varphi$ holds naturally at $x$.
 2. Let a natural construction run from counter $c_0$ to counter $c_1$ and produce
-   $\varphi$, with all argument polynomials in variables below $c_0$. For $x:\mathbb N\to\mathbb N$
-   and $y:[c_0,c_1)\to\mathbb N$ write $x[y]$ for the assignment equal to $y$ on $[c_0,c_1)$
-   and to $x$ elsewhere. Then the statement
-   $$\exists y:[c_0,c_1)\to\mathbb N,\ \ \varphi\text{ holds naturally at }x[y]$$
-   depends only on $x$ below $c_0$. If $\varphi=\bigwedge_i\varphi_i$ where $\varphi_i$ is
-   produced on the subinterval $[c_{i-1},c_i)$, it is equivalent to the conjunction of the
-   corresponding statements for the $\varphi_i$; if $\varphi=\bigvee_i\varphi_i$, to their
-   disjunction, the variables of inactive disjuncts being set to $0$.
+    $\varphi$, with all argument polynomials in variables below $c_0$. For $x:\mathbb N\to\mathbb N$
+    and $y:[c_0,c_1)\to\mathbb N$ write $x[y]$ for the assignment equal to $y$ on $[c_0,c_1)$
+    and to $x$ elsewhere. Then the statement
+
+    $$\exists y:[c_0,c_1)\to\mathbb N,\ \ \varphi\text{ holds naturally at }x[y]$$
+
+    depends only on $x$ below $c_0$. If $\varphi=\bigwedge_i\varphi_i$ where $\varphi_i$ is
+    produced on the subinterval $[c_{i-1},c_i)$, it is equivalent to the conjunction of the
+    corresponding statements for the $\varphi_i$; if $\varphi=\bigvee_i\varphi_i$, to their
+    disjunction, the variables of inactive disjuncts being set to $0$.
+
 3. The same holds when some atoms are power-template calls
    $\langle\mathcal P[P,Q,R;w]\rangle$ with blocks inside $[c_0,c_1)$, pairwise disjoint and
    not occurring in any other atom or argument: the call atom may then be replaced by the

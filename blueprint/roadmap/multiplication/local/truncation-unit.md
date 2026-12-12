@@ -2,7 +2,9 @@
 
 Let $\mathfrak p$ be any nonzero prime of $\mathbb Z[s]$ (including $(s)$), with normalized
 valuation $v_{\mathfrak p}$ on $K_0$. For every $z\in K_0$ with $v_{\mathfrak p}(z)\ge1$,
+
 $$L(z)=16575\,z\,(1+\eta),\qquad v_{\mathfrak p}(\eta)\ge2 .$$
+
 In particular $L(z)\ne0$ whenever $z\ne0$ and $v_{\mathfrak p}(z)\ge1$ for some $\mathfrak p$.
 The same holds, with the same proof, for $z$ in the completion of $K_0$ at $\mathfrak p$.
 
