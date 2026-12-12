@@ -1,5 +1,9 @@
 # Z is Diophantine in Q
 
+The current roadmap follows Bhargava and Burungale's definition under an *abc* bound
+for their split sextic. The chapter gives the proof obligations and their overlap
+with the existing Lean development. [The abc route](roadmap/main/abc/README.md)
+
 This blueprint formalizes Theorem 1.1 of the 11/5 manuscript *ℤ is Diophantine in ℚ*
 (`diophantine_zq.tex` in this repository), with its deep arithmetic inputs as explicit
 hypotheses and its finite computations checked by the Lean kernel.

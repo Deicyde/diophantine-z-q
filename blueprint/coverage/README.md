@@ -1,10 +1,20 @@
 # Coverage contract
 
-The dispositions record where the manuscript is represented in the roadmap. The evidence
-links give the proof status and identify manuscript steps that still need Lean declarations.
+The dispositions record where Elliot's manuscript and the conditional Bhargava–Burungale
+route are represented in the roadmap. The evidence links give the proof status and
+identify steps that still need Lean declarations. The Bhargava–Burungale chapter
+uses the public arXiv version and a split-sextic height argument from *abc*.
+[Source and section locators](../sources/bhargava-burungale.md)
 
 | Area | Coverage | Evidence |
 | --- | --- | --- |
+| Bhargava–Burungale §1 and §6, Definition 1.1, Theorem A and Corollary 1.2(2) | `DECOMPOSED` | The [short-interval relation](../roadmap/main/abc/integers/interval-relation.md), [integer criterion and both implications](../roadmap/main/abc/integers/README.md), and [conditional quartic](../roadmap/main/abc/integers/quartic.md). The transfer from decidable index relations uses a [new interval program](../roadmap/main/abc/integers/interval-program.md) and the existing register-machine compiler. |
+| Bhargava–Burungale §2, Lemma 2.2 and the point conclusion of Theorem 2.3 | `DECOMPOSED` | The [square-denominator chapter](../roadmap/main/abc/square-denominators/README.md) gives the valuation obstruction, Kummer injection, paired twist construction and witness formula. The [shared positive-rank input](../roadmap/rank/certified-rank-tyz-cl-rk.md) remains an obligation. |
+| Bhargava–Burungale §3, the conclusion of Proposition 3.1 | `DECOMPOSED` | The [split-sextic estimate from abc](../roadmap/main/abc/height/README.md) splits the argument into an explicit instance of *abc*, a polynomial identity and radical support. The bound feeds both squaring and integrality. |
+| Bhargava–Burungale §4, Lemmas 4.1 and 4.2 | `DECOMPOSED` | The [elliptic model chapter](../roadmap/main/abc/elliptic-model/README.md) covers the field, the group of doubles and its real and local approximation. |
+| Bhargava–Burungale §5, Proposition 5.1 and Lemmas 5.2–5.6 | `DECOMPOSED` | The [index-squaring chapter](../roadmap/main/abc/squaring/README.md) maps the local logarithm and Gaussian witnesses, the norm test, both implications of the five tests and the resulting integer ring. |
+| Bhargava–Burungale §3, the quaternionic-surface proof | `OUT` | The conditional route takes the *abc* bound as a premise and proves the same estimate for the preprint's sextic. |
+| Bhargava–Burungale §2, further assertions in Theorem 2.3, and remaining consequences of Corollary 1.2 | `OUT` | The current goal uses one pair of points in the required squareclass on the twists and stops at the Diophantine definition and quartic. |
 | Section 1: main theorem and assembly | `DECOMPOSED` | The [first chapter](../roadmap/main/README.md) states the target and [the main theorem](../roadmap/main/main-theorem.md), proved from two of the manuscript's inputs: the minimal height hypothesis (the instance of Theorem 4.1 that the proof uses) and pole completeness (Theorem 5.2). The other inputs are proved, two of them by routes that differ from the manuscript's: route AP replaces Proposition 6.2, and the catalogue bound is proved with a larger cutoff. The chapter also states [the main theorem from three hypotheses](../roadmap/main/main-theorem-three-hypotheses.md), the form closest to the manuscript's inputs, with the twenty-two-prime pattern; the [assembly chapter](../roadmap/assembly/README.md) decomposes Lemma 1.2. The chapter states the main theorem by each of the two routes to the pole input, side by side: by Elliot's route (the main theorem above) and [by the congruent-number route](../roadmap/main/main-theorem-reading-a-gross-zagier.md), with the other forms of the congruent-number route. |
 | Section 2 and Appendix C: literal finite specification | `DECOMPOSED` | The [specification chapter](../roadmap/syntax/README.md) defines the expression language, every template, constant, constructor and recipe, and the polynomial; correctness of each template is assigned to the chapter that uses it. |
 | Section 3: elliptic model, generator and addition | `DECOMPOSED` | The [elliptic model chapter](../roadmap/model/README.md) covers the field, the descent, the heights and the finite search, membership and raw addition. |

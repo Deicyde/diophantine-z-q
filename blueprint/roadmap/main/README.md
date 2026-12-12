@@ -1,6 +1,9 @@
 # The main theorem and its hypotheses
 
-Throughout, $K_0=\mathbb Q(s)$ with $s^2=2$, $d=75-53s$, and $E:y^2=x^3-d^2x$ over $K_0$.
+The conditional proof following Bhargava and Burungale has its own target
+and proof obligations. [The abc route](abc/README.md)
+
+For Elliot's manuscript, $K_0=\mathbb Q(s)$ with $s^2=2$, $d=75-53s$, and $E:y^2=x^3-d^2x$ over $K_0$.
 For a reduced fraction $a/b$ with $b>0$, $h(a/b)=\log\max(|a|,b)$.
 
 ## The target
@@ -10,7 +13,7 @@ project.
 
 - [The target statement](../statements/frozen-target.md)
 
-## The two headlines
+## The two headlines for the frozen theorem
 
 The target has two headline theorems, one for each route to the pole input. They are means to the same
 end, and both prove the target statement from the minimal height hypothesis below and a pole input:
