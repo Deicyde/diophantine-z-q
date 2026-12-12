@@ -9,6 +9,63 @@ they have no complex multiplication.
 
 - [Theorem 5.3: the restricted converse](restricted-converse.md)
 
+## Current status
+
+**2026-12-11.** The Lean headline on `main`, `ZInQ.OneProof.frozenTarget`, still assumes
+Theorem 5.3 as `hRC`, one of its five pole-completeness hypotheses. Twenty other hypotheses
+give the six-contact height estimate. [Open hypotheses at this revision](https://github.com/Deicyde/diophantine-z-q/blob/04fd2ed0d71b74e6925f2e33bf37c87365f0506b/docs/one-proof/OPEN.md)
+
+### Manuscript arguments still open
+
+This chapter documents the conditional reduction in `RC/Wiring`. The later S8PA
+headline in `Ms78Final` still has a fidelity gap in determinant clearing. It chooses a
+coordinate at each address and asks `clrIn` for one family element with exactly those
+specializations. The manuscript constructs the corrected family coordinate first.
+The milestone is a proof of Sections 7–9 and Appendices E–G at the manuscript's actual
+curves and families, with only named literature results as premises.
+[S8PA fidelity record](https://github.com/Deicyde/diophantine-z-q/blob/04fd2ed0d71b74e6925f2e33bf37c87365f0506b/docs/research/hrc-one-level-ratings.md#fidelity-disclosure)
+
+- **Sections 7–9.** Establish the intrinsic construction for (3.5), the conductor-one base-zero
+  identity, and regularity on moving support. For determinant clearing, construct the
+  start data at each height-one localization and derive the class and paired functional
+  comparisons of (4.7) from the retained stage maps at every address, including the
+  empty chain. Use these comparisons to identify the shared coordinate's specializations
+  and prove the uniform budget required by `clrIn`.
+  [Equation (4.7)](section-8/equation-4-7-unused-prime-comparison.md) · [Section 9](section-9/README.md)
+- **Appendices E–G.** Construct the even scalar from the actual Kato classes, including
+  divisibility and the central comparison. Supply the level-$N$ quaternionic rows and
+  compare their coefficients with the actual stage maps across the family. Carry those
+  sources through the normalization and final-family construction.
+  [Appendix E](appendix-e/README.md) · [Appendix F](appendix-f/README.md) · [Appendix G](appendix-g/README.md)
+
+### Published inputs
+
+The S8PA record counts **37 literature inputs** under the project's one-level reading
+standard. It rates **23 LEAF** as direct published statements or instances and **14 GLUE**
+as still needing a source check or an argument connecting the source to the Lean
+statement. The manuscript obligations above are outside this count.
+[One-level ratings](https://github.com/Deicyde/diophantine-z-q/blob/04fd2ed0d71b74e6925f2e33bf37c87365f0506b/docs/research/hrc-one-level-ratings.md)
+
+The literature branch uses the existing Hoffstein–Luo premise `hlPrint` to prove the
+nonvanishing supplied by `hA`, and connects `dd` to Dokchitser–Dokchitser's Theorem 4.19.
+Hoffstein–Luo still has a source-reading gap, and the parity proof at $p=2$ still needs
+its reference to Monsky checked. Perrin–Riou supplies norm relations for part of `ccl`. The compatible
+CM family and the comparison at the selected parametrization are open.
+[Source audit and next steps for all 14 inputs](https://github.com/Deicyde/diophantine-z-q/blob/b71a2199b/docs/research/rc53-published-inputs-2026-12-10.md)
+
+### Lean verification
+
+Main has the calibration duality theorem and the inverse for the genuine stage maps.
+The fold of the duality theorem into the per-address inputs, the comparison with the
+relaxed complex and the division towers are on branches.
+[Calibration #552](https://github.com/Deicyde/diophantine-z-q/pull/552) · [Stage inverse #553](https://github.com/Deicyde/diophantine-z-q/pull/553) · [Comparison #549](https://github.com/Deicyde/diophantine-z-q/pull/549) · [Division towers #550](https://github.com/Deicyde/diophantine-z-q/pull/550)
+
+The December 10 candidate branches advance base zero, central regularity, (3.5), clearing
+and cusp torsion. The combined Lean check logged errors and reached its time budget before
+the axiom audit. The focused cusp check stopped on two group-law goals. A completed check
+of the candidate reductions is still pending.
+[Combined build](https://github.com/Deicyde/diophantine-z-q/actions/runs/48642960810) · [Focused cusp build](https://github.com/Deicyde/diophantine-z-q/actions/runs/48647848431)
+
 ## How the theorem is used
 
 [Pole completeness from the restricted converse](../pole-completeness-from-5-3/README.md) applies
@@ -45,24 +102,19 @@ Cai–Shu–Tian, Cornut–Jetchev and the parity theorem of Dokchitser–Dokchi
 
 ## The Lean
 
-The Lean for this proof is on main, in three places:
+The Lean modules on main include these developments.
 - `ZInQKernel/Contrib/CloudB3RC53/`, the top layer, with its dependency graph `DAG.md`. That file lists every
   node of Sections 7–9 and Appendices E–G with its TeX lines and inputs; its status column dates from when
-  each row was written, and the module headers are authoritative. Each numbered statement of
-  Sections 7–9 and Appendices E–G has a page in this chapter.
+  each row was written, and the module headers are authoritative. The section pages below link to
+  the statements represented in Lean and identify manuscript steps still missing a declaration.
 - `ZInQKernel/Contrib/OneProof/RC/`, which wires the steps together and collects what remains.
+- `ZInQKernel/Contrib/OneProof/Ms78Final/`, which contains the later reductions tracked by
+  the S8PA input record.
 - `ZInQKernel/Contrib/RC53Assist/`, supporting developments for individual steps.
 
-Theorem 5.3 is reduced in Lean to the results it cites (some in consequence form) and one structure of
-remaining hypotheses, which are not proved, so `ZInQ.OneProof.frozenTarget` still takes Theorem 5.3 as
-one hypothesis, `hRC`.
-
-The restricted converse's record
-([docs/research/hrc-one-level-ratings.md](https://github.com/Deicyde/diophantine-z-q/blob/main/docs/research/hrc-one-level-ratings.md))
-tracks a later reduction, through successive editions of one theorem (now
-`ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA`), and says that it is
-not yet valid at the manuscript's instance (Fidelity disclosure, the clearing source of `clrIn`); the reduction
-on this page is a different theorem, which the record does not rate.
+The proof pages below describe the cited results and remaining hypotheses of the `RC/Wiring` reduction.
+The S8PA input count above follows
+`ZInQ.Contrib.OneProof.Ms78Final.restrictedConverseGenuine_of_leavesMS78N6QEREFRUGS8PA`.
 
 - [The cited results](printed-results.md)
 - [The remaining hypotheses](remaining-hypotheses.md)

@@ -16,8 +16,8 @@ which the coding needs, is proved.
 exactly when it is $\iota(a),\iota(b),\iota(ab)$. Its soundness, on arbitrary rational inputs, uses the
 height input. Its completeness uses pole completeness for the pole witnesses and needs every integer to
 be a sum of three good slopes; the manuscript gets this from a pattern of twenty-two primes, and this project instead from long arithmetic progressions of
-good primes ([route AP](route-ap/README.md), with [Szemerédi's theorem in the primes](green-tao/README.md)
-and [the density of good slope primes](density/README.md)).
+good primes ([route AP](route-ap/README.md), with [Szemerédi's theorem in the primes](route-ap/green-tao/README.md)
+and [the density of good slope primes](route-ap/density/README.md)).
 
 **The value relation.** A rational input $t$ comes with a code of an integer index $n$, and
 [the assembly](assembly/README.md) must force $t=n$. For six exceptional values of $n$ a branch says so

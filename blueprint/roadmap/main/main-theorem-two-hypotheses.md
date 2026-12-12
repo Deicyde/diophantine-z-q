@@ -44,8 +44,8 @@ Removed from this fork's main with the congruent-number route and kept at the ta
 - [Completeness under the weakened slope representation](../route-ap/completeness-ap.md)
 - [The assembly lemma under the weakened slope representation](../route-ap/assembly-ap.md)
 - [22P_AP from Green–Tao and Proposition D](../route-ap/good-prime-ap-from-green-tao.md)
-- [Szemerédi's theorem in the primes](../green-tao/dense-theorem.md)
-- [Proposition D](../density/proposition-d.md)
+- [Szemerédi's theorem in the primes](../route-ap/green-tao/dense-theorem.md)
+- [Proposition D](../route-ap/density/proposition-d.md)
 
 ## Sources
 
