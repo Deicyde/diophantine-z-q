@@ -1,7 +1,5 @@
 # The positive-rank hypothesis on the two curves of a slot choice
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypothesis CR₃^DL,Rk is the following assertion. Let $\beta,\theta$ be integers and $p_0$ a
 natural number such that:
 
@@ -33,6 +31,12 @@ construction changes what it asserts.
 CR₃^DL,Rk is not proved here; it is a hypothesis. It follows from CR₃^Rk and from CR₃^TYZ,Rk, so
 it rests on the same theorems: Tian–Yuan–Zhang as completed by Proposition N, which is not
 refereed, and Gross–Zagier with an auxiliary field.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.CertifiedRankDLRk`.
 
 ## Depends on
 

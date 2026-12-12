@@ -1,7 +1,5 @@
 # The index of $2E_b(K)$ from the two Kummer images
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $K$ be a field of characteristic different from $2$ and $b\in K^\times$, and let
 
 $$\hat\varphi=\lambda_b\circ\varphi_{-4b}:E_{-4b}(K)\to E_{16b}(K)\to E_b(K)$$
@@ -37,6 +35,12 @@ $$[E_b(K):2E_b(K)]=[\ker\alpha_b:2E_b(K)]\,[E_b(K):\ker\alpha_b].$$
 The second factor is finite by the first item. For the first, $\ker\alpha_b=\hat\varphi(E_{-4b}(K))$,
 so $[\ker\alpha_b:2E_b(K)]=[E_{-4b}(K):\hat\varphi^{-1}(2E_b(K))]$. The group
 $\hat\varphi^{-1}(2E_b(K))$ contains $\ker\alpha_{-4b}$, which has finite index by the first item.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.mwFiniteIndex_two_of_kummer`, `ZInQ.RouteK.Rank.mwKer_kummer_finiteIndex`, `ZInQ.RouteK.Rank.mwPhiHat`, `ZInQ.RouteK.Rank.mwPhiHat_phi`, `ZInQ.RouteK.Rank.mwKer_kummer_eq_range`, `ZInQ.RouteK.Rank.mwKer_kummer'_le_comap`.
 
 ## Depends on
 

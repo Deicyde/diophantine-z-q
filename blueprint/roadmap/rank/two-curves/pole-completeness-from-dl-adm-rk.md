@@ -1,7 +1,5 @@
 # Pole completeness from CR₃^DL,Adm,Rk
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume CR₃^DL,Adm,Rk. Then pole completeness holds: every admissible $B$ satisfies $\Phi(B)$.
 
 **Proof sketch.** By the reformulation through admissible inputs, it suffices to treat an
@@ -10,6 +8,12 @@ $\beta=\mathrm{sqf}(mB)$, $\theta=\mathrm{sqf}(m(m-B))$. Since $\beta$ is odd wi
 $|\beta|\equiv7\pmod8$ and $p_0\mid\beta$, (θ1)–(θ4) show, as in the descent lemma, that
 $\beta,\theta,p_0$ satisfy the hypotheses of CR₃^DL,Rk. The one-input form of pole completeness
 from CR₃^DL,Rk, applied to the two points of infinite order, then gives $\Phi(B)$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.poleCompleteness_of_certifiedRankDLAdmRk`.
 
 ## Depends on
 

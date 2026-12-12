@@ -1,7 +1,5 @@
 # The coefficients of $L(C_d,s)$ at the primes $p\equiv3\pmod4$
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $p$ be a prime with $p\equiv3\pmod4$, $\chi$ the quadratic character of $\mathbb F_p$,
 $c_d(n)$ the numbers of [the standard Euler product](l-series.md), and $a_n(C_d)$ the coefficients
 of $L(C_d,s)$ as in [the coefficients at prime powers](prime-power-coefficients.md).
@@ -38,6 +36,12 @@ $c_d(1)=1$ and $c_d(p)=0$ ([the coefficients for every $d$](coefficients-every-d
 [the recursion at a good prime](good-prime-recursion.md) (2) and $c_d(p)=0$,
 $c_d(p^{2k+2})=-p\,c_d(p^{2k})=(-p)^{k+1}$ and $c_d(p^{2k+3})=-p\,c_d(p^{2k+1})=0$. (6) By the
 coefficients for every $d$ (7), $a_n(C_d)=c_d(n)$; apply (5).
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.quadraticChar_zmod_neg_one_of_mod_four`, `ZInQ.Contrib.PSide.natCard_point_cd_of_mod_four_eq_three`, `ZInQ.Contrib.PSide.LFunction_cd_apply_prime_of_mod_four_eq_three`, `ZInQ.Contrib.PSide.LFunction_cd_apply_prime_of_mod_four_eq_three'`, `ZInQ.Contrib.PSide.cdCoeff_prime_of_mod_four_eq_three`, `ZInQ.Contrib.PSide.cdCoeff_prime_pow_of_mod_four_eq_three`, `ZInQ.Contrib.PSide.LFunction_cd_prime_pow_of_mod_four_eq_three`.
 
 ## Depends on
 

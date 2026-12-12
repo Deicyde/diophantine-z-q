@@ -1,7 +1,5 @@
 # From class-1 blocks to class-3 blocks (Proposition 3.5)
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity and $y(V)=0$. Then
 
 $$\sum_{\pi\text{ into blocks of class }1}\ \prod_{B\in\pi}g(B)\;=\;\sum_{\pi\text{ into blocks of class }3}\ \prod_{B\in\pi}g(B),$$
@@ -23,6 +21,12 @@ $N_2(f)=p(R)$. By Proposition 3.3 the class-3 partition sum is
 $\sum_fz^R\,\mathrm{wt}(f)\prod_\rho y(T_\rho)$. Compare the coefficients forest by forest. If
 $\prod_\rho y(T_\rho)\ne0$, every tree has $y(T_\rho)=1$, so $|R|\equiv y(V)=0\pmod2$, and the number of
 pairings of a set of even size is odd; so $p(R)$ is odd and the coefficients agree in $\mathbb F_2$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank5b.Sec3.sum_class1_eq_sum_class3`, `ZInQ.RouteK.Rank5b.Sec3.sum_class1_eq_forest`.
 
 ## Depends on
 

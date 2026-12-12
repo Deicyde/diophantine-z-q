@@ -1,7 +1,5 @@
 # Points on two congruent number curves give pole solubility
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $B$ be a nonzero rational, $m\ne B$ a signed divisor of $2730$, $\beta=\mathrm{sqf}(mB)$,
 $\theta=\mathrm{sqf}(m(m-B))$, and $N$ a nonzero rational. Suppose that
 $C_N:y^2=x^3-N^2x$ has a rational point $(x_1,y_1)$ with $x_1\ne0$ and $x_1/\beta$ a square,
@@ -19,6 +17,12 @@ $r_1^2=A(A-e)(A+e)$. Then $eH=N\theta(\lambda h)^2$, and scaling the second poin
 gives $(Az^2,(\lambda h)^3y_2)$ on $C_{eH}$ with $z=s'h/s$; so $r_2=(\lambda h)^3y_2/z$ satisfies
 $(zr_2)^2=Az^2(Az^2-eH)(Az^2+eH)$, that is $r_2^2=T_2$. Finally $w=(eHz)^{-1}$, which exists
 because $e,H,z\ne0$. Every summand of the pole polynomial vanishes.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.poleSoluble_of_points`, `ZInQ.RouteK.exists_multiplier_bits`.
 
 ## Depends on
 

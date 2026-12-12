@@ -1,7 +1,5 @@
 # $\det M_1$ as a sum over partitions into class-3 blocks (Proposition 3.3)
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $a,y,z$ be bits on a finite set $V$ that satisfy reciprocity. Then
 
 $$\det P(z,y)=\sum_{\pi}\prod_{B\in\pi}g(B)=\sum_f z^R\,\mathrm{wt}(f)\prod_{\rho\in R}y(T_\rho),$$
@@ -31,6 +29,12 @@ $\sum_fN_1(f)\,z^R\,\mathrm{wt}(f)\prod_\rho y(T_\rho)$, and $N_1(f)=1$, since e
 compatible with $f$ has one root in every block, the partition into the trees of $f$. Grouping
 the forests by their root sets, the forest expansion of $\det P(z,y)$ is the same sum. Finally
 $\det M_1=(1+y(V))\det P(z,y)$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank5b.Sec3.det_M1G_eq_class3`, `ZInQ.RouteK.Rank5b.Sec3.det_M1G_eq_zero`, `ZInQ.RouteK.Rank5b.Sec3.det_Pmat_eq_class3`, `ZInQ.RouteK.Rank5b.Sec3.sum_class3_eq_forest`, `ZInQ.RouteK.Rank5b.Sec3.blockH_restrict`, `ZInQ.RouteK.Rank5b.Sec3.prod_blockH_restrict`, `ZInQ.RouteK.Rank5b.Sec3.sum_prod_uniform`.
 
 ## Depends on
 

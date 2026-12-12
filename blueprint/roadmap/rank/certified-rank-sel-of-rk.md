@@ -1,7 +1,5 @@
 # CR₃^Sel from CR₃^Rk
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
-
 Assume that $C_d(\mathbb Q)$ is finitely generated for every natural number $d\ne0$. Then the
 hypothesis CR₃^Rk implies the Selmer form CR₃^Sel of the certified rank hypothesis.
 
@@ -18,6 +16,8 @@ hold over $\mathbb Q$, which is the conclusion of CR₃^Sel. Mordell–Weil for 
 curves supplies the assumption, which gives the implication without it.
 
 ## Lean
+
+**Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
 Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
 `ZInQ.RouteK.Rank.certifiedRankSel_of_certifiedRankRk'`.

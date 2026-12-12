@@ -1,7 +1,5 @@
 # $L(C_d,s)$ converges absolutely on $\operatorname{Re}s>3/2$
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $c_d(n)$ be the numbers of [the standard Euler product](l-series.md), $a_n(C_d)$ the
 coefficients of $L(C_d,s)$ as in [the coefficients at prime powers](prime-power-coefficients.md),
 and $\sigma_0(n)$ the number of divisors of $n$, with $\sigma_0(0)=0$.
@@ -34,6 +32,12 @@ $|c_d(n)\,n^{-s}|\le\sigma_0(n)\,n^{-(\operatorname{Re}s-1/2)}$ for $n\ge1$; com
 (4) By (3), the series converges absolutely at every real $y>3/2$. (5) A Dirichlet series is
 complex differentiable on the open half-plane to the right of its abscissa of absolute
 convergence, and by (4) that half-plane contains $\operatorname{Re}s>3/2$.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.convolution_one_one`, `ZInQ.Contrib.PSide.LSeriesSummable_cdCoeff`, `ZInQ.Contrib.PSide.LSeriesSummable_cd`, `ZInQ.Contrib.PSide.abscissaOfAbsConv_cd_le`, `ZInQ.Contrib.PSide.differentiableOn_LSeries_cd`.
 
 ## Depends on
 

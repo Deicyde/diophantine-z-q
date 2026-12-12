@@ -1,7 +1,5 @@
 # The realization: both curves reduce to the base configuration
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
-
 Let $\beta,\theta$ be integers such that $\beta$ is odd and squarefree with
 $|\beta|\equiv7\pmod8$; $\theta>0$ is squarefree with $\theta\equiv1\pmod8$; $\beta$ and
 $\theta$ are coprime; $[\beta/\ell]=0$ for every prime $\ell\mid\theta$; and $[\theta/p]=0$ for
@@ -55,6 +53,8 @@ and $x=s+1$.
    again the class of $\beta$.
 
 ## Lean
+
+**Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
 Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
 `ZInQ.RouteK.Slots.selmerCertified_d₁`, `ZInQ.RouteK.Slots.selmerCertified_d₂`, `ZInQ.RouteK.Inputs`, `ZInQ.RouteK.Slots.d₁`, `ZInQ.RouteK.Slots.d₂`, `ZInQ.RouteK.Slots.d₁_eq'`, `ZInQ.RouteK.Slots.d₂_eq`, `ZInQ.RouteK.Slots.squarefree_d₁`, `ZInQ.RouteK.Slots.squarefree_d₂`, `ZInQ.RouteK.Slots.d₁_mod`, `ZInQ.RouteK.Slots.β_dvd_d₁`.

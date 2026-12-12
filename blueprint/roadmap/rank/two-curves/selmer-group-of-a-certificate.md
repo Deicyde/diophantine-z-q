@@ -1,7 +1,5 @@
 # The 2-Selmer group of a certified curve
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $d$ be a squarefree natural number with $d\equiv5\pmod8$, and let $a$ be a squarefree integer
 dividing $d$ such that $(d,a)$ carries a Selmer certificate: the system $\Sigma(\mathcal C_d)$ has
 exactly $8$ solutions, and one of them has first coordinate the class of $a$. Then
@@ -15,6 +13,12 @@ $|\mathrm{Sel}_2(C_d)|=8$. Let $\sigma$ be the solution whose first coordinate i
 that is $a_0=[a<0]$, $a_1=0$ and $u_p=[p\mid a]$. Since $a$ is a squarefree divisor of $d$,
 $a(\sigma)=(-1)^{[a<0]}\prod_{p\mid a}p=a$, so $(a,b(\sigma))\in\mathrm{Sel}_2(C_d)$. These are
 steps 1 and 2 of the proof of CR₃ from its Selmer form, at a single certificate.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.sel_of_selmerCertified`.
 
 ## Depends on
 

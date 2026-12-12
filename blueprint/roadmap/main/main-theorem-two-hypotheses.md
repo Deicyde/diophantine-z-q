@@ -1,7 +1,5 @@
 # The main theorem from two hypotheses
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Assume the minimal height hypothesis and the certified rank hypothesis CR₃. Then the target
 statement holds: some integer polynomial in $292{,}890{,}231{,}905$ variables, of degree below
 $2\uparrow\uparrow7$ and with coefficients below $2\uparrow\uparrow8$, has rational zero projection
@@ -25,6 +23,12 @@ the certified rank hypothesis](../route-k/pole-completeness-from-cr3.md)). This 
 form of Green–Tao and the density statement give 22P_AP, which gives (ii); Szemerédi's theorem in
 the primes is proved, which gives (iii); Proposition D proves the density statement, which gives the
 theorem.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_certifiedRank`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_goodPrimeDensity`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_greenTaoDense`, `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_goodPrimeAP`.
 
 ## Depends on
 

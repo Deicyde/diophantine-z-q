@@ -1,7 +1,5 @@
 # The recursion for the coefficients at a good prime
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $d$ be a natural number, $p$ a prime with $p\nmid2d$, and $c_d(n)$ the numbers of
 [the standard Euler product](l-series.md).
 
@@ -23,6 +21,12 @@ $Q=P_{d,p}^{-1}$ with coefficients $q_j$; by the coefficients for every $d$ (3),
 By (1), the coefficient of $T^{k+2}$ in $P_{d,p}Q=1$ is
 $q_{k+2}-c_d(p)\,q_{k+1}+p\,q_k=0$. (3) Rewrite each $a_n(C_d)$ as $c_d(n)$ by the coefficients
 for every $d$ (7) and apply (2).
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.cdEulerPoly_of_not_dvd`, `ZInQ.Contrib.PSide.cdCoeff_prime_pow_succ_succ`, `ZInQ.Contrib.PSide.LFunction_cd_prime_pow_succ_succ`.
 
 ## Depends on
 

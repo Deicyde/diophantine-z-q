@@ -1,7 +1,5 @@
 # The class-number hypothesis in infinitely-many-points form
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypothesis CR₃^TYZ_Cl,Inf is the following assertion. Let $d$ be a squarefree positive integer
 with $d\equiv5\pmod8$ whose genus sum of class numbers
 
@@ -23,6 +21,12 @@ $\mathrm{Sel}_2(C_d)$ enter. It is a hypothesis, not proved here.
 **Remark (classical meaning).** For the squarefree $d$ here, infinitely many rational solutions is
 the classical statement that $d$ is a congruent number. This is not part of the hypothesis and is
 not used.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.CertifiedRankTYZClInf`.
 
 ## Depends on
 

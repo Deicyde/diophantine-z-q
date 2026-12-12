@@ -1,7 +1,5 @@
 # CR₃^DL,Adm,Rk from CR₃^DL,Rk
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 The hypothesis CR₃^DL,Rk implies CR₃^DL,Adm,Rk.
 
 **Proof sketch.** Let $B$ be admissible. By the multiplier lemma in its combined form with the
@@ -11,6 +9,12 @@ prime factor $p_0$. With $\theta=\mathrm{sqf}(m(m-B))$, the descent lemma's fact
 inputs, which rest on (θ1)–(θ4), show that $\beta,\theta,p_0$ satisfy the hypotheses of
 CR₃^DL,Rk. CR₃^DL,Rk at $\beta,\theta,p_0$ gives slot data whose two curves have points of
 infinite order; with $m$ and $p_0$ these are the data CR₃^DL,Adm,Rk asks for.
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.RouteK.Rank.certifiedRankDLAdmRk_of_certifiedRankDLRk`.
 
 ## Depends on
 

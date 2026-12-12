@@ -1,7 +1,5 @@
 # Hasse's bound for $C_d$
 
-> **The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
-
 Let $c_d(n)$ be the numbers of [the standard Euler product](l-series.md), $a_n(C_d)$ the
 coefficients of $L(C_d,s)$ as in [the coefficients at prime powers](prime-power-coefficients.md),
 and $\varphi$ the [Jacobsthal sum](jacobsthal-sums.md) over $\mathbb F_p$.
@@ -21,6 +19,12 @@ $\varphi(-d^2)$. (2) If $p\mid2d$, then $c_d(p)=0$ by the coefficients for every
 Otherwise $c_d(p)^2=\varphi(-d^2)^2$ by (1); $p\nmid d$ makes $-d^2\ne0$ in $\mathbb F_p$, and
 $p\ne2$, so [the Jacobsthal bound](jacobsthal-sums.md) (5) with $q=p$ gives
 $\varphi(-d^2)^2\le4p$. (3) By the coefficients for every $d$ (7), $a_p(C_d)=c_d(p)$; apply (2).
+
+## Lean
+
+**The congruent-number route.** This page belongs to the congruent-number route to pole completeness, through Tian–Yuan–Zhang and Gross–Zagier. [Elliot's route](../../../main/main-theorem.md) is the other route to the same theorem. This page's Lean declarations are not on this fork's main (fork issue #77); the route's Lean is kept at the tag route-k-final and pinned upstream in elliotglazer/diophantine-z-q.
+
+Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`: `ZInQ.Contrib.PSide.cdCoeff_prime_eq_neg_jac`, `ZInQ.Contrib.PSide.cdCoeff_prime_sq_le`, `ZInQ.Contrib.PSide.LFunction_cd_prime_sq_le`.
 
 ## Depends on
 

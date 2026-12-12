@@ -1,7 +1,5 @@
 # CR₃ from CR₃^Rk
 
-> **Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
-
 Assume that $C_d(\mathbb Q)$ is finitely generated for every natural number $d\ne0$. Then the
 hypothesis CR₃^Rk implies the certified rank hypothesis CR₃.
 
@@ -13,6 +11,8 @@ through Proposition 0. Mordell–Weil for the congruent number curves supplies t
 gives the implication without it.
 
 ## Lean
+
+**Partly removed from the Lean development.** Some Lean declarations of this page were removed from this fork's main with the congruent-number route (fork issue #77; they are at the tag route-k-final). The page belongs to the congruent-number route; [Elliot's route](../main/main-theorem.md) is the other route to the same theorem.
 
 Removed from this fork's main with the congruent-number route and kept at the tag `route-k-final`:
 `ZInQ.RouteK.Rank.certifiedRank_of_certifiedRankRk'`.
