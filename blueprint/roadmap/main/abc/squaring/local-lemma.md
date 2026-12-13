@@ -2,15 +2,12 @@
 
 For $p>25$ the local conditions imply $p^{24}\mid n_1^2-n_2$.
 
-**Proof sketch.** Use the formal logarithm and its isometry at the
-unramified good primes. Expand the invariant differential and bound
-the relative truncation error by valuation $24$, using
-$m-1-v_p(m)\ge24$ for omitted degrees $m\ge25$. Verify that the
-logarithm intertwines $[i]$ with multiplication by $i$. The Gaussian
-coefficients of $U_0$ and $V_0$ add to $1$. Hence the two congruent
-ratios recover the index modulo $\mathfrak p^{24}$. Treat the
-identity as the zero numerator, and deduce the integrality of the
-recovered ratio before using the square congruence.
+**Proof sketch.** Recover $B_j\equiv n_j\pmod{\mathfrak p^{24}}$
+and the integrality of both ratios $B_j$. The difference
+$B_1^2-n_1^2=(B_1-n_1)(B_1+n_1)$ therefore has valuation at least
+$24$. With $B_1^2\equiv B_2$ and $B_2\equiv n_2$, this gives
+$v(n_1^2-n_2)\ge24$. The valuation restricts to $v_p$ on
+$\mathbb Q$, proving the integer divisibility.
 
 ## Depends on
 
@@ -18,9 +15,10 @@ recovered ratio before using the square congruence.
 
 ## Proof depends on
 
-- [The formal logarithm of a short Weierstrass curve](../../../multiplication/local/formal-logarithm.md)
-- [The isometry range of the formal logarithm](../../../multiplication/local/logarithm-isometry.md)
+- [Matching ratios recover the integer indices](local/integer-index-congruences.md)
 
 ## Sources
 
 - [Divisibility in Lemma 5.2](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [Lemma 5.2, statement](https://arxiv.org/html/2611.16130v2#S5.Thmtheorem2.p1.1)
+- [§5.1, integrality and divisibility](https://arxiv.org/html/2611.16130v2#S5.SS1.p2.4)

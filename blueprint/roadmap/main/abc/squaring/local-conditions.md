@@ -19,7 +19,14 @@ $$v(B_1-C_1),\ v(B_2-C_2),\ v(B_1^2-B_2)\ge24.$$
 
 - [The curve and its rational coordinates](../elliptic-model/curve.md)
 - [The infinite cyclic group of doubles](../elliptic-model/cyclic-doubles.md)
+- [Gaussian action and conjugation](local/gaussian-action.md)
+- [The Gaussian subgroup and its indices](local/gaussian-indices.md)
+- [The polynomial truncation](local/truncation-polynomial.md)
 
 ## Sources
 
 - [§5.1 and equations (5.1)–(5.3)](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [§5, the auxiliary points and equation (5.1)](https://arxiv.org/html/2611.16130v2#S5.p2.2)
+- [§5.1, the parameters and truncation polynomial](https://arxiv.org/html/2611.16130v2#S5.SS1.p1.1)
+- [§5.1, the two ratios](https://arxiv.org/html/2611.16130v2#S5.SS1.p1.2)
+- [§5.1, the valuation and congruence conditions](https://arxiv.org/html/2611.16130v2#S5.SS1.p1.3)

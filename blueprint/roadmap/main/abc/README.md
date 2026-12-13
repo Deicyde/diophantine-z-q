@@ -14,12 +14,13 @@ same title. The conditional route keeps the preprint's square-denominator
 criterion, elliptic model, squaring tests and short intervals. It
 supplies the conclusion of Proposition 3.1 by a project argument from
 *abc*. That conclusion is used twice, in Lemma 5.5 and Theorem A.
-[Source and section locators](../../../sources/bhargava-burungale.md)
+[Source and section locators](../../../sources/bhargava-burungale.md) · [Proof-step index by arXiv paragraph](../../../sources/bhargava-burungale-proof-steps.md)
 
 ## Proof milestones
 
-The new articles record Lean work to do and link existing prerequisites
-where their statements apply.
+Each chapter links the individual claims, auxiliary identities and witness
+constructions used in its proof. The articles record planned Lean work and
+link existing prerequisites where their statements apply.
 
 1. **Bound the split sextic.** Normalize a degree-eight triple
    built from a reduced fraction, bound its radical by the odd

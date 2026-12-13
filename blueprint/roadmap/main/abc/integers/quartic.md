@@ -3,12 +3,9 @@
 Assuming the same *abc* bound, the integer polynomial in the
 Diophantine definition can be chosen of total degree at most four.
 
-**Proof sketch.** Use arithmetic circuit intermediates for the
-input polynomial, adjoining equations of degree at most two for
-each addition and multiplication. Enforce zero at the output.
-Use a sum of squares of the resulting equations. Every circuit
-value has a rational witness when the original equation holds,
-and the intermediate equations force those values.
+**Proof sketch.** Apply the quadratic circuit presentation to the integer
+polynomial given by the conditional definition. Collapse the
+quadratics into one quartic, retaining the free variable $q$.
 
 ## Depends on
 
@@ -17,7 +14,10 @@ and the intermediate equations force those values.
 ## Proof depends on
 
 - [The conditional Diophantine definition](definition.md)
+- [Quadratic circuit presentation](polynomial/quadratic-circuit.md)
+- [A single quartic for the quadratic system](polynomial/sum-of-squares.md)
 
 ## Sources
 
-- [Corollary 1.2(2) and Remark 6.1](../../../../sources/bhargava-burungale.md#defining-the-actual-integers)
+- [Corollary 1.2(2)](https://arxiv.org/html/2611.16130v2#S1.I1.i2.p1.1)
+- [The quadratic-to-quartic conversion in §6](https://arxiv.org/html/2611.16130v2#S6.p6.1)

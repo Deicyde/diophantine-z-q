@@ -27,13 +27,19 @@ prime configuration held fixed before proving the supply of primes.
 
 ## Depends on
 
-- [The descent equations](descent.md)
+- [The conditions on the input pair](stars/configuration.md)
+- [The descent equations](kummer/system.md)
 - [The genus sum of class numbers](../../../redei/class-number-genus-sum.md)
 
 ## Proof depends on
 
-- [Rédei's formula](../../../redei/redei-formula.md)
+- [Existence of the prime configurations](stars/choose-primes.md)
+- [The two squarefree twist parameters](stars/twist-parameters.md)
+- [The descent line with first support at j](stars/first-component.md)
+- [Oddness of the class-number genus sum](genus-sum/oddness.md)
 
 ## Sources
 
-- [Proof of Theorem 2.3, equations (2.2)–(2.5)](../../../../sources/bhargava-burungale.md#square-denominators)
+- [Prime construction in the proof of Theorem 2.3](https://arxiv.org/html/2611.16130v2#S2.p14.1)
+- [The descent line](https://arxiv.org/html/2611.16130v2#S2.p17.1)
+- [Oddness of the genus sum](https://arxiv.org/html/2611.16130v2#S2.p24.1)

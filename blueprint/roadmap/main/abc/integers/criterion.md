@@ -3,7 +3,6 @@
 For fixed $C_0>1$ and $q\in\mathbb Q$, put $g=G(16q+8)$. The
 criterion is that there exist $(u,a,b)\in T_{C_0}$ and
 $s,t,z\in\mathbb Q$ with
-
 $$a\le q\le b,\qquad(g-u^2)(1-g^2s^4)(1-g^2t^4)=gz^2.$$
 
 ## Depends on
@@ -13,4 +12,4 @@ $$a\le q\le b,\qquad(g-u^2)(1-g^2s^4)(1-g^2t^4)=gz^2.$$
 
 ## Sources
 
-- [Theorem A and (1.3)](../../../../sources/bhargava-burungale.md#the-statement-and-the-construction)
+- [Theorem A and (1.3)](https://arxiv.org/html/2611.16130v2#Thmmaintheorem1)

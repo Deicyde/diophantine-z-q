@@ -1,28 +1,26 @@
 # The Diophantine model of the integer ring
 
-For a suitable fixed $m_0$ the five tests define the graph of index
-squaring on $\Gamma$. In the rational coordinates of $\Gamma$,
-both the addition and multiplication graphs transported along
-$n\mapsto[n]P_0$ are Diophantine.
+The bijection $n\mapsto[n]P_0$ is a Diophantine model of the integer
+ring. In the rational coordinates of $\Gamma$ both the transported
+addition and multiplication graphs are Diophantine, with the identity
+code representing the integer zero.
 
-**Proof sketch.** Combine both directions of the five-test criterion.
-Compile the coordinates and group law of $\Gamma+[i]\Gamma$,
-multiplication by $m_0$, norms, and all equations and denominator
-guards into rational polynomial relations. The group law already
-gives addition. Express multiplication by
-$2mn=(m+n)^2-m^2-n^2$ using intermediate square and addition
-witnesses. Include the identity code for index zero.
+Addition is the group law on $\Gamma$. The five-test equivalence
+makes index squaring Diophantine, and polarization gives the
+multiplication graph using three squares and the group law.
 
 ## Depends on
 
 - [The infinite cyclic group of doubles](../elliptic-model/cyclic-doubles.md)
-- [The five norm tests](norm-test.md)
 
 ## Proof depends on
 
-- [Five shifted tests force an index square](five-tests-soundness.md)
-- [Index squaring supplies five shifted tests](five-tests-witnesses.md)
+- [Diophantine membership and addition on the group of doubles](../elliptic-model/coordinates/diophantine-doubles.md)
+- [The Diophantine graph of squaring](model/squaring-diophantine.md)
+- [Diophantine multiplication via polarization](model/multiplication-diophantine.md)
 
 ## Sources
 
-- [Proposition 5.1](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [Proposition 5.1](https://arxiv.org/html/2611.16130v2#S5.Thmtheorem1.p1.1)
+- [The fixed-shift equivalence and Diophantine squaring](https://arxiv.org/html/2611.16130v2#S5.SS4.p5.1)
+- [Addition and polarization](https://arxiv.org/html/2611.16130v2#S5.SS4.p6.1)

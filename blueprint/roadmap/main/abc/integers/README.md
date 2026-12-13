@@ -1,16 +1,17 @@
 # The integers among rational numbers
 
-The interval relation is decidable on the integer indices. To
-express it over $\mathbb Q$, first give it a polynomial presentation
-on the indices, then transport arithmetic from $\mathbb Z$ to
-the group of doubles. The final criterion uses the length of
-the interval and the square-denominator equation.
+The exact interval computation supplies a Diophantine relation on the
+index model. The two implications of the rational membership criterion
+then use that relation, the square-denominator criterion and the height
+bound. Compiling the criterion yields an integer polynomial and a quartic.
 
 - [The short-interval relation](interval-relation.md)
-- [A register program for the relation on indices](interval-program.md)
-- [The interval relation is Diophantine](interval-diophantine.md)
+- [Computing the relation on signed indices](decidability/README.md)
+- [Transferring the computation into $\Gamma$](transfer/README.md)
 - [The rational membership criterion](criterion.md)
-- [The forward implication of the criterion](membership-soundness.md)
-- [The reverse implication of the criterion](membership-witnesses.md)
-- [The conditional definition of the integers](definition.md)
-- [A single integer quartic](quartic.md)
+- [Excluding nonintegers](soundness/README.md)
+- [Constructing witnesses for integers](witnesses/README.md)
+- [Compiling the criterion to a polynomial](polynomial/README.md)
+- [Theorem A under *abc*](definition.md)
+- [Corollary 1.2(2)](quartic.md)
+- [The variable count in Remark 6.1](polynomial/remark-variables.md)

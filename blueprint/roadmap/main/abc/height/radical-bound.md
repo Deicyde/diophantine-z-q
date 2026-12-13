@@ -1,27 +1,25 @@
 # A radical bound using odd prime valuations of the sextic
 
-Let $A,B,C,Q,X,a,b$ be as in the degree-eight identity. For $G(x)\ne0$,
-let $M(x)$ be the product of the primes $p>25$ for which $v_p(G(x))$
-is positive and odd. There is an absolute $c_2>0$ such that
+For a reduced fraction $x=a/b$ with $b>0$ and $G(x)\ne0$, there is an
+absolute $c_2>0$ such that
+$$\operatorname{rad}(|ABC|)^2\le c_2 X^{15}M(x).$$
 
-$$\operatorname{rad}(|ABC|)^2\le c_2 X^{15} M(x).$$
-
-**Proof sketch.** Set $D_5=\prod_{r\in\{-5,-3,-1,1,3\}}(a-rb)$.
-The square of the radical of $D_5$ divides $|D_5|$ times its
-squarefree part, since an even positive valuation is at least two.
-If $p>25$ divides $D_5$, then $p\nmid b$ and $p$ divides just one of
-the six linear factors. Thus every such odd prime divisor of $D_5$
-lies in $M(x)$. The squarefree part is at most
-$M(x)\prod_{p\le25}p$, and $|D_5|\ll X^5$. The factorization of the
-triple gives $\operatorname{rad}(|ABC|)\le
-6b\,|Q|\,\operatorname{rad}(|D_5|)$, with $|Q|\ll X^4$.
-Squaring gives the stated exponent.
+**Proof sketch.** Square the bound for the radical of the triple. Apply the
+parity bound to $\operatorname{rad}(|D_5|)^2$ and bound the odd part by a
+fixed multiple of $M(x)$. The powers from $b^2$, $Q^2$ and $|D_5|$ sum to
+$2+8+5=15$.
 
 ## Depends on
 
-- [A degree-eight abc triple](abc-triple.md)
-- [The sextic and its odd prime support](sextic.md)
+- [The degree-eight forms](triple/forms.md)
+
+## Proof depends on
+
+- [Radical parity](radical/radical-parity.md)
+- [Bound on the odd support](radical/odd-support.md)
+- [Prime support of the triple](radical/triple-support.md)
+- [Sizes of the factors](radical/size.md)
 
 ## Sources
 
-- [Project argument for the height estimate in Proposition 3.1](../../../../sources/bhargava-burungale.md#sextic-height)
+- [Project proof of the conclusion of Proposition 3.1](../../../../sources/bhargava-burungale.md#sextic-height)

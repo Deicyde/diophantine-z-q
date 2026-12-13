@@ -6,22 +6,25 @@ $n\mapsto[n]P_0$ is a bijection from $\mathbb Z$ to $\Gamma$.
 Membership in $\Gamma$ and the graph of its group law are
 Diophantine over $\mathbb Q$ in the rational point coordinates.
 
-**Proof sketch.** Prove class number one using the Minkowski bound
-and determine the unit squareclasses from the signs of $-1,d+1$.
-The two isogeny descent images for coefficients $-d^2,4d^2$ have
-orders $8,1$. For the first image, use the classes of $-1,d+1,d$,
-including the point $(d+1,d+2)$. For the second, use positivity,
-valuation support at $2,(d)$ and the square condition at $(d)$
-from Hensel's lemma. The rank identity gives rank one. At $(1-d)$
-the reduction has four points and the formal kernel is torsion-free.
-Combine finite generation and the torsion calculation to obtain the
-cyclic group. Encode the cases of the group and doubling laws over
-the two rational coordinates of $F$, including $O$.
+**Proof sketch.** Finite generation, the rank calculation and the
+torsion calculation give $E(F)\simeq\mathbb Z\oplus E[2]$. Its doubling
+image is infinite cyclic because doubling kills the torsion summand
+and has image $2\mathbb Z$ in the free summand. Either generator gives
+the stated bijection. The point-code construction gives the required
+Diophantine relations.
 
 ## Depends on
 
 - [The curve and its rational coordinates](curve.md)
 
+## Proof depends on
+
+- [Rank one by the two-isogeny descent](descent/rank.md)
+- [The full torsion subgroup](descent/torsion.md)
+- [Diophantine membership and addition for doubles](coordinates/diophantine-doubles.md)
+
 ## Sources
 
 - [Lemma 4.1](../../../../sources/bhargava-burungale.md#curve-and-approximation)
+- [Lemma 4.1, statement](https://arxiv.org/html/2611.16130v2#S4.Thmtheorem1.p1.1)
+- [§4, the choice of the generator](https://arxiv.org/html/2611.16130v2#S4.p6.1)

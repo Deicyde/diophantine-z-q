@@ -16,3 +16,6 @@ None.
 ## Sources
 
 - [Introduction and Lemma 4.1](../../../../sources/bhargava-burungale.md#curve-and-approximation)
+- [§1, the field and curve](https://arxiv.org/html/2611.16130v2#S1.p2.1)
+- [§1, the group of doubles and its coordinate functions](https://arxiv.org/html/2611.16130v2#S1.p2.2)
+- [§4, the rational point codes](https://arxiv.org/html/2611.16130v2#S4.p2.1)

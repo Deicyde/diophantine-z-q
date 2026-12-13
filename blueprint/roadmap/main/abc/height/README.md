@@ -1,13 +1,14 @@
 # A bound for the split sextic from abc
 
-The conditional proof uses Proposition 3.1 of Bhargava–Burungale with
-its original exponent $24$ and prime cutoff $25$. A degree-eight polynomial
-identity gives a bound on the height of a reduced fraction in terms of
-odd valuations of five of the six factors. This supplies the estimate
-needed by both the squaring and the interval arguments.
+The conditional proof uses the conclusion of Proposition 3.1 with its
+original exponent $24$ and prime cutoff $25$. The project proof uses
+a degree-eight identity to control five of the six linear factors.
 
 - [The sextic and its odd prime support](sextic.md)
 - [The instance of the abc conjecture](abc-bound.md)
-- [A degree-eight abc triple](abc-triple.md)
-- [The radical of the abc triple](radical-bound.md)
+- [Construction of the degree-eight triple](triple/README.md)
+- [Estimates for the radical](radical/README.md)
+- [Application of abc to the signed sum](growth/README.md)
+- [The degree-eight triple](abc-triple.md)
+- [The radical bound](radical-bound.md)
 - [The split-sextic height estimate](split-sextic-height.md)

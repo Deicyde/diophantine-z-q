@@ -1,29 +1,27 @@
 # Five shifted tests force an index square
 
-Given the split-sextic height bound, there is a fixed $m_0\ge1$
-such that the existence of a common $s$ satisfying all five tests
-implies $n_2=n_1^2$.
+Given the split-sextic height bound, there is a fixed $m_0\ge1$,
+independent of the input points, such that $T_{m_0}(P_1,P_2)$ implies
+$n_2=n_1^2$.
 
-**Proof sketch.** Suppose $\Delta=n_1^2-n_2\ne0$. Then
-$h(s+\beta)\le HM(s+\beta)^{24}\le H|\Delta|$.
-The test with $\beta=0$ bounds $h(s)$. Subtraction bounds each
-rational coordinate of $x([m_0]P_j)$ and hence its absolute height
-over $F$. Verify the height comparison
-$h(x([m_0]P_j))=2m_0^2 n_j^2\widehat h(P_0)+O_E(1)$ uniformly,
-with zero height at $O$. Since $\widehat h(P_0)>0$ and
-$|\Delta|\le n_1^2+n_2^2$, a sufficiently large fixed $m_0$ gives
-a contradiction.
+If $\Delta\ne0$, the summed comparison and the elementary bound give
+$m_0^2\widehat h(P_0)(n_1^2+n_2^2)\le A|\Delta|\le A(n_1^2+n_2^2)$.
+The sum of the two squares is positive, and cancellation contradicts
+the choice $m_0^2\widehat h(P_0)>A$.
 
 ## Depends on
 
-- [The five norm tests](norm-test.md)
+- [The five simultaneous norm tests](soundness/five-tests.md)
+- [The split-sextic height bound](../height/split-sextic-height.md)
 
 ## Proof depends on
 
-- [The split-sextic height estimate](../height/split-sextic-height.md)
-- [The norm test forces divisibility](norm-divisibility.md)
-- [Sum and quotient bounds for rational heights](../../../multiplication/soundness/rational-height-bounds.md)
+- [The summed height comparison](soundness/summed-lower.md)
+- [The elementary bound on the index defect](soundness/index-bound.md)
+- [Choice of a fixed multiplier](soundness/multiplier-choice.md)
 
 ## Sources
 
-- [Lemma 5.5 and equation (5.9)](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [Lemma 5.5 and equation (5.8)](https://arxiv.org/html/2611.16130v2#S5.Thmtheorem5.p1.1)
+- [The summed comparison](https://arxiv.org/html/2611.16130v2#S5.SS3.p3.3)
+- [The contradiction from the multiplier choice](https://arxiv.org/html/2611.16130v2#S5.SS3.p3.4)

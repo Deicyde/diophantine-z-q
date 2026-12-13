@@ -3,14 +3,9 @@
 If $\mathcal C(P_1,P_2;\xi)$ holds, then
 $M(\xi)^{24}\mid n_1^2-n_2$.
 
-**Proof sketch.** For $p\mid M(\xi)$, $w=v_p(R)$ is positive and odd.
-Above $p$, the parity separation gives
-$v(H_R(X))=\max(0,w-2v(X))$. Failure of any local condition forces one
-factor of $W_k$ to have valuation at least $w$, while all the factors
-are integral. If every triple fails at every place above $p$,
-the norm in the test is $1\bmod p^w$. Thus $v_p(w_0)\ge w$ and
-$v_p(c)=-w$, contradicting the square denominator. A successful
-triple at some place above $p$ gives the local divisibility.
+For each $p\mid M(\xi)$ the norm obstruction produces a passing
+triple at a place over $p$. Lemma 5.2 gives $p^{24}\mid n_1^2-n_2$.
+Assemble the prime powers by coprimality.
 
 ## Depends on
 
@@ -19,9 +14,11 @@ triple at some place above $p$ gives the local divisibility.
 
 ## Proof depends on
 
-- [The square-denominator obstruction](../square-denominators/obstruction.md)
+- [A passing triple over each support prime](norm/passing-place.md)
 - [Local divisibility](local-lemma.md)
+- [Assembling the divisibility over all support primes](norm/prime-power-product.md)
 
 ## Sources
 
-- [Lemma 5.4](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [Lemma 5.4 and equation (5.6)](https://arxiv.org/html/2611.16130v2#S5.Thmtheorem4.p1.1)
+- [Applying the norm obstruction at every support prime](https://arxiv.org/html/2611.16130v2#S5.SS2.p2.2)

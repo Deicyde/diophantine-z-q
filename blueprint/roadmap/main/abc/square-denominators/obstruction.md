@@ -12,6 +12,12 @@ nonzero with odd valuation, contradicting the square on the right.
 
 - [The square-denominator equation](equation.md)
 
+## Proof depends on
+
+- [The reduced-denominator valuation criterion](valuations/reduced-denominator.md)
+- [The linear factor at a negative valuation](valuations/linear-factor.md)
+- [A quartic factor has finite even valuation](valuations/quartic-factor.md)
+
 ## Sources
 
-- [Forward direction of Lemma 2.2](../../../../sources/bhargava-burungale.md#square-denominators)
+- [Forward direction of Lemma 2.2](https://arxiv.org/html/2611.16130v2#S2.p5.1)

@@ -4,16 +4,12 @@ When $n_1^2=n_2$ and $p>25$ with $p\equiv17\bmod312$, auxiliary
 points satisfying the local conditions exist at each place of $L$
 above $p$.
 
-**Proof sketch.** The specified residue class splits in $L$, gives
-ordinary reduction, and makes $E^\sigma$ a nonsquare twist.
-Identify Frobenius with $\pi\in\mathbb Z[i]$ of norm $p$ and the
-conjugate Frobenius with $-\pi$. Full two-torsion gives
-$\pi\equiv1\bmod2$. Use $U_j=[(1-\pi)/2]P_j$ and
-$V_j=[(1+\pi)/2]P_j$. The halves are Gaussian integers and $P_j$ is
-a double over $F$, so the reductions are in the required kernels.
-Prove nonvanishing of the denominator logarithms and truncations.
-The exact logarithm ratios equal $n_j$, and the relative
-truncation estimate gives the desired congruences.
+**Proof sketch.** Use the two half-Frobenius choices. Their
+reciprocal abscissas satisfy the valuation conditions and their
+reference truncations are nonzero. Both ratios are congruent to
+$n_j$ for each $j$, so they agree modulo $\mathfrak p^{24}$.
+Since $B_1$ is integral, squaring preserves that congruence, giving
+$B_1^2\equiv n_1^2=n_2\equiv B_2\pmod{\mathfrak p^{24}}$.
 
 ## Depends on
 
@@ -21,9 +17,13 @@ truncation estimate gives the desired congruences.
 
 ## Proof depends on
 
-- [The formal logarithm of a short Weierstrass curve](../../../multiplication/local/formal-logarithm.md)
-- [The isometry range of the formal logarithm](../../../multiplication/local/logarithm-isometry.md)
+- [The choices of auxiliary points](local/auxiliary-points.md)
+- [The reduction of both families](local/auxiliary-reduction.md)
+- [The nonzero denominators](local/auxiliary-denominators.md)
+- [Both witness ratios recover the indices](local/auxiliary-ratios.md)
 
 ## Sources
 
 - [Witnesses in Lemma 5.2](../../../../sources/bhargava-burungale.md#squaring-the-index)
+- [Lemma 5.2, statement](https://arxiv.org/html/2611.16130v2#S5.Thmtheorem2.p1.1)
+- [§5.1, constructing witnesses](https://arxiv.org/html/2611.16130v2#S5.SS1.p3.2)

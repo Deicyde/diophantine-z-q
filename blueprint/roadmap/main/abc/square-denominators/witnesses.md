@@ -19,9 +19,14 @@ square-denominator equation.
 
 ## Proof depends on
 
+- [Witnesses when the complementary squareclass is trivial](converse/trivial-squareclass.md)
+- [The two squarefree parts satisfy the paired-twist conditions](converse/paired-conditions.md)
 - [Rational points in one squareclass on two twists](twist-points.md)
-- [Squares in the p-adic numbers](../../../selmer/padic-squares.md)
+- [The quartic squareclass from one twist](converse/quartic-squareclass.md)
+- [The product of both quartic squareclasses](converse/product.md)
 
 ## Sources
 
-- [Converse direction of Lemma 2.2](../../../../sources/bhargava-burungale.md#square-denominators)
+- [The squarefree parts in the converse of Lemma 2.2](https://arxiv.org/html/2611.16130v2#S2.p6.1)
+- [The witnesses from the prescribed points](https://arxiv.org/html/2611.16130v2#S2.p7.1)
+- [Multiplying their squareclasses](https://arxiv.org/html/2611.16130v2#S2.p7.2)

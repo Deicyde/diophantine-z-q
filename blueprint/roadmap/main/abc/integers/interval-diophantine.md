@@ -3,14 +3,10 @@
 For every fixed integer $C_0>1$, $T_{C_0}$ is Diophantine over
 $\mathbb Q$.
 
-**Proof sketch.** Section 6 uses DPRM on the indices. For this
-specific application, compile the verified register program to a
-polynomial with natural inputs and witnesses using the packed-history
-theorem. Signed indices are differences of natural inputs.
-Inside the model of $\mathbb Z$, encode the natural inputs and
-witnesses by sums of four integer squares. Transport the addition,
-multiplication and constant equations to $\Gamma$. Finally
-project to $(u,a,b)$ using the coordinate and norm relations.
+**Proof sketch.** Conjoin the relation of accepted point pairs and the
+coordinate projection, and existentially quantify the point codes.
+The acceptance equivalence verifies precisely the point witnesses
+in the definition of $T_{C_0}$.
 
 ## Depends on
 
@@ -18,11 +14,9 @@ project to $(u,a,b)$ using the coordinate and norm relations.
 
 ## Proof depends on
 
-- [A decision program on the indices](interval-program.md)
-- [The compiled circuit of a register machine](../../../compiler/natural/packed/register-machine-polynomial.md)
-- [Lagrange's four-square theorem](../../../compiler/translation/lagrange-four-squares.md)
-- [The Diophantine model of the integer ring](../squaring/integer-ring.md)
+- [Accepted point pairs](transfer/accepted-point-pairs.md)
+- [Projection to the rational interval coordinates](transfer/coordinate-projection.md)
 
 ## Sources
 
-- [The DPRM transfer at the start of §6](../../../../sources/bhargava-burungale.md#defining-the-actual-integers)
+- [From a decidable relation on indices to T in §6](https://arxiv.org/html/2611.16130v2#S6.p2.1)
