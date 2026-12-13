@@ -2,27 +2,73 @@
 # Lean toolchain can compile their changes. It checks nothing beyond `lake build`.
 # It runs only by workflow_dispatch: the agent fleet pushes wip/** branches every
 # few minutes, and a build per push was far more Actions time than they need.
+#
+# With the `targets` input it builds exactly the listed modules instead of the default target. This is for
+# modules that the root does not import, such as ZInQKernel/BB/. It builds them on top of the newest build of
+# main, so the branch must keep main's lean-toolchain, lake-manifest.json, lakefile.toml and lean/lakefile.toml:
+# those files make up the cache key. With `check`, it then runs that file's `#print axioms` lines and fails
+# unless every declaration depends on propext, Classical.choice and Quot.sound only.
 
 name: lean wip
 
 on:
   workflow_dispatch:
+    inputs:
+      targets:
+        description: "Modules to build instead of the default target, separated by spaces (ZInQKernel.X.Y ...)"
+        required: false
+        default: ""
+      check:
+        description: "With targets: a .lean file in the branch whose #print axioms lines are checked"
+        required: false
+        default: ""
 
 permissions:
   contents: read
 
 concurrency:
   group: lean-wip-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ inputs.targets == '' }}
 
 jobs:
   build:
     name: build
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.targets != '' && 355 || 120 }}
     steps:
       - name: Check out project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A changed cache-key file would make the restore below miss without saying so, and the job would rebuild
+      # the whole tree. Comparing with current main is the condition for the restore to match.
+      - name: Check the inputs and the cache-key files
+        if: ${{ inputs.targets != '' }}
+        env:
+          TARGETS: ${{ inputs.targets }}
+          CHECK: ${{ inputs.check }}
+        run: |
+          set -euo pipefail
+          set -f  # split TARGETS on spaces without expanding globs such as ZInQKernel.*
+          for t in $TARGETS; do
+            [[ $t =~ ^ZInQKernel(\.[A-Za-z0-9_]+)+$ ]] || { echo "::error::Not a ZInQKernel module name: $t"; exit 1; }
+          done
+          if [ -n "$CHECK" ]; then
+            [[ $CHECK =~ ^ZInQKernel/[A-Za-z0-9_/]+\.lean$ && -f $CHECK ]] \
+              || { echo "::error::The check file must be an existing ZInQKernel/...lean file: $CHECK"; exit 1; }
+          fi
+          git fetch --quiet --depth=1 origin main
+          changed="$(git diff --name-only FETCH_HEAD HEAD -- lean-toolchain lake-manifest.json lakefile.toml lean/lakefile.toml)"
+          if [ -n "$changed" ]; then
+            echo "::error::This branch differs from main in $(echo $changed); targeted builds need main's versions."
+            exit 1
+          fi
+
+      - name: Free disk space
+        if: ${{ inputs.targets != '' }}
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache \
+            /usr/local/share/boost /usr/share/swift /usr/lib/jvm /usr/local/share/chromium /opt/microsoft /opt/google
+          df -h /
 
       - name: Install elan
         run: |
@@ -39,14 +85,67 @@ jobs:
       - name: Fetch the Mathlib build cache
         run: lake exe cache get
 
+      - name: Restore the newest build of main
+        if: ${{ inputs.targets != '' }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .lake/build
+            lean/.lake/build
+          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+
       - name: Build
+        if: ${{ inputs.targets == '' }}
         run: |
           set -o pipefail
           lake build 2>&1 | tee build.log
 
+      - name: Build the listed modules
+        if: ${{ inputs.targets != '' }}
+        env:
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          set -euo pipefail
+          args=()
+          set -f  # split TARGETS on spaces without expanding globs
+          for t in $TARGETS; do args+=("+$t"); done
+          lake build "${args[@]}" 2>&1 | tee build.log
+          sorries="$(grep -c "declaration uses 'sorry'" build.log || true)"
+          if [ "$sorries" -ne 0 ]; then
+            grep "declaration uses 'sorry'" build.log
+            echo "::error::$sorries declaration(s) use sorry"
+            exit 1
+          fi
+
+      # Every declaration named in the check file must depend on these three axioms only; sorryAx fails it.
+      - name: Check the axioms of the listed declarations
+        if: ${{ inputs.targets != '' && inputs.check != '' }}
+        env:
+          CHECK: ${{ inputs.check }}
+        run: |
+          set -euo pipefail
+          want="$(grep -c '^#print axioms ' "$CHECK" || true)"
+          [ "$want" -gt 0 ] || { echo "::error::$CHECK has no #print axioms lines"; exit 1; }
+          lake env lean "$CHECK" 2>&1 | tee axioms.out
+          flat="$(tr '\n' ' ' < axioms.out)"
+          got=$(( $({ grep -o -E "depends on axioms|does not depend on any axioms" <<< "$flat" || [ $? -eq 1 ]; } | wc -l) ))
+          [ "$got" -eq "$want" ] || { echo "::error::$got axiom lists printed for $want #print axioms lines"; exit 1; }
+          # grep exits 1 when it selects nothing; any other status is a real failure and stops the step.
+          names="$({ grep -o -E 'depends on axioms: \[[^]]*\]' <<< "$flat" || [ $? -eq 1 ]; } \
+            | sed -E 's/.*\[(.*)\]/\1/' | tr ',' '\n' | tr -d ' ' | sed '/^$/d' | sort -u)"
+          extra=
+          if [ -n "$names" ]; then
+            extra="$({ grep -v -x -E 'propext|Classical\.choice|Quot\.sound' <<< "$names" || [ $? -eq 1 ]; } | tr '\n' ' ')"
+          fi
+          [ -z "$extra" ] || { echo "::error::Axioms beyond propext, Classical.choice and Quot.sound: $extra"; exit 1; }
+          if grep -q -E ': error' axioms.out; then echo "::error::$CHECK has errors"; exit 1; fi
+          echo "Axioms: all $want declarations depend on propext, Classical.choice and Quot.sound only."
+
       # The default target does not import OneProof.Main, so build it before asking for its axioms.
       - name: Report sorries and axioms of the main theorem
-        if: success()
+        if: ${{ success() && inputs.targets == '' }}
         run: |
           set -o pipefail
           lake build ZInQKernel.OneProof.Main 2>&1 | tail -n 5
