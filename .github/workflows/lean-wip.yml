@@ -48,6 +48,7 @@ jobs:
           CHECK: ${{ inputs.check }}
         run: |
           set -euo pipefail
+          set -f  # split TARGETS on spaces without expanding globs such as ZInQKernel.*
           for t in $TARGETS; do
             [[ $t =~ ^ZInQKernel(\.[A-Za-z0-9_]+)+$ ]] || { echo "::error::Not a ZInQKernel module name: $t"; exit 1; }
           done
@@ -108,9 +109,15 @@ jobs:
         run: |
           set -euo pipefail
           args=()
+          set -f  # split TARGETS on spaces without expanding globs
           for t in $TARGETS; do args+=("+$t"); done
           lake build "${args[@]}" 2>&1 | tee build.log
-          echo "== sorry warnings: $(grep -c "declaration uses 'sorry'" build.log || true)"
+          sorries="$(grep -c "declaration uses 'sorry'" build.log || true)"
+          if [ "$sorries" -ne 0 ]; then
+            grep "declaration uses 'sorry'" build.log
+            echo "::error::$sorries declaration(s) use sorry"
+            exit 1
+          fi
 
       # Every declaration named in the check file must depend on these three axioms only; sorryAx fails it.
       - name: Check the axioms of the listed declarations
