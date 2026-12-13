@@ -1,7 +1,10 @@
 # The main theorem and its hypotheses
 
-The conditional proof following Bhargava and Burungale has its own target
-and proof obligations. [The abc route](abc/README.md)
+The first milestone combines the six-contact *abc* estimate with the
+existing adjustable assembly. [Qualitative definition and Hilbert 10](qualitative/README.md)
+
+The proof following Bhargava and Burungale has its own target and proof
+obligations. [Bhargava–Burungale route](abc/README.md)
 
 For Elliot's manuscript, $K_0=\mathbb Q(s)$ with $s^2=2$, $d=75-53s$, and $E:y^2=x^3-d^2x$ over $K_0$.
 For a reduced fraction $a/b$ with $b>0$, $h(a/b)=\log\max(|a|,b)$.

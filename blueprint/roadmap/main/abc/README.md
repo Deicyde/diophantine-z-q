@@ -1,12 +1,15 @@
 # The abc route following Bhargava and Burungale
 
-The current project goal is to prove in Lean that $\mathbb Z$ is
+This chapter maps a proof in Lean that $\mathbb Z$ is
 Diophantine in $\mathbb Q$ from the classical *abc* bound at one fixed
 exponent. The target is an integer polynomial with finitely many
 existential variables. A second milestone obtains a quartic, with
 the number of variables left existential. Elliot's frozen theorem has
 a prescribed variable count and coefficient bounds of its own.
 [Conditional target](integers/definition.md) · [Quartic](integers/quartic.md) · [Frozen target](../../statements/frozen-target.md)
+
+The first qualitative milestone uses the same *abc* premise with the
+existing six-contact assembly. [Qualitative definition and Hilbert 10](../qualitative/README.md)
 
 The source is Bhargava and Burungale's public November 19 preprint,
 arXiv:2611.16130v2. The December 10 Princeton listing is a talk with the
@@ -94,9 +97,10 @@ flowchart TD
 
 - Prove the sextic estimate from the explicit *abc* premise. The proof
   uses integer polynomial identities, gcd and prime-factor inequalities,
-  and a logarithm only at the end. The public OpenAI Lean statement
-  offers a candidate source for the premise after a build and axiom
-  audit on compatible pins. [Height proof](height/split-sextic-height.md) · [Candidate supplier](../../../sources/bhargava-burungale.md#inputs-to-the-conditional-version)
+  and a logarithm only at the end. The hosted build checked the
+  OpenAI supplier on its own pin. Integrating it requires adapting
+  the statement and imports to compatible pins.
+  [Height proof](height/split-sextic-height.md) · [Supplier and audit](../../../sources/openai-diophantine-results.md#the-abc-supplier)
 - Prove the valuation obstruction and the local squaring implication.
   Work on the twist-pair construction alongside them. The existing
   positive-rank statement gives the precise interface for that

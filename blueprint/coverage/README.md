@@ -1,13 +1,15 @@
 # Coverage contract
 
-The dispositions record where Elliot's manuscript and the conditional Bhargava–Burungale
-route are represented in the roadmap. The evidence links give the proof status and
-identify steps that still need Lean declarations. The Bhargava–Burungale chapter
-uses the public arXiv version and a split-sextic height argument from *abc*.
+The dispositions cover the qualitative targets, Elliot's manuscript and the
+conditional Bhargava–Burungale route. The evidence links give the proof status
+and identify steps that still need Lean declarations. The Bhargava–Burungale
+chapter uses the public arXiv version and a split-sextic height argument from *abc*.
 [Source and section locators](../sources/bhargava-burungale.md) · [Bhargava–Burungale proof-step index](../sources/bhargava-burungale-proof-steps.md)
 
 | Area | Coverage | Evidence |
 | --- | --- | --- |
+| Qualitative definition of the integers from the six-contact identity | `DECOMPOSED` | The [height proof](../roadmap/main/qualitative/six-contact-height.md) gives an unspecified uniform coefficient from *abc*. The [adjustable assembly](../roadmap/main/qualitative/integer-polynomial.md) also takes the class-number positive-rank statement. The dependency pins and integration status are in the [qualitative route](../roadmap/main/qualitative/README.md). |
+| Undecidability of rational Hilbert 10 for arbitrary input arity | `DECOMPOSED` | The [code reduction](../roadmap/main/qualitative/hilbert-tenth.md) uses the qualitative polynomial and undecidability of the integer problem on the same codes. |
 | Bhargava–Burungale §1 and §6, Definition 1.1, Theorem A, Corollary 1.2(2) and Remark 6.1 | `DECOMPOSED` | The [short-interval relation](../roadmap/main/abc/integers/interval-relation.md), [integer criterion and both implications](../roadmap/main/abc/integers/README.md), and [conditional quartic](../roadmap/main/abc/integers/quartic.md). The [decision program](../roadmap/main/abc/integers/decidability/README.md) and [polynomial transfer](../roadmap/main/abc/integers/transfer/README.md) use the published DPRM theorem on natural inputs, with the generic register-machine theorem available for the Lean specialization. The [variable count](../roadmap/main/abc/integers/polynomial/remark-variables.md) is relative to the chosen interval presentation. |
 | Bhargava–Burungale §2, Lemma 2.2 and the point conclusion of Theorem 2.3 | `DECOMPOSED` | The [square-denominator chapter](../roadmap/main/abc/square-denominators/README.md) gives the valuation obstruction, Kummer injection, paired twist construction and witness formula. The [direct proof of positive rank](../roadmap/main/abc/square-denominators/genus-point/positive-rank.md) uses the published TYZ genus-point recursion and remains to be formalized. |
 | Bhargava–Burungale §3, the conclusion of Proposition 3.1 | `DECOMPOSED` | The [split-sextic estimate from abc](../roadmap/main/abc/height/README.md) splits the argument into an explicit instance of *abc*, the [degree-eight identity](../roadmap/main/abc/height/triple/README.md), [radical support](../roadmap/main/abc/height/radical/README.md), and the [power and logarithmic estimates](../roadmap/main/abc/height/growth/README.md). The bound feeds both squaring and integrality. |

@@ -84,12 +84,11 @@ of the interval relation unspecified.
 ## Inputs to the conditional version
 
 - **The classical *abc* bound over $\mathbb Q$.** Only the uniform coprime
-  positive-integer bound at $\epsilon=1/31$ is needed. OpenAI's public Lean
-  repository presents a candidate supplier of exactly this bound, via
-  `abc.variants.lt_constant_mul`. That declaration has a separate toolchain
-  and Mathlib pin. Its reuse in this project would require an import on this
-  project's pin and a kernel and axiom audit of the imported theorem.
-  [Pinned Lean source](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean) · [Separate build workflow](https://github.com/Deicyde/diophantine-z-q/blob/5808a804e/.github/workflows/oai-abc-verify.yml)
+  positive-integer bound at $\epsilon=1/31$ is needed. The hosted build
+  checked OpenAI's `abc.variants.lt_constant_mul` on its own toolchain
+  and Mathlib pin. The radical and inequality adapters still need a
+  check on compatible pins.
+  [Supplier and audit](openai-diophantine-results.md#the-abc-supplier)
 - **The genus-point implication in (2.4).** The preprint derives the
   positive-rank conclusion from the opening tensor assertion of Tian–Yuan–Zhang
   Theorem 3.5, the proof of part (2), and Lemma 3.18. Smith's Table 2, row 5(b), is

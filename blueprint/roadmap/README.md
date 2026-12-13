@@ -6,11 +6,15 @@ open_statements: allowed
 
 ## Current priority
 
-Formalize the Diophantine definition of the integers following Bhargava and
-Burungale. The conditional proof uses *abc* to bound their split sextic and
-retains their square-denominator criterion, squaring tests and interval
-argument. The chapter maps the remaining work and the overlap with the
-manuscript formalization. [The abc route](main/abc/README.md)
+First prove the qualitative Diophantine definition and rational Hilbert 10
+undecidability. Apply *abc* to the six contacts and supply the resulting
+height bound to the existing adjustable assembly. The class-number
+positive-rank implication and the integer H10 input are the remaining
+arithmetic and computability steps. [Qualitative route](main/qualitative/README.md)
+
+Bhargava and Burungale's split-sextic proof shares the positive-rank
+implication and has its own square-denominator, squaring and interval
+arguments. [Bhargava–Burungale route](main/abc/README.md)
 
 ## The frozen theorem
 
