@@ -5,11 +5,11 @@ a positive squarefree $n\equiv5\bmod8$, with $j\mid n$ and
 $\gcd(n,k)=1$, such that both $E_n$ and $E_{nk}$ have a rational point
 with $x\in j\mathbb Q^{\times2}$ and $y\ne0$.
 
-**Proof sketch.** The genus-point argument supplies the existing
-[class-number rank implication](../../../rank/certified-rank-tyz-cl-rk.md)
-on both twists. Each rational-point quotient modulo doubling and
-two-torsion is then nonzero by finite generation. The Kummer
-injection identifies its nonzero class with the prescribed descent
+**Proof sketch.** The prime configuration gives odd class-number
+genus sums on both twists. The direct genus-point argument
+gives positive rank for each. By finite generation the rational-point
+quotients modulo doubling and two-torsion are nonzero. The Kummer
+injection identifies each nonzero class with the prescribed descent
 line, giving the asserted squareclass. This is the part of
 Theorem 2.3 used in the square-denominator criterion.
 

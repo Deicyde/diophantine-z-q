@@ -1,9 +1,10 @@
 # The genus-point handoff and prescribed rational points
 
 Bhargava–Burungale §2 uses the class-7 coefficient of Tian, Yuan and
-Zhang's genus-point calculation. It gives a direct proof of the
-[existing positive-rank proposition](../../../../rank/certified-rank-tyz-cl-rk.md).
-The existing proposition is the interface used for the two twists.
+Zhang's genus-point calculation. Expand the coefficient from their
+published recursion and prove positive rank by the isogeny and
+twist. The conclusion matches the project's
+[existing positive-rank interface](../../../../rank/certified-rank-tyz-cl-rk.md).
 
 - [The genus-point setting](setting.md)
 - [The Artin action used in the proof](artin-action.md)
