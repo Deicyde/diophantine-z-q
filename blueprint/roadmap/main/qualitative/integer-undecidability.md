@@ -13,7 +13,7 @@ for each natural witness. Encoding, numeral substitution and the
 four-square substitution are computable on polynomial codes. A
 decider for `IntCodeSolvable` would therefore decide $A$.
 
-The H10 branch takes `¬ ComputablePred IntCodeSolvable` as a premise.
+The Lean reduction takes `¬ ComputablePred IntCodeSolvable` as a premise.
 The remaining Lean work is the specialization of DPRM to a fixed
 undecidable set and the encoding of this reduction on that exact type.
 
@@ -23,5 +23,5 @@ None.
 
 ## Sources
 
-- [Integer solvability and the premise of the H10 reduction](https://github.com/Deicyde/diophantine-z-q/blob/346db1d67af1930d4eb91f82c7c21287c1f463e9/ZInQKernel/Contrib/H10Reduction.lean#L405)
+- [Integer solvability and the premise of the H10 reduction](https://github.com/Deicyde/diophantine-z-q/blob/108d7348fe3cca873879fa20eee25229318e48df/ZInQKernel/Contrib/H10Reduction.lean)
 - [The role of DPRM in the Lean roadmap](../abc/integers/transfer/README.md)

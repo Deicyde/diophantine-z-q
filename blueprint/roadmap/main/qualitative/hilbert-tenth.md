@@ -25,4 +25,4 @@ the input code. Thus one fixed compiler works for every input arity.
 ## Sources
 
 - [Bhargava–Burungale §6](https://arxiv.org/html/2611.16130v2#S6)
-- [The fork's polynomial-code reduction](https://github.com/Deicyde/diophantine-z-q/blob/346db1d67af1930d4eb91f82c7c21287c1f463e9/ZInQKernel/Contrib/H10Reduction.lean)
+- [The generic Lean polynomial-code reduction](https://github.com/Deicyde/diophantine-z-q/blob/108d7348fe3cca873879fa20eee25229318e48df/ZInQKernel/Contrib/H10Reduction.lean)

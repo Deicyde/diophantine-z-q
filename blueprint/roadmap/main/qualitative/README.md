@@ -53,6 +53,12 @@ input can proceed in parallel.
    integrating the reusable slice with current main.
    [Height proof](six-contact-height.md) · [Package pin](https://github.com/nasqret/z-in-q-lean/blob/de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6/bounded/lake-manifest.json)
 
+   Lean checks the degree-twelve identity, the size lower bound for
+   $G_h$, and the common-divisor bound for $F_h$ and $G_h$. The next
+   steps form the primitive positive triple and estimate its radical
+   using the odd prime support.
+   [Checked forms](https://github.com/Deicyde/diophantine-z-q/blob/108d7348fe3cca873879fa20eee25229318e48df/ZInQKernel/Abc/SixContact.lean)
+
 2. **Supply the narrow rank statement.** The theorem
    `ZOverQ.Qualitative.integer_polynomial_of_height_and_rank` consumes
    `RouteK.Rank.CertifiedRankTYZClRk` through the existing
@@ -63,14 +69,12 @@ input can proceed in parallel.
    premise of the first assembled milestone until the proof is checked.
    [Assembly theorem](integer-polynomial.md) · [Existing rank interface](../../rank/certified-rank-tyz-cl-rk.md) · [Direct genus-point argument](../abc/square-denominators/genus-point/positive-rank.md)
 
-3. **Attach the Hilbert 10 reduction.** Reuse `effective_compiler`
-   from the fork's H10 branch. Factor out the wrapper that takes
-   existence of any polynomial satisfying `DefinesIntegers`, then
-   compose with noncomputability of `IntCodeSolvable`. The current
-   reduction takes integer H10 as a separate premise. Supply it from
-   DPRM on the same total polynomial codes, with natural variables
-   represented by sums of four integer squares if needed.
-   [Reduction and statement](hilbert-tenth.md) · [Integer H10 input](integer-undecidability.md) · [Compiler source](https://github.com/Deicyde/diophantine-z-q/blob/346db1d67af1930d4eb91f82c7c21287c1f463e9/ZInQKernel/Contrib/H10Reduction.lean#L382)
+3. **Supply integer H10.** The Lean reduction takes existence of any
+   polynomial satisfying `DefinesIntegers` and noncomputability of
+   `IntCodeSolvable`. Obtain the latter from DPRM on the same total
+   polynomial codes, representing natural witnesses as sums of four
+   integer squares.
+   [Reduction and statement](hilbert-tenth.md) · [Integer H10 input](integer-undecidability.md) · [Lean reduction](https://github.com/Deicyde/diophantine-z-q/blob/108d7348fe3cca873879fa20eee25229318e48df/ZInQKernel/Contrib/H10Reduction.lean)
 
 4. **Use the narrow OpenAI import.** The hosted check built
    `ABC.Main` and verified the uniform inequality's axioms on
