@@ -58,10 +58,10 @@ theorem log25Template_maj : Maj B 1 log25Template.poly := by
   rw [log25Template, Build.template_poly, Build.fullFormula, log25Build_run]
   size_maj
 
-theorem poleTemplate_maj : Maj B 1 poleTemplate.poly := by
+theorem poleTemplate_maj [κ : PoleCurve] : Maj B 1 poleTemplate.poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   rw [poleTemplate_poly]
-  size_maj
+  cases κ <;> size_maj
 
 theorem absTemplate_maj : Maj B 1 absTemplate.poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
@@ -81,7 +81,7 @@ theorem testGroupTemplate_maj : Maj B 2 testGroupTemplate.poly := by
     testGroupBuild_formula, List.map_nil, List.nil_append]
   size_maj
 
-theorem slopeTemplate_maj : Maj B 3 slopeTemplate.poly := by
+theorem slopeTemplate_maj [PoleCurve] : Maj B 3 slopeTemplate.poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   have h0 := (testGroupTemplate_maj hB).sz
   have h1 := (poleTemplate_maj hB).sz
@@ -89,13 +89,13 @@ theorem slopeTemplate_maj : Maj B 3 slopeTemplate.poly := by
     slopeBuild_formula, List.map_nil, List.nil_append]
   size_maj
 
-theorem heightTemplate_maj : Maj B 4 heightTemplate.poly := by
+theorem heightTemplate_maj [κ : PoleCurve] : Maj B 4 heightTemplate.poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   have h0 := (memberTemplate_maj hB).sz
   have h1 := (slopeTemplate_maj hB).sz
   rw [heightTemplate, Build.template_poly, Build.fullFormula, height_facts.globalsEq,
     heightBuild_formula, List.map_nil, List.nil_append]
-  size_maj
+  cases κ <;> size_maj
 
 theorem closeTemplate_maj : Maj B 2 closeTemplate.poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
@@ -149,7 +149,7 @@ theorem guardTemplate_maj (T : ℤ) (hG : Scale B 8 0 (I.guard T)) :
 
 variable {I} {cstar ell T : ℤ}
 
-theorem multiplyTemplate_maj (hS : Maj B 2 (scalarTemplate I cstar).poly)
+theorem multiplyTemplate_maj [PoleCurve] (hS : Maj B 2 (scalarTemplate I cstar).poly)
     (hG : Maj B 2 (guardTemplate I T).poly) (hℓ : Scale B 8 0 (C ell : Poly)) :
     Maj B 6 (multiplyTemplate I cstar ell T).poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
@@ -161,7 +161,7 @@ theorem multiplyTemplate_maj (hS : Maj B 2 (scalarTemplate I cstar).poly)
   simp only [multiplyGlobals, List.map_cons, List.map_nil, List.cons_append, List.nil_append]
   size_maj
 
-theorem naturalTemplate_maj (hM : Maj B 6 (multiplyTemplate I cstar ell T).poly) :
+theorem naturalTemplate_maj [PoleCurve] (hM : Maj B 6 (multiplyTemplate I cstar ell T).poly) :
     Maj B 7 (naturalTemplate I cstar ell T).poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   have h0 := hM.sz
@@ -171,7 +171,7 @@ theorem naturalTemplate_maj (hM : Maj B 6 (multiplyTemplate I cstar ell T).poly)
     List.nil_append]
   size_maj
 
-theorem signedEncodeTemplate_maj (hN : Maj B 7 (naturalTemplate I cstar ell T).poly) :
+theorem signedEncodeTemplate_maj [PoleCurve] (hN : Maj B 7 (naturalTemplate I cstar ell T).poly) :
     Maj B 8 (signedEncodeTemplate I cstar ell T).poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   have h0 := hN.sz
@@ -183,7 +183,7 @@ theorem signedEncodeTemplate_maj (hN : Maj B 7 (naturalTemplate I cstar ell T).p
     List.nil_append]
   size_maj
 
-theorem valueTestTemplate_maj (hM : Maj B 6 (multiplyTemplate I cstar ell T).poly) :
+theorem valueTestTemplate_maj [PoleCurve] (hM : Maj B 6 (multiplyTemplate I cstar ell T).poly) :
     Maj B 7 (valueTestTemplate I cstar ell T).poly := by
   have hB1 : 1 ≤ B := one_le_of_two_pow_twenty_le hB
   have h0 := hM.sz

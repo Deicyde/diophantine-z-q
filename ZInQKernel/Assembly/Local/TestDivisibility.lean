@@ -222,7 +222,7 @@ theorem trace_val (hp2 : p ≠ 2) (hπ : Prime π) (hπp : π ∣ (p : Zs)) {W :
   exact (Mult.vp_trace_ge hp2 hπ hπp h1 h2).resolve_left hΘ
 
 /-- The pole step: `Φ(R/Θ²)` with `v_p(R)` odd and `p > 13` forces `v_p(R) > 2 v_p(Θ)`. -/
-theorem pole_step (h13 : 13 < p) {R Θ : ℚ} (hR : R ≠ 0) (hΘ : Θ ≠ 0)
+theorem pole_step [PoleCurve] (h13 : 13 < p) {R Θ : ℚ} (hR : R ≠ 0) (hΘ : Θ ≠ 0)
     (hodd : Odd (padicValRat p R)) (hΦ : PoleSoluble (R / Θ ^ 2)) :
     2 * padicValRat p Θ < padicValRat p R := by
   have hB : R / Θ ^ 2 ≠ 0 := by positivity
@@ -308,7 +308,7 @@ end Formal
 
 /-- **The local step of Lemma 11.1.** If `Test(n, κ, t)` holds and `p > 324` is a prime with
 `v_p(t - c)` positive and odd for a contact value `c`, then `p ∣ κ F(n)`. -/
-theorem prime_dvd_of_test {n κ : ℤ} {t : ℚ} (hT : Test n κ t) {p : ℕ} [Fact p.Prime]
+theorem prime_dvd_of_test [PoleCurve] {n κ : ℤ} {t : ℚ} (hT : Test n κ t) {p : ℕ} [Fact p.Prime]
     (hp : 324 < p) {c : ℚ} (hc : c ∈ contactSet) (hpos : 0 < padicValRat p (t - c))
     (hodd : Odd (padicValRat p (t - c))) : (p : ℤ) ∣ κ * sixF n := by
   obtain ⟨hκ, htC, h, s₀, η, q, hh, hhκ, hη, ha0, hW, hΘ, hΦ⟩ := hT
@@ -378,7 +378,7 @@ theorem prime_dvd_of_test {n κ : ℤ} {t : ℚ} (hT : Test n κ t) {p : ℕ} [F
 
 /-- **Divisibility from the six local tests** (Lemma 11.1). If `Test(n, κ, t)` holds, then
 `M_{S_ht}(t) ∣ κ F(n)`. -/
-theorem test_dvd {n κ : ℤ} {t : ℚ} (hT : Test n κ t) :
+theorem test_dvd [PoleCurve] {n κ : ℤ} {t : ℚ} (hT : Test n κ t) :
     contactSupport heightPrimes t ∣ (κ * sixF n).natAbs := by
   classical
   unfold contactSupport

@@ -47,7 +47,7 @@ theorem abs_sub_lt_exp_of_tests {t r n eps : ℚ} {B : ℕ} (hclose : |r - n| < 
 
 /-- **Soundness of Close.** Under M, if `Rel_close(ι(n), ι(κ), t)`, then `n ∉ 𝒞`, `κ ≠ 0` and
 `|t - n| < e^{-𝓑(n, κ)}` in `ℝ`. -/
-theorem close_sound
+theorem close_sound [PoleCurve]
     (hM : MultiplicationExact specConstructors FixedConst.cstar.value FixedConst.ell.value
       FixedConst.T.value)
     (n κ : ℤ) (t : ℚ)

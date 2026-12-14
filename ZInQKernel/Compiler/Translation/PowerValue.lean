@@ -95,7 +95,8 @@ variable (I : Constructors E) (cstar ell T c3 : ℤ)
 
 /-- **Semantics of the power-value recipe.** Under M, for all `a, b, c ∈ ℤ` and `r ∈ ℚ⁵`,
 `Rel_power_value(ι(a), ι(b), ι(c), r) ⟺ ∃ w ∈ ℕ^79, r = ι(T(a, b, c, w))`. -/
-theorem powerValue_rel_iff (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem powerValue_rel_iff [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     (recipes : List ExPoly) (a b c : ℤ) (r : Fin 5 → ℚ) :
     ((Recipe.model powerValueRecipe).denote (templateLibrary I cstar ell T c3) recipes).Rel
         (Fin.append (Fin.append (Fin.append (iota a) (iota b)) (iota c)) r) ↔
@@ -156,7 +157,8 @@ theorem powerValue_rel_iff (hI : I.psi = psiComponent) (hM : MultiplicationExact
 
 /-- `power_value` satisfies (PV) for the power template (as the power recipe of a translation,
 read with the template library), under M. -/
-theorem powerValue_spec (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem powerValue_spec [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     (recipes : List ExPoly) :
     PowerValueSpec ((Recipe.model powerValueRecipe).denote (templateLibrary I cstar ell T c3) recipes)
       powerTemplateCircuit := by

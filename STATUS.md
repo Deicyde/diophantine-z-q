@@ -247,12 +247,16 @@ manuscript are replaced by proved ones:
 Deriving H from the literature also re-sources some steps of the manuscript's Section 4 and replaces its last step;
 docs/research/h-trust.md, a note from 2026-11-11 on an earlier route, follows the proof of Theorem 4.1 step by step.
 
-An earlier proof, Route K, replaced pole completeness by an argument through Tian–Yuan–Zhang and Gross–Zagier for a
-different pole polynomial. It is retired and kept at the tag `route-k-final` (bf691da2); docs/research/rs-pole.md
-explains why it existed. No TYZ hypothesis remains, nor Route K's Gross–Zagier hypothesis; the rank fold brought in a
-different Gross–Zagier input, a consequence of clause 1) of their Theorem (7.3) (`gzThm73NonTorsionAtLevel`). About 80
-modules of that development still compile in the tree, because the H chain imports their Shimura and
-complex-multiplication results (docs/research/lane74.md; docs/research/lane74b.md, items 2 and 7).
+A second proof, Route K, replaces pole completeness by an argument through Tian–Yuan–Zhang and Gross–Zagier for the
+pole polynomial of the congruent number curves; docs/research/rs-pole.md explains why it existed. It was retired on
+2026-11-17 (tag `route-k-final`, bf691da2) and restored on 2026-12-05 with the kernel generic in the pole curve
+(`ZInQ.PoleCurve`, docs/DECISIONS.md): `ZInQ.OneProof.frozenTargetRouteK` (`ZInQKernel/OneProof/MainRouteK.lean`) takes
+the height leaves of `frozenTarget` and five statements from Tian–Yuan–Zhang, Shimura, Bump–Friedberg–Hoffstein and
+Gross–Zagier. This file counts the hypotheses of `ZInQ.OneProof.frozenTarget` only. That theorem has no TYZ
+hypothesis, nor Route K's Gross–Zagier hypothesis; the rank fold brought in a different Gross–Zagier input, a
+consequence of clause 1) of their Theorem (7.3) (`gzThm73NonTorsionAtLevel`). The H chain imports the Shimura and
+complex-multiplication results of about 80 Route K modules (docs/research/lane74.md; docs/research/lane74b.md, items
+2 and 7).
 
 ## How to help
 

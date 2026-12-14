@@ -174,16 +174,17 @@ theorem getEx_witnesses (lib : List ExPoly) (j : ℕ) :
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_map]
   cases lib[j]? <;> rfl
 
-theorem templateLibrary_getEx_wf (j : ℕ) : (getEx (templateLibrary I cstar ell T c3) j).WF :=
+theorem templateLibrary_getEx_wf [PoleCurve]
+    (j : ℕ) : (getEx (templateLibrary I cstar ell T c3) j).WF :=
   getEx_wf_of_forall (templateLibrary_wf I cstar ell T c3) j
 
-theorem templateLibrary_getEx_witnesses (j : ℕ) :
+theorem templateLibrary_getEx_witnesses [PoleCurve] (j : ℕ) :
     (getEx (templateLibrary I cstar ell T c3) j).witnesses =
       [7, 6, 1, 0, 0, 11, 162, 1298, 35106, 1, 1, 35134, 140604, 140654, 4, 53, 35282, 406,
         1, 1, 1, 1, 1].getD j 0 := by
   rw [getEx_witnesses, templateLibrary_witnesses]
 
-theorem templateLibrary_scalar_witnesses_le (h : ℕ) :
+theorem templateLibrary_scalar_witnesses_le [PoleCurve] (h : ℕ) :
     (getEx (templateLibrary I cstar ell T c3) (18 + h)).witnesses ≤ 1 := by
   rw [templateLibrary_getEx_witnesses]
   rcases Nat.lt_or_ge h 5 with hh | hh
@@ -272,7 +273,7 @@ section Denotations
 variable {E : Type} (I : Constructors E) (cstar ell T c3 : ℤ) (N : NatCircuit)
 
 /-- **The denotations of the seven recipes** over the template library. -/
-noncomputable def specLib : List ExPoly :=
+noncomputable def specLib [PoleCurve] : List ExPoly :=
   denoteRecipes (templateLibrary I cstar ell T c3) (specRecipes N c3)
 
 theorem getEx_denoteRecipes_take (templates : List ExPoly) (rs : List Recipe) {i j : ℕ}
@@ -282,24 +283,24 @@ theorem getEx_denoteRecipes_take (templates : List ExPoly) (rs : List Recipe) {i
   rw [getEx_denoteRecipes _ _ hj', getEx_denoteRecipes _ _ (by omega), List.getElem_take,
     List.take_take, Nat.min_eq_left hj.le]
 
-theorem getEx_specLib {i : ℕ} (hi : i < 7) :
+theorem getEx_specLib [PoleCurve] {i : ℕ} (hi : i < 7) :
     getEx (specLib I cstar ell T c3 N) i = (specRecipes N c3)[i].denote
       (templateLibrary I cstar ell T c3)
       (denoteRecipes (templateLibrary I cstar ell T c3) ((specRecipes N c3).take i)) :=
   getEx_denoteRecipes _ _ hi
 
-theorem getEx_specLib_take {i j : ℕ} (hj : j < i) (hi : i ≤ 7) :
+theorem getEx_specLib_take [PoleCurve] {i j : ℕ} (hj : j < i) (hi : i ≤ 7) :
     getEx (denoteRecipes (templateLibrary I cstar ell T c3) ((specRecipes N c3).take i)) j =
       getEx (specLib I cstar ell T c3 N) j :=
   getEx_denoteRecipes_take _ _ hj hi
 
-theorem getEx_specLib_witnesses {i : ℕ} (hi : i < 7) :
+theorem getEx_specLib_witnesses [PoleCurve] {i : ℕ} (hi : i < 7) :
     (getEx (specLib I cstar ell T c3 N) i).witnesses = ((specRecipes N c3)[i]).witnessCount := by
   rw [getEx_specLib I cstar ell T c3 N hi]
   rfl
 
 /-- The library conditions of the translation. -/
-theorem translate_inRange_lib (recipes : List ExPoly) (consts : List ℤ) (C : NatCircuit)
+theorem translate_inRange_lib [PoleCurve] (recipes : List ExPoly) (consts : List ℤ) (C : NatCircuit)
     (mode : OutputMode) (natInputs : Bool) (power : Option (ℕ × ℕ))
     (hπ : ∀ i w, power = some (i, w) → (getEx recipes i).WF ∧ (getEx recipes i).witnesses ≤ w) :
     (translate consts C mode natInputs power).InRange (templateLibrary I cstar ell T c3) recipes :=
@@ -309,12 +310,12 @@ theorem translate_inRange_lib (recipes : List ExPoly) (consts : List ℤ) (C : N
     (by rw [templateLibrary_getEx_witnesses]; decide)
     (templateLibrary_scalar_witnesses_le I cstar ell T c3) hπ
 
-theorem specLib_wf_0 : (getEx (specLib I cstar ell T c3 N) 0).WF := by
+theorem specLib_wf_0 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 0).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   exact ModelRecipe.denote_wf (translate_inRange_lib I cstar ell T c3 _ _ _ _ _ _
     (fun i w h => by cases h))
 
-theorem specLib_wf_1 : (getEx (specLib I cstar ell T c3 N) 1).WF := by
+theorem specLib_wf_1 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 1).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine ModelRecipe.denote_wf (translate_inRange_lib I cstar ell T c3 _ _ _ _ _ _ ?_)
   intro i w h
@@ -325,7 +326,7 @@ theorem specLib_wf_1 : (getEx (specLib I cstar ell T c3 N) 1).WF := by
   rw [getEx_specLib_witnesses I cstar ell T c3 N (by decide)]
   rfl
 
-theorem specLib_wf_2 : (getEx (specLib I cstar ell T c3 N) 2).WF := by
+theorem specLib_wf_2 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 2).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine CompositionRecipe.denote_wf (closeRecipe_inRange _ _ _
     (templateLibrary_getEx_wf I cstar ell T c3 13) (by rw [templateLibrary_getEx_witnesses]; rfl)
@@ -337,7 +338,7 @@ theorem specLib_wf_2 : (getEx (specLib I cstar ell T c3 N) 2).WF := by
       getEx_specLib_witnesses I cstar ell T c3 N (by decide)]
     rfl
 
-theorem specLib_wf_3 : (getEx (specLib I cstar ell T c3 N) 3).WF := by
+theorem specLib_wf_3 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 3).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine CompositionRecipe.denote_wf (mainRecipe_inRange _ _ _
     (templateLibrary_getEx_wf I cstar ell T c3 16) (by rw [templateLibrary_getEx_witnesses]; rfl)
@@ -348,7 +349,7 @@ theorem specLib_wf_3 : (getEx (specLib I cstar ell T c3 N) 3).WF := by
       getEx_specLib_witnesses I cstar ell T c3 N (by decide)]
     rfl
 
-theorem specLib_wf_4 : (getEx (specLib I cstar ell T c3 N) 4).WF := by
+theorem specLib_wf_4 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 4).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine CompositionRecipe.denote_wf (valueUnionRecipe_inRange _ _ _
     (templateLibrary_getEx_wf I cstar ell T c3 17) (by rw [templateLibrary_getEx_witnesses]; rfl)
@@ -359,7 +360,7 @@ theorem specLib_wf_4 : (getEx (specLib I cstar ell T c3 N) 4).WF := by
       getEx_specLib_witnesses I cstar ell T c3 N (by decide)]
     rfl
 
-theorem specLib_wf_5 : (getEx (specLib I cstar ell T c3 N) 5).WF := by
+theorem specLib_wf_5 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 5).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine CompositionRecipe.denote_wf (valueRecipe_inRange _ _ _
     (templateLibrary_getEx_wf I cstar ell T c3 0) (by rw [templateLibrary_getEx_witnesses]; rfl)
@@ -370,7 +371,7 @@ theorem specLib_wf_5 : (getEx (specLib I cstar ell T c3 N) 5).WF := by
       getEx_specLib_witnesses I cstar ell T c3 N (by decide)]
     rfl
 
-theorem specLib_wf_6 : (getEx (specLib I cstar ell T c3 N) 6).WF := by
+theorem specLib_wf_6 [PoleCurve] : (getEx (specLib I cstar ell T c3 N) 6).WF := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   refine CompositionRecipe.denote_wf (integersRecipe_inRange _ _ _ ?_ ?_)
   · rw [getEx_specLib_take I cstar ell T c3 N (by decide) (by decide)]
@@ -381,7 +382,7 @@ theorem specLib_wf_6 : (getEx (specLib I cstar ell T c3 N) 6).WF := by
 
 /-- **Witness scope of the specified recipes** (variable ranges): every recipe denotation is well
 formed. -/
-theorem specLib_wf : ∀ τ ∈ specLib I cstar ell T c3 N, τ.WF := by
+theorem specLib_wf [PoleCurve] : ∀ τ ∈ specLib I cstar ell T c3 N, τ.WF := by
   intro τ hτ
   have hlen : (specLib I cstar ell T c3 N).length = 7 := by
     rw [specLib, denoteRecipes]
@@ -401,7 +402,7 @@ theorem specLib_wf : ∀ τ ∈ specLib I cstar ell T c3 N, τ.WF := by
   · exact specLib_wf_6 I cstar ell T c3 N
 
 /-- The denotation of `integers`: one parameter, the variable count of `integers`. -/
-theorem getEx_specLib_six :
+theorem getEx_specLib_six [PoleCurve] :
     getEx (specLib I cstar ell T c3 N) 6 = (specIntegers N c3).denote
       (templateLibrary I cstar ell T c3)
       (denoteRecipes (templateLibrary I cstar ell T c3) ((specRecipes N c3).take 6)) :=
@@ -409,7 +410,7 @@ theorem getEx_specLib_six :
 
 /-- **Every variable of `[[integers]]` lies below `292890231905`**, given the shape of the
 natural precision circuit. -/
-theorem vars_integers_lt {N : NatCircuit} {c3 : ℤ} (hN : PrecisionShape N c3) :
+theorem vars_integers_lt [PoleCurve] {N : NatCircuit} {c3 : ℤ} (hN : PrecisionShape N c3) :
     VarsLT (getEx (specLib I cstar ell T c3 N) 6).poly 292890231905 := by
   refine VarsLT.mono (specLib_wf_6 I cstar ell T c3 N) ?_
   rw [getEx_specLib_six]

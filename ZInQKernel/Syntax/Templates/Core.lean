@@ -238,26 +238,45 @@ noncomputable def poleM (b : Fin 6 → Poly) : Poly :=
 /-- `H = A(A - B²)`. -/
 noncomputable def poleH (A B : Poly) : Poly := A * (A - B ^ 2)
 
-/-- `T₁ = A(A - e)(A + 3e)`. -/
-noncomputable def poleT1 (A e : Poly) : Poly := A * (A - e) * (A + 3 * e)
+/-- `T₁ = A(A - e)(A + 3e)` for the manuscript's curves, `A(A - e)(A + e)` for the congruent
+number curves (`ZInQ.PoleCurve`). -/
+noncomputable def poleT1 [κ : PoleCurve] (A e : Poly) : Poly :=
+  match κ with
+  | .congruent => A * (A - e) * (A + e)
+  | .manuscript => A * (A - e) * (A + 3 * e)
 
-/-- `T₂ = A(Az² - eH)(Az² + 3eH)`. -/
-noncomputable def poleT2 (A e z H : Poly) : Poly := A * (A * z ^ 2 - e * H) * (A * z ^ 2 + 3 * e * H)
+/-- `T₂ = A(Az² - eH)(Az² + 3eH)` for the manuscript's curves, `A(Az² - eH)(Az² + eH)` for the
+congruent number curves. -/
+noncomputable def poleT2 [κ : PoleCurve] (A e z H : Poly) : Poly :=
+  match κ with
+  | .congruent => A * (A * z ^ 2 - e * H) * (A * z ^ 2 + e * H)
+  | .manuscript => A * (A * z ^ 2 - e * H) * (A * z ^ 2 + 3 * e * H)
+
+theorem poleT1_congruent (A e : Poly) : @poleT1 .congruent A e = A * (A - e) * (A + e) := rfl
+
+theorem poleT1_manuscript (A e : Poly) : @poleT1 .manuscript A e = A * (A - e) * (A + 3 * e) := rfl
+
+theorem poleT2_congruent (A e z H : Poly) :
+    @poleT2 .congruent A e z H = A * (A * z ^ 2 - e * H) * (A * z ^ 2 + e * H) := rfl
+
+theorem poleT2_manuscript (A e z H : Poly) :
+    @poleT2 .manuscript A e z H = A * (A * z ^ 2 - e * H) * (A * z ^ 2 + 3 * e * H) := rfl
 
 /-- `B S` with `A` given: `S = Σ(bᵢ² - bᵢ)² + (eHzw - 1)² + (r₁² - T₁)² + (r₂² - T₂)²`. -/
-noncomputable def poleBS (B A : Poly) (b : Fin 6 → Poly) (e z r1 r2 w : Poly) : Poly :=
+noncomputable def poleBS [PoleCurve] (B A : Poly) (b : Fin 6 → Poly) (e z r1 r2 w : Poly) : Poly :=
   B * ((b 0 ^ 2 - b 0) ^ 2 + (b 1 ^ 2 - b 1) ^ 2 + (b 2 ^ 2 - b 2) ^ 2 + (b 3 ^ 2 - b 3) ^ 2 +
     (b 4 ^ 2 - b 4) ^ 2 + (b 5 ^ 2 - b 5) ^ 2 + (e * poleH A B * z * w - 1) ^ 2 +
     (r1 ^ 2 - poleT1 A e) ^ 2 + (r2 ^ 2 - poleT2 A e z (poleH A B)) ^ 2)
 
 /-- The pole polynomial `Q_pole = B S` at polynomials `B`, `b₀, …, b₅`, `e`, `z`, `r₁`, `r₂`,
 `w`, with `m = (1-2b₀)(1+b₁)(1+2b₂)(1+4b₃)(1+6b₄)(1+12b₅)`, `A = mB`, `H = A(A - B²)`,
-`T₁ = A(A-e)(A+3e)`, `T₂ = A(Az²-eH)(Az²+3eH)` and
+`T₁ = A(A-e)(A+3e)`, `T₂ = A(Az²-eH)(Az²+3eH)` (for the congruent number curves `A+e` and
+`Az²+eH`; `poleT1`, `poleT2`) and
 `S = Σ(bᵢ² - bᵢ)² + (eHzw - 1)² + (r₁² - T₁)² + (r₂² - T₂)²`. -/
-noncomputable def polePolyOf (B : Poly) (b : Fin 6 → Poly) (e z r1 r2 w : Poly) : Poly :=
+noncomputable def polePolyOf [PoleCurve] (B : Poly) (b : Fin 6 → Poly) (e z r1 r2 w : Poly) : Poly :=
   poleBS B (poleM b * B) b e z r1 r2 w
 
-theorem VarsIn.polePoly {G : ℕ → Prop} {B e z r1 r2 w : Poly} {b : Fin 6 → Poly}
+theorem VarsIn.polePoly [κ : PoleCurve] {G : ℕ → Prop} {B e z r1 r2 w : Poly} {b : Fin 6 → Poly}
     (hB : VarsIn B G) (hb : ArgsIn b G) (he : VarsIn e G) (hz : VarsIn z G)
     (hr1 : VarsIn r1 G) (hr2 : VarsIn r2 G) (hw : VarsIn w G) :
     VarsIn (polePolyOf B b e z r1 r2 w) G := by
@@ -271,12 +290,15 @@ theorem VarsIn.polePoly {G : ℕ → Prop} {B e z r1 r2 w : Poly} {b : Fin 6 →
   have hH : VarsIn (poleH (poleM b * B) B) G := by unfold poleH; scope
   unfold polePolyOf poleBS
   generalize poleM b * B = A at hA hH ⊢
-  unfold poleT1 poleT2
-  scope
+  cases κ
+  · rw [poleT1_congruent, poleT2_congruent]
+    scope
+  · rw [poleT1_manuscript, poleT2_manuscript]
+    scope
 
 /-- The construction of `pole` on the input `B`: the six bits, then `e`, `z`, `r₁`, `r₂`, `w`,
 and the atom `B S ≐ 0`. -/
-noncomputable def poleBuild (B : Poly) : Build Formula := do
+noncomputable def poleBuild [PoleCurve] (B : Poly) : Build Formula := do
   let b0 ← Build.fresh
   let b1 ← Build.fresh
   let b2 ← Build.fresh
@@ -291,45 +313,51 @@ noncomputable def poleBuild (B : Poly) : Build Formula := do
   pure (.eq (polePolyOf B ![b0, b1, b2, b3, b4, b5] e z r1 r2 w) 0)
 
 /-- **The pole template** (template index `5`). -/
-noncomputable def poleTemplate : ExPoly := Build.template 1 (poleBuild (X 0))
+noncomputable def poleTemplate [PoleCurve] : ExPoly := Build.template 1 (poleBuild (X 0))
 
 /-- The pole polynomial in the variables of the template: `B = X₀`, `bᵢ = X_{1+i}`, `e = X₇`,
 `z = X₈`, `r₁ = X₉`, `r₂ = X₁₀`, `w = X₁₁`. -/
-noncomputable def polePolyX : Poly :=
+noncomputable def polePolyX [PoleCurve] : Poly :=
   polePolyOf (X 0) ![X 1, X 2, X 3, X 4, X 5, X 6] (X 7) (X 8) (X 9) (X 10) (X 11)
 
-theorem poleBuild_run : poleBuild (X 0) ⟨1, []⟩ = (.eq polePolyX 0, ⟨12, []⟩) := rfl
+theorem poleBuild_run [PoleCurve] : poleBuild (X 0) ⟨1, []⟩ = (.eq polePolyX 0, ⟨12, []⟩) := rfl
 
-theorem poleTemplate_params : poleTemplate.params = 1 := rfl
+theorem poleTemplate_params [PoleCurve] : poleTemplate.params = 1 := rfl
 
-theorem poleTemplate_witnesses : poleTemplate.witnesses = 11 := rfl
+theorem poleTemplate_witnesses [PoleCurve] : poleTemplate.witnesses = 11 := rfl
 
-theorem poleTemplate_wf : poleTemplate.WF := by
-  refine Build.template_wf_of_fok 1 _ (G := Avail 12 []) (fun i h => h.1) (by decide)
-    (by decide) ?_
+theorem poleTemplate_wf [PoleCurve] : poleTemplate.WF := by
+  refine Build.template_wf_of_fok 1 _ (G := Avail 12 []) (fun i h => h.1)
+    (by rw [poleBuild_run]; simp) (by rw [poleBuild_run]; simp) ?_
   show Build.WP (poleBuild (X 0)) ⟨1, []⟩ fun φ _ => FOk (Avail 12 []) 12 φ
   wp_run (Avail 12 []) 12
   exact FOk.eq (VarsIn.polePoly (VarsIn.X (by decide)) (by scope) (by assumption)
     (by assumption) (by assumption) (by assumption) (by assumption)) (VarsIn.zero _)
 
 /-- The polynomial of `pole` is `(B S - 0)² = Q_pole²`. -/
-theorem poleTemplate_poly : poleTemplate.poly = (polePolyX - 0) ^ 2 := by
+theorem poleTemplate_poly [PoleCurve] : poleTemplate.poly = (polePolyX - 0) ^ 2 := by
   rw [poleTemplate, Build.template_poly, Build.fullFormula, poleBuild_run, compile_globals_nil,
     Formula.compile_eq]
 
 /-- The value of the pole polynomial of the template at an assignment `x` is
 `Q_pole(x₀; x₁, …, x₁₁)`. -/
-theorem ev_polePolyX (x : ℕ → ℚ) :
+theorem ev_polePolyX [κ : PoleCurve] (x : ℕ → ℚ) :
     ev x polePolyX = polePoly (x 0) (fun i => x (i + 1)) (x 7) (x 8) (x 9) (x 10) (x 11) := by
-  simp only [polePolyX, polePolyOf, poleBS, poleM, poleH, poleT1, poleT2, polePoly, map_mul,
-    map_add, map_sub, map_pow, map_one, map_ofNat, ev_X, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val, Fin.sum_univ_six, Fin.val_zero, Fin.val_one,
-    Fin.val_two]
-  rfl
+  cases κ
+  · simp only [polePolyX, polePolyOf, poleBS, poleM, poleH, poleT1_congruent, poleT2_congruent,
+      polePoly_congruent, map_mul, map_add, map_sub, map_pow, map_one, map_ofNat, ev_X,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.sum_univ_six, Fin.val_zero,
+      Fin.val_one, Fin.val_two]
+    rfl
+  · simp only [polePolyX, polePolyOf, poleBS, poleM, poleH, poleT1_manuscript, poleT2_manuscript,
+      polePoly_manuscript, map_mul, map_add, map_sub, map_pow, map_one, map_ofNat, ev_X,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.sum_univ_six, Fin.val_zero,
+      Fin.val_one, Fin.val_two]
+    rfl
 
 /-- **Semantics of the pole template.** `Rel_pole(B) ⟺ Φ(B)`: the eleven witnesses of the
 template are the eleven witnesses of the pole polynomial, in the same order. -/
-theorem poleTemplate_rel_iff (a : Fin 1 → ℚ) : poleTemplate.Rel a ↔ PoleSoluble (a 0) := by
+theorem poleTemplate_rel_iff [PoleCurve] (a : Fin 1 → ℚ) : poleTemplate.Rel a ↔ PoleSoluble (a 0) := by
   unfold poleTemplate
   rw [Build.template_rel_iff 1 _ (by rw [poleBuild_run]; simp)]
   simp only [poleBuild_run, List.not_mem_nil, false_imp_iff, imp_true_iff, true_and,

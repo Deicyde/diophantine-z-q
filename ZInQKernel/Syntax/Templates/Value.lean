@@ -70,7 +70,8 @@ theorem absTemplate_rel_iff (v : Fin 2 → ℚ) : absTemplate.Rel v ↔ v 1 = |v
 disjunction of `⋀(eq(N, Q), eq(C, Q₂))` and
 `⋀(raw_add[Q, G, Q₊], eq(N, neg(Q₊)), raw_add[Q₂, G, C])`, where the generator point `G` is
 requested (its three constants allocated) just before the first call of the second branch. -/
-noncomputable def signedEncodeBuild (I : Constructors E) (cstar ell T : ℤ) (N C : Code) :
+noncomputable def signedEncodeBuild [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (N C : Code) :
     Build Formula := do
   let Q ← Build.point
   let Q2 ← Build.point
@@ -87,7 +88,8 @@ noncomputable def signedEncodeBuild (I : Constructors E) (cstar ell T : ℤ) (N 
 
 /-- **The signed-encoding template** (template index `13`): `N = (X₀, …, X₄)`,
 `C = (X₅, …, X₉)`. -/
-noncomputable def signedEncodeTemplate (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
+noncomputable def signedEncodeTemplate [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
   Build.template 10 (signedEncodeBuild I cstar ell T (varPoint 0) (varPoint 5))
 
 /-- The call blocks of `value.signed_encode`, in order. -/
@@ -99,7 +101,7 @@ def signedEncodeGlobals : List (ℕ × ℤ × ℤ) :=
   [(140649, 1641, 8), (140650, -15465, 4), (140651, 87483, 32)]
 
 set_option maxRecDepth 20000 in
-theorem signedEncode_facts (I : Constructors E) (cstar ell T : ℤ) :
+theorem signedEncode_facts [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     Build.Facts 10 (signedEncodeBuild I cstar ell T (varPoint 0) (varPoint 5)) 140664
       signedEncodeBlocks signedEncodeGlobals := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
@@ -114,7 +116,8 @@ theorem signedEncode_facts (I : Constructors E) (cstar ell T : ℤ) :
 
 /-- The formula of `value.signed_encode` with the variables of the article: `Q`, `Q₂`, `Q₊` at
 `X₁₀`, `X₁₅`, `X₂₀`, the generator point at `X₁₄₀₆₄₉, X₁₄₀₆₅₀, X₁₄₀₆₅₁`. -/
-noncomputable def signedEncodeFormula (I : Constructors E) (cstar ell T : ℤ) : Formula :=
+noncomputable def signedEncodeFormula [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) : Formula :=
   let N := varPoint 0
   let C := varPoint 5
   let Q := varPoint 10
@@ -127,7 +130,7 @@ noncomputable def signedEncodeFormula (I : Constructors E) (cstar ell T : ℤ) :
       .and [.call rawAddTemplate (Fin.append (Fin.append Q (genPoint 140649)) Qp) 140652,
         peq N Qp.neg, .call rawAddTemplate (Fin.append (Fin.append Q2 (genPoint 140649)) C) 140658]]]
 
-theorem signedEncodeBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
+theorem signedEncodeBuild_formula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (signedEncodeBuild I cstar ell T (varPoint 0) (varPoint 5) ⟨10, []⟩).1 =
       signedEncodeFormula I cstar ell T := by
   dsimp only [signedEncodeBuild, Build.bind_apply, Build.pure_apply, Build.call, Build.point,
@@ -135,19 +138,20 @@ theorem signedEncodeBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
   simp only [memberTemplate_witnesses, naturalTemplate_witnesses, rawAddTemplate_witnesses]
   rfl
 
-theorem signedEncodeTemplate_params (I : Constructors E) (cstar ell T : ℤ) :
+theorem signedEncodeTemplate_params [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (signedEncodeTemplate I cstar ell T).params = 10 := rfl
 
-theorem signedEncodeTemplate_witnesses (I : Constructors E) (cstar ell T : ℤ) :
+theorem signedEncodeTemplate_witnesses [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (signedEncodeTemplate I cstar ell T).witnesses = 140654 :=
   (signedEncode_facts I cstar ell T).witnesses
 
-theorem signedEncodeTemplate_wf (I : Constructors E) (cstar ell T : ℤ) :
+theorem signedEncodeTemplate_wf [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (signedEncodeTemplate I cstar ell T).WF := (signedEncode_facts I cstar ell T).wf
 
 /-- The relation of `value.signed_encode` through its private blocks; the generator constants
 are outside the internal disjunction. -/
-theorem signedEncodeTemplate_rel_iff (I : Constructors E) (cstar ell T : ℤ) (a : Fin 10 → ℚ) :
+theorem signedEncodeTemplate_rel_iff [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (a : Fin 10 → ℚ) :
     (signedEncodeTemplate I cstar ell T).Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 10, y i = a i) ∧
       (y 140649 = 1641 / 8 ∧ y 140650 = -15465 / 4 ∧ y 140651 = 87483 / 32) ∧
       (signedEncodeFormula I cstar ell T).Lift y := by
@@ -252,7 +256,8 @@ noncomputable def valueLocal (P : Code) : Build (Pair × Pair × List Formula) :
 
 /-- The construction of `value.test` on the points `N`, `K` and `t`, following
 `addVariableShiftTemplates` (`value.test`). -/
-noncomputable def valueTestBuild (I : Constructors E) (cstar ell T : ℤ) (N K : Code) (t : Poly) :
+noncomputable def valueTestBuild [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (N K : Code) (t : Poly) :
     Build Formula := do
   let C1 ← Build.point
   let H ← Build.point
@@ -300,7 +305,7 @@ noncomputable def valueTestBuild (I : Constructors E) (cstar ell T : ℤ) (N K :
 
 /-- **The value-test template** (template index `16`): `N = (X₀, …, X₄)`, `K = (X₅, …, X₉)`,
 `t = X₁₀`. -/
-noncomputable def valueTestTemplate (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
+noncomputable def valueTestTemplate [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
   Build.template 11 (valueTestBuild I cstar ell T (varPoint 0) (varPoint 5) (X 10))
 
 /-- The call blocks of `value.test`, in order. -/
@@ -309,7 +314,7 @@ def valueTestBlocks : List (ℕ × ℕ) :=
     (35225, 6), (35282, 11)]
 
 set_option maxRecDepth 20000 in
-theorem valueTest_facts (I : Constructors E) (cstar ell T : ℤ) :
+theorem valueTest_facts [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     Build.Facts 11 (valueTestBuild I cstar ell T (varPoint 0) (varPoint 5) (X 10)) 35293
       valueTestBlocks [] := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
@@ -331,7 +336,7 @@ noncomputable def valueLocalFormula (P : Code) (b : ℕ) : List Formula :=
   [ixFormula P (varPair b), zFormula P (varPair (b + 2)) (b + 4)]
 
 /-- The formula of `value.test` with the variables of the article. -/
-noncomputable def valueTestFormula (I : Constructors E) (cstar ell T : ℤ) : Formula :=
+noncomputable def valueTestFormula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : Formula :=
   let N := varPoint 0
   let K := varPoint 5
   let t := X 10
@@ -366,7 +371,7 @@ noncomputable def valueTestFormula (I : Constructors E) (cstar ell T : ℤ) : Fo
       .eq (X 35279) (2 * X 35276), nzFormula (X 35279) 35281, .eq (X 35280 * X 35279 ^ 2) R,
       .call poleTemplate ![X 35280] 35282])
 
-theorem valueTestBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
+theorem valueTestBuild_formula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (valueTestBuild I cstar ell T (varPoint 0) (varPoint 5) (X 10) ⟨11, []⟩).1 =
       valueTestFormula I cstar ell T := by
   dsimp only [valueTestBuild, valueLocal, Build.bind_apply, Build.pure_apply, Build.call,
@@ -375,18 +380,19 @@ theorem valueTestBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
   simp only [memberTemplate_witnesses, multiplyTemplate_witnesses, rawAddTemplate_witnesses]
   rfl
 
-theorem valueTestTemplate_params (I : Constructors E) (cstar ell T : ℤ) :
+theorem valueTestTemplate_params [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (valueTestTemplate I cstar ell T).params = 11 := rfl
 
-theorem valueTestTemplate_witnesses (I : Constructors E) (cstar ell T : ℤ) :
+theorem valueTestTemplate_witnesses [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (valueTestTemplate I cstar ell T).witnesses = 35282 :=
   (valueTest_facts I cstar ell T).witnesses
 
-theorem valueTestTemplate_wf (I : Constructors E) (cstar ell T : ℤ) :
+theorem valueTestTemplate_wf [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (valueTestTemplate I cstar ell T).WF := (valueTest_facts I cstar ell T).wf
 
 /-- The relation of `value.test` through its private blocks. -/
-theorem valueTestTemplate_rel_iff (I : Constructors E) (cstar ell T : ℤ) (a : Fin 11 → ℚ) :
+theorem valueTestTemplate_rel_iff [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (a : Fin 11 → ℚ) :
     (valueTestTemplate I cstar ell T).Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 11, y i = a i) ∧
       (valueTestFormula I cstar ell T).Lift y := by
   unfold valueTestTemplate

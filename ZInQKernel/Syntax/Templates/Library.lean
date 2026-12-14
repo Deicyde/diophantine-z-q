@@ -22,7 +22,8 @@ def integerConstants (c3 : ℤ) : List ℤ := [4, 2, 3, c3, 1399]
 `multiply`, `natural`, `value.signed_encode`, `value.abs`, `value.close_coordinates`,
 `value.test`, `value.exceptions`, and `scalar.integer_constant_k = S_{integer_constant_k}` for
 `k = 0, …, 4` (indices `0, …, 22`). -/
-noncomputable def templateLibrary (I : Constructors E) (cstar ell T c3 : ℤ) : List ExPoly :=
+noncomputable def templateLibrary [PoleCurve]
+    (I : Constructors E) (cstar ell T c3 : ℤ) : List ExPoly :=
   [memberTemplate, rawAddTemplate, rawZTemplate, rawInverseXTemplate, log25Template, poleTemplate,
     testGroupTemplate, slopeTemplate, heightTemplate, scalarTemplate I cstar, guardTemplate I T,
     multiplyTemplate I cstar ell T, naturalTemplate I cstar ell T,
@@ -32,14 +33,15 @@ noncomputable def templateLibrary (I : Constructors E) (cstar ell T c3 : ℤ) : 
 
 variable (I : Constructors E) (cstar ell T c3 : ℤ)
 
-theorem length_templateLibrary : (templateLibrary I cstar ell T c3).length = 23 := rfl
+theorem length_templateLibrary [PoleCurve] : (templateLibrary I cstar ell T c3).length = 23 := rfl
 
 /-- The parameter counts of the library. -/
-theorem templateLibrary_params : (templateLibrary I cstar ell T c3).map ExPoly.params =
+theorem templateLibrary_params [PoleCurve] : (templateLibrary I cstar ell T c3).map ExPoly.params =
     [5, 15, 7, 7, 4, 1, 44, 22, 36, 10, 15, 15, 5, 10, 2, 16, 11, 6, 10, 10, 10, 10, 10] := rfl
 
 /-- The witness counts of the library (the table of the template-library article). -/
-theorem templateLibrary_witnesses : (templateLibrary I cstar ell T c3).map ExPoly.witnesses =
+theorem templateLibrary_witnesses [PoleCurve] :
+    (templateLibrary I cstar ell T c3).map ExPoly.witnesses =
     [7, 6, 1, 0, 0, 11, 162, 1298, 35106, 1, 1, 35134, 140604, 140654, 4, 53, 35282, 406,
       1, 1, 1, 1, 1] := by
   simp only [templateLibrary, integerConstants, List.map_cons, List.map_nil, List.cons_append,
@@ -52,7 +54,7 @@ theorem templateLibrary_witnesses : (templateLibrary I cstar ell T c3).map ExPol
     exceptionsTemplate_witnesses]
 
 /-- Every template of the library is well formed. -/
-theorem templateLibrary_wf : ∀ τ ∈ templateLibrary I cstar ell T c3, τ.WF := by
+theorem templateLibrary_wf [PoleCurve] : ∀ τ ∈ templateLibrary I cstar ell T c3, τ.WF := by
   simp only [templateLibrary, integerConstants, List.map_cons, List.map_nil, List.cons_append,
     List.nil_append, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   exact ⟨memberTemplate_wf, rawAddTemplate_wf, rawZTemplate_wf, rawInverseXTemplate_wf,
@@ -64,7 +66,7 @@ theorem templateLibrary_wf : ∀ τ ∈ templateLibrary I cstar ell T c3, τ.WF 
     scalarTemplate_wf I 1399⟩
 
 /-- The scalar-constant templates at indices `18, …, 22`. -/
-theorem getEx_templateLibrary_scalar (k : Fin 5) :
+theorem getEx_templateLibrary_scalar [PoleCurve] (k : Fin 5) :
     getEx (templateLibrary I cstar ell T c3) (18 + k) =
       scalarTemplate I ((integerConstants c3).get ⟨k, by simp [integerConstants]⟩) := by
   fin_cases k <;> rfl

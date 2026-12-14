@@ -28,7 +28,7 @@ theorem slopeRepresentationAP_of_slopeRepresentation (h : SlopeRepresentation) :
   exact ⟨t, hs, fun j => (hg j).goodSlopeAP⟩
 
 /-- Every integer is a sum of three slopes satisfying `Slope(·, ℓ₀; c_*, c_* n₁, c_* n₂, c_* n₁n₂)`. -/
-theorem slopes_of_int_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP)
+theorem slopes_of_int_AP [PoleCurve] (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP)
     (n₁ n₂ A : ℤ) :
     ∃ t : Fin 3 → ℚ, ∑ l, t l = A ∧
       ∀ l, SlopePred (t l) Syntax.ell (certShifts ![n₁, n₂, n₁ * n₂]) := by
@@ -39,7 +39,7 @@ theorem slopes_of_int_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP)
 are integers `b_i ≥ 1` and `a_{ij}` with `b_i x_{ij} = a_{ij}`, where `x_{i0}, x_{i1}` are the
 coordinates `1, 2` of the code `ι(n_i)`, and each of the nine integers `a_{ij}, b_i` is a sum of
 three slopes satisfying the slope predicate. -/
-theorem completeness_core_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP)
+theorem completeness_core_AP [PoleCurve] (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP)
     (a b : ℤ) :
     ∃ (B : Fin 3 → ℕ) (A : Fin 3 → Fin 2 → ℤ),
       (∀ i, 0 < B i) ∧
@@ -59,7 +59,8 @@ theorem completeness_core_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentation
 
 /-- **Completeness of the multiplication template**, from the slope representation under
 field 2′. -/
-theorem multiply_complete_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP) (a b : ℤ) :
+theorem multiply_complete_AP [PoleCurve]
+    (hPC : PoleCompleteness) (h22 : SlopeRepresentationAP) (a b : ℤ) :
     (multiplyTemplate specConstructors FixedConst.cstar.value FixedConst.ell.value
       FixedConst.T.value).Rel (codes3 (iota a) (iota b) (iota (a * b))) := by
   rw [FixedConst.value_cstar, FixedConst.value_ell, FixedConst.value_T]
@@ -93,7 +94,7 @@ theorem multiply_complete_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentation
       | (obtain ⟨s, hs, hsl⟩ := hBs 2; exact ⟨s, by rw [← sum3]; simpa using hs, hsl⟩)
 
 /-- **Correctness of the multiplication template** (input M), from SR′. -/
-theorem multiplication_exact_AP (hH : SixContactMin) (hPC : PoleCompleteness)
+theorem multiplication_exact_AP [PoleCurve] (hH : SixContactMin) (hPC : PoleCompleteness)
     (h22 : SlopeRepresentationAP) :
     Translation.MultiplicationExact Syntax.specConstructors FixedConst.cstar.value
       FixedConst.ell.value FixedConst.T.value := by
@@ -110,7 +111,7 @@ namespace ZInQ.Assembly
 open Syntax Compiler.Precision Compiler.Universal
 
 /-- **The exact ordinary-value relation, projected**, under H, PC and SR′. -/
-theorem exists_value_relation_iff_AP (hH : SixContactMin) (hPC : PoleCompleteness)
+theorem exists_value_relation_iff_AP [PoleCurve] (hH : SixContactMin) (hPC : PoleCompleteness)
     (h22 : Mult.SlopeRepresentationAP) (t : ℚ) :
     (∃ N : Fin 5 → ℚ, ValueRel N t) ↔ ∃ z : ℤ, (z : ℚ) = t :=
   have hM := Mult.multiplication_exact_AP hH hPC h22
@@ -119,7 +120,7 @@ theorem exists_value_relation_iff_AP (hH : SixContactMin) (hPC : PoleCompletenes
 /-- **The target statement** for `P_*`, under H, PC, SR′ and the addition and multiplication
 bound of the universal halting circuit. The polynomial is the same `specPstar c₃` as in
 `assembly`. -/
-theorem assembly_AP (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin)
+theorem assembly_AP [PoleCurve] (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin)
     (hPC : PoleCompleteness) (h22 : Mult.SlopeRepresentationAP) : FrozenTarget :=
   ⟨specPstar (c3 : ℤ), Pstar_spec_of hB (exists_value_relation_iff_AP hH hPC h22)⟩
 

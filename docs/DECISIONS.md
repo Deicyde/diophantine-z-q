@@ -3,6 +3,14 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-05: Route K is restored beside the manuscript's route, and the kernel takes the pole curve as a
+  parameter. `ZInQ.PoleCurve` (`ZInQKernel/Hypotheses/Pole.lean`) chooses between the manuscript's curves
+  `y² = x(x - ℓ)(x + 3ℓ)` and the congruent number curves `y² = x(x - ℓ)(x + ℓ)`; the kernel's main theorem holds for
+  both, `ZInQ.OneProof.frozenTarget` is unchanged, and `ZInQ.OneProof.frozenTargetRouteK` proves the same
+  `FrozenTarget` from the height leaves and the Tian–Yuan–Zhang, Shimura, Bump–Friedberg–Hoffstein and Gross–Zagier
+  statements of the tag `route-k-final`. This replaces the retirement of Route K of 2026-11-17 below and the choice
+  in [#77](https://github.com/Deicyde/diophantine-z-q/issues/77) against a kernel generic in the pole constant.
+  Where: the maintainer, 2026-12-05.
 - 2026-12-04 (delegated): Re-roots of manuscript statements at the same count. A manuscript statement that the
   headline asks may be replaced at the same count by one not known to be comparable with it, when the new one is the
   manuscript's own statement at its own locator and the old one was a form the manuscript does not define; this is a

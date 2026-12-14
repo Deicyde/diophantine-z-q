@@ -15,15 +15,15 @@ namespace ZInQ.Assembly
 open Syntax Compiler.Universal
 
 /-- `Rel_close(N, K, t)` of the specification (recipe `2`). -/
-def CloseRel (N K : Fin 5 → ℚ) (t : ℚ) : Prop :=
+def CloseRel [PoleCurve] (N K : Fin 5 → ℚ) (t : ℚ) : Prop :=
   ValRel (getEx closeSpecLib 2) (List.ofFn N ++ (List.ofFn K ++ [t]))
 
 /-- `Rel_value(N, t)` of the specification (recipe `5`). -/
-def ValueRel (N : Fin 5 → ℚ) (t : ℚ) : Prop :=
+def ValueRel [PoleCurve] (N : Fin 5 → ℚ) (t : ℚ) : Prop :=
   ValRel (getEx closeSpecLib 5) (List.ofFn N ++ [t])
 
 /-- The multiplication statement M for the constructors and constants of the specification. -/
-abbrev SpecMultiplicationExact : Prop :=
+abbrev SpecMultiplicationExact [PoleCurve] : Prop :=
   Translation.MultiplicationExact specConstructors FixedConst.cstar.value FixedConst.ell.value
     FixedConst.T.value
 

@@ -63,7 +63,7 @@ noncomputable def testC (n κ : ℤ) (t : ℚ) (h s₀ : ℤ) (j : Fin 6) : K0 :
   testD n κ t h s₀ j / (contactPoly t : K0)
 
 /-- **The six local tests** `Test(n, κ, t)`. -/
-def Test (n κ : ℤ) (t : ℚ) : Prop :=
+def Test [PoleCurve] (n κ : ℤ) (t : ℚ) : Prop :=
   κ ≠ 0 ∧ t ∉ contactSet ∧ ∃ (h s₀ : ℤ) (η q : ℚ), h ≠ 0 ∧ h ≠ κ ∧ η ^ 2 = 1 ∧
     1 - testR₀ η t * q ^ 2 ≠ 0 ∧ poleW (testR η q t) (testC n κ t h s₀) ≠ 0 ∧
     poleTheta (testR η q t) (testC n κ t h s₀) ≠ 0 ∧

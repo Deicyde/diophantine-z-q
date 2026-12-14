@@ -120,7 +120,7 @@ theorem pt_mulY (j : Fin 4) {n : ℕ} (hn : n = 18 + 6 * j) : pt (mulY P Q R S) 
 end mulY
 
 /-- **Unfolding the multiplication template.** -/
-theorem multiply_rel_iff_unguarded (I : Constructors E) (cs ℓ T : ℤ)
+theorem multiply_rel_iff_unguarded [PoleCurve] (I : Constructors E) (cs ℓ T : ℤ)
     (hS : ∀ (m : ℤ) (r : Fin 5 → ℚ),
       (scalarTemplate I cs).Rel (Fin.append (iota m) r) ↔ r = iota (cs * m))
     (P Q R : Fin 5 → ℚ) :
@@ -221,7 +221,7 @@ theorem multiply_rel_iff_unguarded (I : Constructors E) (cs ℓ T : ℤ)
       exact hG
 
 /-- **Unfolding the multiplication template**, with the height certificate unfolded. -/
-theorem multiply_rel_iff (I : Constructors E) (cs ℓ T : ℤ)
+theorem multiply_rel_iff [PoleCurve] (I : Constructors E) (cs ℓ T : ℤ)
     (hS : ∀ (m : ℤ) (r : Fin 5 → ℚ),
       (scalarTemplate I cs).Rel (Fin.append (iota m) r) ↔ r = iota (cs * m))
     (P Q R : Fin 5 → ℚ) :
@@ -260,7 +260,7 @@ variable {E : Type}
 
 /-- The unfolding at the constants of the certificate: `c_* = val(cstar)`, `ℓ₀ = val(ell)`, with
 shift indices `certShifts n = (c_*, c_* n₁, c_* n₂, c_* n₃)`. -/
-theorem multiply_rel_iff_cert (I : Constructors E) (T : ℤ)
+theorem multiply_rel_iff_cert [PoleCurve] (I : Constructors E) (T : ℤ)
     (hS : ∀ (m : ℤ) (r : Fin 5 → ℚ),
       (scalarTemplate I (Syntax.cstar : ℤ)).Rel (Fin.append (iota m) r) ↔
         r = iota ((Syntax.cstar : ℤ) * m))

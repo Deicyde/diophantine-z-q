@@ -212,7 +212,7 @@ theorem templateHeightTable_ge_eighteen : ∀ i, 18 ≤ i → templateHeightTabl
   · rw [List.getD_eq_default _ _ (by simp [templateHeightTable]; omega)]
     omega
 
-theorem templateLibrary_maj_all {I : Constructors E} {cstar ell T c3 : ℤ}
+theorem templateLibrary_maj_all [PoleCurve] {I : Constructors E} {cstar ell T c3 : ℤ}
     (h : LibraryAdmissible B I cstar ell T c3) (i : ℕ) :
     Maj B (templateHeightTable.getD i 0) (getEx (templateLibrary I cstar ell T c3) i).poly := by
   rcases Nat.lt_or_ge i 23 with hi | hi
@@ -261,7 +261,7 @@ theorem recipeHeight_translate_le (consts : List ℤ) (N : NatCircuit) (mode : O
       | some i => exact (hπ i hp).trans (le_max_right _ _)
 
 /-- The callees of the operations of a translated recipe. -/
-theorem translate_hops {I : Constructors E} {cstar ell T c3 : ℤ}
+theorem translate_hops [PoleCurve] {I : Constructors E} {cstar ell T c3 : ℤ}
     (h : LibraryAdmissible B I cstar ell T c3) (consts : List ℤ) (N : NatCircuit)
     (mode : OutputMode) (nat : Bool) (power : Option (ℕ × ℕ)) (recipes : List ExPoly)
     (rH : List ℕ) (hπ : ∀ i, power.map Prod.fst = some i → Maj B (rH.getD i 0) (getEx recipes i).poly) :
@@ -283,7 +283,7 @@ theorem translate_hops {I : Constructors E} {cstar ell T c3 : ℤ}
     | some i => exact hπ i hp
 
 /-- The majorant for a translated recipe over the template library. -/
-theorem translate_majorant {I : Constructors E} {cstar ell T c3 : ℤ}
+theorem translate_majorant [PoleCurve] {I : Constructors E} {cstar ell T c3 : ℤ}
     (h : LibraryAdmissible B I cstar ell T c3) (consts : List ℤ) (N : NatCircuit)
     (mode : OutputMode) (nat : Bool) (power : Option (ℕ × ℕ)) (recipes : List ExPoly)
     (rH : List ℕ) {Hπ : ℕ}
@@ -314,7 +314,7 @@ theorem le_of_two_pow_twenty_le {n : ℕ} (hB : 2 ^ 20 ≤ B) (hn : n ≤ 2 ^ 20
   hn.trans hB
 
 /-- The callee of a composition call of recipe `i`: a template, or a recipe before `i`. -/
-theorem callTarget_maj (h : LibraryAdmissible B I cstar ell T c3) {i : ℕ} (hi : i ≤ 7)
+theorem callTarget_maj [PoleCurve] (h : LibraryAdmissible B I cstar ell T c3) {i : ℕ} (hi : i ≤ 7)
     {rH : List ℕ} (hrH : ∀ j < i, Maj B (rH.getD j 0) (getEx (specLib I cstar ell T c3 N) j).poly)
     (t : CallTarget) (ht : ∀ j, t = .recipe j → j < i) :
     Maj B (callTargetHeight templateHeightTable rH t)
@@ -330,7 +330,8 @@ theorem callTarget_maj (h : LibraryAdmissible B I cstar ell T c3) {i : ℕ} (hi 
     exact hrH j hj
 
 /-- A composition recipe of the specification satisfies the majorant at its recipe height. -/
-theorem specLib_composition_maj (h : LibraryAdmissible B I cstar ell T c3) {i : ℕ} (hi : i < 7)
+theorem specLib_composition_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) {i : ℕ} (hi : i < 7)
     {r : CompositionRecipe}
     (hr : getEx (specLib I cstar ell T c3 N) i = (Recipe.composition r).denote
       (templateLibrary I cstar ell T c3)
@@ -345,7 +346,7 @@ theorem specLib_composition_maj (h : LibraryAdmissible B I cstar ell T c3) {i : 
     (fun c hc => callTarget_maj h hi.le hrH c.target (hrec c hc))).mono hH
     (one_le_of_two_pow_twenty_le h.two_pow_le)
 
-theorem powerValue_maj (h : LibraryAdmissible B I cstar ell T c3) :
+theorem powerValue_maj [PoleCurve] (h : LibraryAdmissible B I cstar ell T c3) :
     Maj B 228 (getEx (specLib I cstar ell T c3 N) 0).poly := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   have := translate_majorant (Hπ := 0) h powerConstants powerTemplateCircuit .value false none
@@ -355,7 +356,8 @@ theorem powerValue_maj (h : LibraryAdmissible B I cstar ell T c3) :
       (by rw [← powerValueRecipe, powerValueRecipe_conjuncts_length]; norm_num))
   exact this
 
-theorem precision_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem precision_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 233 (getEx (specLib I cstar ell T c3 N) 1).poly := by
   rw [getEx_specLib I cstar ell T c3 N (by decide)]
   have := translate_majorant (Hπ := 228) h (integerConstants c3) N .zero true
@@ -371,7 +373,8 @@ theorem precision_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : Precision
       ((precisionRecipe_conjuncts_length_le hN _ _).trans (by norm_num)))
   exact this
 
-theorem close_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem close_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 235 (getEx (specLib I cstar ell T c3 N) 2).poly := by
   refine specLib_composition_maj (rH := [228, 233]) h (by decide) (getEx_specLib I cstar ell T c3 N (by decide)) ?_
     (by rw [closeRecipe_calls]; simp) (by simp [closeRecipe_calls])
@@ -381,7 +384,7 @@ theorem close_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShap
   · exact powerValue_maj h
   · exact precision_maj h hN
 
-theorem main_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem main_maj [PoleCurve] (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 251 (getEx (specLib I cstar ell T c3 N) 3).poly := by
   refine specLib_composition_maj (rH := [228, 233, 235]) h (by decide) (getEx_specLib I cstar ell T c3 N (by decide)) ?_
     (by rw [mainRecipe_calls]; simp) (by simp [mainRecipe_calls])
@@ -392,7 +395,8 @@ theorem main_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape
   · exact precision_maj h hN
   · exact close_maj h hN
 
-theorem valueUnion_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem valueUnion_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 252 (getEx (specLib I cstar ell T c3 N) 4).poly := by
   refine specLib_composition_maj (rH := [228, 233, 235, 251]) h (by decide) (getEx_specLib I cstar ell T c3 N (by decide)) ?_
     (by rw [valueUnionRecipe_calls]; simp) (by simp [valueUnionRecipe_calls])
@@ -404,7 +408,8 @@ theorem valueUnion_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : Precisio
   · exact close_maj h hN
   · exact main_maj h hN
 
-theorem value_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem value_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 254 (getEx (specLib I cstar ell T c3 N) 5).poly := by
   refine specLib_composition_maj (rH := [228, 233, 235, 251, 252]) h (by decide) (getEx_specLib I cstar ell T c3 N (by decide)) ?_
     (by rw [valueRecipe_calls]; simp) (by simp [valueRecipe_calls])
@@ -417,7 +422,8 @@ theorem value_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShap
   · exact main_maj h hN
   · exact valueUnion_maj h hN
 
-theorem integers_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem integers_maj [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 256 (getEx (specLib I cstar ell T c3 N) 6).poly := by
   refine specLib_composition_maj (rH := [228, 233, 235, 251, 252, 254]) h (by decide) (getEx_specLib I cstar ell T c3 N (by decide)) ?_
     (by rw [integersRecipe_calls]; simp) (by simp [integersRecipe_calls])
@@ -435,7 +441,8 @@ theorem integers_maj (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionS
 of the compiler chapter, the recipes `power_value`, `precision`, `close`, `main`,
 `value_union`, `value` and `integers` satisfy the majorant at the heights
 `228, 233, 235, 251, 252, 254, 256`. -/
-theorem recipe_heights (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
+theorem recipe_heights [PoleCurve]
+    (h : LibraryAdmissible B I cstar ell T c3) (hN : PrecisionShape N c3) :
     Maj B 228 (getEx (specLib I cstar ell T c3 N) 0).poly ∧
       Maj B 233 (getEx (specLib I cstar ell T c3 N) 1).poly ∧
       Maj B 235 (getEx (specLib I cstar ell T c3 N) 2).poly ∧

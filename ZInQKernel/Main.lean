@@ -14,18 +14,20 @@ import ZInQKernel.Compiler.NodeBound
 # The main theorem
 
 Theorem 1.1 of the 11/5 manuscript, with its deep arithmetic inputs as explicit
-hypotheses: the six-contact height estimate (H) and pole completeness (PC, Theorem 5.2 of the
-manuscript, for the manuscript's pole polynomial `Q_pole` with the curves `y² = x(x - ℓ)(x + 3ℓ)`).
-No `axiom` is involved: the trust boundary is the hypothesis list of each theorem.
+hypotheses: the six-contact height estimate (H) and pole completeness (PC) for the pole curve in
+force (`ZInQ.PoleCurve`, an instance argument of each theorem). A statement that names no curve is
+about the manuscript's pole polynomial `Q_pole`, with the curves `y² = x(x - ℓ)(x + 3ℓ)`, where PC
+is Theorem 5.2 of the manuscript. No `axiom` is involved: the trust boundary is the hypothesis
+list of each theorem.
 
 * H enters in its minimal form `SixContactMin`, the one instance `h(u) ≤ H₆(D) M_{S_mul}(u)²⁴`
   that the proof uses; the manuscript's Theorem 4.1 (`SixContactEstimate`) implies it
   (`sixContactMin_of_sixContactEstimate`).
-* PC (`PoleCompleteness`, `ZInQKernel/Hypotheses/Pole.lean`) is the manuscript's Theorem 5.2, which
-  the manuscript derives from its restricted converse Theorem 5.3. The Route K replacement of PC
-  (congruent number curves, the certified-rank hypothesis CR₃ and the Tian–Yuan–Zhang and
-  Gross–Zagier inputs) was removed from the tree (fork issue #77); it is kept at the tag
-  `route-k-final`.
+* PC (`PoleCompleteness`, `ZInQKernel/Hypotheses/Pole.lean`) at `PoleCurve.manuscript` is the
+  manuscript's Theorem 5.2, which the manuscript derives from its restricted converse Theorem 5.3.
+  At `PoleCurve.congruent` (Route K: the congruent number curves) PC is a theorem from the
+  certified-rank hypothesis CR₃, and `ZInQKernel/MainRouteK.lean` states the main theorem with CR₃
+  in place of PC.
 * The slope representation comes from one of three prime inputs: the twenty-two-prime pattern 22P
   (`exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness`), the progression
   hypothesis 22P_AP (`GoodPrimeAP`, Route AP: Proposition AP and Lemma P), or the two inputs of
@@ -60,7 +62,7 @@ theorem sixContactMin_of_sixContactEstimate (hH : SixContactEstimate) : SixConta
 (`PoleCompleteness`, Theorem 5.2) and 22P, there is an integer polynomial in `292890231905`
 variables, of degree below `2↑↑7` and with coefficients below `2↑↑8`, whose rational zero projection
 to the first variable is exactly `ℤ`. -/
-theorem exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness
+theorem exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness [PoleCurve]
     (hH : SixContactMin) (hPC : PoleCompleteness)
     (h22 : FixedPrimePattern) : FrozenTarget :=
   Assembly.assembly Compiler.NodeCheck.haltingAddMulBound hH hPC
@@ -78,7 +80,7 @@ is a sum of three slopes satisfying field 2′, where a pole at an old prime is 
 `F(t) > 0`; completeness absorbs such a pole with the witness `q` (Lemma P,
 `Mult.slope_complete_AP`). Route AP of `docs/research/nt-22p.md`. -/
 theorem exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness_goodPrimeAP
-    (hH : SixContactMin) (hPC : PoleCompleteness) (hAP : GoodPrimeAP) : FrozenTarget :=
+    [PoleCurve] (hH : SixContactMin) (hPC : PoleCompleteness) (hAP : GoodPrimeAP) : FrozenTarget :=
   Assembly.assembly_AP Compiler.NodeCheck.haltingAddMulBound hH hPC
     (Mult.slopeRepresentationAP_of_goodPrimeAP hAP)
 
@@ -91,6 +93,7 @@ variables, of degree below `2↑↑7` and with coefficients below `2↑↑8`, wh
 to the first variable is exactly `ℤ`. The two last hypotheses give 22P_AP
 (`goodPrimeAP_of_greenTaoDense`). -/
 theorem exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness_greenTaoDense
+    [PoleCurve]
     (hH : SixContactMin) (hPC : PoleCompleteness) (hGT : GreenTaoDense) (hD : GoodPrimeDensity) :
     FrozenTarget :=
   exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness_goodPrimeAP hH hPC

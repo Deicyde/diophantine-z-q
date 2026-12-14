@@ -37,7 +37,8 @@ theorem vp_one_add_mul_sq {π : Zs} (hπ : Prime π) {R C : K0} (hR : R ≠ 0) (
     rw [vp_one' hπ, hv]; obtain ⟨j, hj⟩ := hodd; omega), vp_one' hπ, hv]
 
 /-- **The trace forces one common group and place.** -/
-theorem common_group_of (hp324 : 324 < p) {t η q ℓ c : ℚ} (ht : t ∉ contactSet) (ht1 : t ≠ 1)
+theorem common_group_of [PoleCurve]
+    (hp324 : 324 < p) {t η q ℓ c : ℚ} (ht : t ∉ contactSet) (ht1 : t ≠ 1)
     (hη : η = 1 ∨ η = -1) (hℓ0 : ℓ ≠ 0) (hℓ : padicValRat p ℓ = 0)
     (ha : slopeA (slopeR0 η t) q ≠ 0) (D : Fin 6 → Fin 12 → K0)
     (hW : ∀ g, groupW (slopeR ℓ (slopeA (slopeR0 η t) q) (slopeR0 η t))
@@ -161,7 +162,7 @@ theorem common_group_of (hp324 : 324 < p) {t η q ℓ c : ℚ} (ht : t ∉ conta
   split_ifs <;> push_cast <;> omega
 
 /-- **The trace forces one common group and place**, with `ℓ = ℓ₀` and `p ∉ S_b`. -/
-theorem common_group (hpS : p ∉ S_b) {t η q c : ℚ} (ht : t ∉ contactSet) (ht1 : t ≠ 1)
+theorem common_group [PoleCurve] (hpS : p ∉ S_b) {t η q c : ℚ} (ht : t ∉ contactSet) (ht1 : t ≠ 1)
     (hη : η = 1 ∨ η = -1) (ha : slopeA (slopeR0 η t) q ≠ 0) (D : Fin 6 → Fin 12 → K0)
     (hW : ∀ g, groupW (slopeR (Syntax.ell : ℚ) (slopeA (slopeR0 η t) q) (slopeR0 η t))
       (normTests (slopeR0 η t) t (D g)) ≠ 0)

@@ -28,7 +28,7 @@ theorem evCode_varPoint_of_params {p : ℕ} {a : Fin p → ℚ} {y : ℕ → ℚ
   exact hy ⟨k + i, _⟩
 
 /-- The call atom of `natural` on a code. -/
-theorem lift_natural_call (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (p : Code)
+theorem lift_natural_call [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) (y : ℕ → ℚ) (p : Code)
     (w : ℕ) : (Formula.call (naturalTemplate I cstar ell T) p w).Lift y ↔
       (naturalTemplate I cstar ell T).Rel (evCode y p) :=
   Formula.lift_call _ _ _ _
@@ -65,7 +65,7 @@ theorem enc_natCast (q : ℕ) : (enc (q : ℤ) : ℤ) = 2 * q := enc_of_nonneg (
 
 /-- **Semantics of the signed encoding.** Under M, for all `N, C ∈ ℚ⁵`,
 `Rel_{value.signed_encode}(N, C) ⟺ ∃ m ∈ ℤ, N = ι(m) ∧ C = ι(enc m)`. -/
-theorem signedEncode_rel_iff {I : Constructors E} {cstar ell T : ℤ}
+theorem signedEncode_rel_iff [PoleCurve] {I : Constructors E} {cstar ell T : ℤ}
     (hM : MultiplicationExact I cstar ell T) (N C : Fin 5 → ℚ) :
     (signedEncodeTemplate I cstar ell T).Rel (Fin.append N C) ↔
       ∃ m : ℤ, N = iota m ∧ C = iota (enc m) := by

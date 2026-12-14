@@ -41,16 +41,18 @@ theorem codeArgs_four (A B C D : Fin 5 → ℚ) :
 
 variable (I : Constructors E) (cstar ell T c3 : ℤ)
 
-theorem getEx_library_natural :
+theorem getEx_library_natural [PoleCurve] :
     getEx (templateLibrary I cstar ell T c3) 12 = naturalTemplate I cstar ell T := rfl
 
-theorem getEx_library_rawAdd : getEx (templateLibrary I cstar ell T c3) 1 = rawAddTemplate := rfl
+theorem getEx_library_rawAdd [PoleCurve] :
+    getEx (templateLibrary I cstar ell T c3) 1 = rawAddTemplate := rfl
 
-theorem getEx_library_multiply :
+theorem getEx_library_multiply [PoleCurve] :
     getEx (templateLibrary I cstar ell T c3) 11 = multiplyTemplate I cstar ell T := rfl
 
 /-- The fixed-scalar template of a constant of a prefix of the constant table. -/
-theorem getEx_library_scalar {consts : List ℤ} (hc : consts <+: integerConstants c3) {c : ℤ}
+theorem getEx_library_scalar [PoleCurve]
+    {consts : List ℤ} (hc : consts <+: integerConstants c3) {c : ℤ}
     (hmem : c ∈ consts) :
     getEx (templateLibrary I cstar ell T c3) (18 + consts.idxOf c) = scalarTemplate I c := by
   have hlt : consts.idxOf c < consts.length := List.idxOf_lt_length_iff.2 hmem
@@ -63,7 +65,7 @@ theorem getEx_library_scalar {consts : List ℤ} (hc : consts <+: integerConstan
 
 /-- **The callee semantics of the library**, under M and with the division-polynomial psi
 constructor. -/
-theorem calleeSemantics_library (hI : I.psi = psiComponent)
+theorem calleeSemantics_library [PoleCurve] (hI : I.psi = psiComponent)
     (hM : MultiplicationExact I cstar ell T) :
     CalleeSemantics (getEx (templateLibrary I cstar ell T c3) 12)
       (getEx (templateLibrary I cstar ell T c3) 1) (getEx (templateLibrary I cstar ell T c3) 11)
@@ -86,7 +88,7 @@ theorem calleeSemantics_library (hI : I.psi = psiComponent)
     rw [codeArgs_two, scalarTemplate_rel_iff_iota I hI (by omega), mul_one]
 
 /-- The witness counts of the library callees. -/
-theorem library_witnesses :
+theorem library_witnesses [PoleCurve] :
     (getEx (templateLibrary I cstar ell T c3) 12).witnesses = 140604 ∧
       (getEx (templateLibrary I cstar ell T c3) 1).witnesses = 6 ∧
       (getEx (templateLibrary I cstar ell T c3) 11).witnesses = 35134 := by

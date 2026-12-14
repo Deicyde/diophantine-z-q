@@ -59,7 +59,8 @@ theorem powerSetup_callee (hpow : PowerSetup recipes power P N) :
   exact hpow.spec i w hp hc
 
 /-- The translation of a well-formed circuit with the library has the witness-scope facts. -/
-theorem translate_scopedIn_library (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
+theorem translate_scopedIn_library [PoleCurve]
+    (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
     (hcmem : ∀ c, NatNode.const c ∈ N.nodes → Nontrivial c → c ∈ consts)
     (hpow : PowerSetup recipes power P N) :
     ScopedIn ((translate consts N mode natIn power).formula (templateLibrary I cstar ell T c3)
@@ -71,7 +72,8 @@ theorem translate_scopedIn_library (hwf : WellFormed P N V) (hcons : consts <+: 
   rw [getEx_library_scalar I cstar ell T c3 hcons (hcmem c hc hn), scalarTemplate_witnesses]
 
 /-- The shape of the translation with the library. -/
-noncomputable def translateShapeLibrary (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
+noncomputable def translateShapeLibrary [PoleCurve]
+    (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
     (hcmem : ∀ c, NatNode.const c ∈ N.nodes → Nontrivial c → c ∈ consts)
     (hpow : PowerSetup recipes power P N) :
     TranslationShape (templateLibrary I cstar ell T c3) recipes (scalarTemplate I)
@@ -81,7 +83,8 @@ noncomputable def translateShapeLibrary (hwf : WellFormed P N V) (hcons : consts
 
 /-- **Relational form of a model-evaluation recipe** (the translation of a well-formed circuit,
 read with the template library). -/
-theorem translate_rel_iff (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
+theorem translate_rel_iff [PoleCurve]
+    (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
     (hcmem : ∀ c, NatNode.const c ∈ N.nodes → Nontrivial c → c ∈ consts)
     (hpow : PowerSetup recipes power P N)
     (a : Fin (translate consts N mode natIn power).parameterCount → ℚ) :
@@ -95,7 +98,8 @@ theorem translate_rel_iff (hwf : WellFormed P N V) (hcons : consts <+: integerCo
 /-- **Semantics of the model-evaluation translation, zero mode with natural inputs**: for all
 rational parameter points (not assumed to be codes), `Rel_ρ(E₀, …, E_{k-1})` holds exactly when
 `E_i = ι(θ_i)` with `θ_i ∈ ℕ` and `𝒩(θ) = 0` for some admissible `θ`. -/
-theorem translate_rel_iff_zero (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem translate_rel_iff_zero [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
     (hcmem : ∀ c, NatNode.const c ∈ N.nodes → Nontrivial c → c ∈ consts)
     (hpow : PowerSetup recipes power P N)
@@ -112,7 +116,8 @@ theorem translate_rel_iff_zero (hI : I.psi = psiComponent) (hM : MultiplicationE
 /-- **Semantics of the model-evaluation translation, value mode with unconstrained inputs**: for
 integers `c_i` and `r ∈ ℚ⁵`, `Rel_ρ(ι(c₀), …, ι(c_{k-1}), r)` holds exactly when
 `r = ι(𝒩(θ))` for some admissible `θ` with `θ_i = c_i`. -/
-theorem translate_rel_iff_value (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
+theorem translate_rel_iff_value [PoleCurve]
+    (hI : I.psi = psiComponent) (hM : MultiplicationExact I cstar ell T)
     (hwf : WellFormed P N V) (hcons : consts <+: integerConstants c3)
     (hcmem : ∀ c, NatNode.const c ∈ N.nodes → Nontrivial c → c ∈ consts)
     (hpow : PowerSetup recipes power P N)

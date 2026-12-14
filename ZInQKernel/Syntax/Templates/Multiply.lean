@@ -188,7 +188,8 @@ theorem eval₂_distanceProduct_eq_zero_iff {n : ℕ} (L : List (ℤ × (Fin n �
 `T = T`: the generator point `G` (constants `1641/8`, `-15465/4`, `87483/32`), for each of
 `G, P₀, P₁, P₂` a shift point `S_i` and the call `S_{c_*}[·, S_i]`, then
 `height_certificate[P₀, P₁, P₂, ℓ, S₀, …, S₃]` and `multiply.guard[P₀, P₁, P₂]`. -/
-noncomputable def multiplyBuild (I : Constructors E) (cstar ell T : ℤ) (P0 P1 P2 : Code) :
+noncomputable def multiplyBuild [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (P0 P1 P2 : Code) :
     Build Formula := do
   let G ← Build.gen
   let S0 ← Build.point
@@ -206,7 +207,7 @@ noncomputable def multiplyBuild (I : Constructors E) (cstar ell T : ℤ) (P0 P1 
 
 /-- **The multiplication template** (template index `11`) for the fixed constants with values
 `c_*`, `ℓ` and `T`. -/
-noncomputable def multiplyTemplate (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
+noncomputable def multiplyTemplate [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
   Build.template 15 (multiplyBuild I cstar ell T (varPoint 0) (varPoint 5) (varPoint 10))
 
 /-- The call blocks of `multiply`, in order. -/
@@ -217,7 +218,7 @@ def multiplyBlocks : List (ℕ × ℕ) :=
 def multiplyGlobals : List (ℕ × ℤ × ℤ) := [(15, 1641, 8), (16, -15465, 4), (17, 87483, 32)]
 
 set_option maxRecDepth 20000 in
-theorem multiply_facts (I : Constructors E) (cstar ell T : ℤ) :
+theorem multiply_facts [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     Build.Facts 15 (multiplyBuild I cstar ell T (varPoint 0) (varPoint 5) (varPoint 10)) 35149
       multiplyBlocks multiplyGlobals := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
@@ -236,7 +237,7 @@ noncomputable def genPoint (c : ℕ) : Code := ![0, X c, -145, X (c + 1), X (c +
 /-- The formula `φ_mul` of `multiply` with the variables of the article: the roots `P_i` at
 `X_{5i}`, the generator point at `X₁₅, X₁₆, X₁₇`, the shift points `S_i` at `X_{18+6i}` with
 scalar blocks at `23 + 6i`, the height block at `42` and the guard block at `35148`. -/
-noncomputable def multiplyFormula (I : Constructors E) (cstar ell T : ℤ) : Formula :=
+noncomputable def multiplyFormula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : Formula :=
   .and [.call (scalarTemplate I cstar) (Fin.append (genPoint 15) (varPoint 18)) 23,
     .call (scalarTemplate I cstar) (Fin.append (varPoint 0) (varPoint 24)) 29,
     .call (scalarTemplate I cstar) (Fin.append (varPoint 5) (varPoint 30)) 35,
@@ -247,7 +248,7 @@ noncomputable def multiplyFormula (I : Constructors E) (cstar ell T : ℤ) : For
     .call (guardTemplate I T) (Fin.append (Fin.append (varPoint 0) (varPoint 5)) (varPoint 10))
       35148]
 
-theorem multiplyBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
+theorem multiplyBuild_formula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (multiplyBuild I cstar ell T (varPoint 0) (varPoint 5) (varPoint 10) ⟨15, []⟩).1 =
       multiplyFormula I cstar ell T := by
   dsimp only [multiplyBuild, Build.bind_apply, Build.pure_apply, Build.call, Build.point, Build.gen,
@@ -255,19 +256,20 @@ theorem multiplyBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
   simp only [scalarTemplate_witnesses, heightTemplate_witnesses]
   rfl
 
-theorem multiplyTemplate_params (I : Constructors E) (cstar ell T : ℤ) :
+theorem multiplyTemplate_params [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (multiplyTemplate I cstar ell T).params = 15 := rfl
 
-theorem multiplyTemplate_witnesses (I : Constructors E) (cstar ell T : ℤ) :
+theorem multiplyTemplate_witnesses [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (multiplyTemplate I cstar ell T).witnesses = 35134 := (multiply_facts I cstar ell T).witnesses
 
-theorem multiplyTemplate_wf (I : Constructors E) (cstar ell T : ℤ) :
+theorem multiplyTemplate_wf [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (multiplyTemplate I cstar ell T).WF := (multiply_facts I cstar ell T).wf
 
 /-- The relation of `multiply` through its private blocks: the generator constants take their
 values and the conjunction of the six calls holds with every call replaced by the callee
 relation. -/
-theorem multiplyTemplate_rel_iff (I : Constructors E) (cstar ell T : ℤ) (a : Fin 15 → ℚ) :
+theorem multiplyTemplate_rel_iff [PoleCurve]
+    (I : Constructors E) (cstar ell T : ℤ) (a : Fin 15 → ℚ) :
     (multiplyTemplate I cstar ell T).Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 15, y i = a i) ∧
       (y 15 = 1641 / 8 ∧ y 16 = -15465 / 4 ∧ y 17 = 87483 / 32) ∧
       (multiplyFormula I cstar ell T).Lift y := by
@@ -280,7 +282,7 @@ theorem multiplyTemplate_rel_iff (I : Constructors E) (cstar ell T : ℤ) (a : F
 /-- The construction of `natural` on the point `A`: the points `σ₀, …, σ₃` and `Σ₀, …, Σ₃`,
 the calls `multiply[σ_i, σ_i, Σ_i]`, then `π₁` with `raw_add[Σ₀, Σ₁, π₁]`, `π₂` with
 `raw_add[π₁, Σ₂, π₂]`, and `raw_add[π₂, Σ₃, A]`. -/
-noncomputable def naturalBuild (I : Constructors E) (cstar ell T : ℤ) (A : Code) :
+noncomputable def naturalBuild [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) (A : Code) :
     Build Formula := do
   let σ ← Build.freshPoints 4
   let Sq ← Build.freshPoints 4
@@ -296,7 +298,7 @@ noncomputable def naturalBuild (I : Constructors E) (cstar ell T : ℤ) (A : Cod
   pure (.and [m0, m1, m2, m3, a1, a2, a3])
 
 /-- **The natural-code template** (template index `12`). -/
-noncomputable def naturalTemplate (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
+noncomputable def naturalTemplate [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : ExPoly :=
   Build.template 5 (naturalBuild I cstar ell T (varPoint 0))
 
 /-- The call blocks of `natural`, in order. -/
@@ -305,7 +307,7 @@ def naturalBlocks : List (ℕ × ℕ) :=
     (140603, 6)]
 
 set_option maxRecDepth 20000 in
-theorem natural_facts (I : Constructors E) (cstar ell T : ℤ) :
+theorem natural_facts [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     Build.Facts 5 (naturalBuild I cstar ell T (varPoint 0)) 140609 naturalBlocks [] := by
   refine Build.Facts.of_wp ?_ (by decide) (by decide) (by decide) (by decide)
   have := multiplyTemplate_wf I cstar ell T
@@ -318,7 +320,7 @@ theorem natural_facts (I : Constructors E) (cstar ell T : ℤ) :
 /-- The formula of `natural` with the variables of the article: `σ_i` at `X_{5+5i}`, `Σ_i` at
 `X_{25+5i}`, the multiplication blocks at `45 + 35134 i`, `π₁` at `X_{140581}`, `π₂` at
 `X_{140592}` and the raw addition blocks at `140586`, `140597`, `140603`. -/
-noncomputable def naturalFormula (I : Constructors E) (cstar ell T : ℤ) : Formula :=
+noncomputable def naturalFormula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) : Formula :=
   .and [.call (multiplyTemplate I cstar ell T)
       (Fin.append (Fin.append (varPoint 5) (varPoint 5)) (varPoint 25)) 45,
     .call (multiplyTemplate I cstar ell T)
@@ -334,24 +336,24 @@ noncomputable def naturalFormula (I : Constructors E) (cstar ell T : ℤ) : Form
     .call rawAddTemplate (Fin.append (Fin.append (varPoint 140592) (varPoint 40)) (varPoint 0))
       140603]
 
-theorem naturalBuild_formula (I : Constructors E) (cstar ell T : ℤ) :
+theorem naturalBuild_formula [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (naturalBuild I cstar ell T (varPoint 0) ⟨5, []⟩).1 = naturalFormula I cstar ell T := by
   dsimp only [naturalBuild, Build.bind_apply, Build.pure_apply, Build.call, Build.point,
     Build.freshPoints]
   simp only [multiplyTemplate_witnesses, rawAddTemplate_witnesses]
   rfl
 
-theorem naturalTemplate_params (I : Constructors E) (cstar ell T : ℤ) :
+theorem naturalTemplate_params [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (naturalTemplate I cstar ell T).params = 5 := rfl
 
-theorem naturalTemplate_witnesses (I : Constructors E) (cstar ell T : ℤ) :
+theorem naturalTemplate_witnesses [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (naturalTemplate I cstar ell T).witnesses = 140604 := (natural_facts I cstar ell T).witnesses
 
-theorem naturalTemplate_wf (I : Constructors E) (cstar ell T : ℤ) :
+theorem naturalTemplate_wf [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) :
     (naturalTemplate I cstar ell T).WF := (natural_facts I cstar ell T).wf
 
 /-- The relation of `natural` through its private blocks. -/
-theorem naturalTemplate_rel_iff (I : Constructors E) (cstar ell T : ℤ) (a : Fin 5 → ℚ) :
+theorem naturalTemplate_rel_iff [PoleCurve] (I : Constructors E) (cstar ell T : ℤ) (a : Fin 5 → ℚ) :
     (naturalTemplate I cstar ell T).Rel a ↔ ∃ y : ℕ → ℚ, (∀ i : Fin 5, y i = a i) ∧
       (naturalFormula I cstar ell T).Lift y := by
   unfold naturalTemplate

@@ -72,7 +72,7 @@ theorem padicValRat_ell {p : ℕ} (hp : p.Prime) :
 
 /-- **Completeness of the slope certificate for a true triple.** Assume pole completeness. For `n₁, n₂ ∈ ℤ` and a slope `t` satisfying conditions 1-4 of the slopes from the prime
 pattern, `Slope(t, ℓ₀; c_*, c_* n₁, c_* n₂, c_* n₁ n₂)` holds. -/
-theorem slope_complete (hPC : PoleCompleteness) (n₁ n₂ : ℤ) {t : ℚ}
+theorem slope_complete [PoleCurve] (hPC : PoleCompleteness) (n₁ n₂ : ℤ) {t : ℚ}
     {B₀ : ℝ} (ht : GoodSlope B₀ t) :
     SlopePred t Syntax.ell (certShifts ![n₁, n₂, n₁ * n₂]) := by
   classical
