@@ -1,0 +1,28 @@
+# Local congruences and Frobenius witnesses
+
+Section 5.1 proves an implication at every good place and constructs witnesses at the prescribed split primes. The logarithm and truncation estimates serve both directions.
+
+- [The local conditions](../local-conditions.md)
+- [The action of the Gaussian integers](gaussian-action.md)
+- [Unique Gaussian indices](gaussian-indices.md)
+- [Good unramified places](good-unramified.md)
+- [The reciprocal abscissa and formal group](formal-parameter.md)
+- [The invariant differential](invariant-differential.md)
+- [The degree-24 truncation](truncation-polynomial.md)
+- [Gaussian linearity of the logarithm](logarithm-cm.md)
+- [Valuations of omitted degrees](omitted-degree-bound.md)
+- [The relative truncation error](relative-truncation.md)
+- [Cross-multiplied Gaussian ratio congruences](gaussian-ratio-congruences.md)
+- [Recovery of the integer indices](integer-index-congruences.md)
+- [Local divisibility](../local-lemma.md)
+- [The split residue class](split-residue-class.md)
+- [The nonsquare conjugate twist](nonsquare-conjugate-twist.md)
+- [The ordinary endomorphism ring](ordinary-endomorphisms.md)
+- [Gaussian Frobenius and its norm](gaussian-frobenius.md)
+- [Frobenius modulo two](frobenius-two-torsion.md)
+- [Frobenius on the conjugate reduction](conjugate-frobenius.md)
+- [The half-Frobenius auxiliary points](auxiliary-points.md)
+- [Reduction of the auxiliary points](auxiliary-reduction.md)
+- [Nonzero denominator truncations](auxiliary-denominators.md)
+- [The two witness ratio congruences](auxiliary-ratios.md)
+- [Local witness existence](../local-witnesses.md)
