@@ -3,6 +3,21 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-13: The headline is frozen. Asked by the project's coordinating AI agent, the maintainer chose the option
+  "Freeze this shape (Recommended)" for `def Headline : Prop := ∃ n : ℕ, ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
+  ∀ q : ℚ, (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔ ∃ z : ℤ, (z : ℚ) = q`
+  (the option's wording and the shape are the agent's). `ZInQ.Headline` has exactly that body in
+  `ZInQKernel/Target.lean`, next to `ZInQ.FrozenTarget`, which implies it (`ZInQ.headline_of_frozenTarget`), and
+  `scripts/check_target.py` checks the body token for token. Where: the maintainer's answer to the coordinating AI
+  agent's question, 2026-12-13.
+- 2026-12-13: The route. Asked by the same agent, the maintainer chose the option "Old route + abc (Recommended)"
+  (the option's wording is the agent's). Route note: Old route + abc. The old route goes on, and its height lemma is
+  to come from OpenAI's Lean proof of the abc conjecture, through Lemma 5.1 of Bhargava–Burungale
+  (arXiv:2612.08971v1), with an existential constant in place of the fixed one; with that constant the route aims at
+  `ZInQ.Headline`, not at the explicit bounds of `ZInQ.FrozenTarget`. Lanes that serve only their Theorem B are
+  paused. This replaces the maintainer's choices of 2026-12-12 to follow Bhargava–Burungale's December preprint and
+  to finish the old route's queued work, then stop it, which this file did not record. Where: the maintainer's answer
+  to the coordinating AI agent's question, 2026-12-13.
 - 2026-12-04 (delegated): Re-roots of manuscript statements at the same count. A manuscript statement that the
   headline asks may be replaced at the same count by one not known to be comparable with it, when the new one is the
   manuscript's own statement at its own locator and the old one was a form the manuscript does not define; this is a

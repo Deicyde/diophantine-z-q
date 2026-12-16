@@ -12,6 +12,9 @@ The whole proof from the open statements, `ZInQ.OneProof.frozenTarget`, is not l
 `ZInQKernel`): `lake build +ZInQKernel.OneProof.Main` prints its axioms (`ZInQKernel/OneProof/Main.lean`, last line).
 -/
 
+-- The headline from the frozen target (`Target.lean`).
+#print axioms ZInQ.headline_of_frozenTarget
+
 -- The main theorem from H and PC (`MainGreenTao.lean`), and its variants (`Main.lean`).
 #print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_poleCompleteness
 #print axioms ZInQ.exists_bounded_integer_polynomial_defining_integers_of_poleCompleteness_goodPrimeDensity
