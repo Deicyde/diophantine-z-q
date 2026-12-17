@@ -112,9 +112,12 @@ jobs:
           set -f  # split TARGETS on spaces without expanding globs
           for t in $TARGETS; do args+=("+$t"); done
           lake build "${args[@]}" 2>&1 | tee build.log
-          sorries="$(grep -c "declaration uses 'sorry'" build.log || true)"
+          # Lean 4.35 writes "declaration uses `sorry`"; older versions wrote 'sorry'. Match both.
+          sorry_re="declaration uses [\`']sorry[\`']"
+          # grep exits 1 when it selects nothing; any other status is a real failure and stops the step.
+          sorries="$(grep -c -E "$sorry_re" build.log || [ $? -eq 1 ])"
           if [ "$sorries" -ne 0 ]; then
-            grep "declaration uses 'sorry'" build.log
+            grep -E "$sorry_re" build.log
             echo "::error::$sorries declaration(s) use sorry"
             exit 1
           fi
