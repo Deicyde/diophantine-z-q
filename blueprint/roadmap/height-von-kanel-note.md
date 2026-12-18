@@ -14,8 +14,8 @@ Prym varieties, Guitart's descent, cluster pictures, Serre–Tate theory and von
 documentation says that several of its hypotheses still have to be identified with their published
 constructions.
 
-The estimate is ineffective: its constant is not explicit, so it cannot give the minimal height hypothesis
-or the bounds of Theorem 1.1. It is not a route to the target statement of this blueprint and has no chapter
-here; it is recorded as another way to a height estimate. The height input of both headlines comes from
-[the height-decomposition chapter](height-decomposition/README.md). The Lean of this estimate is in that
-project, not in this repository.
+The estimate gives existence of a coefficient for the qualitative theorem.
+The first milestone uses the same polynomial assembly with the six-contact
+estimate from *abc*. The fixed coefficients of the frozen theorem are tracked
+in the height-decomposition chapter.
+[Qualitative route](main/qualitative/README.md) · [Frozen height decomposition](height-decomposition/README.md)

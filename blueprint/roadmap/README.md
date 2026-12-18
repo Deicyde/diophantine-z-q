@@ -4,6 +4,20 @@ open_statements: allowed
 
 # Z is Diophantine in Q
 
+## Current priority
+
+First prove the qualitative Diophantine definition and rational Hilbert 10
+undecidability. Apply *abc* to the six contacts and supply the resulting
+height bound to the existing adjustable assembly. The class-number
+positive-rank implication and the integer H10 input are the remaining
+arithmetic and computability steps. [Qualitative route](main/qualitative/README.md)
+
+Bhargava and Burungale's split-sextic proof shares the positive-rank
+implication and has its own square-denominator, squaring and interval
+arguments. [Bhargava–Burungale route](main/abc/README.md)
+
+## The frozen theorem
+
 Theorem 1.1 of the 11/5 manuscript *ℤ is Diophantine in ℚ* asserts the existence of
 an integer polynomial in 292,890,231,905 variables, of degree below $2\uparrow\uparrow 7$
 and with coefficients below $2\uparrow\uparrow 8$, whose rational zero projection to the
@@ -64,6 +78,7 @@ contract maps each manuscript section to its roadmap pages. [Coverage](../covera
 
 ### Target and headlines
 
+- [The abc route following Bhargava and Burungale](main/abc/README.md)
 - [The statements of the main theorem](statements/README.md)
 - [The main theorem and its hypotheses](main/README.md)
 

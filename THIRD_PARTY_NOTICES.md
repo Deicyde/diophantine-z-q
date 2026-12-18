@@ -31,6 +31,10 @@ Before making the historical archive public, complete the per-source rights revi
 
 ## Vendored Lean code
 
+- `ZInQKernel/Contrib/H10Reduction.lean` uses the integer-to-rational polynomial compiler from
+  [The Omega Institute's trureturing](https://github.com/the-omega-institute/trureturing/blob/1441f3643dbae388fc0b90e134bb5677637045d0/D5/S0/Computability/Diophantine/IntegerToRational.lean),
+  through the port preserved in `contrib-upstream/pr150`. The source header records the port and its
+  attribution. The reduction now accepts any integer-defining polynomial. [Apache 2.0 license](ThirdParty/H10Reduction.LICENSE)
 - `ThirdParty/GreenTao/`: a complete Lean proof of the Green–Tao theorem (`Submission.green_tao`), copied from
   Vilin97/Autoformalization, directory `green-tao/`, commit `0dc67d87416c19690dd641a178ada32cca95c651`, under the
   Apache License 2.0 (`ThirdParty/GreenTao/LICENSE`). Produced with GPT-5.6 Sol in Codex under the direction of
