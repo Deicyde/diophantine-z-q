@@ -18,6 +18,14 @@
 
 What each person did is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
+## Current roadmap
+
+The current proof effort follows Bhargava and Burungale's Diophantine definition using
+an *abc* bound for their split sextic. The [conditional proof roadmap](blueprint/roadmap/main/abc/README.md)
+maps the remaining Lean work, the reusable results and the obligations specific to this approach.
+
+## Elliot's manuscript formalization
+
 This fork formalizes in Lean 4 the main theorem of the manuscript [*ℤ is Diophantine in ℚ*](diophantine_zq.pdf)
 by Elliot Glazer (November 5, 2026, Theorem 1.1): there is a polynomial `P` with integer coefficients such that a
 rational number `q` is an integer exactly when `P(q, w) = 0` for some `w ∈ ℚ^292,890,231,904`. Lean states it as

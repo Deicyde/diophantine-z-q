@@ -1,8 +1,16 @@
 # Z is Diophantine in Q
 
+The first milestone is a Diophantine definition of $\mathbb Z$ in $\mathbb Q$
+and undecidability of rational Hilbert 10. The shortest route identified here
+combines an *abc* proof for the six contacts with the existing adjustable
+polynomial construction and the Hilbert 10 reduction.
+[Qualitative route](roadmap/main/qualitative/README.md)
+
 This blueprint formalizes Theorem 1.1 of the 11/5 manuscript *ℤ is Diophantine in ℚ*
 (`diophantine_zq.tex` in this repository), with its deep arithmetic inputs as explicit
-hypotheses and its finite computations checked by the Lean kernel.
+hypotheses and its finite computations checked by the Lean kernel. It also
+maps the steps of Bhargava and Burungale's split-sextic route.
+[Bhargava–Burungale route](roadmap/main/abc/README.md)
 
 - [Roadmap](roadmap/README.md) — the book: chapters, statements, and their
   dependencies.
