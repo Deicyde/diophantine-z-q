@@ -3,6 +3,21 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The bridge proves the headline with `hCT` as its one hypothesis, and the kernel gains the step from a
+  height bound with any constant. After the two lines below, the maintainer told the same AI agent: "Ok I want you to
+  whatever is necessary to remove the height estimate and restricted converse assumptions from the proof. I want
+  significant progress on Z-in-Q". What the agent did is the agent's choice and stands only if the maintainer accepts
+  the pull request that carries it. (1) Four files of nasqret/z-in-q-lean (`bounded/`, commit `de33a32d`, Apache-2.0)
+  are ported into `ZInQKernel/Qualitative/`, and `ZInQ.headline_of_sixContactMinExists_poleCompleteness`
+  (`ZInQKernel/MainQualitative.lean`) proves `ZInQ.Headline` from `SixContactMinExists` and `PoleCompleteness`; this is
+  the step that the route line of 2026-12-13 aims at. (2) `bridge/` compiles the kernel's main proof with Lean 4.34.1
+  from the kernel's own files (1,338 modules, 65 of them adapted by `bridge/kernel-4.34.1.patch`) and proves
+  `ZInQ.Bridge.headline_of_casselsIV : CasselsIVThm11Elliptic → ZInQ.Headline`, with the height bound from OpenAI's
+  proof of abc. (3) Pole completeness there does not go through `hRC`, `es24`, `gzThm73NonTorsionAtLevel` or
+  `atkinLiTwistNewform`: with the Tate–Shafarevich group finite (OpenAI), Selmer corank one gives the point of
+  infinite order that the kernel gets from those four. `hCT` stays a hypothesis. `ZInQ.OneProof.frozenTarget`,
+  `docs/one-proof/OPEN.md` and every count are unchanged, and the result is `ZInQ.Headline`, not `ZInQ.FrozenTarget`.
+  Where: the maintainer's message to the agent, 2026-12-20; `bridge/README.md`.
 - 2026-12-20: The bridge also proves the height bound with an existential constant. After the line below, the same
   AI agent proposed the task "Height bound from OpenAI's abc, in the bridge package" and the maintainer started it.
   `bridge/` proves `ZInQ.LogContactMin` and `ZInQ.SixContactMinExists` (`ZInQ.Bridge.logContactMin`,

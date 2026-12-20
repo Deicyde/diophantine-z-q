@@ -60,6 +60,13 @@ and glue are defined in the Glossary at the end):
 These 25 statements are exactly the hypotheses of `ZInQ.OneProof.frozenTarget` (`ZInQKernel/OneProof/Main.lean`).
 Folding in a proof can remove a hypothesis from that theorem. The count block above is generated from the Lean type.
 
+Since 2026-12-20 there is a second theorem, outside the kernel. In `bridge/`, a Lake package of its own on Lean 4.34.1,
+`ZInQ.Bridge.headline_of_casselsIV` proves `ZInQ.Headline` with one hypothesis, Cassels's Theorem 1.1 (`hCT`), from
+OpenAI's Lean proofs of the abc conjecture and of the finiteness of Tate–Shafarevich groups. `ZInQ.Headline` says that
+ℤ is a Diophantine subset of ℚ and bounds nothing about the polynomial, so this is not Theorem 1.1 in the frozen
+form. The sections on H and on pole completeness below say how each part is replaced. The 25 hypotheses of
+`frozenTarget` and every count are as they were, because the kernel cannot import the bridge.
+
 ## How far to trust each part
 
 | Part | Status |
@@ -169,10 +176,13 @@ Since 2026-12-20 the fork also holds a Lean proof of the height bound with a con
 (`ZInQ.Bridge.logContactMin`, `ZInQ.Bridge.sixContactMinExists`) from OpenAI's Lean proof of the abc conjecture
 (openai/math at 25d68c07), through the kernel's derivation of the contact-height bounds from classical abc
 (`ZInQKernel/Contrib/OneProof/BhargavaBurungale/`, fork PR #576). This is not H: `SixContactMin` has the fixed constant
-H₆(D), the 20 statements above are as they were, and no theorem of the kernel takes the bound with an existential
-constant yet (docs/DECISIONS.md, 2026-12-13, on the route). The kernel is on Lean 4.35.0 and cannot import files
-compiled by Lean 4.34.1. CI does not build `bridge/`; it was built on the maintainer's build server, and
-bridge/README.md says what was checked and what was not.
+H₆(D), and the 20 statements above are as they were. The bound with an existential constant is the height input of
+the route chosen on 2026-12-13 (docs/DECISIONS.md), which aims at `ZInQ.Headline`: the kernel's
+`ZInQ.headline_of_sixContactMinExists_poleCompleteness` (`ZInQKernel/MainQualitative.lean`, ported from
+nasqret/z-in-q-lean) proves the headline from that bound and pole completeness, by choosing the guard of the
+multiplication relation and the shift of the precision relation after the constant. The kernel is on Lean 4.35.0 and
+cannot import files compiled by Lean 4.34.1, so it does not have the bound itself. CI does not build `bridge/`; it
+was built on the maintainer's build server, and bridge/README.md says what was checked and what was not.
 
 ### Pole completeness (5)
 
@@ -251,6 +261,19 @@ is the rank of its group of rational points; Tau Ceti's Mordell–Weil theorem i
 4.35.0 and cannot import files compiled by Lean 4.34.1, so `frozenTarget` still takes `hRC` as a hypothesis and no
 count changes. CI does not build `bridge/`; it was built on the maintainer's build server, and bridge/README.md says
 what was checked and what was not.
+
+Since 2026-12-20 the bridge also proves pole completeness from `hCT` alone
+(`ZInQ.Bridge.poleCompleteness_of_casselsIV`), and from it and the height bound with an existential constant the
+headline (`ZInQ.Bridge.headline_of_casselsIV : CasselsIVThm11Elliptic → ZInQ.Headline`). The other four statements of
+this section are not used. Lean uses them, as described above, for one thing: a rational point of infinite order on
+each curve E_ℓ at which Lemma 5.4 gives a 2^∞-Selmer group of corank one. OpenAI's theorem that the Tate–Shafarevich
+group is finite turns corank one into rank one, which gives the point, and the kernel's 2-descent on E_ℓ and its
+simultaneous construction do the rest as before. So the proof does not use Theorem 5.3, although the bridge proves it,
+nor OpenAI's theorem on the rank. `hCT` stays a hypothesis: Lemma 5.4 needs the Cassels–Tate pairing, Cassels's
+theorem is printed with its proof, and neither Mathlib nor openai/math has it in Lean. For these theorems the bridge
+compiles the kernel's main proof with Lean 4.34.1 from the kernel's own files: 1,338 modules, 65 of them adapted to
+the older Mathlib by a patch. They are theorems of the bridge, not of the kernel, so `frozenTarget` still takes its
+25 hypotheses and no count changes; bridge/README.md says what was checked and what was not.
 
 ## What is proved in Lean with no hypotheses
 
