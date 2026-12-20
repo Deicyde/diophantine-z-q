@@ -397,6 +397,25 @@ For the headline, with the files of this folder as commit `ded0051d8` has them a
 - Before that commit, pole completeness was proved through Theorem 5.3
   (`PoleRC.crm_of_restrictedConverse_proved_pt`), and the package compiled that way too. That proof remains as an
   `example` in `ZInQBridge/PoleCompleteness.lean`.
+- A second run on the same day, by another AI session than the one that wrote the bridge, from a clone of the pushed
+  commit `50214481e` in an empty folder on the same server, with `openai-math` linked to the same checkout and 48
+  jobs. `scripts/check_target.py`, `./setup.sh` and `lake build` finished with exit code 0 and no error in eight
+  minutes, after compiling the same 1,361 modules and none of OpenAI's, and no tracked file had changed afterwards.
+  `ProofCheck.lean` printed the same 13 lines of axioms and the same last lines, and `statement_report.py` printed the
+  same report and the same list of 103 declarations, from a `statement-deps.tsv` with the same hash (25,636 lines).
+  With files that are not in the package, that session also checked the types of ten theorems: each is a kernel
+  statement itself or an implication between kernel statements (the type of `ZInQ.Bridge.headline_of_casselsIV` is
+  `CasselsIVThm11Elliptic → Headline`, two constants that kernel modules declare). It found that `kernel-src/` holds
+  the kernel's files byte for byte for every module under the eight statements except
+  `…/ContCohomology/ExplicitFunctoriality.lean`. On Lean 4.35.0 it found the 19,021 source files of the kernel's
+  package above identical to the commit's, removed the compiled files of the four modules of `ZInQKernel/Qualitative/`,
+  of `MainQualitative` and of the root module in a copy-on-write view of that package, which itself was not written
+  to, and `lake build` compiled the six again with exit code 0, no error and no `sorry` warning. There the two
+  headline theorems of the kernel have the types `SixContactMinExists → PoleCompleteness → Headline` and
+  `LogContactMin → PoleCompleteness → Headline`, and `#print axioms` gave the three standard axioms for the same three
+  theorems. This run is not independent of the first in what it reads: on Lean 4.34.1 it used the first session's
+  compiled files of OpenAI's modules, of Mathlib and of the other dependencies, and on Lean 4.35.0 those of Mathlib
+  and of every kernel module but the six.
 
 Not checked:
 
