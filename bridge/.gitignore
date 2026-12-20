@@ -3,3 +3,5 @@
 # The kernel modules adapted to Lean 4.34.1 (written by sync_kernel.py).
 /kernel-src/
 /.lake/
+# Written by StatementDeps.lean.
+/statement-deps.tsv

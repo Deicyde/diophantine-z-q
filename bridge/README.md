@@ -13,7 +13,8 @@ The kernel does not import it. The kernel is on Lean 4.35.0; openai/math is on L
 revision and 59 dependency packages, and Lean does not load files compiled by another version. So
 `ZInQ.OneProof.frozenTarget` still takes `hRC` as a hypothesis, `hRC` is still a row of
 [docs/one-proof/OPEN.md](../docs/one-proof/OPEN.md), and no count changes. What the bridge shows is that the statement
-of `hRC`, compiled from the kernel's own source text, follows from OpenAI's two theorems.
+of `hRC`, compiled from the kernel's own source text on openai/math's Lean and Mathlib, follows from OpenAI's two
+theorems.
 
 ## What it uses
 
@@ -52,30 +53,50 @@ imports: `ZInQKernel/Contrib/OneProof/SelmerTwoPower.lean`, the two `ZInQKernel/
 
 36 of the 415 do not compile on the older Mathlib as they stand, and `kernel-4.34.1.patch` adapts them. Its 46 hunks
 change proofs (two of them proofs of propositions inside the definitions `MulEquiv.resFunctorEquiv` and
-`comapMk'OpenNormalOrderIso`), names of Mathlib lemmas and imports, and four other things:
-the body of the definition `quotientAlgEquivResidueFieldOfPrime` (the same equivalence, packaged differently), an
-instance argument of three theorems of `RingTheory/Valuation/Discrete/Order.lean`, one added instance in
-`FieldTheory/FunctionField/Place/Basic.lean` (these three in the theory of valuations and places of function fields), and `Preorder`
-strengthened to `PartialOrder` in two lemmas of `Order/CompactlyGenerated.lean`.
+`comapMk'OpenNormalOrderIso`), names of Mathlib lemmas and imports, and four other things: the body of the definition
+`quotientAlgEquivResidueFieldOfPrime` (the same equivalence, packaged differently), an instance argument of three
+theorems of `RingTheory/Valuation/Discrete/Order.lean`, one added instance in
+`FieldTheory/FunctionField/Place/Basic.lean` (these three in the theory of valuations and places of function fields),
+and `Preorder` strengthened to `PartialOrder` in two lemmas of `Order/CompactlyGenerated.lean`.
 
-None of this reaches the statement. A Lean program walked the dependencies of
+None of this reaches the statement. `StatementDeps.lean` walks the dependencies of
 `ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine` in the compiled environment, through the type of every
-constant and the body of every definition: 7,696 constants. Those that come from the kernel lie in 13 modules, and one
-of the 13 is patched, `…/ContCohomology/ExplicitFunctoriality.lean`: the patch changes line 1002 of it, inside a proof,
-and the four definitions the statement uses are declared at lines 68–76, 239–244, 357–362 and 738–743. So every
-declaration the statement depends on is compiled from text the patch leaves alone. Under that text sit Mathlib's
-definitions, and those are the ones of the older Mathlib (`d13f23b7`, where the kernel has `56a00585`).
+constant and the body of every definition, and `statement_report.py` compares what it finds with the patch:
+
+```
+lake env lean StatementDeps.lean    # writes statement-deps.tsv
+python3 statement_report.py
+```
+
+The statement depends on 7,696 constants. All but four of them, which are compiler-made helpers without a source
+position, are held by 4,809 declarations. 59 of the declarations are the kernel's, in 13 modules, and one of the 13 is
+adapted, `…/ContCohomology/ExplicitFunctoriality.lean`: the patch changes its line 1002, inside a proof, and the four
+definitions the statement uses are declared at lines 68–76, 239–244, 357–362 and 738–743. So every kernel declaration
+the statement depends on is compiled from text the patch leaves alone.
+
+The other declarations are Mathlib's and Lean's own, and there the two builds differ: the bridge has Lean 4.34.1 and
+Mathlib `d13f23b7`, the kernel Lean 4.35.0 and Mathlib `56a00585`. Given the source trees of the kernel's versions,
+`statement_report.py --mathlib … --lean-src …` compares the text of each declaration. Of Mathlib's 4,018, 3,939 have
+the same text in both (60 of them in another file) and 79 differ; of Lean's 723, 702 are the same and 21 differ; 9
+declarations of Batteries were not compared. The 100 that differ range from an added attribute (`Complex.cos`) or a
+proof term written another way (`Multiset.Mem`) to definitions that changed: Lean 4.35.0 makes `Decidable` a structure
+where Lean 4.34.1 has an inductive type with two constructors; the kernel's Mathlib calls `MonoidHom.ofClass` what the
+bridge's calls `MonoidHomClass.toMonoidHom`; `Valued` and the order on subobjects (`PartialOrder.ofSetLike`) are set up
+differently. `--list FILE` writes all 100 to a file. So the statement is the same text in both builds, but the two
+builds do not unfold it to the same term.
 
 ## Build it
 
-It needs Linux, [elan](https://github.com/leanprover/elan), git, Python 3, about 60 GB of disk, and a machine with many
-cores: OpenAI's proofs of the two theorems are about 12,000 Lean modules on top of Mathlib.
+It has been built on Linux only. It needs [elan](https://github.com/leanprover/elan), git, Python 3, about 55 GB of
+disk and a machine with many cores: the bridge imports 15,742 modules of openai/math on top of Mathlib, and Lake
+compiles every one of them. With 48 jobs on a 64-core server the five commands below took 35 minutes, 27 of them in
+`lake build`, and left 51 GB in `bridge/`.
 
 ```
 cd bridge
 ./setup.sh                                    # openai/math at the pinned commit, and kernel-src/
 (cd openai-math/lean && lake update)          # OpenAI's own step: fetches its dependencies and applies its patches
-(cd openai-math/lean && lake exe cache get)   # Mathlib's compiled files
+(cd openai-math/lean && lake exe cache get)   # Mathlib's compiled files, if lake update did not fetch them
 lake build                                    # OpenAI's modules that the bridge imports, then the bridge
 lake env lean ProofCheck.lean                 # the type of the theorem, and its axioms
 ```
@@ -97,18 +118,27 @@ Three things to know:
 
 Checked, on a 64-core Linux server of the maintainer's, on 2026-12-20, with the kernel sources of main at `498e451f0`:
 
-- `lake build` in `bridge/` finished with exit code 0 and no error: Lake compiled the 415 kernel modules and the 18
-  modules of the bridge, and found OpenAI's modules, built earlier in the same checkout by `lake build` in
-  `openai-math/lean`, up to date (25,118 jobs in all).
-- `lake env lean ProofCheck.lean` printed `[propext, Classical.choice, Quot.sound]` for the theorem and for each of
-  its four steps. No `sorry`, and no axiom beyond Lean's three standard ones.
-- The dependency walk described above.
-- `setup.sh` on an empty folder produced a checkout of openai/math with the same files as the one that was built.
+- The five commands above in an empty folder, with 48 jobs. The Lean toolchain and Mathlib's downloaded cache files
+  were on the machine already. `setup.sh` cloned openai/math at the pinned commit, and `lake update` left its 59
+  dependencies, 27 of them patched, in the same state as in the build described next. `lake build` finished with exit
+  code 0 and no error after compiling 15,742 modules of openai/math, the 415 kernel modules and the 18 modules of the
+  bridge (25,118 jobs with Mathlib and the other dependencies), and `lake-manifest.json` was unchanged afterwards.
+  That run began with an earlier draft of two files of this folder: `sync_kernel.py`, whose `kernel-src/` was the same
+  file for file, and `ZInQBridge/TauCetiMW/…/BadPrimes.lean`, in which one comment line differed. With the files as
+  committed, `lake build` recompiled that one module and again finished with exit code 0.
+- `lake build` with `openai-math` linked to a checkout of openai/math that `lake build` in `openai-math/lean` had built
+  before: Lake found OpenAI's modules up to date, wrote no file into that checkout, and compiled only the kernel
+  modules and the bridge.
+- In both, `lake env lean ProofCheck.lean` printed `[propext, Classical.choice, Quot.sound]` for the theorem and for
+  each of its four steps. No `sorry`, and no axiom beyond Lean's three standard ones.
+- `StatementDeps.lean` and `statement_report.py`, with the results given above.
 
 Not checked:
 
 - The kernel on Lean 4.35.0 never sees this proof. Folding it into `frozenTarget` needs either openai/math on the
   kernel's Lean version or the kernel on Lean 4.34.1.
+- That the statement proved here and the statement the kernel compiles are the same term. They are the same text, on
+  two versions of Lean and Mathlib in which 100 of the declarations beneath it differ (see above).
 - OpenAI's proofs were compiled here, and Lean's kernel accepted them; nobody on this project has read them. They are
   machine-written.
 - No second checker ran on the bridge's theorem: no `lean4export`, no Comparator, no `con-leche`.
