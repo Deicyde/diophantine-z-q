@@ -1,0 +1,7 @@
+# The pinned openai/math checkout (made by setup.sh, or a link to one) and everything Lake resolves and builds in it.
+/openai-math
+# The kernel modules adapted to Lean 4.34.1 (written by sync_kernel.py).
+/kernel-src/
+/.lake/
+# Written by StatementDeps.lean.
+/statement-deps.tsv

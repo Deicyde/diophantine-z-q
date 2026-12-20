@@ -52,6 +52,7 @@ import ZInQKernel.Multiplication.Completeness.AP
 import ZInQKernel.External.GreenTaoDense
 import ZInQKernel.External.GreenTaoPrimes
 import ZInQKernel.MainGreenTao
+import ZInQKernel.MainQualitative
 import ZInQKernel.DensityMain
 import ZInQKernel.SieveVendor
 import ZInQKernel.DensityCM

@@ -32,6 +32,8 @@ on:
       - 'mkdocs.yml'
       # scratch/ is outside every build target.
       - '!scratch/**'
+      # bridge/ is a Lake package of its own, on another Lean version; no job here builds it.
+      - '!bridge/**'
   workflow_dispatch:
 
 permissions:

@@ -19,3 +19,4 @@ scripts/guard/	maintainer	the PR guard's checks (a pull request runs its own cop
 scripts/push_gate.sh	maintainer	the push gate
 OWNERS.tsv	maintainer	this table
 docs/DECISIONS.md	maintainer	public decisions log
+bridge/	maintainer	the bridge to openai/math, a Lake package of its own on Lean 4.34.1; CI does not build it

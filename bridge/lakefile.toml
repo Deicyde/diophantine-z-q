@@ -1,0 +1,37 @@
+name = "z_in_q_bridge"
+version = "0.1.0"
+defaultTargets = ["ZInQBridge"]
+
+# openai/math's lakefile applies its compatibility patches to the packages in `.lake/packages` under its own
+# directory and rejects packages resolved anywhere else. This workspace therefore resolves packages there, so that
+# a checkout already prepared and built by OpenAI's own instructions is used as it is.
+packagesDir = "openai-math/lean/.lake/packages"
+
+# The checkout `setup.sh` makes at the commit in `openai-math.rev`.
+[[require]]
+name = "OAI"
+path = "openai-math/lean"
+
+[[lean_lib]]
+name = "ZInQBridge"
+
+# The kernel modules the bridge imports: the statements it proves and the modules under them, copied from
+# `../ZInQKernel` with `kernel-4.34.1.patch` applied (`sync_kernel.py`). `kernel-src/` holds exactly those modules,
+# so the glob below is the import closure and nothing else.
+[[lean_lib]]
+name = "ZInQKernel"
+srcDir = "kernel-src"
+globs = ["ZInQKernel.+"]
+
+# The modules of the upstream helper snapshot `../lean/ZInQ` that those kernel modules import, copied the same way.
+[[lean_lib]]
+name = "ZInQ"
+srcDir = "kernel-src"
+globs = ["ZInQ.+"]
+
+# The modules of the vendored Green-Tao proof `../ThirdParty/GreenTao` that the kernel's theorem on arithmetic
+# progressions of primes imports, copied the same way. The roots are as in the kernel's own `lakefile.toml`.
+[[lean_lib]]
+name = "GreenTaoVendor"
+srcDir = "kernel-src"
+roots = ["Submission", "ChallengeDeps"]

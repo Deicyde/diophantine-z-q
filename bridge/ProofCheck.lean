@@ -1,0 +1,77 @@
+import ZInQBridge
+
+/-!
+Run from `bridge/` with `lake env lean ProofCheck.lean`, after `lake build`. Each `example` checks that a theorem of
+the bridge has the type of a kernel statement, or leads from one kernel statement to another, and each
+`#print axioms` line should end with `[propext, Classical.choice, Quot.sound]`.
+-/
+
+-- Theorem 5.3 of the manuscript, the kernel's `hRC`.
+example : ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine :=
+  ZInQ.Bridge.restrictedConverseGenuine
+
+-- The height bound with an existential constant, in the kernel's two forms.
+example : ZInQ.LogContactMin := ZInQ.Bridge.logContactMin
+example : ZInQ.SixContactMinExists := ZInQ.Bridge.sixContactMinExists
+
+-- Classical abc, the hypothesis of the kernel's derivation of the height bounds.
+example : ZInQ.BhargavaBurungale.ClassicalABC := ZInQ.Bridge.classicalABC
+
+-- Pole completeness, the second hypothesis of the kernel's main theorem, from the input of Lemma 5.4.
+example (hCT : ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves) : ZInQ.PoleCompleteness :=
+  ZInQ.Bridge.poleCompleteness_of_casselsTateSquare hCT
+
+-- The headline, with the input of Lemma 5.4 as its one hypothesis, in the kernel's two forms of that input.
+example (hCT : ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves) : ZInQ.Headline :=
+  ZInQ.Bridge.headline_of_casselsTateSquare hCT
+example (hCT : ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic) : ZInQ.Headline :=
+  ZInQ.Bridge.headline_of_casselsIV hCT
+
+-- The kernel's own step, compiled here: the headline from a height bound with any constant and pole completeness.
+example (hH : ZInQ.SixContactMinExists) (hPC : ZInQ.PoleCompleteness) : ZInQ.Headline :=
+  ZInQ.headline_of_sixContactMinExists_poleCompleteness hH hPC
+
+#print axioms ZInQ.Bridge.restrictedConverseGenuine
+#print axioms ZInQ.Bridge.finite_sha
+#print axioms ZInQ.Bridge.fg_point_rat
+#print axioms ZInQ.Bridge.finrank_eq_one_of_selmerCorankOne
+#print axioms ZInQ.Bridge.analyticRankOne_of_rank_eq_one
+#print axioms ZInQ.Bridge.logContactMin
+#print axioms ZInQ.Bridge.sixContactMinExists
+#print axioms ZInQ.Bridge.classicalABC
+#print axioms ZInQ.Bridge.crm_of_casselsTateSquare
+#print axioms ZInQ.Bridge.poleCompleteness_of_casselsTateSquare
+#print axioms ZInQ.headline_of_sixContactMinExists_poleCompleteness
+#print axioms ZInQ.Bridge.headline_of_casselsTateSquare
+#print axioms ZInQ.Bridge.headline_of_casselsIV
+
+/-- Every constant that the constants of `todo` depend on: through types, bodies of definitions and proofs of
+theorems. -/
+partial def proofClosure (env : Lean.Environment) (todo : List Lean.Name) (seen : Lean.NameSet) : Lean.NameSet :=
+  match todo with
+  | [] => seen
+  | n :: rest =>
+    if seen.contains n then proofClosure env rest seen else
+    match env.find? n with
+    | none => proofClosure env rest (seen.insert n)
+    | some ci =>
+      let body := match ci with
+        | .defnInfo v => v.value.getUsedConstants
+        | .thmInfo v => v.value.getUsedConstants
+        | .opaqueInfo v => v.value.getUsedConstants
+        | .inductInfo v => v.ctors.toArray
+        | .ctorInfo v => #[v.induct]
+        | .recInfo v => v.all.toArray
+        | _ => #[]
+      proofClosure env ((ci.type.getUsedConstants ++ body).toList ++ rest) (seen.insert n)
+
+-- Which theorems the proof of the headline depends on. Expected: OpenAI's abc theorem and finiteness of the
+-- Tate–Shafarevich group `true`, OpenAI's Birch–Swinnerton-Dyer theorem and the bridge's Theorem 5.3 `false`, the
+-- kernel's Szemerédi theorem in the primes (from the vendored Green–Tao proof) `true`.
+open Lean Elab Command in
+run_cmd liftCoreM do
+  let closure := proofClosure (← getEnv) [``ZInQ.Bridge.headline_of_casselsTateSquare] {}
+  logInfo m!"the proof of headline_of_casselsTateSquare depends on {closure.size} constants"
+  for n in [``OAI.NumberTheory.ABC.abc.variants.lt_constant_mul, ``OAI.NumberTheory.ShaFiniteness.main,
+      ``OAI.NumberTheory.BSD.RADCOM.main, ``ZInQ.Bridge.restrictedConverseGenuine, ``ZInQ.greenTaoDense] do
+    logInfo m!"it depends on {n}: {closure.contains n}"

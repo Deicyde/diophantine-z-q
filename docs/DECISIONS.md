@@ -3,6 +3,43 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The bridge proves the headline with `hCT` as its one hypothesis, and the kernel gains the step from a
+  height bound with any constant. After the two lines below, the maintainer told the same AI agent: "Ok I want you to
+  whatever is necessary to remove the height estimate and restricted converse assumptions from the proof. I want
+  significant progress on Z-in-Q". What the agent did is the agent's choice and stands only if the maintainer accepts
+  the pull request that carries it. (1) Four files of nasqret/z-in-q-lean (`bounded/`, commit `de33a32d`, Apache-2.0)
+  are ported into `ZInQKernel/Qualitative/`, and `ZInQ.headline_of_sixContactMinExists_poleCompleteness`
+  (`ZInQKernel/MainQualitative.lean`) proves `ZInQ.Headline` from `SixContactMinExists` and `PoleCompleteness`; this is
+  the step that the route line of 2026-12-13 aims at. (2) `bridge/` compiles the kernel's main proof with Lean 4.34.1
+  from the kernel's own files (1,338 modules, 65 of them adapted by `bridge/kernel-4.34.1.patch`) and proves
+  `ZInQ.Bridge.headline_of_casselsIV : CasselsIVThm11Elliptic → ZInQ.Headline`, with the height bound from OpenAI's
+  proof of abc. (3) Pole completeness there does not go through `hRC`, `es24`, `gzThm73NonTorsionAtLevel` or
+  `atkinLiTwistNewform`: with the Tate–Shafarevich group finite (OpenAI), Selmer corank one gives the point of
+  infinite order that the kernel gets from those four. `hCT` stays a hypothesis. `ZInQ.OneProof.frozenTarget`,
+  `docs/one-proof/OPEN.md` and every count are unchanged, and the result is `ZInQ.Headline`, not `ZInQ.FrozenTarget`.
+  Where: the maintainer's message to the agent, 2026-12-20; `bridge/README.md`.
+- 2026-12-20: The bridge also proves the height bound with an existential constant. After the line below, the same
+  AI agent proposed the task "Height bound from OpenAI's abc, in the bridge package" and the maintainer started it.
+  `bridge/` proves `ZInQ.LogContactMin` and `ZInQ.SixContactMinExists` (`ZInQ.Bridge.logContactMin`,
+  `ZInQ.Bridge.sixContactMinExists`) from OpenAI's Lean proof of the abc conjecture (openai/math at `25d68c07`,
+  `lean/docs/383.md`), through the kernel's derivation from classical abc in pull request #576. That is the bound
+  with an existential constant that the route line of 2026-12-13 names. It does not prove `SixContactMin`, whose
+  constant is fixed, and no count changes. The bridge's branch merges pull request #576, a draft, because the bridge
+  compiles the kernel's own files; that merge is the agent's and stands only if the maintainer accepts the pull
+  request that carries it. Where: the maintainer's start of the agent's proposed task, 2026-12-20;
+  `bridge/README.md`.
+- 2026-12-20: The bridge to openai/math is a Lake package of its own, `bridge/`, on Lean 4.34.1; the kernel stays
+  on Lean 4.35.0, gains no dependency and does not import it. The maintainer asked an AI agent to "use this result to
+  close the remaining gaps in our Z-in-Q formalization", the result being OpenAI's Lean proofs of the
+  Birch–Swinnerton-Dyer rank conjecture and of the finiteness of Tate–Shafarevich groups (openai/math,
+  `lean/docs/386.md`), and said the Lean builds could run on the maintainer's build server. Asked by the agent "Should
+  I put the bridge in the Z-in-Q repo as a separate Lake package pinned to Lean 4.34.1 and openai/math, on a new
+  branch, leaving the main package on 4.35.0?", the maintainer answered "Add bridge package". `bridge/` proves `hRC`
+  (the manuscript's Theorem 5.3) as `ZInQ.Bridge.restrictedConverseGenuine`, from openai/math at `25d68c07`.
+  `ZInQ.OneProof.frozenTarget` still takes `hRC` as a hypothesis and no count changes, because the kernel cannot
+  import files compiled by another Lean version. CI does not build `bridge/`. Building openai/math's code on the build
+  server was the maintainer's instruction for this package; the line of 2026-11-17 on outside pull requests stands.
+  Where: the maintainer's messages to the agent, 2026-12-20; `bridge/README.md`.
 - 2026-12-13: The headline is frozen. Asked by the project's coordinating AI agent, the maintainer chose the option
   "Freeze this shape (Recommended)" for `def Headline : Prop := ∃ n : ℕ, ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
   ∀ q : ℚ, (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔ ∃ z : ℤ, (z : ℚ) = q`
