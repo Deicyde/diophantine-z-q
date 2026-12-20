@@ -592,3 +592,72 @@ index 9e451fd..eb5d889 100644
  
  /-- A ring whose topology is the `I`-adic one is also `J`-adic for every finitely generated ideal
  `J` with the same radical as the finitely generated ideal `I`: each power of either ideal contains
+diff --git a/ZInQKernel/Model/Field/Basic.lean b/ZInQKernel/Model/Field/Basic.lean
+index 623f68d..cb3b9c0 100644
+--- a/ZInQKernel/Model/Field/Basic.lean
++++ b/ZInQKernel/Model/Field/Basic.lean
+@@ -132,64 +132,4 @@ theorem epsilon_eq : epsilon = 1 + sqrt2 := by
+ theorem delta_eq : delta = 3 - sqrt2 := by
+   ext <;> simp [delta, sqrt2]
+ 
+-/-! ### The order `ℤ[s]` -/
+-
+-theorem not_isSquare_eight : ¬ IsSquare (8 : ℤ) := by
+-  rintro ⟨r, hr⟩
+-  have h1 : r.natAbs * r.natAbs = 8 := by
+-    have := congrArg Int.natAbs hr; simpa [Int.natAbs_mul] using this.symm
+-  have h2 : r.natAbs ≤ 3 := by nlinarith
+-  interval_cases r.natAbs <;> omega
+-
+-instance : Fact (¬ IsSquare (QuadraticAlgebra.discr (2 : ℤ) 0)) :=
+-  ⟨by rw [QuadraticAlgebra.discr_def]; exact not_isSquare_eight⟩
+-
+-/-- `ℤ[s] = ℤ[√2]`, an order of `K₀` (its ring of integers). -/
+-abbrev Zs : Type := QuadraticAlgebra ℤ 2 0
+-
+-example : IsDomain Zs := inferInstance
+-
+-/-- `ℤ[s] ⊆ K₀`. Mathlib's instance is stated for `QuadraticAlgebra ℚ ↑2 ↑0` (with integer
+-casts), which is `K₀` only up to unfolding the casts. -/
+-noncomputable instance : Algebra Zs K0 :=
+-  inferInstanceAs (Algebra (QuadraticAlgebra ℤ 2 0) (QuadraticAlgebra ℚ ((2 : ℤ) : ℚ) ((0 : ℤ) : ℚ)))
+-
+-instance : IsFractionRing Zs K0 :=
+-  inferInstanceAs
+-    (IsFractionRing (QuadraticAlgebra ℤ 2 0) (QuadraticAlgebra ℚ ((2 : ℤ) : ℚ) ((0 : ℤ) : ℚ)))
+-
+-/-- The inclusion `ℤ[s] → K₀`. -/
+-noncomputable abbrev Zs.toK0 : Zs →+* K0 := algebraMap Zs K0
+-
+-@[simp] theorem Zs.toK0_re (z : Zs) : (Zs.toK0 z).re = z.re := rfl
+-@[simp] theorem Zs.toK0_im (z : Zs) : (Zs.toK0 z).im = z.im := rfl
+-
+-theorem Zs.toK0_injective : Function.Injective Zs.toK0 :=
+-  IsFractionRing.injective Zs K0
+-
+-theorem toK0_ne_zero {a : Zs} (ha : a ≠ 0) : Zs.toK0 a ≠ 0 :=
+-  (map_ne_zero_iff _ Zs.toK0_injective).mpr ha
+-
+-theorem toK0_star (z : Zs) : Zs.toK0 (star z) = star (Zs.toK0 z) := by
+-  ext <;> simp
+-
+-/-- `s` in `ℤ[s]`. -/
+-def sqrt2Z : Zs := ⟨0, 1⟩
+-/-- `d = 75 - 53 s` in `ℤ[s]`. -/
+-def genDZ : Zs := ⟨75, -53⟩
+-/-- `ε = 1 + s` in `ℤ[s]`. -/
+-def epsilonZ : Zs := ⟨1, 1⟩
+-/-- `δ = 3 - s` in `ℤ[s]`. -/
+-def deltaZ : Zs := ⟨3, -1⟩
+-
+-@[simp] theorem toK0_sqrt2Z : Zs.toK0 sqrt2Z = sqrt2 := by ext <;> simp [sqrt2Z, sqrt2]
+-@[simp] theorem toK0_genDZ : Zs.toK0 genDZ = genD := by ext <;> simp [genDZ, genD]
+-@[simp] theorem toK0_epsilonZ : Zs.toK0 epsilonZ = epsilon := by ext <;> simp [epsilonZ, epsilon]
+-@[simp] theorem toK0_deltaZ : Zs.toK0 deltaZ = delta := by ext <;> simp [deltaZ, delta]
+-
+-/-- `K₀` is the fraction field of `ℤ[s]`: every element is `a / b` with `a, b ∈ ℤ[s]`, `b ≠ 0`. -/
+-theorem exists_eq_div_Zs (z : K0) : ∃ a b : Zs, b ≠ 0 ∧ z = Zs.toK0 a / Zs.toK0 b := by
+-  obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := Zs) z
+-  exact ⟨a, b, nonZeroDivisors.ne_zero hb, rfl⟩
+-
+ end ZInQ

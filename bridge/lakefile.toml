@@ -15,10 +15,16 @@ path = "openai-math/lean"
 [[lean_lib]]
 name = "ZInQBridge"
 
-# The kernel modules the bridge imports: the statement of Theorem 5.3 and the Tau Ceti modules under it, copied
-# from `../ZInQKernel` with `kernel-4.34.1.patch` applied (`sync_kernel.py`). `kernel-src/` holds exactly those
-# modules, so the glob below is the import closure and nothing else.
+# The kernel modules the bridge imports: the statements it proves and the modules under them, copied from
+# `../ZInQKernel` with `kernel-4.34.1.patch` applied (`sync_kernel.py`). `kernel-src/` holds exactly those modules,
+# so the glob below is the import closure and nothing else.
 [[lean_lib]]
 name = "ZInQKernel"
 srcDir = "kernel-src"
 globs = ["ZInQKernel.+"]
+
+# The modules of the upstream helper snapshot `../lean/ZInQ` that those kernel modules import, copied the same way.
+[[lean_lib]]
+name = "ZInQ"
+srcDir = "kernel-src"
+globs = ["ZInQ.+"]

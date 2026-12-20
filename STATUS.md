@@ -164,6 +164,16 @@ the one of Fowler's Proposition 2.7, whose field Lean now proves, the reading of
 no longer uses, and the later human readings of fields since replaced or removed are kept in
 docs/one-proof/reviews-retired.tsv.
 
+Since 2026-12-20 the fork also holds a Lean proof of the height bound with a constant that exists but is not computed.
+`bridge/`, a Lake package of its own on Lean 4.34.1, proves `ZInQ.LogContactMin` and `ZInQ.SixContactMinExists`
+(`ZInQ.Bridge.logContactMin`, `ZInQ.Bridge.sixContactMinExists`) from OpenAI's Lean proof of the abc conjecture
+(openai/math at 25d68c07), through the kernel's derivation of the contact-height bounds from classical abc
+(`ZInQKernel/Contrib/OneProof/BhargavaBurungale/`, fork PR #576). This is not H: `SixContactMin` has the fixed constant
+H₆(D), the 20 statements above are as they were, and no theorem of the kernel takes the bound with an existential
+constant yet (docs/DECISIONS.md, 2026-12-13, on the route). The kernel is on Lean 4.35.0 and cannot import files
+compiled by Lean 4.34.1. CI does not build `bridge/`; it was built on the maintainer's build server, and
+bridge/README.md says what was checked and what was not.
+
 ### Pole completeness (5)
 
 Pole completeness is the manuscript's Theorem 5.2 for its own pole polynomial (whose solutions give points on its curves

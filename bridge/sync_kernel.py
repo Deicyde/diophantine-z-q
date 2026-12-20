@@ -2,10 +2,13 @@
 """Write bridge/kernel-src/: the kernel modules the bridge imports, adapted to Lean 4.34.1.
 
 The bridge is compiled with Lean 4.34.1 and the Mathlib that openai/math pins; the kernel is on Lean 4.35.0. This
-script starts from the `ZInQKernel.*` imports of the files under bridge/ZInQBridge/, follows imports through
-../ZInQKernel/, applies kernel-4.34.1.patch to the files it names, and makes kernel-src/ hold exactly the modules
-reached. It stops if a hunk of the patch no longer matches the kernel's text line for line, or if the patch names a
-file the bridge does not import.
+script starts from the imports of the files under bridge/ZInQBridge/, follows them through ../ZInQKernel/ and through
+the upstream helper snapshot ../lean/ZInQ/ that some kernel modules import, applies kernel-4.34.1.patch to the files it
+names, and makes kernel-src/ hold exactly the modules reached. It stops if a hunk of the patch no longer matches the
+source text line for line, or if the patch names a file the bridge does not import.
+
+A file is named by its module path in kernel-src/ and in the patch: `ZInQKernel/Foo.lean` for the kernel's
+`ZInQKernel/Foo.lean`, and `ZInQ/Foo.lean` for the snapshot's `lean/ZInQ/Foo.lean`.
 """
 import re
 import sys
@@ -14,6 +17,8 @@ from pathlib import Path
 BRIDGE = Path(__file__).resolve().parent
 KERNEL_ROOT = BRIDGE.parent
 OUT = BRIDGE / "kernel-src"
+# The first component of a module name, and the folder of the repository that holds its files.
+SOURCES = {"ZInQKernel": KERNEL_ROOT, "ZInQ": KERNEL_ROOT / "lean"}
 PATCH = BRIDGE / "kernel-4.34.1.patch"
 
 IMPORT = re.compile(r"(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)$")
@@ -91,11 +96,12 @@ def main():
     while queue:
         module = queue.pop()
         path = module.replace(".", "/") + ".lean"
-        if not module.startswith("ZInQKernel.") or path in files:
+        top = module.split(".")[0]
+        if top not in SOURCES or top == module or path in files:
             continue
-        source = KERNEL_ROOT / path
+        source = SOURCES[top] / path
         if not source.is_file():
-            fail(f"the bridge needs {module}, but {path} does not exist")
+            fail(f"the bridge needs {module}, but {source.relative_to(KERNEL_ROOT)} does not exist")
         text = source.read_text(encoding="utf-8")
         if path in patch:
             text = apply_hunks(path, text, patch[path])

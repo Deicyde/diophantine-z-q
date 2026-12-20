@@ -3,6 +3,16 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The bridge also proves the height bound with an existential constant. After the line below, the same
+  AI agent proposed the task "Height bound from OpenAI's abc, in the bridge package" and the maintainer started it.
+  `bridge/` proves `ZInQ.LogContactMin` and `ZInQ.SixContactMinExists` (`ZInQ.Bridge.logContactMin`,
+  `ZInQ.Bridge.sixContactMinExists`) from OpenAI's Lean proof of the abc conjecture (openai/math at `25d68c07`,
+  `lean/docs/383.md`), through the kernel's derivation from classical abc in pull request #576. That is the bound
+  with an existential constant that the route line of 2026-12-13 names. It does not prove `SixContactMin`, whose
+  constant is fixed, and no count changes. The bridge's branch merges pull request #576, a draft, because the bridge
+  compiles the kernel's own files; that merge is the agent's and stands only if the maintainer accepts the pull
+  request that carries it. Where: the maintainer's start of the agent's proposed task, 2026-12-20;
+  `bridge/README.md`.
 - 2026-12-20: The bridge to openai/math is a Lake package of its own, `bridge/`, on Lean 4.34.1; the kernel stays
   on Lean 4.35.0, gains no dependency and does not import it. The maintainer asked an AI agent to "use this result to
   close the remaining gaps in our Z-in-Q formalization", the result being OpenAI's Lean proofs of the

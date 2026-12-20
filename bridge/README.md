@@ -1,22 +1,38 @@
 # The bridge to openai/math
 
-This folder is a Lake package of its own. In Lean 4.34.1 it proves the kernel's hypothesis `hRC`, the manuscript's
-Theorem 5.3 (the restricted converse), from two theorems that OpenAI proved in Lean and published in
-[openai/math](https://github.com/openai/math):
+This folder is a Lake package of its own. In Lean 4.34.1 it proves two statements of the kernel from theorems that
+OpenAI proved in Lean and published in [openai/math](https://github.com/openai/math):
 
 ```lean
+-- the kernel's hypothesis `hRC`, the manuscript's Theorem 5.3 (the restricted converse)
 theorem ZInQ.Bridge.restrictedConverseGenuine :
     ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine
+
+-- the six-contact height bound with a constant that exists but is not computed, in the kernel's two forms
+theorem ZInQ.Bridge.logContactMin : ZInQ.LogContactMin
+theorem ZInQ.Bridge.sixContactMinExists : ZInQ.SixContactMinExists
 ```
 
-The kernel does not import it. The kernel is on Lean 4.35.0; openai/math is on Lean 4.34.1, with its own Mathlib
+The first comes from OpenAI's proofs that Tate–Shafarevich groups are finite and of the rank part of the conjecture of
+Birch and Swinnerton-Dyer, the second from OpenAI's proof of the abc conjecture.
+
+The kernel imports neither. The kernel is on Lean 4.35.0; openai/math is on Lean 4.34.1, with its own Mathlib
 revision and 59 dependency packages, and Lean does not load files compiled by another version. So
 `ZInQ.OneProof.frozenTarget` still takes `hRC` as a hypothesis, `hRC` is still a row of
-[docs/one-proof/OPEN.md](../docs/one-proof/OPEN.md), and no count changes. What the bridge shows is that the statement
-of `hRC`, compiled from the kernel's own source text on openai/math's Lean and Mathlib, follows from OpenAI's two
+[docs/one-proof/OPEN.md](../docs/one-proof/OPEN.md), and no count changes. What the bridge shows is that these
+statements, compiled from the kernel's own source text on openai/math's Lean and Mathlib, follow from OpenAI's
 theorems.
 
-## What it uses
+The height bound proved here is not the kernel's hypothesis H either. H is `ZInQ.SixContactMin`, the bound
+h(u) ≤ H₆(D) · M(u)²⁴ with the fixed constant H₆(D), and abc gives a constant that exists and that nothing here bounds.
+`LogContactMin` and `SixContactMinExists` (`ZInQKernel/Hypotheses/HeightExists.lean`) are the bounds with the constant
+quantified. The route chosen on 2026-12-13 ([docs/DECISIONS.md](../docs/DECISIONS.md)) is to reach `ZInQ.Headline`
+with such a bound in place of H; no theorem of the kernel takes either statement yet, and the 20 open statements of H
+are as they were.
+
+## Theorem 5.3
+
+### What it uses
 
 From openai/math at commit `25d68c071b4859f800ddbe07a3d51f37830104d2` (its scope document is
 [lean/docs/386.md](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md)):
@@ -30,7 +46,7 @@ kernel's copy of Tau Ceti does not have it yet, so its six files are copied into
 Ceti commit that openai/math pins (`3bed7e37f3c504a99e8c07e9f309540812a7aa90`), with their imports pointed at the
 kernel's copy.
 
-## The proof
+### The proof
 
 Theorem 5.3 says: for every positive squarefree ℓ ≡ 11 (mod 12), if the ℤ₂-corank of Sel_{2^∞}(E_ℓ/ℚ) is 1, then
 L(E_ℓ, s) vanishes to order exactly 1 at s = 1, where E_ℓ is the curve y² = x(x − ℓ)(x + 3ℓ). The proof has four steps,
@@ -45,52 +61,115 @@ and each holds for every elliptic curve E over ℚ.
 
 `ZInQBridge/RestrictedConverse.lean` puts them together.
 
-## How the statement is shared with the kernel
+## The height bound
 
-The bridge does not restate Theorem 5.3. `sync_kernel.py` copies into `kernel-src/` the kernel modules that the bridge
-imports: `ZInQKernel/Contrib/OneProof/SelmerTwoPower.lean`, the two `ZInQKernel/Hypotheses/Pole*.lean` files and the
-412 Tau Ceti modules under them, 415 in all. Lake compiles those copies with Lean 4.34.1.
+### What it uses
 
-36 of the 415 do not compile on the older Mathlib as they stand, and `kernel-4.34.1.patch` adapts them. Its 46 hunks
+From openai/math at the same commit (scope document
+[lean/docs/383.md](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/383.md)):
+`OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc conjecture in the form: for every ε > 0 there is K such
+that c < K · rad(abc)^(1+ε) for all positive integers a, b, c that are pairwise coprime and satisfy a + b = c.
+
+From the kernel: the ten files of `ZInQKernel/Contrib/OneProof/BhargavaBurungale/`, which pull request #576 adds. That
+pull request was a draft when this was written, and this branch merges it. The files state classical abc as
+`ZInQ.BhargavaBurungale.ClassicalABC` and derive from it, for every finite set S of primes, a constant B with
+h(u) ≤ B + log M_S(u) for every rational u outside the contact set 𝒞 = {0, −15, −20, −24, −30, −60}
+(`rationalLogHeightInput_of_classicalABC`). For u = a/b in lowest terms they apply abc to the identity
+Δ³ = 243 f² + 100 k², where f = a(a + 20b)(a + 30b), k = (a + 15b)(a + 24b)(a + 60b) and
+Δ = (2a + 30b)² + 3(a + 30b)². Here h(u) = log max(|a|, b), and M_S(u) is the product of the primes outside S at which
+u − c has positive odd valuation for some c in 𝒞.
+
+### The proof
+
+| Step | Lean | File |
+| --- | --- | --- |
+| Classical abc as the kernel states it. OpenAI's radical and the kernel's are the same function, by `rfl`. The kernel asks only that a and b be coprime, which with a + b = c makes the three pairwise coprime; it asks for c ≤ K · rad(abc)^(1+ε) with K > 0, and OpenAI's strict bound with K gives that with max(K, 1). | `classicalABC` | `ZInQBridge/ClassicalABC.lean` |
+| Every element of the kernel's set `Mult.S_mul` is prime. The kernel proves this in a module that would bring 62 more modules into the bridge, so it is proved again here, from four lemmas of modules the bridge does import. | `prime_of_mem_S_mul` | `ZInQBridge/Height.lean` |
+| The kernel's derivation at S = `Mult.S_mul` gives B with h(u) ≤ B + log M(u). Since M(u) ≥ 1, the constant C = max(B, 1) gives h(u) ≤ C · (1 + log M(u)). | `logContactMin` | `ZInQBridge/Height.lean` |
+| The kernel's `sixContactMinExists_of_logContactMin`. | `sixContactMinExists` | `ZInQBridge/Height.lean` |
+
+The second and third steps use nothing about `Mult.S_mul` except that it is a finite set of primes. What the kernel's
+derivation lacks on Lean 4.35.0 is therefore one statement, `ClassicalABC`, which is about natural numbers and real
+powers only.
+
+## How the statements are shared with the kernel
+
+The bridge does not restate what it proves. `sync_kernel.py` copies into `kernel-src/` the kernel modules that the
+bridge imports, 444 in all, and Lake compiles those copies with Lean 4.34.1:
+
+- for Theorem 5.3, `ZInQKernel/Contrib/OneProof/SelmerTwoPower.lean`, the two `ZInQKernel/Hypotheses/Pole*.lean` files
+  and the 412 Tau Ceti modules under them (415);
+- for the height bound, the ten files of the derivation from classical abc, `ZInQKernel/Hypotheses/HeightExists.lean`
+  and the 16 kernel modules under them, which define the height, the contact set and the constants of `Mult.S_mul`
+  (27);
+- two modules of the upstream helper snapshot `lean/ZInQ/`, `ExplicitCutoffBounds.lean` and
+  `NumericalTowerBounds.lean`, which `ZInQKernel/Syntax/Constants/Fixed.lean` imports.
+
+37 of the 444 do not compile on the older Mathlib as they stand, and `kernel-4.34.1.patch` adapts them. Its 47 hunks
 change proofs (two of them proofs of propositions inside the definitions `MulEquiv.resFunctorEquiv` and
-`comapMk'OpenNormalOrderIso`), names of Mathlib lemmas and imports, and four other things: the body of the definition
+`comapMk'OpenNormalOrderIso`), names of Mathlib lemmas and imports, and five other things: the body of the definition
 `quotientAlgEquivResidueFieldOfPrime` (the same equivalence, packaged differently), an instance argument of three
 theorems of `RingTheory/Valuation/Discrete/Order.lean`, one added instance in
 `FieldTheory/FunctionField/Place/Basic.lean` (these three in the theory of valuations and places of function fields),
-and `Preorder` strengthened to `PartialOrder` in two lemmas of `Order/CompactlyGenerated.lean`.
+`Preorder` strengthened to `PartialOrder` in two lemmas of `Order/CompactlyGenerated.lean`, and the last section of
+`ZInQKernel/Model/Field/Basic.lean`, on the order ℤ[√2], which is removed: it needs Mathlib's
+`Algebra/QuadraticAlgebra/Int.lean`, which the older Mathlib does not have, and no other copied module uses it.
 
-None of this reaches the statement. `StatementDeps.lean` walks the dependencies of
-`ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine` in the compiled environment, through the type of every
-constant and the body of every definition, and `statement_report.py` compares what it finds with the patch:
+None of this reaches the statements. `StatementDeps.lean` walks the dependencies of each statement in the compiled
+environment, through the type of every constant and the body of every definition, and `statement_report.py` compares
+what it finds with the patch:
 
 ```
 lake env lean StatementDeps.lean    # writes statement-deps.tsv
 python3 statement_report.py
 ```
 
-The statement depends on 7,696 constants. All but four of them, which are compiler-made helpers without a source
-position, are held by 4,809 declarations. 59 of the declarations are the kernel's, in 13 modules, and one of the 13 is
-adapted, `…/ContCohomology/ExplicitFunctoriality.lean`: the patch changes its line 1002, inside a proof, and the four
-definitions the statement uses are declared at lines 68–76, 239–244, 357–362 and 738–743. So every kernel declaration
-the statement depends on is compiled from text the patch leaves alone.
+| Statement | Constants it depends on | Declarations that hold them | Kernel declarations (modules) | Of these, on a line the patch changes |
+| --- | --- | --- | --- | --- |
+| `RestrictedConverseGenuine` | 7,696 | 4,807 | 59 (13) | 0 |
+| `LogContactMin` | 2,836 | 2,101 | 36 (10) | 0 |
+| `SixContactMinExists` | 2,836 | 2,101 | 36 (10) | 0 |
+| `BhargavaBurungale.ClassicalABC` | 1,844 | 1,437 | 2 (1) | 0 |
+
+A few constants in each row (6, 4, 4 and 1) are compiler-made helpers without a source position of their own; none of
+them is the kernel's. Of the 13 kernel modules under Theorem 5.3 one is adapted,
+`…/ContCohomology/ExplicitFunctoriality.lean`: the patch changes its line 1002, inside a proof, and the four
+definitions the statement uses are declared at lines 68–76, 239–244, 357–362 and 738–743. None of the kernel modules
+under the other three statements is adapted. So every kernel declaration that a statement depends on is compiled from
+text the patch leaves alone. `statement_report.py` fails if that stops being true.
 
 The other declarations are Mathlib's and Lean's own, and there the two builds differ: the bridge has Lean 4.34.1 and
 Mathlib `d13f23b7`, the kernel Lean 4.35.0 and Mathlib `56a00585`. Given the source trees of the kernel's versions,
-`statement_report.py --mathlib … --lean-src …` compares the text of each declaration. Of Mathlib's 4,018, 3,939 have
-the same text in both (60 of them in another file) and 79 differ; of Lean's 723, 702 are the same and 21 differ; 9
-declarations of Batteries were not compared. The 100 that differ range from an added attribute (`Complex.cos`) or a
-proof term written another way (`Multiset.Mem`) to definitions that changed: Lean 4.35.0 makes `Decidable` a structure
-where Lean 4.34.1 has an inductive type with two constructors; the kernel's Mathlib calls `MonoidHom.ofClass` what the
-bridge's calls `MonoidHomClass.toMonoidHom`; `Valued` and the order on subobjects (`PartialOrder.ofSetLike`) are set up
-differently. `--list FILE` writes all 100 to a file. So the statement is the same text in both builds, but the two
-builds do not unfold it to the same term.
+`statement_report.py --mathlib … --lean-src …` compares the text of each declaration:
+
+| Statement | Mathlib: same text (of these, in another file) | Mathlib: differ | Lean: same text | Lean: differ | Batteries: not compared |
+| --- | --- | --- | --- | --- | --- |
+| `RestrictedConverseGenuine` | 3,937 (60) | 79 | 702 | 21 | 9 |
+| `LogContactMin`, `SixContactMinExists` | 1,322 (38) | 16 | 700 | 20 | 7 |
+| `BhargavaBurungale.ClassicalABC` | 907 (28) | 10 | 494 | 18 | 6 |
+
+103 declarations differ in all, and `--list FILE` writes them to a file. Under Theorem 5.3 the 100 range from an added
+attribute (`Complex.cos`) or a proof term written another way (`Multiset.Mem`) to definitions that changed: Lean
+4.35.0 makes `Decidable` a structure where Lean 4.34.1 has an inductive type with two constructors; the kernel's
+Mathlib calls `MonoidHom.ofClass` what the bridge's calls `MonoidHomClass.toMonoidHom`; `Valued` and the order on
+subobjects (`PartialOrder.ofSetLike`) are set up differently. Of the 36 under the height bound, 33 are among those
+100: `Decidable` and the definitions of Lean built on it (`dite`, `ite`, `Nat.decEq` and others), a comment inside
+`Lean.SourceInfo`, additive definitions that the kernel's Mathlib generates with `to_additive` and the bridge's writes
+out (`zsmulRec`, `SubNegMonoid.sub'`), a doc comment (`DistribLattice`), and proof terms written another way. The
+other three are in `QuadraticAlgebra`, which reaches the statement through the field ℚ(√2) in the definition of the
+constant c_* of `Mult.S_mul`: the kernel's Mathlib writes the cast of a rational q as `.C q` where the bridge's writes
+`⟨q, 0⟩`, which is what `.C q` unfolds to (`instRatCast`, `instNNRatCast`), and one proof inside
+`instAddCommGroupWithOne` differs. So each statement is the same text in both builds, but the two builds do not unfold
+it to the same term.
 
 ## Build it
 
 It has been built on Linux only. It needs [elan](https://github.com/leanprover/elan), git, Python 3, about 55 GB of
-disk and a machine with many cores: the bridge imports 15,742 modules of openai/math on top of Mathlib, and Lake
+disk and a machine with many cores: the bridge imports 16,068 modules of openai/math on top of Mathlib, and Lake
 compiles every one of them. With 48 jobs on a 64-core server the five commands below took 35 minutes, 27 of them in
-`lake build`, and left 51 GB in `bridge/`.
+`lake build`, and left 51 GB in `bridge/`. That was measured before the height bound was added, with 15,742 modules of
+openai/math. Of the 326 that the height bound adds, 312 were compiled separately in one minute, and 14 had been
+compiled before with other theorems of openai/math.
 
 ```
 cd bridge
@@ -101,8 +180,9 @@ lake build                                    # OpenAI's modules that the bridge
 lake env lean ProofCheck.lean                 # the type of the theorem, and its axioms
 ```
 
-`ProofCheck.lean` checks that the theorem has the type of the kernel's `hRC` and prints the axioms that it and its four
-steps depend on. Each line should end with `[propext, Classical.choice, Quot.sound]`.
+`ProofCheck.lean` checks that the bridge's theorems have the types of the kernel's statements (`hRC`,
+`LogContactMin`, `SixContactMinExists` and `ClassicalABC`) and prints the axioms that they and the four steps of
+Theorem 5.3 depend on. Each of its eight lines should end with `[propext, Classical.choice, Quot.sound]`.
 
 Three things to know:
 
@@ -116,7 +196,9 @@ Three things to know:
 
 ## What was checked, and what was not
 
-Checked, on a 64-core Linux server of the maintainer's, on 2026-12-20, with the kernel sources of main at `498e451f0`:
+Checked, on a 64-core Linux server of the maintainer's, on 2026-12-20.
+
+For Theorem 5.3, before the height bound was added, with the kernel sources of main at `498e451f0`:
 
 - The five commands above in an empty folder, with 48 jobs. The Lean toolchain and Mathlib's downloaded cache files
   were on the machine already. `setup.sh` cloned openai/math at the pinned commit, and `lake update` left its 59
@@ -125,34 +207,61 @@ Checked, on a 64-core Linux server of the maintainer's, on 2026-12-20, with the 
   bridge (25,118 jobs with Mathlib and the other dependencies), and `lake-manifest.json` was unchanged afterwards.
   That run began with an earlier draft of two files of this folder: `sync_kernel.py`, whose `kernel-src/` was the same
   file for file, and `ZInQBridge/TauCetiMW/…/BadPrimes.lean`, in which one comment line differed. With the files as
-  committed, `lake build` recompiled that one module and again finished with exit code 0.
+  committed then, `lake build` recompiled that one module and again finished with exit code 0.
 - `lake build` with `openai-math` linked to a checkout of openai/math that `lake build` in `openai-math/lean` had built
   before: Lake found OpenAI's modules up to date, wrote no file into that checkout, and compiled only the kernel
   modules and the bridge.
 - In both, `lake env lean ProofCheck.lean` printed `[propext, Classical.choice, Quot.sound]` for the theorem and for
-  each of its four steps. No `sorry`, and no axiom beyond Lean's three standard ones.
+  each of its four steps.
+
+For both results, with the files of this folder as they are now and the kernel sources of main at `498e451f0` with
+pull request #576 (`9e815537`) merged:
+
+- `lake build OAI.NumberTheory.ABC.Main` in `openai-math/lean` of the linked checkout, with 48 jobs: exit code 0 after
+  compiling the 312 modules that OpenAI's abc theorem needs and the earlier builds had not compiled.
+- `./setup.sh` and `lake build` in an empty folder with `openai-math` linked to that checkout, with 16 jobs: exit code
+  0 and no error in six minutes, after compiling the 444 copied modules and the 20 modules of the bridge (25,475 jobs
+  with OpenAI's modules, Mathlib and the other dependencies, all found up to date). No file was written into the
+  checkout, and `lake-manifest.json` was unchanged.
+- `lake env lean ProofCheck.lean` accepted the four `example`s and printed `[propext, Classical.choice, Quot.sound]`
+  on each of its eight lines. No `sorry`, and no axiom beyond Lean's three standard ones, in OpenAI's three theorems
+  or in anything between them and the kernel's statements.
 - `StatementDeps.lean` and `statement_report.py`, with the results given above.
+- After these, a comment in `ZInQBridge/Height.lean` was reworded. `lake build` recompiled that module and the root
+  module and finished with exit code 0, and `ProofCheck.lean` printed the same eight lines.
 
 Not checked:
 
-- The kernel on Lean 4.35.0 never sees this proof. Folding it into `frozenTarget` needs either openai/math on the
-  kernel's Lean version or the kernel on Lean 4.34.1.
-- That the statement proved here and the statement the kernel compiles are the same term. They are the same text, on
-  two versions of Lean and Mathlib in which 100 of the declarations beneath it differ (see above).
+- The kernel on Lean 4.35.0 never sees these proofs. Folding them into it needs either openai/math on the kernel's
+  Lean version or the kernel on Lean 4.34.1.
+- `ZInQ.SixContactMin`, hypothesis H with its fixed constant, is not proved, and no theorem of the kernel derives
+  `ZInQ.Headline` from `SixContactMinExists` yet. openai/math also has a bound with an explicit constant
+  (`OAI.NumberTheory.ABC.Effective.explicit_abc_bound`); whether it could give H with the constant H₆(D) has not been
+  looked at.
+- The derivation of the height bounds from classical abc is the kernel's, from pull request #576, which was a draft
+  when this was written. Its ten files compile on Lean 4.34.1 unchanged; this package has not reviewed them, and
+  without them in `ZInQKernel/` `setup.sh` stops.
+- That the statements proved here and the statements the kernel compiles are the same terms. They are the same text,
+  on two versions of Lean and Mathlib in which 103 of the declarations beneath them differ (see above).
 - OpenAI's proofs were compiled here, and Lean's kernel accepted them; nobody on this project has read them. They are
   machine-written.
-- No second checker ran on the bridge's theorem: no `lean4export`, no Comparator, no `con-leche`.
-- CI does not build this package. The build ran on one machine, outside a sandbox, with network access.
+- No second checker ran on the bridge's theorems: no `lean4export`, no Comparator, no `con-leche`. OpenAI's own
+  comparator challenge for abc (`ComparatorChallenges/ClassicalABC.lean`) was not run here either.
+- The five commands were not run again from an empty folder after the height bound was added, so the 16,068 modules
+  of openai/math have not been compiled in one run from `bridge/`: 15,742 of them were, and the rest in
+  `openai-math/lean`.
+- CI does not build this package. The builds ran on one machine, outside a sandbox, with network access.
 - The other four hypotheses of pole completeness (`hCT`, `es24`, `gzThm73NonTorsionAtLevel`, `atkinLiTwistNewform`)
-  are untouched. OpenAI's two theorems may make some of them unnecessary; that has not been looked at.
+  are untouched. OpenAI's theorems may make some of them unnecessary; that has not been looked at.
 
 ## Keeping it current
 
 `kernel-src/` is made from the kernel's files as they are in the checkout, so the bridge follows main. When a kernel
-file the bridge imports changes, run `./setup.sh` and build again. `sync_kernel.py` stops if a hunk of
-`kernel-4.34.1.patch` no longer matches the kernel's text line for line, or if the patch names a file the bridge no
-longer imports; port the change on Lean 4.34.1 and make the patch again with `git diff --no-index` between the kernel's
-files and the adapted ones.
+file the bridge imports changes, run `./setup.sh` and build again, and run `statement_report.py` again: it fails if a
+kernel declaration under one of the four statements has come to lie on a line the patch changes. `sync_kernel.py`
+stops if a hunk of `kernel-4.34.1.patch` no longer matches the kernel's text line for line, or if the patch names a
+file the bridge no longer imports; port the change on Lean 4.34.1 and make the patch again with `git diff --no-index`
+between the kernel's files and the adapted ones.
 
 ## Licences
 
