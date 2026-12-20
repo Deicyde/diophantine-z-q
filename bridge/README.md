@@ -229,15 +229,29 @@ For both results, with the files of this folder as commit `e973b17c8` has them a
 - `StatementDeps.lean` and `statement_report.py`, with the results given above.
 - After these, a comment in `ZInQBridge/Height.lean` was reworded. `lake build` recompiled that module and the root
   module and finished with exit code 0, and `ProofCheck.lean` printed the same eight lines.
+- A second run on the same day, by another AI session than the one that wrote the bridge, from a clone of the pushed
+  commit `cb58a85ee` in an empty folder on the same server, with `openai-math` linked to the same checkout and 16
+  jobs. `./setup.sh` and `lake build` finished with exit code 0 and no error in four minutes, after compiling the same
+  464 modules and none of OpenAI's, and no tracked file had changed afterwards. `ProofCheck.lean` printed the same
+  eight lines, and `statement_report.py` printed the same report and the same list of 103 declarations. That session
+  also checked, with a file that is not in the package, that the type of each of the four theorems is the kernel's
+  statement itself (the type of `ZInQ.Bridge.logContactMin` is the constant `ZInQ.LogContactMin`, which
+  `ZInQKernel.Hypotheses.HeightExists` declares), and that `kernel-src/` holds the kernel's files byte for byte for the
+  ten kernel modules under the two height statements and for the one under `ClassicalABC`.
 
 Not checked:
 
 - The kernel on Lean 4.35.0 never sees these proofs. Folding them into it needs either openai/math on the kernel's
   Lean version or the kernel on Lean 4.34.1.
 - `ZInQ.SixContactMin`, hypothesis H with its fixed constant, is not proved, and no theorem of the kernel derives
-  `ZInQ.Headline` from `SixContactMinExists` yet. openai/math also has a bound with an explicit constant
-  (`OAI.NumberTheory.ABC.Effective.explicit_abc_bound`); whether it could give H with the constant H₆(D) has not been
-  looked at.
+  `ZInQ.Headline` from `SixContactMinExists` yet. openai/math also proves abc with an explicit constant,
+  `OAI.NumberTheory.ABC.Effective.explicit_abc_bound`: c ≤ cutoff(δ) · rad(abc)^(1+δ), where cutoff(δ) = 3^T and T =
+  `heightThreshold (eta δ)`. The kernel's derivation does not give H with the constant H₆(D) from it: run with
+  cutoff(1/11), the derivation gives h(u) ≤ B + log M(u) with a constant B larger than T, and where M(u) = 1, as at
+  u = 1, hypothesis H asks for h(u) ≤ H₆(D). From the two sets of definitions, T is at least 2^(2^(3·2^6400050)) for
+  every δ > 0, and H₆(D) is less than 2^(2^(2^8971)); this was worked out by hand and is not checked in Lean. The
+  explicit bound would give `SixContactMinExists` with a named constant in place of the quantified one; the bridge
+  does not state that.
 - The derivation of the height bounds from classical abc is the kernel's, from pull request #576, which was a draft
   on 2026-12-20. Its ten files compile on Lean 4.34.1 unchanged; nothing here reviews them, and without them in
   `ZInQKernel/` `setup.sh` stops.
