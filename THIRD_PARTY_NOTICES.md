@@ -38,6 +38,13 @@ Before making the historical archive public, complete the per-source rights revi
   Vasily Ilin as a lean-eval benchmark submission. Ported to Lean 4.35.0 / Mathlib v4.35.0 with local proof edits;
   provenance and the list of modifications are in `ThirdParty/GreenTao/NOTICE.md`. Used by
   `ZInQKernel/External/GreenTaoPrimes.lean`.
+- `ZInQKernel/Qualitative/`: the proof that a six-contact height estimate with any constant, with pole
+  completeness, gives the qualitative headline (`ZInQ.Headline`), ported from nasqret/z-in-q-lean, directory
+  `bounded/`, commit `de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6`, under the Apache License 2.0
+  (`ThirdParty/ZInQLeanQualitative/LICENSE`). Four files; the namespace is `ZInQ.Qualitative`, and the hypotheses and
+  the conclusion are restated with this kernel's definitions. Each file names its source in its header comment;
+  provenance and the changes are in `ThirdParty/ZInQLeanQualitative/NOTICE.md`. Used by
+  `ZInQKernel/MainQualitative.lean`.
 - `ZInQKernel/Contrib/TauCeti/`: modules of Tau Ceti, a Lean library downstream of Mathlib (the Chebotarev density
   theorem, Hilbert's different formula, local and global class field theory, the Kronecker–Weber theorem), copied
   from TauCetiProject/TauCeti, commit `5a01f5fe3621126cccf9ba22e700493cbc7b7156` (later additions from commit
