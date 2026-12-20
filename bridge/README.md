@@ -71,13 +71,13 @@ From openai/math at the same commit (scope document
 that c < K · rad(abc)^(1+ε) for all positive integers a, b, c that are pairwise coprime and satisfy a + b = c.
 
 From the kernel: the ten files of `ZInQKernel/Contrib/OneProof/BhargavaBurungale/`, which pull request #576 adds. That
-pull request was a draft when this was written, and this branch merges it. The files state classical abc as
-`ZInQ.BhargavaBurungale.ClassicalABC` and derive from it, for every finite set S of primes, a constant B with
-h(u) ≤ B + log M_S(u) for every rational u outside the contact set 𝒞 = {0, −15, −20, −24, −30, −60}
-(`rationalLogHeightInput_of_classicalABC`). For u = a/b in lowest terms they apply abc to the identity
-Δ³ = 243 f² + 100 k², where f = a(a + 20b)(a + 30b), k = (a + 15b)(a + 24b)(a + 60b) and
-Δ = (2a + 30b)² + 3(a + 30b)². Here h(u) = log max(|a|, b), and M_S(u) is the product of the primes outside S at which
-u − c has positive odd valuation for some c in 𝒞.
+pull request was a draft on 2026-12-20, and the branch that added the height bound to this package merged it (at
+`9e815537`). The files state classical abc as `ZInQ.BhargavaBurungale.ClassicalABC` and derive from it, for every
+finite set S of primes, a constant B with h(u) ≤ B + log M_S(u) for every rational u outside the contact set 𝒞 = {0,
+−15, −20, −24, −30, −60} (`rationalLogHeightInput_of_classicalABC`). For u = a/b in lowest terms they apply abc to the
+identity Δ³ = 243 f² + 100 k², where f = a(a + 20b)(a + 30b), k = (a + 15b)(a + 24b)(a + 60b) and Δ = (2a + 30b)² +
+3(a + 30b)². Here h(u) = log max(|a|, b), and M_S(u) is the product of the primes outside S at which u − c has
+positive odd valuation for some c in 𝒞.
 
 ### The proof
 
@@ -214,8 +214,8 @@ For Theorem 5.3, before the height bound was added, with the kernel sources of m
 - In both, `lake env lean ProofCheck.lean` printed `[propext, Classical.choice, Quot.sound]` for the theorem and for
   each of its four steps.
 
-For both results, with the files of this folder as they are now and the kernel sources of main at `498e451f0` with
-pull request #576 (`9e815537`) merged:
+For both results, with the files of this folder as commit `e973b17c8` has them and the kernel sources of main at
+`498e451f0` with pull request #576 (`9e815537`) merged:
 
 - `lake build OAI.NumberTheory.ABC.Main` in `openai-math/lean` of the linked checkout, with 48 jobs: exit code 0 after
   compiling the 312 modules that OpenAI's abc theorem needs and the earlier builds had not compiled.
@@ -239,8 +239,8 @@ Not checked:
   (`OAI.NumberTheory.ABC.Effective.explicit_abc_bound`); whether it could give H with the constant H₆(D) has not been
   looked at.
 - The derivation of the height bounds from classical abc is the kernel's, from pull request #576, which was a draft
-  when this was written. Its ten files compile on Lean 4.34.1 unchanged; this package has not reviewed them, and
-  without them in `ZInQKernel/` `setup.sh` stops.
+  on 2026-12-20. Its ten files compile on Lean 4.34.1 unchanged; nothing here reviews them, and without them in
+  `ZInQKernel/` `setup.sh` stops.
 - That the statements proved here and the statements the kernel compiles are the same terms. They are the same text,
   on two versions of Lean and Mathlib in which 103 of the declarations beneath them differ (see above).
 - OpenAI's proofs were compiled here, and Lean's kernel accepted them; nobody on this project has read them. They are
