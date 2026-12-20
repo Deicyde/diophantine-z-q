@@ -3,6 +3,18 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The bridge to openai/math is a Lake package of its own, `bridge/`, on Lean 4.34.1; the kernel stays
+  on Lean 4.35.0, gains no dependency and does not import it. The maintainer asked an AI agent to "use this result to
+  close the remaining gaps in our Z-in-Q formalization", the result being OpenAI's Lean proofs of the
+  Birch–Swinnerton-Dyer rank conjecture and of the finiteness of Tate–Shafarevich groups (openai/math,
+  `lean/docs/386.md`), and said the Lean builds could run on the maintainer's build server. Asked by the agent "Should
+  I put the bridge in the Z-in-Q repo as a separate Lake package pinned to Lean 4.34.1 and openai/math, on a new
+  branch, leaving the main package on 4.35.0?", the maintainer answered "Add bridge package". `bridge/` proves `hRC`
+  (the manuscript's Theorem 5.3) as `ZInQ.Bridge.restrictedConverseGenuine`, from openai/math at `25d68c07`.
+  `ZInQ.OneProof.frozenTarget` still takes `hRC` as a hypothesis and no count changes, because the kernel cannot
+  import files compiled by another Lean version. CI does not build `bridge/`. Building openai/math's code on the build
+  server was the maintainer's instruction for this package; the line of 2026-11-17 on outside pull requests stands.
+  Where: the maintainer's messages to the agent, 2026-12-20; `bridge/README.md`.
 - 2026-12-13: The headline is frozen. Asked by the project's coordinating AI agent, the maintainer chose the option
   "Freeze this shape (Recommended)" for `def Headline : Prop := ∃ n : ℕ, ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
   ∀ q : ℚ, (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔ ∃ z : ℤ, (z : ℚ) = q`

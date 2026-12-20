@@ -233,6 +233,15 @@ more are shared with the main table and rated there, three more are shared with 
 there, and eight more are proved in Lean; it also assumes its main hypothesis, which collects Kato's inputs (GLUE), and
 one input awaiting the maintainer (docs/research/appe-one-level-ratings.md).
 
+Since 2026-12-20 the fork also holds a Lean proof of `hRC` that does not go through the manuscript's Sections 7–9.
+`bridge/`, a Lake package of its own on Lean 4.34.1, proves `ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine`
+(`ZInQ.Bridge.restrictedConverseGenuine`) from two theorems that OpenAI proved in Lean (openai/math at 25d68c07): the
+Tate–Shafarevich group of every elliptic curve over Q is finite, and the order of vanishing of its L-function at s = 1
+is the rank of its group of rational points; Tau Ceti's Mordell–Weil theorem is the third input. The kernel is on Lean
+4.35.0 and cannot import files compiled by Lean 4.34.1, so `frozenTarget` still takes `hRC` as a hypothesis and no
+count changes. CI does not build `bridge/`; it was built on the maintainer's build server, and bridge/README.md says
+what was checked and what was not.
+
 ## What is proved in Lean with no hypotheses
 
 The construction of the polynomial and every finite computation about it run in the kernel. Two steps of the

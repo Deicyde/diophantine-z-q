@@ -1,0 +1,24 @@
+name = "z_in_q_bridge"
+version = "0.1.0"
+defaultTargets = ["ZInQBridge"]
+
+# openai/math's lakefile applies its compatibility patches to the packages in `.lake/packages` under its own
+# directory and rejects packages resolved anywhere else. This workspace therefore resolves packages there, so that
+# a checkout already prepared and built by OpenAI's own instructions is used as it is.
+packagesDir = "openai-math/lean/.lake/packages"
+
+# The checkout `setup.sh` makes at the commit in `openai-math.rev`.
+[[require]]
+name = "OAI"
+path = "openai-math/lean"
+
+[[lean_lib]]
+name = "ZInQBridge"
+
+# The kernel modules the bridge imports: the statement of Theorem 5.3 and the Tau Ceti modules under it, copied
+# from `../ZInQKernel` with `kernel-4.34.1.patch` applied (`sync_kernel.py`). `kernel-src/` holds exactly those
+# modules, so the glob below is the import closure and nothing else.
+[[lean_lib]]
+name = "ZInQKernel"
+srcDir = "kernel-src"
+globs = ["ZInQKernel.+"]

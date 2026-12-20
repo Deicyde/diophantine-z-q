@@ -15,6 +15,7 @@ The original material of this fork is licensed under the Apache License, Version
 | --- | --- | --- |
 | Lean 4 | [Apache 2.0](https://github.com/leanprover/lean4/blob/v4.35.0/LICENSE) | Compiler and proof kernel; installed separately |
 | Mathlib 4 and its dependencies | [Mathlib license](https://github.com/leanprover-community/mathlib4/blob/v4.35.0/LICENSE), plus each dependency's notices | Imported by Lean; exact repositories and revisions are in `lean/lake-manifest.json` |
+| openai/math (`lean/`, commit `25d68c071b4859f800ddbe07a3d51f37830104d2`) with Lean 4.34.1, Mathlib `d13f23b7` and its 58 other dependencies | [Apache 2.0](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/LICENSE), plus each dependency's notices | Imported only by the separate package `bridge/`; fetched by `bridge/setup.sh`, not committed here; revisions are in `bridge/lake-manifest.json`. The kernel does not depend on it |
 | Tectonic | [Upstream licenses](https://github.com/tectonic-typesetting/tectonic/tree/tectonic%400.17.0) | Downloaded, hash-checked paper compiler; not committed here |
 | TeX packages and fonts | Notices in the pinned Tectonic/TeX bundle and the respective package sources | Downloaded build inputs; not committed here |
 | GitHub Actions | Each pinned action's upstream license | CI orchestration; referenced by commit hash |
@@ -61,6 +62,16 @@ Before making the historical archive public, complete the per-source rights revi
   "Modified for the Z-in-Q kernel" line of that comment. Provenance, per-file hashes and the list of modified files
   are in `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/NOTICE.md` and the `SOURCE_MANIFEST.json` files there.
   Used by `ZInQKernel/Contrib/OneProof/ImagQuadClassNumber/FowlerRow.lean`.
+- `bridge/ZInQBridge/TauCetiMW/`: six modules of Tau Ceti that prove the Mordell–Weil theorem over number fields,
+  copied from TauCetiProject/TauCeti, commit `3bed7e37f3c504a99e8c07e9f309540812a7aa90` (the commit openai/math pins),
+  under the Apache License 2.0 (`ThirdParty/TauCeti/LICENSE`). Copyright 2026 The Tau Ceti contributors. Module paths
+  are moved under `ZInQBridge.TauCetiMW` and imports point at `ZInQKernel.Contrib.TauCeti`; names and namespaces are
+  unchanged; one proof in `BadPrimes.lean` (`valuation_algebraMap_eq`) was edited. Each file keeps its header and
+  names its source in a comment line. Used by `bridge/ZInQBridge/MordellWeil.lean`.
+- `bridge/ZInQBridge/AnalyticRank.lean`: the lemmas `atlas_coeff` and `lSeries_eq`, copied from openai/math,
+  `lean/OAI/NumberTheory/BSD/WeakBSD.lean`, commit `25d68c071b4859f800ddbe07a3d51f37830104d2`, under the Apache
+  License 2.0. Copyright 2026 The Formal Conjectures Authors; that file states that it was modified. They are private
+  there, and unchanged here apart from that.
 
 ### Other vendored code under `ZInQKernel/Contrib` (index)
 
