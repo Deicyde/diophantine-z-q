@@ -28,3 +28,10 @@ globs = ["ZInQKernel.+"]
 name = "ZInQ"
 srcDir = "kernel-src"
 globs = ["ZInQ.+"]
+
+# The modules of the vendored Green-Tao proof `../ThirdParty/GreenTao` that the kernel's theorem on arithmetic
+# progressions of primes imports, copied the same way. The roots are as in the kernel's own `lakefile.toml`.
+[[lean_lib]]
+name = "GreenTaoVendor"
+srcDir = "kernel-src"
+roots = ["Submission", "ChallengeDeps"]

@@ -79,6 +79,15 @@ Before making the historical archive public, complete the per-source rights revi
   `lean/OAI/NumberTheory/BSD/WeakBSD.lean`, commit `25d68c071b4859f800ddbe07a3d51f37830104d2`, under the Apache
   License 2.0. Copyright 2026 The Formal Conjectures Authors; that file states that it was modified. They are private
   there, and unchanged here apart from that.
+- `bridge/ZInQBridge/MathlibPort/QuadraticAlgebraInt.lean`: declarations of Mathlib `v4.35.0` on quadratic algebras
+  over ℤ, which the Mathlib revision of openai/math does not have yet and the kernel uses for ℤ[√2]: the sections
+  `mapRingHom` and `baseChange` of `Mathlib/Algebra/QuadraticAlgebra/Basic.lean`, the lemmas `discr_algebraMap` and
+  `discr_intCast` of `Mathlib/Algebra/QuadraticAlgebra/Discriminant.lean`, and
+  `Mathlib/Algebra/QuadraticAlgebra/Int.lean`, under the Apache License 2.0 (the Mathlib license of the table above).
+  Copyright 2025 Antoine Chambert-Loir (the first source) and 2026 Xavier Roblot (the other two); the file's header
+  joins theirs. It names the three sources and lists the changes: one file that is not a `module`, the theorem
+  `QuadraticAlgebra.Int.isDomain_iff` left out, and the instance `IsDomain (QuadraticAlgebra ℤ a b)` proved another
+  way. Names and namespaces are Mathlib's. Used by the bridge's copy of `ZInQKernel/Model/Field/Basic.lean`.
 
 ### Other vendored code under `ZInQKernel/Contrib` (index)
 

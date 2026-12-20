@@ -1,3 +1,91 @@
+diff --git a/ZInQKernel/Assembly/Top/MainBranch.lean b/ZInQKernel/Assembly/Top/MainBranch.lean
+index 16647c6..1475a85 100644
+--- a/ZInQKernel/Assembly/Top/MainBranch.lean
++++ b/ZInQKernel/Assembly/Top/MainBranch.lean
+@@ -35,7 +35,8 @@ theorem ratHeight_le_bound_of_test (hH : SixContactMin) {n κ : ℤ} {t : ℚ}
+     Nat.le_of_dvd (Nat.pos_of_ne_zero hne) hdvd
+   refine (sixContact_at_heightPrimes hH ht).trans ?_
+   rw [bound, Nat.cast_mul, Nat.cast_pow]
+-  gcongr
++  exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast hle) 24)
++    (Nat.cast_nonneg _)
+ 
+ /-- **Exactness from closeness and the six local tests.** If `n ∉ 𝒞`,
+ `|t - n| < e^{-𝓑(n, κ)}` in `ℝ` and `Test(n, κ, t)`, then `t = n`. -/
+diff --git a/ZInQKernel/Assembly/Values/ValueTest.lean b/ZInQKernel/Assembly/Values/ValueTest.lean
+index 44bf84d..83a42a2 100644
+--- a/ZInQKernel/Assembly/Values/ValueTest.lean
++++ b/ZInQKernel/Assembly/Values/ValueTest.lean
+@@ -26,6 +26,7 @@ theorem val_pair_zero (y : ℕ → ℚ) (p : Poly) :
+ theorem val_smul' (y : ℕ → ℚ) (k : Poly) (u : Pair) :
+     Pair.val y (Pair.smul k u) = algebraMap ℚ K0 (ev y k) * Pair.val y u := by
+   rw [Pair.val_smul, QuadraticAlgebra.algebraMap_eq]
++  rfl
+ 
+ theorem val_slopeW_foldl (y : ℕ → ℚ) (R : Poly) (l : List Pair) (W : Pair) :
+     Pair.val y (l.foldl (fun W n => W.mul (Pair.one.add (Pair.smul R n.sq))) W) =
+diff --git a/ZInQKernel/Compiler/Precision/NormZero.lean b/ZInQKernel/Compiler/Precision/NormZero.lean
+index d2ca548..8c64484 100644
+--- a/ZInQKernel/Compiler/Precision/NormZero.lean
++++ b/ZInQKernel/Compiler/Precision/NormZero.lean
+@@ -30,7 +30,8 @@ theorem K0.eq_zero_of_norm_eq_zero {z : K0} (h : QuadraticAlgebra.norm z = 0) :
+ 
+ /-- `Y Ȳ` is the integer `N(Y)`. -/
+ theorem Zs.mul_star_eq_norm (z : Zs) : z * star z = ((QuadraticAlgebra.norm z : ℤ) : Zs) := by
+-  rw [← QuadraticAlgebra.algebraMap_norm_eq_mul_star, algebraMap_int_eq, eq_intCast]
++  rw [← QuadraticAlgebra.algebraMap_norm_eq_mul_star]
++  exact eq_intCast (algebraMap ℤ Zs) _
+ 
+ 
+ /-- The integer test `N(Y) ≠ 0` decides `Y ≠ 0`. -/
+diff --git a/ZInQKernel/Compiler/Translation/TranslateShape.lean b/ZInQKernel/Compiler/Translation/TranslateShape.lean
+index eb4065e..6330566 100644
+--- a/ZInQKernel/Compiler/Translation/TranslateShape.lean
++++ b/ZInQKernel/Compiler/Translation/TranslateShape.lean
+@@ -726,7 +726,7 @@ theorem natIn_or_witness {N : NatCircuit} {m V : ℕ} (hwf : WellFormedCore N m
+     simp only [natFlag, Bool.or_false, Bool.not_eq_eq_eq_not, Bool.not_true,
+       decide_eq_false_iff_not, IsInputVar, not_and] at h
+     cases hk : v.2
+-    · exact absurd (lt_of_input hwf hv hk) (h hk)
++    · exact (of_decide_eq_false h ⟨hk, lt_of_input hwf hv hk⟩).elim
+     · rfl
+   · exact Or.inl rfl
+ 
+diff --git a/ZInQKernel/Contrib/TauCeti/Algebra/Group/ElementaryTwoQuotient/Basic.lean b/ZInQKernel/Contrib/TauCeti/Algebra/Group/ElementaryTwoQuotient/Basic.lean
+index 091fca0..d8772bf 100644
+--- a/ZInQKernel/Contrib/TauCeti/Algebra/Group/ElementaryTwoQuotient/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/Algebra/Group/ElementaryTwoQuotient/Basic.lean
+@@ -138,7 +138,7 @@ private theorem mem_range_lsmul_two_iff (a : Additive G) :
+   -- `elementaryTwoQuotientMk g = ModN.mkQ 2 (ofMul g)` is the quotient map of `ofMul g`, so it
+   -- vanishes iff `ofMul g` lies in the doubling subgroup `range (lsmul ℤ _ 2)`.
+   rw [elementaryTwoQuotientMk, elementaryTwoQuotientMkAdd, ModN.mkQ]
+-  simp only [AddMonoidHom.coe_ofClass, Submodule.mkQ_apply]
++  simp only [AddMonoidHom.coe_coe, Submodule.mkQ_apply]
+   rw [Submodule.Quotient.mk_eq_zero]
+   exact mem_range_lsmul_two_iff (Additive.ofMul g)
+ 
+diff --git a/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/Map.lean b/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/Map.lean
+index 1a12dd6..9501411 100644
+--- a/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/Map.lean
++++ b/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/Map.lean
+@@ -144,7 +144,7 @@ theorem Subgroup.congrOfMapEq_trans (e : G ≃* H) {A : Subgroup G} {B : Subgrou
+     (h' : B.map (f : H →* K) = C) :
+     (Subgroup.congrOfMapEq e h).trans (Subgroup.congrOfMapEq f h') =
+       Subgroup.congrOfMapEq (e.trans f)
+-        (by rw [MulEquiv.toMonoidHom_trans, ← _root_.Subgroup.map_map, h, h']) :=
++        (by rw [MulEquiv.coe_monoidHom_trans, ← _root_.Subgroup.map_map, h, h']) :=
+   MulEquiv.ext fun _ => Subtype.ext (by simp)
+ 
+ /-- Restricting an isomorphism to subgroups commutes with the inclusions of the subgroups. This is
+@@ -350,7 +350,7 @@ theorem _root_.Subgroup.map_conj_map_conj (R : Subgroup G) (g h : G) :
+     (R.map (MulAut.conj g).toMonoidHom).map (MulAut.conj h).toMonoidHom =
+       R.map (MulAut.conj (h * g)).toMonoidHom := by
+   simp only [Subgroup.map_map, MulEquiv.toMonoidHom_eq_coe,
+-    ← MulEquiv.toMonoidHom_trans, ← MulAut.mul_def, ← map_mul]
++    ← MulEquiv.coe_monoidHom_trans, ← MulAut.mul_def, ← map_mul]
+ 
+ /-- The image of a subgroup in `G ⧸ N`, pushed forward along the map `G ⧸ N →* H ⧸ M` induced by
+ `f`, is the image in `H ⧸ M` of the image of the subgroup under `f`.
 diff --git a/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/ZPowers.lean b/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/ZPowers.lean
 index 2515908..be7d909 100644
 --- a/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/ZPowers.lean
@@ -24,6 +112,54 @@ index c56a150..8b1309b 100644
      VariableChange.map_s, VariableChange.map_t]
  
  /-- **`polynomialY` under the change of variables**, scaling by `u³`. The `Y`-partial derivative
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Basic.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Basic.lean
+index 9614f9f..cb34ab2 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Basic.lean
+@@ -214,13 +214,13 @@ theorem functionFieldGaloisAction_translation (σ : K ≃ₐ[F] K)
+           (functionFieldGaloisAction W σ).toRingHom :=
+     Affine.FunctionField.ringHom_ext (fun a ↦ by simp)
+       (by simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+-        AlgEquiv.coe_toRingEquiv, functionFieldGaloisAction_genericX] using
++        AlgEquiv.coe_ringEquiv, functionFieldGaloisAction_genericX] using
+         functionFieldGaloisAction_translation_genericX W σ h)
+       (by simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+-        AlgEquiv.coe_toRingEquiv, functionFieldGaloisAction_genericY] using
++        AlgEquiv.coe_ringEquiv, functionFieldGaloisAction_genericY] using
+         functionFieldGaloisAction_translation_genericY W σ h)
+   simpa only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+-    AlgEquiv.coe_toRingEquiv] using RingHom.congr_fun key z
++    AlgEquiv.coe_ringEquiv] using RingHom.congr_fun key z
+ 
+ end WeierstrassCurve
+ 
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Divisor.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Divisor.lean
+index 1449217..cacbb12 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Divisor.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Galois/Divisor.lean
+@@ -84,7 +84,7 @@ conjugates of those of `f`, with the same multiplicities. -/
+ @[simp]
+ theorem divisorGaloisAction_principal (σ : K ≃ₐ[F] K) (f : (W⁄K).toAffine.FunctionFieldˣ) :
+     Divisor.principal (W⁄K).toAffine.isFunctionField
+-        (Units.map (MonoidHom.ofClass (W.functionFieldGaloisAction σ)) f) =
++        (Units.map (MonoidHomClass.toMonoidHom (W.functionFieldGaloisAction σ)) f) =
+       Multiplicative.toAdd (W.divisorGaloisAction σ)
+         (Divisor.principal (W⁄K).toAffine.isFunctionField f) := by
+   ext v
+@@ -101,11 +101,11 @@ theorem divisorGaloisAction_linearlyEquivalent_iff (σ : K ≃ₐ[F] K)
+   rw [Divisor.linearlyEquivalent_iff, Divisor.linearlyEquivalent_iff]
+   constructor
+   · rintro ⟨f, hf⟩
+-    refine ⟨Units.map (MonoidHom.ofClass (W.functionFieldGaloisAction σ.symm)) f, ?_⟩
++    refine ⟨Units.map (MonoidHomClass.toMonoidHom (W.functionFieldGaloisAction σ.symm)) f, ?_⟩
+     rw [divisorGaloisAction_principal, hf, map_sub]
+     simp [← AlgEquiv.aut_inv]
+   · rintro ⟨f, hf⟩
+-    refine ⟨Units.map (MonoidHom.ofClass (W.functionFieldGaloisAction σ)) f, ?_⟩
++    refine ⟨Units.map (MonoidHomClass.toMonoidHom (W.functionFieldGaloisAction σ)) f, ?_⟩
+     rw [divisorGaloisAction_principal, hf, map_sub]
+ 
+ end WeierstrassCurve
 diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/GenericPoint/Basic.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/GenericPoint/Basic.lean
 index 31416dc..ba35b01 100644
 --- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/GenericPoint/Basic.lean
@@ -37,6 +173,19 @@ index 31416dc..ba35b01 100644
    exact FunctionField.ringHom_ext (fun a ↦ by simp) hx hy
  
  /-- **An embedding is determined by the rational point it displaces the generic point by.** If
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Map/Place.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Map/Place.lean
+index 7ebb1f0..5263415 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Map/Place.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/FunctionField/Map/Place.lean
+@@ -214,7 +214,7 @@ theorem principal_map_eq_pushforward {g : W.FunctionFieldˣ} {D : WeilDivisor W.
+       (Point.mapAlong_injective f f.injective)
+   refine WeilDivisor.ext fun w ↦ ?_
+   simp only [Divisor.coeff_principal, RingHom.toMonoidHom_eq_coe, Units.coe_map,
+-    MonoidHom.coe_ofClass]
++    MonoidHom.coe_coe]
+   by_cases hw : w ∈ Set.range
+       fun P : W.Point ↦ (pointEquivDegreeOnePlace (W.map f) (P.mapAlong f f.injective)).1
+   · -- at the place of `f P`, both sides are the order of `g` at `P`
 diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/FormalGroup/Add/Assoc.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/FormalGroup/Add/Assoc.lean
 index 61d1e23..f69b8a3 100644
 --- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/FormalGroup/Add/Assoc.lean
@@ -56,6 +205,28 @@ index 61d1e23..f69b8a3 100644
    have hχ1 := subst_coordSpecialize_X_self (O := R) (Sum.inl () : Unit ⊕ Unit ⊕ Unit)
    have hχ2 := subst_coordSpecialize_X_of_ne (O := R)
      (i := (Sum.inl () : Unit ⊕ Unit ⊕ Unit)) (j := Sum.inr (Sum.inl ())) (by simp)
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/TwoDescent.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/TwoDescent.lean
+index 1ec5a3a..a47d65c 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/TwoDescent.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/GaloisCohomology/TwoDescent.lean
+@@ -298,7 +298,7 @@ omit [DecidableEq K] in
+ /-- The Galois group acts on a unit `Units.mk0 a _` of `Kˢ` through `a`. -/
+ private theorem val_smul_mk0 (σ : AbsoluteGaloisGroup K) {a : SeparableClosure K} (ha : a ≠ 0) :
+     ((σ • Units.mk0 a ha : (SeparableClosure K)ˣ) : SeparableClosure K) = σ a := by
+-  rw [AlgEquiv.smul_units_def, Units.coe_map, MonoidHom.coe_ofClass, Units.val_mk0]
++  rw [AlgEquiv.smul_units_def, Units.coe_map, MonoidHom.coe_coe, Units.val_mk0]
+ 
+ open scoped Classical in
+ /-- **The Galois action on a half of a point of `E(K)`**: if `2Q` lies in `E(K)`, then the
+@@ -374,7 +374,7 @@ private theorem exists_sq_eq_and_smul_eq {xP yP : K} (hP : W.toAffine.Nonsingula
+     have hxne := Affine.X_ne_of_evalEval_polynomialY_ne_zero hT'.1 hψ' hQ'.1 hy
+     refine ⟨Units.mk0 (x - ι xP) (sub_ne_zero.2 hxne), Units.ext ?_, fun σ ↦ Units.ext ?_⟩
+     · simp only [Units.val_pow_eq_pow_val, Units.val_mk0, Units.coe_map, RingHom.toMonoidHom_eq_coe,
+-        MonoidHom.coe_ofClass, coe_twoDescentUnit_some_of_eq _ _ _ _ rfl, map_neg]
++        MonoidHom.coe_coe, coe_twoDescentUnit_some_of_eq _ _ _ _ rfl, map_neg]
+       linear_combination hx2
+     · obtain ⟨hσx, -, hS, hiff⟩ := hσ σ
+       simp only [Units.val_mul, val_smul_mk0, Units.val_mk0]
 diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/FunctionField.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/FunctionField.lean
 index db7e650..8d1fa2c 100644
 --- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/FunctionField.lean
@@ -69,6 +240,32 @@ index db7e650..8d1fa2c 100644
  
  /-- **A coordinate-level structure map forces the field-level one.** If an
  `Algebra W₂.CoordinateRing W₁.FunctionField` structure is the coordinate pullback, then any
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Basic.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Basic.lean
+index 17138c7..be60214 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Basic.lean
+@@ -357,7 +357,7 @@ private theorem translation_apply_eq_self_of_principal_eq_weilPairingDivisor {T
+     rw [hc, map_prod] at hfix
+     refine Eq.trans (Finset.prod_congr rfl fun i _ ↦ ?_) hfix
+     simp only [h, succ_nsmul, map_add, translation_add, AlgEquiv.trans_apply, Units.coe_map,
+-      MonoidHom.coe_ofClass]
++      MonoidHom.coe_coe]
+   have hne : ∏ i ∈ Finset.range N, h i ≠ 0 :=
+     Finset.prod_ne_zero_iff.mpr fun i _ ↦ by simp [h]
+   have htel := Finset.prod_range_succ h N
+diff --git a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Galois.lean b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Galois.lean
+index da431ae..7e55831 100644
+--- a/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Galois.lean
++++ b/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Galois.lean
+@@ -110,7 +110,7 @@ theorem weilPairing_torsionGaloisAction (σ : K ≃ₐ[F] K)
+   have hchar : ((N : ℤ) : K) ≠ 0 := by rwa [Int.cast_natCast]
+   obtain ⟨g, hg⟩ := exists_principal_eq_weilPairingDivisor (W⁄K) hchar
+     ((Submodule.mem_torsionBy_iff _ _).mp T.2)
+-  let σg := Units.map (MonoidHom.ofClass (W.functionFieldGaloisAction σ)) g
++  let σg := Units.map (MonoidHomClass.toMonoidHom (W.functionFieldGaloisAction σ)) g
+   have hσg : Divisor.principal (W⁄K).toAffine.isFunctionField σg =
+       weilPairingDivisor (W⁄K) (psiFunctionField_ne_zero (W⁄K) hchar)
+         (Multiplicative.toAdd (W.torsionGaloisAction N σ) T :) := by
 diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean
 index c4b4f22..c0df7ea 100644
 --- a/ZInQKernel/Contrib/TauCeti/FieldTheory/FunctionField/AffineModel/Extension.lean
@@ -256,6 +453,19 @@ index 54ad389..ceddac0 100644
      (classGroupHom_comp_subtype_surjective R hF hP hdeg)
  
  end Divisor
+diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Extension.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Extension.lean
+index 4fdc0e9..98ef139 100644
+--- a/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Extension.lean
++++ b/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/AbsoluteGaloisGroup/Extension.lean
+@@ -126,7 +126,7 @@ private def fixingSubgroupMulEquiv : AbsoluteGaloisGroup L ≃* ↥σ.fieldRange
+       (f := (separableClosureRingEquiv K L σ).symm.trans
+         (g.toRingEquiv.trans (separableClosureRingEquiv K L σ)))
+       fun c ↦ by
+-        simp only [RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv,
++        simp only [RingEquiv.trans_apply, AlgEquiv.coe_ringEquiv,
+           separableClosureRingEquiv_symm_algebraMap_base]
+         rw [IsScalarTower.algebraMap_apply K L (SeparableClosure L), AlgEquiv.commutes,
+           ← IsScalarTower.algebraMap_apply, separableClosureRingEquiv_algebraMap_base], by
 diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/FixedField.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/FixedField.lean
 index 510c0a4..c82088d 100644
 --- a/ZInQKernel/Contrib/TauCeti/FieldTheory/Galois/FixedField.lean
@@ -270,6 +480,19 @@ index 510c0a4..c82088d 100644
      obtain ⟨y, rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := E) x).mpr hfixed
      exact y.2
    · exact (le_iff_le _ _).mpr le_rfl
+diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/GaloisCohomology/Coefficients.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/GaloisCohomology/Coefficients.lean
+index 0abc1d7..873dbd4 100644
+--- a/ZInQKernel/Contrib/TauCeti/FieldTheory/GaloisCohomology/Coefficients.lean
++++ b/ZInQKernel/Contrib/TauCeti/FieldTheory/GaloisCohomology/Coefficients.lean
+@@ -162,7 +162,7 @@ theorem smul_kummerCoeff_eq_self [NeZero n] {ζ : K} (hζ : IsPrimitiveRoot ζ n
+     rw [← hi, Units.val_pow_eq_pow_val, IsUnit.unit_spec]
+   refine Additive.toMul.injective (Subtype.ext (Units.ext ?_))
+   simp only [Additive.toMul_smul, rootsOfUnity.coe_smul, AlgEquiv.smul_units_def, Units.coe_map,
+-    MonoidHom.coe_ofClass]
++    MonoidHom.coe_coe]
+   rw [hx, map_pow, AlgEquiv.commutes]
+ 
+ variable {K n} in
 diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/IntermediateField/ExtendRight.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/IntermediateField/ExtendRight.lean
 index 9d5d625..25b706c 100644
 --- a/ZInQKernel/Contrib/TauCeti/FieldTheory/IntermediateField/ExtendRight.lean
@@ -296,6 +519,96 @@ index 9fbd65f..8ede39f 100644
  
  /-- **A separable closure of `K` is a separable closure of every intermediate extension `L`**:
  separable closedness is a property of the field alone, and separability over `K` implies
+diff --git a/ZInQKernel/Contrib/TauCeti/FieldTheory/Kummer/Character.lean b/ZInQKernel/Contrib/TauCeti/FieldTheory/Kummer/Character.lean
+index 3ff793f..7660bcb 100644
+--- a/ZInQKernel/Contrib/TauCeti/FieldTheory/Kummer/Character.lean
++++ b/ZInQKernel/Contrib/TauCeti/FieldTheory/Kummer/Character.lean
+@@ -131,13 +131,13 @@ moves `c α` and `α` by the same roots of unity. -/
+ theorem kummerCharacter_algebraMap_mul {α : Lˣ} (c : Fˣ)
+     (hα : ∀ σ, ρ σ ((α : L) ^ n) = (α : L) ^ n) :
+     ρ.kummerCharacter n (Units.map (algebraMap F L : F →* L) c * α) (fun σ ↦ by
+-      rw [Units.val_mul, mul_pow, map_mul, hα, Units.coe_map, MonoidHom.coe_ofClass,
++      rw [Units.val_mul, mul_pow, map_mul, hα, Units.coe_map, MonoidHom.coe_coe,
+         ← map_pow, AlgEquiv.commutes]) =
+       ρ.kummerCharacter n α hα := by
+   ext σ
+   refine (algebraMap F L).injective ?_
+   rw [algebraMap_kummerCharacter, algebraMap_kummerCharacter, Units.val_mul, Units.coe_map,
+-    MonoidHom.coe_ofClass, map_mul, AlgEquiv.commutes, mul_div_mul_left _ _ (by simp)]
++    MonoidHom.coe_coe, map_mul, AlgEquiv.commutes, mul_div_mul_left _ _ (by simp)]
+ 
+ /-- **The Kummer character is trivial exactly when `G` fixes `α`.** -/
+ theorem kummerCharacter_eq_one_iff {α : Lˣ} (hα : ∀ σ, ρ σ ((α : L) ^ n) = (α : L) ^ n) :
+diff --git a/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Exact.lean b/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Exact.lean
+index 431645b..6c7830c 100644
+--- a/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Exact.lean
++++ b/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Exact.lean
+@@ -8,6 +8,7 @@ module
+ 
+ public import Mathlib.Algebra.Exact.Basic
+ public import Mathlib.GroupTheory.Index
++public import Mathlib.Algebra.Group.Subgroup.Finite
+ import Mathlib.Tactic.Ring
+ 
+ /-!
+@@ -47,6 +48,13 @@ cohomology sequence delivers it.
+ 
+ public section
+ 
++/-- Port to older Mathlib, which does not have this lemma: the order of a group is the product of the
++orders of the kernel and of the range of a homomorphism. -/
++@[to_additive]
++theorem Subgroup.card_ker_mul_card_range {G G' : Type*} [Group G] [Group G'] (f : G →* G') :
++    Nat.card f.ker * Nat.card f.range = Nat.card G := by
++  rw [← Subgroup.index_ker f, Subgroup.card_mul_index]
++
+ namespace MonoidHom
+ 
+ variable {A₀ A₁ A₂ A₃ A₄ A₅ A₆ A₇ A₈ : Type*} [Group A₀] [Group A₁] [Group A₂] [Group A₃]
+@@ -122,7 +130,7 @@ then `A₁` is finite: its order divides `|A₀| * |A₂|`, which is nonzero. -/
+ theorem finite (h : Function.MulExact f₀ f₁) [Finite A₀] [Finite A₂] : Finite A₁ := by
+   refine Nat.finite_of_card_ne_zero fun h₁ ↦ ?_
+   -- exactness of the bundled homomorphisms: `MonoidHom.coe_ofClass` holds by `rfl`
+-  have h' : Function.MulExact (MonoidHom.ofClass f₀) (MonoidHom.ofClass f₁) := h
++  have h' : Function.MulExact (f₀ : A₀ →* A₁) (f₁ : A₁ →* A₂) := h
+   have := MonoidHom.card_dvd_card_mul_card_of_exact _ _ h'.monoidHom_ker_eq.symm
+   rw [h₁, zero_dvd_iff] at this
+   exact Nat.mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne' this
+diff --git a/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Indicator.lean b/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Indicator.lean
+index b4a524d..56f8fbf 100644
+--- a/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Indicator.lean
++++ b/ZInQKernel/Contrib/TauCeti/GroupTheory/Index/Indicator.lean
+@@ -96,7 +96,7 @@ theorem _root_.Subgroup.signIndicator_mul_iff_index_dvd_two (H : Subgroup G) :
+     by_cases htop : H = ⊤
+     · subst H
+       exact ⟨1, by simp⟩
+-    · obtain ⟨a, -, ha⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr htop)
++    · obtain ⟨a, -, ha⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr htop)
+       refine ⟨a, fun b ↦ ?_⟩
+       by_cases hb : b ∈ H
+       · exact Or.inr hb
+@@ -165,7 +165,7 @@ theorem _root_.Subgroup.signIndicatorHom_surjective_iff (H : Subgroup G)
+     have hxone : (⊤ : Subgroup G).signIndicatorHom hindex x = 1 := by simp
+     exact Int.units_ne_iff_eq_neg.mpr (by simp) (hxone.symm.trans hx)
+   · intro htop u
+-    obtain ⟨a, -, ha⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr htop)
++    obtain ⟨a, -, ha⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr htop)
+     rcases Int.units_eq_one_or u with rfl | rfl
+     · exact ⟨1, by simp⟩
+     · exact ⟨a, by simp [ha]⟩
+diff --git a/ZInQKernel/Contrib/TauCeti/LinearAlgebra/Determinant/Basic.lean b/ZInQKernel/Contrib/TauCeti/LinearAlgebra/Determinant/Basic.lean
+index afca272..a562b67 100644
+--- a/ZInQKernel/Contrib/TauCeti/LinearAlgebra/Determinant/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/LinearAlgebra/Determinant/Basic.lean
+@@ -173,7 +173,7 @@ theorem IsAlt.compl₁₂_self_eq_det_smul (b : Basis (Fin 2) R M) {ω : M →
+   ext x y
+   simpa only [compl₁₂_apply, smul_apply, AlternatingMap.compLinearMap_apply,
+     IsAlt.toAlternatingMap_apply, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+-    Matrix.cons_val_fin_one, _root_.smul_apply] using
++    Matrix.cons_val_fin_one, _root_.smul_apply, AlternatingMap.smul_apply] using
+     congr($(AlternatingMap.compLinearMap_eq_det_smul b halt.toAlternatingMap φ) ![x, y])
+ 
+ /-- **The multiplier of a nonzero alternating bilinear form on a rank-two module is the
 diff --git a/ZInQKernel/Contrib/TauCeti/NumberTheory/DedekindDomain/RelNorm.lean b/ZInQKernel/Contrib/TauCeti/NumberTheory/DedekindDomain/RelNorm.lean
 index 7067394..7ad989c 100644
 --- a/ZInQKernel/Contrib/TauCeti/NumberTheory/DedekindDomain/RelNorm.lean
@@ -331,6 +644,80 @@ index 89b3052..c85696d 100644
      (f : α ≃o β) {a : α} : IsCompactElement (f a) ↔ IsCompactElement a :=
    ⟨fun h ↦ by simpa using f.symm.isCompactElement h, f.isCompactElement⟩
  
+diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Additive.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Additive.lean
+index f3870c4..7e201e9 100644
+--- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Additive.lean
++++ b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Additive.lean
+@@ -284,6 +284,7 @@ theorem subsingleton_continuousCohomology_of_iso {X Y : TopRep R G} (e : X ≅ Y
+   haveI : IsIso (coeffMap e.hom n) := (continuousCohomologyFunctor R G n).map_isIso e.hom
+   (Equiv.ofBijective _ (ConcreteCategory.bijective_of_isIso (coeffMap e.hom n))).subsingleton
+ 
++set_option maxHeartbeats 1600000 in
+ variable {R G} in
+ /-- Along `e : H ≃ₜ* G` and an equivariant `f : M ≃ₗ[R] N`, the map along `e⁻¹` and `f⁻¹`
+ followed by the map along `e` and `f` is the identity of `Hⁿ(H, N)`: the composite coefficient
+diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Basic.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Basic.lean
+index 767803f..58ef539 100644
+--- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Basic.lean
+@@ -126,7 +126,7 @@ theorem inverseConjugationCochainHomotopy1 {K : Type uK} [Group K]
+   simp only [Pi.sub_apply, Pi.add_apply, cochainsMap1_apply, d0_apply, d1_apply,
+     inverseConjugationHomotopy1_apply, inverseConjugationHomotopy2_apply,
+     DistribSMul.toAddMonoidHom_apply]
+-  simp only [MonoidHom.coe_ofClass, MulAut.conj_apply, inv_inv]
++  simp only [MonoidHom.coe_coe, MulAut.conj_apply, inv_inv]
+   have hmul : g * (g⁻¹ * n * g) = n * g := by
+     simp [mul_assoc]
+   rw [hmul]
+@@ -144,7 +144,7 @@ theorem inverseConjugationCochainHomotopy2_of_isCocycle {K : Type uK} [Group K]
+   rintro ⟨n, k⟩
+   simp only [Pi.sub_apply, cochainsMap2_apply, d1_apply, inverseConjugationHomotopy2_apply,
+     DistribSMul.toAddMonoidHom_apply]
+-  simp only [MonoidHom.coe_ofClass, MulAut.conj_apply, inv_inv]
++  simp only [MonoidHom.coe_coe, MulAut.conj_apply, inv_inv]
+   have hmul : g * (g⁻¹ * n * g) = n * g := by
+     simp [mul_assoc]
+   have hmul' : g * (g⁻¹ * k * g) = k * g := by
+@@ -224,7 +224,7 @@ theorem inverseConjugationHomotopy1_spec [ContinuousConstSMul G M] (N : Subgroup
+   simpa only [Pi.sub_apply, Pi.add_apply, cochainsMap1_apply, cocyclesMap1_apply,
+     inverseConjugationHomotopy2_apply, Pi.zero_apply, sub_self, add_zero,
+     DistribSMul.toAddMonoidHom_apply, Subgroup.smul_def,
+-    MonoidHom.coe_ofClass] using congrFun h.symm n
++    MonoidHom.coe_coe] using congrFun h.symm n
+ 
+ omit [ContinuousSMul G M] in
+ /-- The degree-two bar-homotopy identity for inverse conjugation on continuous cocycles. -/
+diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Restriction.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Restriction.lean
+index 298a952..0257856 100644
+--- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Restriction.lean
++++ b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Conjugation/Restriction.lean
+@@ -91,8 +91,8 @@ theorem explicitMap1_explicitRes1_of_conj (x : H1 G M) :
+       (inverseConjugation_smul_of_eq G M U V g κ hκ f hf)
+       (explicitRes1 G M U x) = explicitRes1 G M V x := by
+   rw [explicitRes1_eq_explicitMap1, explicitRes1_eq_explicitMap1,
+-    ← AddMonoidHom.comp_apply,
+-    ← explicitMap1_comp G M U M _ _ _ _ V M _ _ _ _]
++    ← AddMonoidHom.comp_apply]
++  refine (congrArg (fun F => F x) (explicitMap1_comp G M U M _ _ _ _ V M _ _ _ _)).symm.trans ?_
+   exact congrArg (fun F => F x)
+     (explicitMap1_eq_of_conj G M V M (ContinuousMonoidHom.subgroupSubtype V)
+       ((ContinuousMonoidHom.subgroupSubtype U).comp κ) (AddMonoidHom.id M)
+@@ -126,11 +126,14 @@ theorem explicitMap2_explicitRes2_of_conj (x : H2 G M) :
+       (explicitRes2 G M U x) = explicitRes2 G M V x := by
+   induction x using QuotientAddGroup.induction_on with
+   | _ c =>
+-    rw [explicitRes2_mk, explicitMap2_mk, explicitRes2_mk, H2pi_eq_iff]
++    rw [explicitRes2_mk, explicitRes2_mk]
++    refine (explicitMap2_mk U M V M κ f _ _ _).trans (H2pi_eq_iff.2 ?_)
+     refine mem_B2_iff.2 ⟨fun v : V => inverseConjugationHomotopy2 g c v,
+       (continuous_inverseConjugationHomotopy2 g (mem_Z2_iff.1 c.property).1).comp
+         continuous_subtype_val, ?_⟩
+     funext ⟨v, w⟩
++    rw [Pi.sub_apply]
++    erw [cocyclesMap2_apply U M V M κ f]
+     simpa [cocyclesMap2_apply, cochainsMap2_apply] using
+       congrFun (cochainsMap2_res_sub_eq_d1_of_conj G M U V g f hf (κ : V →* U) hκ c).symm
+         (v, w)
 diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/ExplicitFunctoriality.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/ExplicitFunctoriality.lean
 index 50c399c..3838cfa 100644
 --- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/ExplicitFunctoriality.lean
@@ -344,6 +731,37 @@ index 50c399c..3838cfa 100644
        groupNorm_apply, Subgroup.smul_def, AddSubgroup.coe_nsmul, Pi.smul_apply,
        TauCeti.groupCohomology.sum_smul_apply_of_isCocycle₂ N hc g h]
      abel
+diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/FiveTerm.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/FiveTerm.lean
+index dda65c8..938dcd1 100644
+--- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/FiveTerm.lean
++++ b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/FiveTerm.lean
+@@ -91,9 +91,10 @@ theorem explicitRes1_mem_conjInvariants (x : H1 G M) :
+   induction x using QuotientAddGroup.induction_on with
+   | _ c =>
+     rw [explicitRes1_mk, explicitConj1_apply_eq_smul, smul_mk]
+-    simpa only [explicitRes1_mk, explicitMap1_mk] using
+-      explicitMap1_explicitRes1_of_conj G M N N g (N.inverseConjugationHom g)
+-        (by simp) (DistribSMul.toAddMonoidHom M g) (fun _ => rfl) (c : H1 G M)
++    have h := explicitMap1_explicitRes1_of_conj G M N N g (N.inverseConjugationHom g)
++      (by simp) (DistribSMul.toAddMonoidHom M g) (fun _ => rfl) (c : H1 G M)
++    rw [explicitRes1_mk] at h
++    exact (explicitMap1_mk N M N M _ _ _ _ _).symm.trans h
+ 
+ /-- Restriction in degree one, with codomain restricted to the conjugation-invariant subgroup.
+ This is the third arrow in the inflation-restriction-transgression five-term sequence. -/
+diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Functoriality.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Functoriality.lean
+index 5193815..6b5b34e 100644
+--- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Functoriality.lean
++++ b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Homological/ContCohomology/Functoriality.lean
+@@ -113,7 +113,7 @@ theorem resolutionMap_ρ_apply (f : X ⟶ Y) (n : ℕ) (g : G)
+   have h := hom_comm_apply
+     (_root_.ContinuousCohomology.resolutionMap (ContinuousMonoidHom.id G) f n) g x
+   simpa only [res, ContRepresentation.restrict_apply_apply,
+-    MonoidHom.coe_ofClass, ContinuousMonoidHom.coe_id, id_eq] using h
++    MonoidHom.coe_coe, ContinuousMonoidHom.coe_id, id_eq] using h
+ 
+ end ResolutionMaps
+ 
 diff --git a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean b/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean
 index 253fa0c..8bb2e33 100644
 --- a/ZInQKernel/Contrib/TauCeti/RepresentationTheory/Rep/ChangeOfGroup.lean
@@ -373,19 +791,6 @@ index 95e81f4..bf376e0 100644
    exact not_not.mp hv
  
  end
-diff --git a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
-index bf95d18..23c1e5f 100644
---- a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
-+++ b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
-@@ -190,7 +190,7 @@ theorem dvd_differentIdeal_iff_forall_intTrace_mem
-     I ∣ differentIdeal A B ↔ ∀ x ∈ Q, Algebra.intTrace A B x ∈ p := by
-   refine ⟨fun hdvd x hx ↦ ?_, fun htr ↦ ?_⟩
-   · by_contra hx'
--    exact not_dvd_differentIdeal_of_intTrace_notMem A I Q hIQ x hx hx' hdvd
-+    exact not_dvd_differentIdeal_of_intTrace_not_mem A I Q hIQ x hx hx' hdvd
-   let K := FractionRing A
-   let L := FractionRing B
-   have hp' : Ideal.map (algebraMap A B) p ≠ ⊥ :=
 diff --git a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different.lean b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different.lean
 index b3caf1f..28a398d 100644
 --- a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different.lean
@@ -399,6 +804,19 @@ index b3caf1f..28a398d 100644
    rw [← not_not (a := Algebra.IsSeparable (A ⧸ p) (B ⧸ P)), ne_eq, ← not_or,
      ← ramificationIdx_le_multiplicity_differentIdeal_iff A hp P]
    omega
+diff --git a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
+index bf95d18..23c1e5f 100644
+--- a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
++++ b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/Different/Basic.lean
+@@ -190,7 +190,7 @@ theorem dvd_differentIdeal_iff_forall_intTrace_mem
+     I ∣ differentIdeal A B ↔ ∀ x ∈ Q, Algebra.intTrace A B x ∈ p := by
+   refine ⟨fun hdvd x hx ↦ ?_, fun htr ↦ ?_⟩
+   · by_contra hx'
+-    exact not_dvd_differentIdeal_of_intTrace_notMem A I Q hIQ x hx hx' hdvd
++    exact not_dvd_differentIdeal_of_intTrace_not_mem A I Q hIQ x hx hx' hdvd
+   let K := FractionRing A
+   let L := FractionRing B
+   have hp' : Ideal.map (algebraMap A B) p ≠ ⊥ :=
 diff --git a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/SInteger/Factorization.lean b/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/SInteger/Factorization.lean
 index 185852f..1a42208 100644
 --- a/ZInQKernel/Contrib/TauCeti/RingTheory/DedekindDomain/SInteger/Factorization.lean
@@ -579,6 +997,19 @@ index 97bfef0..4cf1978 100644
          OpenNormalSubgroup.mem_comap]
        refine ⟨fun h x hx => ?_, fun h _ hg => h hg⟩
        obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective N x
+diff --git a/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Module/Quotient.lean b/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Module/Quotient.lean
+index 8fd5ae5..bdfb512 100644
+--- a/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Module/Quotient.lean
++++ b/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Module/Quotient.lean
+@@ -7,7 +7,7 @@ Authors: The Tau Ceti contributors
+ module
+ 
+ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+-public import Mathlib.Topology.Algebra.Module.Equiv.Basic
++public import Mathlib.Topology.Algebra.Module.Equiv
+ 
+ /-!
+ # Quotients of topological modules
 diff --git a/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Nonarchimedean/AdicTopology.lean b/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Nonarchimedean/AdicTopology.lean
 index 9e451fd..eb5d889 100644
 --- a/ZInQKernel/Contrib/TauCeti/Topology/Algebra/Nonarchimedean/AdicTopology.lean
@@ -593,71 +1024,78 @@ index 9e451fd..eb5d889 100644
  /-- A ring whose topology is the `I`-adic one is also `J`-adic for every finitely generated ideal
  `J` with the same radical as the finitely generated ideal `I`: each power of either ideal contains
 diff --git a/ZInQKernel/Model/Field/Basic.lean b/ZInQKernel/Model/Field/Basic.lean
-index 623f68d..cb3b9c0 100644
+index 623f68d..089e4f2 100644
 --- a/ZInQKernel/Model/Field/Basic.lean
 +++ b/ZInQKernel/Model/Field/Basic.lean
-@@ -132,64 +132,4 @@ theorem epsilon_eq : epsilon = 1 + sqrt2 := by
- theorem delta_eq : delta = 3 - sqrt2 := by
-   ext <;> simp [delta, sqrt2]
+@@ -1,4 +1,5 @@
+ import ZInQKernel.Hypotheses.MordellWeil
++import ZInQBridge.MathlibPort.QuadraticAlgebraInt
  
--/-! ### The order `ℤ[s]` -/
--
--theorem not_isSquare_eight : ¬ IsSquare (8 : ℤ) := by
--  rintro ⟨r, hr⟩
--  have h1 : r.natAbs * r.natAbs = 8 := by
--    have := congrArg Int.natAbs hr; simpa [Int.natAbs_mul] using this.symm
--  have h2 : r.natAbs ≤ 3 := by nlinarith
--  interval_cases r.natAbs <;> omega
--
--instance : Fact (¬ IsSquare (QuadraticAlgebra.discr (2 : ℤ) 0)) :=
--  ⟨by rw [QuadraticAlgebra.discr_def]; exact not_isSquare_eight⟩
--
--/-- `ℤ[s] = ℤ[√2]`, an order of `K₀` (its ring of integers). -/
--abbrev Zs : Type := QuadraticAlgebra ℤ 2 0
--
--example : IsDomain Zs := inferInstance
--
--/-- `ℤ[s] ⊆ K₀`. Mathlib's instance is stated for `QuadraticAlgebra ℚ ↑2 ↑0` (with integer
--casts), which is `K₀` only up to unfolding the casts. -/
--noncomputable instance : Algebra Zs K0 :=
--  inferInstanceAs (Algebra (QuadraticAlgebra ℤ 2 0) (QuadraticAlgebra ℚ ((2 : ℤ) : ℚ) ((0 : ℤ) : ℚ)))
--
--instance : IsFractionRing Zs K0 :=
--  inferInstanceAs
--    (IsFractionRing (QuadraticAlgebra ℤ 2 0) (QuadraticAlgebra ℚ ((2 : ℤ) : ℚ) ((0 : ℤ) : ℚ)))
--
--/-- The inclusion `ℤ[s] → K₀`. -/
--noncomputable abbrev Zs.toK0 : Zs →+* K0 := algebraMap Zs K0
--
--@[simp] theorem Zs.toK0_re (z : Zs) : (Zs.toK0 z).re = z.re := rfl
--@[simp] theorem Zs.toK0_im (z : Zs) : (Zs.toK0 z).im = z.im := rfl
--
--theorem Zs.toK0_injective : Function.Injective Zs.toK0 :=
--  IsFractionRing.injective Zs K0
--
--theorem toK0_ne_zero {a : Zs} (ha : a ≠ 0) : Zs.toK0 a ≠ 0 :=
--  (map_ne_zero_iff _ Zs.toK0_injective).mpr ha
--
--theorem toK0_star (z : Zs) : Zs.toK0 (star z) = star (Zs.toK0 z) := by
--  ext <;> simp
--
--/-- `s` in `ℤ[s]`. -/
--def sqrt2Z : Zs := ⟨0, 1⟩
--/-- `d = 75 - 53 s` in `ℤ[s]`. -/
--def genDZ : Zs := ⟨75, -53⟩
--/-- `ε = 1 + s` in `ℤ[s]`. -/
--def epsilonZ : Zs := ⟨1, 1⟩
--/-- `δ = 3 - s` in `ℤ[s]`. -/
--def deltaZ : Zs := ⟨3, -1⟩
--
--@[simp] theorem toK0_sqrt2Z : Zs.toK0 sqrt2Z = sqrt2 := by ext <;> simp [sqrt2Z, sqrt2]
--@[simp] theorem toK0_genDZ : Zs.toK0 genDZ = genD := by ext <;> simp [genDZ, genD]
--@[simp] theorem toK0_epsilonZ : Zs.toK0 epsilonZ = epsilon := by ext <;> simp [epsilonZ, epsilon]
--@[simp] theorem toK0_deltaZ : Zs.toK0 deltaZ = delta := by ext <;> simp [deltaZ, delta]
--
--/-- `K₀` is the fraction field of `ℤ[s]`: every element is `a / b` with `a, b ∈ ℤ[s]`, `b ≠ 0`. -/
--theorem exists_eq_div_Zs (z : K0) : ∃ a b : Zs, b ≠ 0 ∧ z = Zs.toK0 a / Zs.toK0 b := by
--  obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := Zs) z
--  exact ⟨a, b, nonZeroDivisors.ne_zero hb, rfl⟩
--
- end ZInQ
+ /-!
+ # The field `K₀ = ℚ(√2)` and the ring `ℤ[√2]`
+diff --git a/ZInQKernel/Multiplication/Certificate/ConstantsProperties.lean b/ZInQKernel/Multiplication/Certificate/ConstantsProperties.lean
+index 74eda21..6a9ed23 100644
+--- a/ZInQKernel/Multiplication/Certificate/ConstantsProperties.lean
++++ b/ZInQKernel/Multiplication/Certificate/ConstantsProperties.lean
+@@ -138,7 +138,7 @@ theorem sixContact_at_Smul (hH : SixContactMin) {u : ℚ} (hu : u ∉ contactSet
+   have hD : (1 : ℝ) ≤ heightD := by
+     exact_mod_cast le_trans (by norm_num) Compiler.Precision.ten_pow_twelve_le_heightD
+   exact (hH u hu).trans (mul_le_mul_of_nonneg_right
+-    (heightH6_mono_of_one_le hD S_mul_admissible.2.2.1) (by positivity))
++    (heightH6_mono_of_one_le hD S_mul_admissible.2.2.1) (pow_nonneg (Nat.cast_nonneg _) 24))
+ 
+ /-! ### Item 3 -/
+ 
+diff --git a/ZInQKernel/Multiplication/Completeness/AP/LemmaP.lean b/ZInQKernel/Multiplication/Completeness/AP/LemmaP.lean
+index ca13e16..e998276 100644
+--- a/ZInQKernel/Multiplication/Completeness/AP/LemmaP.lean
++++ b/ZInQKernel/Multiplication/Completeness/AP/LemmaP.lean
+@@ -214,12 +214,14 @@ theorem exists_int_div_pow_near {p : ℕ} [hp : Fact p.Prime] (x : ℚ_[p]) {ε
+   set y : ℚ_[p] := (p : ℚ_[p]) ^ k * x with hy
+   have hy1 : ‖y‖ ≤ 1 := by
+     rw [hy, norm_mul, hnpk, inv_mul_le_iff₀ hpkpos, mul_one]; exact hk.le
+-  obtain ⟨m, hm⟩ := PadicInt.denseRange_intCast.exists_dist_lt (Padic.lift y hy1)
++  let yz : ℤ_[p] := ⟨y, hy1⟩
++  have hyz : (yz : ℚ_[p]) = y := rfl
++  obtain ⟨m, hm⟩ := PadicInt.denseRange_intCast.exists_dist_lt yz
+     (show 0 < ε / (p : ℝ) ^ k from div_pos hε hpkpos)
+   refine ⟨m, k, ?_⟩
+   have hm' : ‖y - (m : ℚ_[p])‖ < ε / (p : ℝ) ^ k := by
+     rw [dist_eq_norm, PadicInt.norm_def] at hm
+-    simpa using hm
++    simpa [hyz] using hm
+   have : x - (m : ℚ_[p]) / (p : ℚ_[p]) ^ k = (y - m) / (p : ℚ_[p]) ^ k := by
+     rw [hy]; field_simp
+   rw [this, norm_div, hnpk, div_inv_eq_mul]
+diff --git a/ZInQKernel/Multiplication/Local/PrimesAbove.lean b/ZInQKernel/Multiplication/Local/PrimesAbove.lean
+index c60dbef..fcfd39b 100644
+--- a/ZInQKernel/Multiplication/Local/PrimesAbove.lean
++++ b/ZInQKernel/Multiplication/Local/PrimesAbove.lean
+@@ -218,9 +218,11 @@ theorem primeP_inert (hsq : ¬ IsSquare (2 : ZMod p)) :
+   have hP : (Ideal.span {(p : Zs)}).IsPrime := (Ideal.span_singleton_prime hprime.ne_zero).mpr hprime
+   refine ⟨hP, ?_, ?_, ?_⟩
+   · rw [← Submodule.cardQuot_apply, ← Ideal.absNorm_apply, Ideal.absNorm_span_singleton]
++    have hnorm : Algebra.norm ℤ (algebraMap ℤ Zs (p : ℤ)) = (p : ℤ) ^ 2 := by
++      rw [Algebra.norm_algebraMap, QuadraticAlgebra.finrank_eq_two]
+     have : (p : Zs) = algebraMap ℤ Zs (p : ℤ) := by simp
+-    rw [this, Algebra.norm_algebraMap, QuadraticAlgebra.finrank_eq_two]
+-    simp
++    rw [this]
++    exact (congrArg Int.natAbs hnorm).trans (by simp [Int.natAbs_pow])
+   · rw [Ideal.map_span, Set.image_singleton, map_natCast]
+   · intro P hP' hpP
+     have hmax : (Ideal.span {(p : Zs)}).IsMaximal :=
+diff --git a/ZInQKernel/Size/Constants/T.lean b/ZInQKernel/Size/Constants/T.lean
+index 1419560..73b606d 100644
+--- a/ZInQKernel/Size/Constants/T.lean
++++ b/ZInQKernel/Size/Constants/T.lean
+@@ -181,7 +181,8 @@ theorem closedT_lt_of {d g : ℕ} (hd : 2 ^ 2 ^ 8008 < d) (hd' : d < 2 ^ 2 ^ 901
+   have hE : 2210 * g ^ 2 * d ^ 3 < d ^ 4 :=
+     calc 2210 * g ^ 2 * d ^ 3 < d * d ^ 3 := Nat.mul_lt_mul_of_pos_right hC (natPow_pos hd0 3)
+       _ = d ^ 4 := by ring
+-  have hEpos : 2210 * g ^ 2 * d ^ 3 ≠ 0 := by positivity
++  have hEpos : 2210 * g ^ 2 * d ^ 3 ≠ 0 :=
++    Nat.mul_ne_zero (Nat.mul_ne_zero (by decide) (pow_ne_zero 2 hg0.ne')) (pow_ne_zero 3 hd0.ne')
+   have hDE : d * (2210 * g ^ 2 * d ^ 3) < d ^ 5 :=
+     calc d * (2210 * g ^ 2 * d ^ 3) < d * d ^ 4 := Nat.mul_lt_mul_of_pos_left hE hd0
+       _ = d ^ 5 := by ring

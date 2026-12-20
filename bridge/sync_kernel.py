@@ -2,13 +2,15 @@
 """Write bridge/kernel-src/: the kernel modules the bridge imports, adapted to Lean 4.34.1.
 
 The bridge is compiled with Lean 4.34.1 and the Mathlib that openai/math pins; the kernel is on Lean 4.35.0. This
-script starts from the imports of the files under bridge/ZInQBridge/, follows them through ../ZInQKernel/ and through
-the upstream helper snapshot ../lean/ZInQ/ that some kernel modules import, applies kernel-4.34.1.patch to the files it
-names, and makes kernel-src/ hold exactly the modules reached. It stops if a hunk of the patch no longer matches the
-source text line for line, or if the patch names a file the bridge does not import.
+script starts from the imports of the files under bridge/ZInQBridge/, follows them through ../ZInQKernel/, through
+the upstream helper snapshot ../lean/ZInQ/ and through the vendored Green-Tao proof ../ThirdParty/GreenTao/ that some
+kernel modules import, applies kernel-4.34.1.patch to the files it names, and makes kernel-src/ hold exactly the
+modules reached. It stops if a hunk of the patch no longer matches the source text line for line, or if the patch
+names a file the bridge does not import.
 
 A file is named by its module path in kernel-src/ and in the patch: `ZInQKernel/Foo.lean` for the kernel's
-`ZInQKernel/Foo.lean`, and `ZInQ/Foo.lean` for the snapshot's `lean/ZInQ/Foo.lean`.
+`ZInQKernel/Foo.lean`, `ZInQ/Foo.lean` for the snapshot's `lean/ZInQ/Foo.lean`, and `Submission/Foo.lean` for the
+vendored `ThirdParty/GreenTao/Submission/Foo.lean`.
 """
 import re
 import sys
@@ -18,7 +20,15 @@ BRIDGE = Path(__file__).resolve().parent
 KERNEL_ROOT = BRIDGE.parent
 OUT = BRIDGE / "kernel-src"
 # The first component of a module name, and the folder of the repository that holds its files.
-SOURCES = {"ZInQKernel": KERNEL_ROOT, "ZInQ": KERNEL_ROOT / "lean"}
+SOURCES = {
+    "ZInQKernel": KERNEL_ROOT,
+    "ZInQ": KERNEL_ROOT / "lean",
+    "Submission": KERNEL_ROOT / "ThirdParty" / "GreenTao",
+    "ChallengeDeps": KERNEL_ROOT / "ThirdParty" / "GreenTao",
+}
+# Of these, the names that are themselves a module with a file (`Submission.lean`, `ChallengeDeps.lean`). The
+# kernel's root file `ZInQKernel.lean` imports every part of the kernel and is never copied.
+ROOT_MODULES = {"Submission", "ChallengeDeps"}
 PATCH = BRIDGE / "kernel-4.34.1.patch"
 
 IMPORT = re.compile(r"(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)$")
@@ -97,7 +107,7 @@ def main():
         module = queue.pop()
         path = module.replace(".", "/") + ".lean"
         top = module.split(".")[0]
-        if top not in SOURCES or top == module or path in files:
+        if top not in SOURCES or (top == module and top not in ROOT_MODULES) or path in files:
             continue
         source = SOURCES[top] / path
         if not source.is_file():
