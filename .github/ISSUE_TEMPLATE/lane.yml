@@ -1,5 +1,5 @@
 name: Lane (project work item)
-description: One unit of parallel work with a single owner and a declared footprint (docs/one-proof/LANES.md).
+description: One unit of parallel work with a single owner and a declared footprint (scratch work/original/docs/one-proof/LANES.md).
 title: "Lane: "
 body:
   - type: input
@@ -14,14 +14,14 @@ body:
     attributes:
       label: Writes
       description: Directories and files this lane creates or changes. New Lean goes in new files under one directory.
-      placeholder: ZInQKernel/Contrib/OneProof/<Lane>/
+      placeholder: scratch work/original/ZInQKernel/Contrib/OneProof/<Lane>/
     validations:
       required: true
   - type: textarea
     id: rows
     attributes:
       label: Board rows changed
-      description: Fields of docs/one-proof/OPEN.md this lane discharges, removes or renames (none, if none).
+      description: Fields of scratch work/original/docs/one-proof/OPEN.md this lane discharges, removes or renames (none, if none).
     validations:
       required: true
   - type: input

@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+defaults:
+  run:
+    working-directory: scratch work/original
+
 permissions:
   contents: read
 
@@ -34,7 +38,7 @@ jobs:
         if: always()
         with:
           name: construction-checks
-          path: build/construction-checks.json
+          path: scratch work/original/build/construction-checks.json
 
   paper:
     name: Paper build
@@ -47,14 +51,14 @@ jobs:
           python-version: '3.12.14'
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: .cache/tectonic
+          path: scratch work/original/.cache/tectonic
           key: tectonic-${{ runner.os }}-0.17.0-6ffe055852f8faf66
       - run: python scripts/build_paper.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: paper-build
-          path: build/paper/
+          path: scratch work/original/build/paper/
 
   lean:
     name: Accepted Lean helpers and axiom audit
@@ -79,7 +83,7 @@ jobs:
       # Fetch upstream artifacts directly. Archiving the entire toolchain and
       # Mathlib tree again can exhaust the runner's disk during cache saving.
       - name: Fetch pinned dependency cache
-        working-directory: lean
+        working-directory: scratch work/original/lean
         run: lake exe cache get
       - name: Build every helper from fresh project artifacts and audit axioms
         run: python scripts/check_lean.py --build --output build/lean-ci
@@ -88,5 +92,5 @@ jobs:
         with:
           name: lean-audit
           path: |
-            build/lean-ci/*.json
-            build/lean-ci/*.log
+            scratch work/original/build/lean-ci/*.json
+            scratch work/original/build/lean-ci/*.log

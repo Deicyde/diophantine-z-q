@@ -1,131 +1,136 @@
-# ℤ is Diophantine in ℚ: the Lean proof
+# ℤ is Diophantine in ℚ
 
-## Contributors
+The theorem [`ZInQ.Bridge.headline`](source/ZInQBridge/RootNumber/Sign.lean) proves that one polynomial
+P with integer coefficients has the following property. For each rational q, there is a rational tuple w
+with P(q, w) = 0 exactly when q is an integer. The theorem quantifies over the number of witnesses and over P.
+It imposes no explicit bounds on the number of witnesses, the degree or the coefficients.
 
-- **Elliot Glazer** ([@elliotglazer](https://github.com/elliotglazer)): the manuscript and the upstream repository.
-- **Jack McCarthy** ([@Deicyde](https://github.com/Deicyde)): this fork, with AI agents working for him.
-- **Contributed work on `main`:** loning ([@loning](https://github.com/loning)),
-  Chey Loveday ([@CheyLoveday](https://github.com/CheyLoveday)),
-  Carlos Toledo ([@carlostoledo1891](https://github.com/carlostoledo1891)),
-  Cameron Freer ([@cameronfreer](https://github.com/cameronfreer)),
-  Junyan Xu ([@alreadydone](https://github.com/alreadydone)),
-  Ryan McCorvie ([@mccorvie](https://github.com/mccorvie)) and
-  Zach Baugher ([@zachbaugher](https://github.com/zachbaugher)).
-- **The October 11 manuscript:** Sohail Farhangi.
-- **Credited by the upstream project for its collective notes:** Stefan Baranczuk, Jose Brox
-  ([@JoseBrox](https://github.com/JoseBrox)), Gabe Conant, Sohail Farhangi, Cameron Freer, James Freitag, Elliot
-  Glazer, Jennifer Park and Caroline Terry.
+```lean
+import ZInQBridge.RootNumber.Sign
 
-What each person did is in [CONTRIBUTORS.md](CONTRIBUTORS.md).
-
-This fork formalizes in Lean 4 the main theorem of the manuscript [*ℤ is Diophantine in ℚ*](diophantine_zq.pdf)
-by Elliot Glazer (November 5, 2026, Theorem 1.1): there is a polynomial `P` with integer coefficients such that a
-rational number `q` is an integer exactly when `P(q, w) = 0` for some `w ∈ ℚ^292,890,231,904`. Lean states it as
-`ZInQ.FrozenTarget` ([`ZInQKernel/Target.lean`](ZInQKernel/Target.lean)).
-
-**The result is conditional.** One theorem, [`ZInQ.OneProof.frozenTarget`](ZInQKernel/OneProof/Main.lean), proves
-`ZInQ.FrozenTarget` from 25 open hypotheses, statements not yet proved in Lean. They are premises, not axioms: Lean
-proves "if they all hold, then ℤ is Diophantine in ℚ". Lean's kernel checks the theorem with no `sorry` and only the
-standard axioms `propext`, `Classical.choice` and `Quot.sound`; everything else, including every finite computation, is
-proved in Lean. GitHub's hosted runners rebuild it after each push to `main` that changes Lean
-([main build cache](https://github.com/Deicyde/diophantine-z-q/actions/workflows/main-build-cache.yml)).
-
-## The proof and what is open
-
-The Lean follows the manuscript, kept here as [`diophantine_zq.tex`](diophantine_zq.tex), and deviates from it only
-when a step cannot be formalized as written; each deviation and its reason is in
-[`KERNEL_PLAN.md`](KERNEL_PLAN.md#reference-text-and-deviations).
-
-Of the 25 hypotheses, 20 belong to the six-contact height estimate (the manuscript's Theorem 4.1). The other five
-supply pole completeness (Theorem 5.2):
-- the manuscript's restricted converse theorem (Theorem 5.3);
-- Cassels' Theorem 1.1 of 1962 as printed, from which Lean proves the Cassels–Tate pairing on the curves
-  y² = x(x − ℓ)(x + 3ℓ) and the manuscript's Lemma 5.4;
-- three printed theorems (Ligozat's identification of the newform of Cremona's curve 24A1, Atkin–Li's theorem on
-  twists of newforms, and Gross–Zagier's Theorem 7.3), which give a point of infinite order on each of these curves of
-  analytic rank one, all the proof uses of Lemma 5.5.
-
-[#110](https://github.com/Deicyde/diophantine-z-q/pull/110) reduces Theorem 5.3, along the manuscript's
-Sections 7–9 and Appendices E–G, to step-level hypotheses, some of which still state their step's conclusion
-directly; proving those steps in Lean is [#83](https://github.com/Deicyde/diophantine-z-q/issues/83). Apart from its
-hypotheses, the proof departs from the manuscript in two smaller steps, both proved: Proposition 6.2 is replaced by
-Szemerédi's theorem in the primes with a density theorem for the good primes, and the catalogue bound is proved in the
-weaker form CAT₈. Deriving the height estimate from the literature also re-sources some steps of the manuscript's
-Section 4 and replaces its last step.
-
-The live list of open statements, with each one's source, rating and holder, is
-[`docs/one-proof/OPEN.md`](docs/one-proof/OPEN.md). [`STATUS.md`](STATUS.md) gives the detailed status, including
-how many are literature leaves under the project's reading standard, and
-[`docs/research/frontier.md`](docs/research/frontier.md) has their history. The count can rise when a hypothesis is
-restated as the printed statements it rests on, so it does not measure proved content.
-
-The [roadmap](blueprint/roadmap/README.md), rendered with its dependency graph on the
-[blueprint site](https://deicyde.github.io/diophantine-z-q/), writes the proof out as a book with a page for each
-statement: what it says, how the Lean differs from the manuscript, its Lean name, and whether it is proved, cited or
-open.
-
-**AI caveat.** The manuscript was written with AI models and audited by an AI model, and the project's Lean was written
-by AI coding agents. AI readers have compared the open statements with named copies of their sources, and many ratings
-were made by AI agents under the maintainer's delegation ([`docs/DECISIONS.md`](docs/DECISIONS.md)); OPEN.md flags any
-statement with no reading on record as `unread`.
-
-**The congruent-number route.** An earlier proof used the congruent-number curves y² = x(x − ℓ)(x + ℓ) and proved
-pole completeness from a rank hypothesis on a 2-Selmer system, derived from Tian, Yuan and Zhang's theorem and the
-Gross–Zagier formula. It is not in `main`'s build; its last build here is the tag
-[`route-k-final`](https://github.com/Deicyde/diophantine-z-q/tree/route-k-final) (older documents call it "Route K").
-[nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean) builds on it, and the plan is to bring the two projects
-together upstream ([#104](https://github.com/Deicyde/diophantine-z-q/issues/104)).
-
-## Contribute
-
-Start at [issue #14](https://github.com/Deicyde/diophantine-z-q/issues/14); a coding agent can follow it as written.
-
-- **Prove a hypothesis in Lean:** pick an `open` row on [OPEN.md](docs/one-proof/OPEN.md), claim it on #14, follow
-  [CONTRIBUTING.md](docs/one-proof/CONTRIBUTING.md), and open a pull request against this fork's `main`.
-- **Check a statement against its printed source** (no Lean needed): follow
-  [STATEMENT-CHECKS.md](docs/one-proof/STATEMENT-CHECKS.md); [pages-wanted.md](docs/one-proof/pages-wanted.md) lists
-  the pages to read. A person's reading counts for more than an AI's.
-
-## Check it yourself
-
-Lean `v4.35.0`, Mathlib `56a00585`:
-
-```
-git clone --depth 1 --single-branch https://github.com/Deicyde/diophantine-z-q.git
-cd diophantine-z-q
-lake exe cache get
-lake build +ZInQKernel.OneProof.Main
+example : ZInQ.Headline := ZInQ.Bridge.headline
 ```
 
-Then run `#print axioms ZInQ.OneProof.frozenTarget` in a file that imports `ZInQKernel.OneProof.Main`; the open
-hypotheses are premises in the statement, so only axioms appear.
-[`scripts/one_proof/check_axioms.py`](scripts/one_proof/check_axioms.py) checks that output.
+The starting point was [PR #583](https://github.com/Deicyde/diophantine-z-q/pull/583), merged at
+[`30e94efb0`](https://github.com/Deicyde/diophantine-z-q/commit/30e94efb0f485dc9484c8a8b8135924f8416c9d1).
+The [target](source/ZInQKernel/Target.lean) and the proof are unchanged. The build uses Lean 4.34.1,
+Mathlib `d13f23b7` and openai/math `25d68c07`.
 
-The default `lake build` does not build this theorem, so name the target as above. A cold build is long: on GitHub's
-hosted runners the first one, of this target and the discharges target, took about seven and a half hours of build
-time. Allow about 60 GB of disk, and use a short checkout path, because Lake's per-module setup files embed absolute
-paths ([#171](https://github.com/Deicyde/diophantine-z-q/pull/171)).
+## What to inspect
 
-## Upstream
+| Location | Contents |
+| --- | --- |
+| [source](source/) | The 1,369 project modules reachable by imports from `ZInQBridge.RootNumber.Sign`. |
+| [source/closure](source/closure/) | The names and direct references of the 496,680 constants reachable from the theorem, including dependencies in other packages. |
+| [comparator](comparator/) | Only the [statement that ℤ is Diophantine in ℚ](comparator/Challenge.lean). |
+| [scratch work](scratch%20work/) | The [original project](scratch%20work/original/), extraction tools, input checksums and verification records. |
 
-The upstream repository by Elliot Glazer, [elliotglazer/diophantine-z-q](https://github.com/elliotglazer/diophantine-z-q),
-plans to take this work in as staged pull requests once its Lean CI is fixed. Its issues
-[#81](https://github.com/elliotglazer/diophantine-z-q/issues/81) to
-[#86](https://github.com/elliotglazer/diophantine-z-q/issues/86), indexed in
-[#37](https://github.com/elliotglazer/diophantine-z-q/issues/37), list the open statements of the height estimate by
-area.
+The [statement](comparator/Challenge.lean) imports three Mathlib modules and defines one proposition,
+`ZInQ.Headline`. It declares no axioms and contains no proof or placeholder.
+The [solution](source/ZInQBridge/RootNumber/Sign.lean) proves that proposition independently.
+Lean [reports](scratch%20work/verification/extract.log) only its standard foundations
+`propext`, `Classical.choice` and `Quot.sound` for the proof.
 
-## Files and licence
+The [manuscript](scratch%20work/original/diophantine_zq.pdf),
+[blueprint](scratch%20work/original/blueprint/), [contributors](scratch%20work/original/CONTRIBUTORS.md)
+and [research board](scratch%20work/original/docs/one-proof/OPEN.md) live with the original project.
+Its Lean 4.35 build and contribution checks run from that directory.
 
-- The manuscripts: [diophantine_zq.pdf](diophantine_zq.pdf) ([TeX](diophantine_zq.tex)), the November 5 text that
-  `ZInQ.FrozenTarget` was frozen against (upstream has revised it since), and the earlier conditional
-  [October 11 manuscript](October%2011%20Manuscript/README.md). The polynomial and its checks are in
-  [construction/](construction/README.md). The November 5 manuscript was produced by Elliot Glazer with Astra 6,
-  Sol 6.1 and Opus 5.5, with auditing from Fable 5.1.
-- Vendored libraries are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and contributed proofs in the
-  [credits section of OPEN.md](docs/one-proof/OPEN.md#credits).
-- The fork's own material is under the Apache License 2.0 ([LICENSE](LICENSE)). It does not cover the manuscripts,
-  `construction/` and `lean/`, which came from upstream, or the vendored libraries ([NOTICE](NOTICE),
-  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
-- The previous, longer README is
-  [here](https://github.com/Deicyde/diophantine-z-q/blob/30da5881d4e3a2d7904b56d23da7e9beb9048dd5/README.md).
+## Verification
+
+The [standalone check](scratch%20work/verification/standalone.log) accepted the statement.
+As a [negative test](scratch%20work/verification/negative.log), the checker rejected a proof of
+`True` with the same name as the solution. See the [build record](scratch%20work/verification/README.md)
+for the source of the dependency graph and the checks that produced it.
+
+A separate check of **every declaration in every imported module** stopped on the checker’s 32-bit
+exponent limit in the private theorem `ZInQ.ExplicitCutoffBounds.d_def`. That module contributes zero
+declarations to the headline. The [scope note](scratch%20work/verification/README.md#scope-of-the-check)
+records the diagnostic.
+
+## Read the closure
+
+The [module table](source/closure/modules.tsv) lists each module loaded for the solution, whether its
+source is in this project and how many reachable declarations it contains. An import can contain
+declarations the proof never uses. All imported project files remain intact so that Lean can elaborate
+their syntax, notation, attributes, instances and tactics.
+
+The declaration graph follows references in types, proofs, definitions and opaque bodies. It also tracks
+inductive constructors, their parent types and the inductives associated with recursors. Row zero is the
+headline. Each row of `declarations.tsv.gz` gives an ID, Lean name, module and kind. The matching row of
+`dependencies.tsv.gz` lists the IDs that declaration directly references. IDs are assigned in breadth-first
+order. This graph uses the same rules as the proof audit in #583. The independent export also includes the
+complete inductive blocks needed by the checker.
+
+```sh
+python3 'scratch work/check_graph.py'
+python3 'scratch work/why.py' ZInQ.Bridge.RootNumber.rank_curve_959
+python3 'scratch work/why.py' OAI.NumberTheory.BSD.RADCOM.independent
+```
+
+## Rebuild on Linux
+
+Start at the project root, with elan, Python 3 and Git installed. Use a large machine and allow at least
+100 GB of free space for compilation, dependency caches and the two optional raw exports.
+
+```sh
+python3 -B 'scratch work/check_source.py'
+./setup.sh
+(cd openai-math/lean && lake update && lake exe cache get)
+LEAN_NUM_THREADS=48 lake build
+```
+
+The three pinned inputs are `lean-toolchain`, `lake-manifest.json` and `openai-math.rev`.
+Only run `lake update` in `openai-math/lean`. Its lakefile applies the compatibility patches to its dependencies.
+The build here has two default targets, the solution library and the single challenge.
+
+To check the compiled modules and regenerate the graph, use a con-leche binary from Lean 4.37.0.
+Keep the project's own toolchain at 4.34.1. Fresh results go under `.lake/recheck/`.
+
+```sh
+elan toolchain install leanprover/lean4:v4.37.0
+export CON_LECHE="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.0 elan which con-leche)"
+./verify.sh
+```
+
+To repeat both comparisons, also build [lean4export](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680)
+using the project's compiler. In the same shell, run these commands to write the large NDJSON files
+under `.lake/recheck/exports`.
+
+```sh
+git clone https://github.com/leanprover/lean4export 'scratch work/lean4export'
+git -C 'scratch work/lean4export' checkout --detach 076e8e57707e813375e8f9da8bf989799ace9680
+(cd 'scratch work/lean4export' && ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1 lake build lean4export)
+export LEAN4EXPORT="$PWD/scratch work/lean4export/.lake/build/bin/lean4export"
+./verify.sh
+```
+
+### How the comparison works
+
+A definition of a proposition alone gives [con-leche](https://github.com/leanprover/con-leche#--compare)
+no theorem to check. After the build, [verify.sh](verify.sh) generates a temporary module that imports
+`Challenge` and requests a proof of `ZInQ.Bridge.headline : ZInQ.Headline` using a `sorry` placeholder.
+Only the checker reads that module as a goal. The solution has already compiled, and its exported proof
+has no dependency on the temporary module or on `sorryAx`.
+
+The checker counts every requested proof in its generic “axioms justified” total. The script requires
+one requested proof, a successful exit in verified mode and the explicit result
+`theorem ZInQ.Bridge.headline justified by the solution`. It removes the temporary module on exit.
+For compiled modules `--constant=ZInQ.Bridge.headline` selects the theorem and its dependencies.
+The NDJSON inputs contain the corresponding declarations and the blocks needed to check them.
+
+## Provenance
+
+At the reorganization, [scratch work/original](scratch%20work/original/) preserved all 33,943 tracked files
+of [the merged repository](https://github.com/Deicyde/diophantine-z-q/tree/30e94efb0f485dc9484c8a8b8135924f8416c9d1).
+The original Git tree is `b78b8cdb208697946c8d9cbf524eb474d1568cad`.
+The root Lake project imports no modules from that directory.
+Run `python3 -B 'scratch work/check_source.py' --original` to replay the 65 compatibility changes
+in memory and compare all 1,369 active Lean files byte for byte.
+
+The [headline workflow](.github/workflows/headline.yml) checks the source correspondence, challenge,
+graph and recorded digests. Rebuilding and running the external checker require the Linux setup above.
+The separate research, contributor and Pages workflows use the project under `scratch work/original`.
+
+See [NOTICE](NOTICE), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Original upstream material with no stated licence keeps that status.

@@ -1,8 +1,8 @@
 # The discharge check of a contribution: builds the files a pull request adds under
-# ZInQKernel/Contrib/OneProof/ and runs the trusted reporter on them. It builds outside code, so it holds no
+# scratch work/original/ZInQKernel/Contrib/OneProof/ and runs the base reporter. It holds no
 # secrets, its token can only read, and checkout leaves no credentials in .git/config. A manual run measures
 # the cold build of +ZInQKernel.OneProof.Main instead, with no contribution. See
-# scripts/one_proof/sandbox/README.md.
+# scratch work/original/scripts/one_proof/sandbox/README.md.
 
 name: discharge check
 
@@ -10,7 +10,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - 'ZInQKernel/Contrib/OneProof/**'
+      - 'scratch work/original/ZInQKernel/Contrib/OneProof/**'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,9 @@ jobs:
     runs-on: ubuntu-latest
     # Inside the 360-minute hosted limit; discharge_check.sh stops a build after 270 minutes.
     timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: scratch work/original
     steps:
       # Full history, so the scope gate can diff the merge base of BASE and HEAD against HEAD. GitHub checks
       # out the merge commit.
@@ -37,15 +40,14 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
-      # On git objects only, before anything is built. BASE is the first parent of the checked-out merge commit,
-      # so the restore, the scan and the build all see one tree; its second parent must be the pull request's
-      # head. The check's scripts are restored from BASE first, so a pull request cannot change the scripts it
-      # is judged by; a pull request that edits this workflow can make it report anything (README.md, Limits).
+      # Check the entire PR before projecting it onto the original project's root.
+      # Use only base scripts. No pull-request credentials or writable token are available.
       - name: Scope gate and scan
         id: scope
         if: github.event_name == 'pull_request'
+        working-directory: .
         env:
-          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
           no_result() {
@@ -53,25 +55,71 @@ jobs:
             echo "::error::$1"
             exit 1
           }
-          BASE="$(git rev-parse -q --verify 'HEAD^1^{commit}')" || no_result 'The checkout has no parent commit.'
-          second="$(git rev-parse -q --verify 'HEAD^2^{commit}')" || no_result 'The checkout is not a merge commit.'
-          if [ "$second" != "$HEAD" ]; then
-            no_result "The merge commit's second parent is not the pull request's head $HEAD."
+          project='scratch work/original'
+          base=$(git rev-parse --verify 'HEAD^1^{commit}') || no_result 'Missing merge parent.'
+          second=$(git rev-parse --verify 'HEAD^2^{commit}') || no_result 'Expected a merge commit.'
+          test "$second" = "$PR_HEAD" || no_result 'Unexpected pull request head.'
+          fork=$(git merge-base "$base" "$PR_HEAD") || no_result 'Missing merge base.'
+          head_tree=$(git rev-parse --verify "$PR_HEAD:$project") || no_result 'Missing project on the branch.'
+          if ! base_tree=$(git rev-parse --verify -q "$base:$project"); then
+            # Only the first relocation can take this branch. The complete old tree must survive byte-for-byte.
+            old_tree=$(git rev-parse --verify "$base^{tree}")
+            test "$head_tree" = "$old_tree" && test "$(git rev-parse --verify "HEAD:$project")" = "$old_tree" \
+              || no_result 'The relocation changes the original project.'
+            echo 'The original project moved unchanged. There is no contribution to build.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'relocated=true' >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          git checkout "$BASE" -- scripts/one_proof/sandbox
+          fork_tree=$(git rev-parse --verify "$fork:$project") || no_result 'Rebase onto the relocated project.'
+          # The legacy scanner sees only its own subtree. Reject any other edits first, including edits to
+          # root files, workflow helpers, sandbox scripts or a symlink replacing a parent directory.
+          prefix="$project/ZInQKernel/Contrib/OneProof"
+          git diff --quiet --no-renames --no-ext-diff "$fork" "$PR_HEAD" -- . ":(top,exclude,literal)$prefix" \
+            || no_result 'Out of scope. Only additions under scratch work/original/ZInQKernel/Contrib/OneProof/ are allowed.'
+          # An accepted PR consists of additions, so its raw blob IDs, modes and names must match what we build.
+          git diff-tree -r --raw --no-abbrev --no-renames --no-commit-id -z "$fork" "$PR_HEAD" > "$RUNNER_TEMP/pr.diff"
+          git diff-tree -r --raw --no-abbrev --no-renames --no-commit-id -z "$base" HEAD > "$RUNNER_TEMP/merged.diff"
+          cmp -s "$RUNNER_TEMP/pr.diff" "$RUNNER_TEMP/merged.diff" || no_result 'The merge differs from the contribution.'
+          git restore --source="$base" --worktree -- "$project/scripts/one_proof/sandbox"
+
+          # The scanner expects commits whose roots contain ZInQKernel/. Give it the same three trees and
+          # merge-base relation using unreferenced objects on this runner. No ref or checkout is changed.
+          snapshot() {
+            git -c user.name=discharge-check -c user.email=discharge-check@example.invalid commit-tree "$@"
+          }
+          common=$(snapshot "$fork_tree" -m fork)
+          before=$(snapshot "$base_tree" -p "$common" -m base)
+          after=$(snapshot "$head_tree" -p "$common" -m head)
+          cd "$project"
           status=0
-          bash scripts/one_proof/sandbox/discharge_check.sh scope "$BASE" "$HEAD" || status=$?
+          bash scripts/one_proof/sandbox/discharge_check.sh scope "$before" "$after" || status=$?
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then
+            no_result "The scope gate failed (exit status $status)."
+          fi
+          # Report the public commit IDs, not the temporary scanner objects.
+          python3 -I - "$base" "$PR_HEAD" "$fork" "$status" <<'PY'
+          import json, pathlib, sys
+          base, head, fork, status = sys.argv[1:]
+          paths = [".sandbox/out/scan.json"]
+          if status == "0":
+              paths.append(".sandbox/manifest.json")
+          for path in map(pathlib.Path, paths):
+              data = json.loads(path.read_text())
+              data.update(base=base, head=head)
+              if "merge_base" in data:
+                  data["merge_base"] = fork
+              path.write_text(json.dumps(data, indent=2) + "\n")
+          PY
+          echo 'scanned=true' >> "$GITHUB_OUTPUT"
           if [ "$status" -eq 2 ]; then
             python3 -I scripts/one_proof/sandbox/discharge_comment.py --scan .sandbox/out/scan.json \
               >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::Out of scope: the automatic check covers only pull requests that add new files under ZInQKernel/Contrib/OneProof/ and change nothing else."
+            echo "::error::Out of scope. Only new files under scratch work/original/ZInQKernel/Contrib/OneProof/ are allowed."
             exit 2
-          fi
-          if [ "$status" -ne 0 ]; then
-            no_result "The scope gate failed (exit status $status); the run log says why."
           fi
 
       - name: Free disk space and add swap
+        if: github.event_name == 'workflow_dispatch' || steps.scope.outputs.scanned == 'true'
         run: |
           set -euo pipefail
           df -h / /mnt || true
@@ -109,6 +157,7 @@ jobs:
           df -h / /mnt || true
 
       - name: Install elan
+        if: github.event_name == 'workflow_dispatch' || steps.scope.outputs.scanned == 'true'
         run: |
           set -euo pipefail
           curl -sSfL \
@@ -123,6 +172,7 @@ jobs:
       # One stalled download held this step for almost six hours (run 44115543349). Each attempt gets ten minutes;
       # a retry downloads every file again, since a stopped download can leave a truncated archive.
       - name: Fetch the Mathlib build cache
+        if: github.event_name == 'workflow_dispatch' || steps.scope.outputs.scanned == 'true'
         timeout-minutes: 35
         run: |
           timeout -k 30 600 lake exe cache get && exit 0
@@ -137,21 +187,21 @@ jobs:
       # run of the same pull request could have saved a forged build there; the next step refuses that case. This
       # workflow saves no cache. With no cache yet, the build starts cold, as before.
       - name: Restore main's build
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.scope.outputs.scanned == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .lake/build
-            lean/.lake/build
-          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.event.pull_request.base.sha }}
+            scratch work/original/.lake/build
+            scratch work/original/lean/.lake/build
+          key: zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-${{ github.event.pull_request.base.sha }}
           restore-keys: |
-            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+            zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-
 
       # Neither this workflow nor main-build-cache.yml saves under a pull request's ref, so any zinq-build- entry
       # there was planted by an earlier run of this pull request. A fork's token cannot delete caches, so an entry
       # the restore above used is still listed here.
       - name: Refuse a build cache saved by this pull request
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.scope.outputs.scanned == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_REF: refs/pull/${{ github.event.pull_request.number }}/merge
@@ -178,31 +228,33 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build the contribution
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.scope.outputs.scanned == 'true'
         run: bash scripts/one_proof/sandbox/discharge_check.sh build
 
       # The nonce is made here, after the build, and only this step sees it, so a line printed by build-time
       # code cannot carry it. The step fails when the verdict is fail.
       - name: Run the trusted reporter
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outcome == 'success' && steps.scope.outputs.scanned == 'true' }}
         timeout-minutes: 20
         run: |
           set -euo pipefail
+          git restore --source='HEAD^1' --worktree -- scripts/one_proof/sandbox
           DISCHARGE_NONCE="$(python3 -I -c 'import secrets; print(secrets.token_hex(16))')"
           export DISCHARGE_NONCE
           bash scripts/one_proof/sandbox/discharge_check.sh report
 
       - name: Write the result to the job summary
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outcome == 'success' }}
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.scope.outcome == 'success' && steps.scope.outputs.scanned == 'true' }}
         run: |
+          git restore --source='HEAD^1' --worktree -- scripts/one_proof/sandbox
           python3 -I scripts/one_proof/sandbox/discharge_comment.py --scan .sandbox/out/scan.json \
             --result .sandbox/out/result.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the logs and the result
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || steps.scope.outputs.scanned == 'true') }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: discharge-check
-          path: .sandbox/out
+          path: scratch work/original/.sandbox/out
           include-hidden-files: true
           if-no-files-found: warn

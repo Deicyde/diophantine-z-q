@@ -1,250 +1,35 @@
-name = "z_in_q_kernel"
+name = "z_in_q_bridge"
 version = "0.1.0"
-defaultTargets = ["ZInQKernel"]
+defaultTargets = ["ZInQBridge", "Challenge"]
+# Use openai/math's patched dependencies in the location its lakefile requires.
+packagesDir = "openai-math/lean/.lake/packages"
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+name = "OAI"
+path = "openai-math/lean"
 
-# Upstream's accepted helper snapshot, kept byte for byte in `lean/`.
-[[require]]
-name = "z_in_q"
-path = "lean"
+# Exactly the project imports of ZInQBridge.RootNumber.Sign.
+[[lean_lib]]
+name = "ZInQBridge"
+srcDir = "source"
+globs = ["ZInQBridge.+"]
 
 [[lean_lib]]
 name = "ZInQKernel"
-leanOptions = { autoImplicit = false }
+srcDir = "source"
+globs = ["ZInQKernel.+"]
 
-# Only the code matched by the globs below keeps upstream's default options (`autoImplicit` on), so that its bytes stay
-# unchanged. Copied or ported code that no glob matches, including some trees that THIRD_PARTY_NOTICES.md lists, is
-# compiled with `autoImplicit = false`, like the rest of `ZInQKernel`. Three first-party files inside the Tau Ceti tree
-# fall under its glob and are compiled without the option. Lake builds a module with the last library in this file that
-# can build it (`Package.findModule?` searches the libraries with `findSomeRev?`), so this library must stay below
-# `ZInQKernel`.
 [[lean_lib]]
-name = "ZInQKernelVendored"
-globs = [
-  "ZInQKernel.Contrib.TauCeti.+",
-  "ZInQKernel.Contrib.OneProof.ImagQuadClassNumber.Vendor.+",
-  "ZInQKernel.Contrib.ProperPushforward.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.CuspFormIntegralBasis.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.CloudW02Connectedness.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.CloudB2X0Transitive.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.CloudB3W16Torsion.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.TorsionDensity.Vendor.AnthropicFLT.+",
-  "ZInQKernel.Contrib.CloudW03NeronSurj.Vendor.+",
-  "ZInQKernel.Contrib.OneProof.MilneQuasiInverse.Vendor.+",
-  "ZInQKernel.Contrib.CloudB3W16Cartier.Vendor.+",
-  "ZInQKernel.Contrib.CloudW01Spread.StacksCore.+",
-  "ZInQKernel.Contrib.CloudW01Spread.StacksFrontier.+",
-  "ZInQKernel.Contrib.CloudB3W16Connected.StacksCore.+",
-  "ZInQKernel.Contrib.CloudB3W16Connected.StacksFrontier.+",
-  "ZInQKernel.Contrib.CloudB3W16Dimension.StacksCore.+",
-  "ZInQKernel.Contrib.CloudB3W16Dimension.StacksFrontier.+",
-  "ZInQKernel.Contrib.OneProof.EGAProperLimit.StacksCore.+",
-  "ZInQKernel.Contrib.OneProof.EGAProperLimit.StacksFrontier.+",
-  "ZInQKernel.Contrib.MulEtale.Direct.Original.+",
-  "ZInQKernel.Contrib.MulEtale.Direct.Shared.+",
-  "ZInQKernel.Contrib.MulEtale.StacksVendor.+",
-  "ZInQKernel.Contrib.CloudW06PoincareRigidity.AdjoinFinset",
-  "ZInQKernel.Contrib.CloudB3W17bReduced.Port.+",
-  "ZInQKernel.Contrib.CloudB3W17Hodge.Port.+",
-  "ZInQKernel.Contrib.CloudB3W17bOka.Oka.+",
-  "ZInQKernel.Contrib.CloudW07JacobiansCurves.+",
-  "ZInQKernel.Sieve.AuxResults",
-  "ZInQKernel.Sieve.Basic",
-  "ZInQKernel.Sieve.Selberg",
-  "ZInQKernel.Sieve.SelbergBounds"
-]
+name = "ZInQ"
+srcDir = "source"
+globs = ["ZInQ.+"]
 
-# Vendored Green-Tao proof (Vilin97/Autoformalization, green-tao/, Apache-2.0); see
-# ThirdParty/GreenTao/NOTICE.md.
 [[lean_lib]]
 name = "GreenTaoVendor"
-srcDir = "ThirdParty/GreenTao"
+srcDir = "source"
 roots = ["Submission", "ChallengeDeps"]
-leanOptions = { autoImplicit = false }
 
-# Modules of the CM Serre-Tate route (`cmPotentialGood`) that keep their own top-level module names: 85 root
-# modules and the `FrobLift` submodules. An explicit `globs` replaces the default one glob per root, so the roots
-# are listed there as well; `FrobLift.+` selects the submodules of `FrobLift` (there is no module `FrobLift`).
+# This target shares no project imports with the solution.
 [[lean_lib]]
-name = "CMSerreTateSupport"
-srcDir = "CMSerreTateSupport"
-roots = [
-  "ActualCongruenceProEllFiniteQuotients",
-  "ActualDivisionFieldV004",
-  "ActualFiniteLevelActionV003",
-  "ActualFiniteRamificationV002",
-  "ActualTameDensityV001",
-  "ActualTameQuotientV003",
-  "ActualWildProPrimeKrull",
-  "AdicImageSeparationSeparated",
-  "AdicReductionTopologyContinuous",
-  "AllFieldAbVarCubeGeometry",
-  "AllFieldNativeCube",
-  "AllFieldNativeSquare",
-  "AmbientTameClosureV001",
-  "B1HeightOneLocalizationDVR",
-  "B1OffSupportLocalizationTop",
-  "BindingObjectsV001",
-  "CodimOneLocalizationsDetermine",
-  "CodimOneRingIdeals",
-  "CompatibleTateApproximationClosed",
-  "CompatibleTateCountsProvenance",
-  "DiscreteExtensionV003",
-  "FiniteMatrixCongruenceResidues",
-  "FiniteProjectionTateBasisCoherent",
-  "FiniteTameCyclicV001",
-  "GM12FiniteSectionsTransport",
-  "GM12NativePowerMaps",
-  "GM12OriginalDVRConsumer",
-  "GM12SourceNativePowerMaps",
-  "GM3ClosedOpsOfPoints",
-  "GM3GeometricallyIrreducible",
-  "GM3GeometricallyReduced",
-  "GM3TensorReduced",
-  "GM3TranslateComponent",
-  "GM3UniversallyOpenOverField",
-  "I0RegularLocalUFD",
-  "I0SameAbVarAffineComplement",
-  "I0SmoothFieldStalkRegular",
-  "InertiaBridgeV002",
-  "IntegralCongruencePowersQuadratic",
-  "InversionFromSeesawWeak",
-  "LeafTameGeneratorV002",
-  "NativeAffineCartierLine",
-  "NativeAffineComplementStabilizer",
-  "NativeApplicationOneAssembly",
-  "NativeAuxiliaryFBSAssembly",
-  "NativeAuxiliaryFBSFromAffineCore",
-  "NativeCartierCodimension",
-  "NativeCubeUnitReduction",
-  "NativeDivisorKernel",
-  "NativeGeometricSourceInput",
-  "NativeInversionReduction",
-  "NativePairNonvanishing",
-  "NativeSectionFrames",
-  "NativeSquarePresentation",
-  "NativeTateCongruenceMatrices",
-  "NativeTranslatedPairSection",
-  "NativeTranslationAction",
-  "NativeZeroLocusProducts",
-  "NumberFieldResiduePrimeAlgebraic",
-  "OriginalDivisionMatrixScalarImage",
-  "OriginalFiniteLevelCongruenceDiagonal",
-  "OriginalInputPositiveStage",
-  "OriginalMatrixContinuityFirst",
-  "OriginalSpecialFibreEffectivity",
-  "OriginalStageLineChoice",
-  "OriginalTateLatticeContinuity",
-  "OriginalWildImageAll149Audit",
-  "OriginalWildImageAllNamedAudit",
-  "OriginalWildImageAudit",
-  "OriginalWildImageContracts",
-  "OriginalWildTateImageBound",
-  "ProcyclicV002",
-  "PureMathlibGlobalFunctions",
-  "PurityTranslateEquality",
-  "SchemePointFieldV002",
-  "Step2DelegatedInterfaces",
-  "TameCharacterV005",
-  "TameCyclicV002",
-  "TameGeneratorClosedV001",
-  "TameGeneratorConditionalV001",
-  "ValuationResidueCharacteristicCoherent",
-  "ValueTorsionV002",
-  "WildFiniteGroupV002",
-  "WildFiniteRestrictionV004",
-  "WildTraceV004"
-]
-globs = [
-  "ActualCongruenceProEllFiniteQuotients",
-  "ActualDivisionFieldV004",
-  "ActualFiniteLevelActionV003",
-  "ActualFiniteRamificationV002",
-  "ActualTameDensityV001",
-  "ActualTameQuotientV003",
-  "ActualWildProPrimeKrull",
-  "AdicImageSeparationSeparated",
-  "AdicReductionTopologyContinuous",
-  "AllFieldAbVarCubeGeometry",
-  "AllFieldNativeCube",
-  "AllFieldNativeSquare",
-  "AmbientTameClosureV001",
-  "B1HeightOneLocalizationDVR",
-  "B1OffSupportLocalizationTop",
-  "BindingObjectsV001",
-  "CodimOneLocalizationsDetermine",
-  "CodimOneRingIdeals",
-  "CompatibleTateApproximationClosed",
-  "CompatibleTateCountsProvenance",
-  "DiscreteExtensionV003",
-  "FiniteMatrixCongruenceResidues",
-  "FiniteProjectionTateBasisCoherent",
-  "FiniteTameCyclicV001",
-  "GM12FiniteSectionsTransport",
-  "GM12NativePowerMaps",
-  "GM12OriginalDVRConsumer",
-  "GM12SourceNativePowerMaps",
-  "GM3ClosedOpsOfPoints",
-  "GM3GeometricallyIrreducible",
-  "GM3GeometricallyReduced",
-  "GM3TensorReduced",
-  "GM3TranslateComponent",
-  "GM3UniversallyOpenOverField",
-  "I0RegularLocalUFD",
-  "I0SameAbVarAffineComplement",
-  "I0SmoothFieldStalkRegular",
-  "InertiaBridgeV002",
-  "IntegralCongruencePowersQuadratic",
-  "InversionFromSeesawWeak",
-  "LeafTameGeneratorV002",
-  "NativeAffineCartierLine",
-  "NativeAffineComplementStabilizer",
-  "NativeApplicationOneAssembly",
-  "NativeAuxiliaryFBSAssembly",
-  "NativeAuxiliaryFBSFromAffineCore",
-  "NativeCartierCodimension",
-  "NativeCubeUnitReduction",
-  "NativeDivisorKernel",
-  "NativeGeometricSourceInput",
-  "NativeInversionReduction",
-  "NativePairNonvanishing",
-  "NativeSectionFrames",
-  "NativeSquarePresentation",
-  "NativeTateCongruenceMatrices",
-  "NativeTranslatedPairSection",
-  "NativeTranslationAction",
-  "NativeZeroLocusProducts",
-  "NumberFieldResiduePrimeAlgebraic",
-  "OriginalDivisionMatrixScalarImage",
-  "OriginalFiniteLevelCongruenceDiagonal",
-  "OriginalInputPositiveStage",
-  "OriginalMatrixContinuityFirst",
-  "OriginalSpecialFibreEffectivity",
-  "OriginalStageLineChoice",
-  "OriginalTateLatticeContinuity",
-  "OriginalWildImageAll149Audit",
-  "OriginalWildImageAllNamedAudit",
-  "OriginalWildImageAudit",
-  "OriginalWildImageContracts",
-  "OriginalWildTateImageBound",
-  "ProcyclicV002",
-  "PureMathlibGlobalFunctions",
-  "PurityTranslateEquality",
-  "SchemePointFieldV002",
-  "Step2DelegatedInterfaces",
-  "TameCharacterV005",
-  "TameCyclicV002",
-  "TameGeneratorClosedV001",
-  "TameGeneratorConditionalV001",
-  "ValuationResidueCharacteristicCoherent",
-  "ValueTorsionV002",
-  "WildFiniteGroupV002",
-  "WildFiniteRestrictionV004",
-  "WildTraceV004",
-  "FrobLift.+"
-]
+name = "Challenge"
+srcDir = "comparator"
