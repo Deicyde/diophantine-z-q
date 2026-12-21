@@ -1,5 +1,5 @@
 # Preserve the bytes of inputs checked against the Linux build.
-source/** -text
+src/** -text
 comparator/** -text
 *.gz binary
 /lean-toolchain text eol=lf

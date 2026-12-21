@@ -9,7 +9,7 @@ from pathlib import Path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', help='exact Lean declaration name, including its namespace')
-    parser.add_argument('--dir', type=Path, default=Path(__file__).resolve().parent.parent / 'source/closure')
+    parser.add_argument('--dir', type=Path, default=Path(__file__).resolve().parent / 'closure')
     args = parser.parse_args()
     names = []
     with gzip.open(args.dir / 'declarations.tsv.gz', 'rt', encoding='utf-8') as f:

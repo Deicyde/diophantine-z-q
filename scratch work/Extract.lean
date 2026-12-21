@@ -1,20 +1,28 @@
-import ZInQBridge.RootNumber.Sign
+import solution
 
 /-!
-Walk the type and proof of exactly one theorem. Use the same declaration edges as the
-merged bridge's ProofCheck.lean. Assign each name a stable ID on discovery and emit its direct
-dependencies. The independent lean4export check additionally packages complete inductive blocks.
-This file is an audit tool. Neither the solution nor the challenge imports it.
+# Declaration closure of the bounded headline
+
+Run from the repository root with `lake env lean 'scratch work/Extract.lean'`.
+The solution is the only import. Follow types, proof terms, definition and
+opaque bodies, and the inductive links of the bridge's original ProofCheck.
+IDs are assigned in breadth-first order, starting at zero. These are direct
+declaration references, not all declarations in the imported modules.
 -/
 
 open Lean
 
-example : ZInQ.Headline := ZInQ.Bridge.headline
-example : ∃ n : ℕ, ∃ P : MvPolynomial (Fin (n + 1)) ℤ, ∀ q : ℚ,
-    (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔
-      ∃ z : ℤ, (z : ℚ) = q := ZInQ.Bridge.headline
+example : ZInQ.Bounds.target := ZInQ.DegreeBound.headline_bounded
 
-#print axioms ZInQ.Bridge.headline
+open ZInQ.Bounds in
+example : ∃ n : ℕ, n + 1 ≤ maxVariables ∧ ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
+    P.totalDegree ≤ maxDegree ∧
+    (∀ a : Fin (n + 1) →₀ ℕ, (P.coeff a).natAbs ≤ maxAbsCoefficient) ∧
+    ∀ q : ℚ,
+      (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔
+        ∃ z : ℤ, (z : ℚ) = q := ZInQ.DegreeBound.headline_bounded
+
+#print axioms ZInQ.DegreeBound.headline_bounded
 
 private def kindAndBody (ci : ConstantInfo) : String × Array Name :=
   match ci with
@@ -67,15 +75,14 @@ private def writeClosure (env : Environment) (root : Name) (dir : System.FilePat
 
 open Lean Elab Command in
 run_cmd liftCoreM do
-  let root := ``ZInQ.Bridge.headline
+  let root := ``ZInQ.DegreeBound.headline_bounded
   let env ← getEnv
   let some (.thmInfo decl) := env.find? root | throwError "Missing theorem"
-  unless decl.type == mkConst ``ZInQ.Headline do throwError "Unexpected type {decl.type}"
+  unless decl.type == mkConst ``ZInQ.Bounds.target do throwError "Unexpected type {decl.type}"
   let axioms ← collectAxioms root
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
   unless axioms.size == allowed.length && allowed.all (fun n => axioms.contains n) do
     throwError "Unexpected axioms {axioms}"
-  let dir := (← IO.getEnv "CLOSURE_DIR").getD "source/closure"
+  let dir := (← IO.getEnv "CLOSURE_DIR").getD "scratch work/closure"
   let size ← writeClosure env root dir
   logInfo m!"{root} : {decl.type} has {size} reachable constants"
-  unless size == 496680 do throwError "Closure differs from the merged bridge audit"

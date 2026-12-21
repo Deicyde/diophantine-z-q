@@ -2,7 +2,7 @@
 /openai-math
 /scratch work/exports/
 /scratch work/lean4export/
-/source/closure/declarations.tsv
-/source/closure/dependencies.tsv
+/scratch work/closure/declarations.tsv
+/scratch work/closure/dependencies.tsv
 **/__pycache__/
 .DS_Store

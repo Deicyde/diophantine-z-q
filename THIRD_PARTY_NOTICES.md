@@ -2,9 +2,12 @@
 
 > This inventory is preserved from the merged repository. Original paths in the inventory refer to
 > `scratch work/original/` in this repository. The extracted project places the active Lean modules
-> under `source/` and retains the relevant [licences and notices](scratch%20work/licences/).
+> under `src/` and retains the relevant [licences and notices](scratch%20work/licences/).
 > The root project uses the bridge dependencies listed below. Its [setup script](setup.sh) fetches
-> the pinned openai/math revision. See [the active manifest](lake-manifest.json) for exact revisions.
+> the pinned openai/math revision. The size estimates in [ConstantsBound](src/ConstantsBound.lean)
+> and [HeightBound](src/HeightBound.lean) also use the statement and proof of effective abc from
+> [that revision](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective).
+> See [the active manifest](lake-manifest.json) for exact revisions.
 
 The original material of this fork is licensed under the Apache License, Version 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). That licence applies only to original project material. It does not relicense the upstream software, papers, source excerpts, or theory files referenced or preserved by this project, and it does not cover material whose history begins in the upstream repository, which states no licence. Keep any notices supplied with those materials.
 

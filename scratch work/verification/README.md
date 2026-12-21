@@ -1,109 +1,63 @@
-# Verification of ZInQ.Bridge.headline
+# Verification of the bounded polynomial
 
-**The solution passed on its own and in both comparisons.**
-The [challenge](../../comparator/Challenge.lean) contains only the proposition that ℤ is Diophantine in ℚ.
-The [proof](../../source/ZInQBridge/RootNumber/Sign.lean) imports neither the challenge nor any comparison code.
+**Lean and both con-leche checks passed for
+`ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target`.**
+All three inequalities concern the same polynomial. The [challenge](../../comparator/challenge.lean)
+contains only Mathlib imports and definitions. The [solution](../../comparator/solution.lean)
+has no hypotheses.
 
-## Linux builds
+## What was checked
 
-
-The first Linux run began at 2026-12-21 03:41:53 UTC. The full `lake build` took 38 minutes 22 seconds
-with 48 jobs. Project and openai/math build directories were empty at the start. The pinned toolchain,
-Mathlib and third-party dependencies were available locally. Private mounts kept shared caches unchanged.
-
-| Input | Revision |
+| Check | Result |
 | --- | --- |
-| Project | [30e94efb0](https://github.com/Deicyde/diophantine-z-q/commit/30e94efb0f485dc9484c8a8b8135924f8416c9d1) |
-| Lean | 4.34.1, `5045d0056413266e57c625dcd7c365b10e377c52` |
-| Mathlib | [d13f23b7](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) |
-| openai/math | [25d68c07](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2) |
-| lean4export | [076e8e57](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680), built with Lean 4.34.1 |
-| con-leche | Lean 4.37.0, [executable digests](tools.sha256) |
+| [Lake build](run-bounded.log.gz) | 26,464 jobs completed, including both files in the comparator and the four new proof modules. |
+| [Lean tests](tests.log) | The general proposition has the requested expansion. Making any one limit zero is impossible. |
+| [Axiom report](extract.log) | Only `propext`, `Classical.choice` and `Quot.sound`. |
+| [Solution alone](solution.log) | con-leche accepted 487,083 declaration records in verified mode. |
+| [Comparison](compare.log) | The checker matched the one requested theorem with the complete proof. It accepted 487,084 solution records in this run. |
+| [Negative control](negative.log) | The checker rejected a proof of `True` with the correct name and the wrong type. |
+| [Declaration audit](graph.txt) | 500,640 reachable constants and 22,489,892 distinct direct references. No `sorryAx` or extra mathematical assumptions. |
 
-Lake completed 26,382 jobs. The build included 16,068 fresh openai/math modules, 1,369 fresh
-project modules, the original checker target and 18 native build jobs.
-The [compressed build log](dependency-build.log.gz) records that run. The solution is unchanged.
-The new [statement](../../comparator/Challenge.lean) removes the checker target from the source file.
+The standalone check selects just the theorem and its dependencies. The comparison also
+loads the requested declaration. The two record counts come from those different inputs.
+Lean's graph counts each declaration individually, including constructors and recursors
+that the checker can process as part of a single inductive block.
 
-The [second build](lake-build.log.gz) used an empty project build directory and the pinned openai/math
-cache. It started at 2026-12-21 04:52:50 UTC, took 8 minutes 9 seconds,
-and rebuilt all 1,369 project modules and the statement-only challenge. The build had 26,382 Lake jobs.
-Both builds finished successfully. Neither build log contains `sorry`.
-See the [run log](run.log), [input digests](../inputs.sha256), [script digests](scripts.sha256)
-and [machine-readable results](summary.json).
+## What “1 axioms justified” means
 
-## Proof and statement
+The [verification script](../../verify.sh) first builds the solution. It then writes a
+temporary module outside the project to ask con-leche for a proof of the named statement.
+The [request log](request.log) records the placeholder warning from that temporary module.
+The checker calls this single request an axiom and requires the solution to justify it.
+The last line of the [comparison log](compare.log) names the theorem it verified.
 
-[Extract.lean](../Extract.lean) checked the exact declaration type `ZInQ.Headline` and the expanded polynomial
-statement. The [Lean output](extract.log) reports only `propext`, `Classical.choice` and `Quot.sound`.
-The [graph audit](graph.txt) checked that every one of the 496,680 constants is reachable from the root
-and verified all 22,274,950 distinct directed edges against the ID range. It confirmed the two rank
-computations and the absence of both Cassels–Tate assumptions.
+The solution never imports the temporary module. The [standalone run](solution.log) reads
+only the solution, with no request on its search path. The [extraction](../Extract.lean)
+checks the exact type, the expanded polynomial statement and the axiom list.
+For the negative control, the candidate module imported the challenge and supplied
+`theorem ZInQ.DegreeBound.headline_bounded : True := trivial`. The comparison exited with code 1.
 
-| Source | Loaded modules | Modules containing reachable constants | Reachable constants |
-| --- | ---: | ---: | ---: |
-| Project | 1,369 | 594 | 16,650 |
-| openai/math | 16,068 | 14,698 | 325,509 |
-| Mathlib | 8,530 | 3,946 | 144,959 |
-| Lean and other libraries | 2,735 | 166 | 9,562 |
-| Total | 28,702 | 19,404 | 496,680 |
+## Reproduction
 
-The [graph checksums](graph.sha256) cover the uncompressed tables. All four matched a separate
-extraction made using the earlier compiled proof. The graph counts individual Lean constants.
-The checker counts serialized declaration records, which group inductive declarations, constructors
-and recursors. The [module table](../../source/closure/modules.tsv) makes the unused imports visible.
+Follow the [Linux setup](../../README.md#rebuild-on-linux). The run used the
+[pinned Lean compiler](lean-version.log), con-leche from Lean 4.37.0 and the
+dependency revisions recorded in the [input manifest](../inputs.sha256).
+The Linux build first [compiled the inherited project](build.log.gz) in an empty
+project build directory with cached pinned dependencies and the effective abc module.
+After the move to `src/`, Lake [checked the relocated inputs](rel-build.log.gz),
+reused unchanged artifacts and [built the bounded solution](run-bounded.log.gz).
+Some replayed diagnostics therefore show the earlier `source/` path.
+The dependency setup applies the pinned compatibility patches, which produce Lake warnings
+about local changes in the dependency repositories. Machine-specific paths in these logs
+have been abbreviated.
 
-## Independent statement
+The reproduction command on the verification host used `PARALLEL=1 JOBS=20 ./verify.sh`
+with `CON_LECHE` set as in the root README. The default runs the checks sequentially.
+The [script digests](scripts.sha256) identify the tools used here.
+The four [graph digests](graph.sha256) cover the uncompressed tables. The distributed
+[closure](../closure/) matches all four digests. Of 1,375 local modules in the import
+closure, 666 contribute the 18,248 local declarations reached from the theorem.
+The rest of the declarations come from external libraries.
 
-[Challenge.lean](../../comparator/Challenge.lean) declares one proposition with no axiom or placeholder.
-With only Lean and the pinned third-party packages on the search path, the standalone
-[statement check](standalone.log) passed. Its [foundational dependencies](statement.log) are the usual
-three Lean axioms. For the [negative test](negative.log), the same comparison was given
-`theorem ZInQ.Bridge.headline : True := True.intro`. The checker rejected its type.
-
-## External checks of the proof
-
-The [solution-only run](solution-only.log) accepted the complete proof export in verified mode.
-It read one file. That file contains no goal placeholder. To repeat it after producing the exports, run
-
-```sh
-(cd .lake/recheck/exports && "$CON_LECHE" --verified --jobs=16 solution.ndjson)
-```
-
-[verify.sh](../../verify.sh) also runs [con-leche --compare](https://github.com/leanprover/con-leche#--compare).
-After Lake has finished building, the script creates a temporary module with two lines.
-
-```lean
-import Challenge
-theorem ZInQ.Bridge.headline : ZInQ.Headline := sorry
-```
-
-This is the checker's request for a proof. The temporary module exists only during the comparison.
-The checker labels its total “axioms justified” even for a theorem request. The last line of each
-comparison log names `theorem ZInQ.Bridge.headline`. The script fails if the checker accepts zero
-requests or omits that exact result. Neither comparison uses trusted mode or a trusted search path.
-
-| Input | Solution records accepted | Goal records accepted | Theorems matched |
-| --- | ---: | ---: | ---: |
-| [Compiled closure](modules.log) | 483,181 | 2,845 | 1 |
-| [Theorem-only exports](exports.log) | 483,180 | 2,845 | 1 |
-
-The compiled comparison [starts its solution check from all records requested by the goal](https://github.com/leanprover/con-leche/blob/2605918cd2ebcb897eb357b29d3a3b7f8298a31e/ConLeche/Driver/Compare.lean#L170-L174).
-It read one extra record relative to the independent solution export, which starts at the theorem alone.
-The solution-only run and the export comparison each checked the same 483,180 solution records.
-
-The [exports](exports.sha256) matched the solution from the first build and the
-[goal compiled separately](independent-challenge.sha256) with the project and openai/math excluded.
-The raw solution export occupies 9,822,740,761 bytes. The project includes
-the checksums and instructions to reproduce both exports. The bounded theorem `ZInQ.FrozenTarget`
-is outside this challenge.
-
-## Scope of the check
-
-As an extra test, the first run asked con-leche to check every declaration in every imported module.
-It [stopped](all-imports.log) at `_private.ZInQ.ExplicitCutoffBounds.0.ZInQ.ExplicitCutoffBounds.d_def`.
-The definition contains a power of 3 with exponent 256 · (324!)⁴, beyond the checker's
-[32-bit exponent limit](https://github.com/leanprover/con-leche/blob/master/OVERVIEW.md).
-The build itself passed. The [module table](../../source/closure/modules.tsv) records zero reachable declarations
-in `ZInQ.ExplicitCutoffBounds`. The default [verification script](../../verify.sh) checks the complete
-dependency closure of `ZInQ.Bridge.headline` in verified mode.
+This verification covers the bounded theorem's dependency closure. Earlier checks of the
+qualitative theorem are [archived separately](../qualitative/).

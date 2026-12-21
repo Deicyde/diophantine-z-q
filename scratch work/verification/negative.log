@@ -1,7 +1,7 @@
-con-leche: stats: phases: parse 6.2s (index 0.0s), check 0.3s
-con-leche: stats: check pool: 0.371s wall, 2 workers, 2331 records, busy 0.741s (99.6%); tail 0.000s after the last start, 2 busy then, 0.000s worker-time in it (7.6%)
-con-leche: stats: peak RSS 0.79 GiB
-con-leche: stats: phases: parse 6.6s (index 0.0s), check 0.5s
-con-leche: stats: check pool: 0.438s wall, 2 workers, 2846 records, busy 0.874s (99.6%); tail 0.000s after the last start, 2 busy then, 0.000s worker-time in it (28.9%)
-con-leche: stats: peak RSS 0.79 GiB
-con-leche: invalid: axiom ZInQ.Bridge.headline is not justified by the solution: the solution's ZInQ.Bridge.headline has another type [at axiom ZInQ.Bridge.headline, fold position 2845] (--verified) t=7.8s
+con-leche: stats: phases: parse 7.2s (index 0.0s), check 0.4s
+con-leche: stats: check pool: 0.391s wall, 3 workers, 2927 records, busy 1.168s (99.5%); tail 0.000s after the last start, 3 busy then, 0.000s worker-time in it (10.8%)
+con-leche: stats: peak RSS 1.18 GiB
+con-leche: stats: phases: parse 7.7s (index 0.0s), check 0.4s
+con-leche: stats: check pool: 0.385s wall, 3 workers, 2927 records, busy 1.151s (99.6%); tail 0.000s after the last start, 3 busy then, 0.000s worker-time in it (21.0%)
+con-leche: stats: peak RSS 1.18 GiB
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified) t=8.8s
