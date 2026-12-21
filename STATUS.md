@@ -1,11 +1,16 @@
-# Z is Diophantine in Q: status of the Lean formalization (2026-11-29)
+# Z is Diophantine in Q: status of the Lean formalization
+
+**The qualitative theorem is proved in the [bridge](bridge/README.md).** In Lean 4.34.1,
+`ZInQ.Bridge.headline : ZInQ.Headline` states without hypotheses that the integers are exactly the rational
+numbers over which a single polynomial with integer coefficients has a rational zero. The separate Lean 4.35.0
+kernel aims at explicit bounds on that polynomial. The open-statement counts below refer to this stronger target.
 
 The manuscript *Z is Diophantine in Q* (the November 5, 2026 text that the Lean statement was frozen against,
 `diophantine_zq.pdf` in the fork; upstream has revised the manuscript since) constructs one polynomial P with integer
 coefficients such that a rational number q is an integer exactly when P(q, w) = 0 for some tuple w of rational
 numbers. This project checks that proof in the Lean 4 proof assistant, with the Mathlib library.
 
-- Development fork: https://github.com/Deicyde/diophantine-z-q. This file describes the Lean state of fork main
+- Development fork: https://github.com/Deicyde/diophantine-z-q. The original kernel status was recorded on main
   at b3d625f62 (2026-11-29), where a single Lean theorem, `ZInQ.OneProof.frozenTarget`, proves the manuscript's
   Theorem 1.1 from exactly the statements that are still open. The hypotheses of pole completeness changed three
   times on 2026-11-29: the rank fold (fork PRs #292, #293, #295 and #297–#301, commit 8fa746089) replaced
@@ -60,17 +65,15 @@ and glue are defined in the Glossary at the end):
 These 25 statements are exactly the hypotheses of `ZInQ.OneProof.frozenTarget` (`ZInQKernel/OneProof/Main.lean`).
 Folding in a proof can remove a hypothesis from that theorem. The count block above is generated from the Lean type.
 
-Since 2026-12-20 there is a second theorem, outside the kernel. In `bridge/`, a Lake package of its own on Lean 4.34.1,
-`ZInQ.Bridge.headline_of_casselsIV` proves `ZInQ.Headline` with one hypothesis, Cassels's Theorem 1.1 (`hCT`), from
-OpenAI's Lean proofs of the abc conjecture and of the finiteness of Tate–Shafarevich groups. `ZInQ.Headline` says that
-ℤ is a Diophantine subset of ℚ and bounds nothing about the polynomial, so this is not Theorem 1.1 in the frozen
-form. The sections on H and on pole completeness below say how each part is replaced. The 25 hypotheses of
-`frozenTarget` and every count are as they were, because the kernel cannot import the bridge. A further theorem of
-the bridge, `ZInQ.Bridge.headline_of_vanishing`, proves `ZInQ.Headline` from a hypothesis that `hCT` implies: that
-the L-function of E_ℓ vanishes at s = 1, for the curves E_ℓ at which Lemma 5.4 is applied. Neither hypothesis is
-proved.
+The bridge uses the height bound with an existential constant from OpenAI's abc theorem. For pole completeness,
+it proves that the functional equation on every curve E_ℓ needed for the construction has sign −1. This forces a
+central zero and supplies a rational point of infinite order by the rank theorem. The sections on H and pole
+completeness below explain both steps. The kernel cannot import the bridge across Lean versions, so the 25
+hypotheses of `frozenTarget` and the board counts are unchanged.
 
 ## How far to trust each part
+
+This table describes the kernel proof of the bounded statement.
 
 | Part | Status |
 | --- | --- |
@@ -100,7 +103,7 @@ As a cross-check, `ZInQ.PrintedTheorem11.theorem11_iff_frozenTarget` (fork PR #1
 `ZInQKernel/Contrib/OneProof/PrintedTheorem11.lean`) proves `ZInQ.FrozenTarget` equivalent to Theorem 1.1 as written
 from the manuscript's printed text.
 
-The headline Lean theorem is
+The kernel theorem with the explicit bounds is
 `ZInQ.exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_poleCompleteness`
 (`ZInQKernel/MainGreenTao.lean`), with the two hypotheses `hH : SixContactMin` and `hPC : PoleCompleteness`.
 `ZInQ.OneProof.frozenTarget` (`ZInQKernel/OneProof/Main.lean`) applies it to H and to pole completeness. It takes the
@@ -265,28 +268,22 @@ is the rank of its group of rational points; Tau Ceti's Mordell–Weil theorem i
 count changes. CI does not build `bridge/`; it was built on the maintainer's build server, and bridge/README.md says
 what was checked and what was not.
 
-Since 2026-12-20 the bridge also proves pole completeness from `hCT` alone
-(`ZInQ.Bridge.poleCompleteness_of_casselsIV`), and from it and the height bound with an existential constant the
-headline (`ZInQ.Bridge.headline_of_casselsIV : CasselsIVThm11Elliptic → ZInQ.Headline`). The other four statements of
-this section are not used. Lean uses them, as described above, for one thing: a rational point of infinite order on
-each curve E_ℓ at which Lemma 5.4 gives a 2^∞-Selmer group of corank one. OpenAI's theorem that the Tate–Shafarevich
-group is finite turns corank one into rank one, which gives the point, and the kernel's 2-descent on E_ℓ and its
-simultaneous construction do the rest as before. So the proof does not use Theorem 5.3, although the bridge proves it,
-nor OpenAI's theorem on the rank. `hCT` stays a hypothesis: Lemma 5.4 needs the Cassels–Tate pairing, Cassels's
-theorem is printed with its proof, and neither Mathlib nor openai/math has it in Lean. For these theorems the bridge
-compiles the kernel's main proof with Lean 4.34.1 from the kernel's own files: 1,338 modules, 65 of them adapted to
-the older Mathlib by a patch. They are theorems of the bridge, not of the kernel, so `frozenTarget` still takes its
-25 hypotheses and no count changes; bridge/README.md says what was checked and what was not.
+The bridge has two routes to pole completeness. The first proves `ZInQ.Bridge.poleCompleteness_of_casselsIV`
+from `hCT` alone. Lemma 5.4 uses this Cassels–Tate input to give a 2^∞-Selmer group of corank one where the
+construction needs a point of infinite order. Finiteness of the Tate–Shafarevich group then gives rank one
+and hence the point. The kernel's 2-descent and simultaneous construction give pole completeness. Together
+with the height bound with an existential constant this gives
+`ZInQ.Bridge.headline_of_casselsIV : CasselsIVThm11Elliptic → ZInQ.Headline`. This argument uses neither
+Theorem 5.3 nor OpenAI's theorem on the rank. Cassels's theorem remains a hypothesis of this route.
 
-Since 2026-12-20 the bridge also proves the headline from a hypothesis that `hCT` implies
-(`ZInQ.Bridge.headline_of_vanishing : VanishingAtOneCurves → ZInQ.Headline`): for the positive squarefree
-ℓ ≡ 11 (mod 12) whose 2-Selmer system has 8 elements, L(E_ℓ, s) vanishes at s = 1. OpenAI's theorem on the rank
-turns that zero into a rational point of infinite order, which is what the kernel's 2-descent on E_ℓ needs; this
-proof does not use the finiteness of Tate–Shafarevich groups. The same hypothesis follows from the statement that
-the functional equation of L(E_ℓ, s) has sign −1 (`ZInQ.Bridge.headline_of_rootNumber`). openai/math proves that
-functional equation with a sign that is 1 or −1 and does not say which, and it has no Cassels–Tate pairing and no
-statement on the parity of a rank, so none of the three hypotheses is proved; bridge/README.md says what a proof of
-the sign would need. No count changes.
+The second route proves `ZInQ.Bridge.headline` without `hCT`. Twisting the modular form for E₋₁ shows that
+for positive squarefree ℓ ≡ 11 (mod 12) the sign of E_ℓ depends only on the Jacobi symbol (2/ℓ). The two
+possible values occur at 959 and 1139. On both curves an explicit point and the kernel's 2-descent give rank
+one, so the sign is −1 in each case. This proves `ZInQ.Bridge.rootNumberNegOneCurves` and forces L(E_ℓ, 1) = 0
+for all these ℓ. OpenAI's `BSD.RADCOM.independent` gives a point of infinite order, and the kernel's descent and
+simultaneous construction give pole completeness. The proof uses no finiteness theorem for Tate–Shafarevich
+groups. See [the sign calculation](bridge/README.md#determining-the-sign) and the
+[verification record](bridge/README.md#verification-history-and-scope).
 
 ## What is proved in Lean with no hypotheses
 

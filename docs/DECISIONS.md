@@ -3,6 +3,11 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The maintainer asked “Finish the proof that Z is Diophantine in Q” and authorized “Push and open the PR”.
+  The bridge proves `ZInQ.Bridge.headline : ZInQ.Headline` by supplying the sign in `headline_of_rootNumber`.
+  The eight proof files came from a Claude Code session. Codex integrated them, added checks and documented
+  the proof. The separate bounded statement `ZInQ.OneProof.frozenTarget` and the counts in
+  `docs/one-proof/OPEN.md` are unchanged. See [the bridge](../bridge/README.md#determining-the-sign).
 - 2026-12-20: The hypothesis left in the bridge's headline is also stated as a zero of L(E_ℓ, s) at s = 1, and a
   proof of it through the sign of the functional equation is being tried. After the line below, an AI agent session
   looked through openai/math at `25d68c07` for a Cassels–Tate pairing or a statement on the parity of a rank and found

@@ -6,6 +6,36 @@ the bridge has the type of a kernel statement, or leads from one kernel statemen
 `#print axioms` line should end with `[propext, Classical.choice, Quot.sound]`.
 -/
 
+-- The conclusion with no hypotheses, both by name and with the target expanded.
+example : ZInQ.Bridge.RootNumberNegOneCurves := ZInQ.Bridge.rootNumberNegOneCurves
+example : ZInQ.Headline := ZInQ.Bridge.headline
+example : ∃ n : ℕ, ∃ P : MvPolynomial (Fin (n + 1)) ℤ, ∀ q : ℚ,
+    (∃ w : Fin n → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) (Fin.cons q w) P = 0) ↔
+      ∃ z : ℤ, (z : ℚ) = q := ZInQ.Bridge.headline
+
+#print axioms ZInQ.Bridge.RootNumber.lp_curve_eq_twist
+#print axioms ZInQ.Bridge.RootNumber.exists_twist_completion
+#print axioms ZInQ.Bridge.RootNumber.sign_eq_of_eulerFactors_eq
+#print axioms ZInQ.Bridge.RootNumber.sign_curve_eq
+#print axioms ZInQ.Bridge.RootNumber.functionalEquation_neg_of_rank_one
+#print axioms ZInQ.Bridge.RootNumber.rank_curve_959
+#print axioms ZInQ.Bridge.RootNumber.rank_curve_1139
+#print axioms ZInQ.Bridge.rootNumberNegOneCurves
+#print axioms ZInQ.Bridge.headline
+
+-- Reject any new axioms, including sorryAx. Check the type itself before reducing definitions.
+open Lean Elab Command in
+run_cmd liftCoreM do
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  for (decl, target) in [(``ZInQ.Bridge.headline, ``ZInQ.Headline),
+      (``ZInQ.Bridge.rootNumberNegOneCurves, ``ZInQ.Bridge.RootNumberNegOneCurves)] do
+    let some (.thmInfo info) := (← getEnv).find? decl | throwError "Expected a theorem named {decl}"
+    unless info.type == mkConst target do
+      throwError "Unexpected type for {decl}: {info.type}"
+    for ax in ← collectAxioms decl do
+      unless allowed.contains ax do
+        throwError "{decl} uses unexpected axiom {ax}"
+
 -- Theorem 5.3 of the manuscript, the kernel's `hRC`.
 example : ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine :=
   ZInQ.Bridge.restrictedConverseGenuine
@@ -105,3 +135,24 @@ run_cmd liftCoreM do
       ``OAI.NumberTheory.ShaFiniteness.main, ``ZInQ.Bridge.finite_sha, ``ZInQ.Bridge.restrictedConverseGenuine,
       ``ZInQ.greenTaoDense] do
     logInfo m!"it depends on {n}: {closure.contains n}"
+
+-- Check that the final proof follows the root-number route and uses neither conditional headline.
+open Lean Elab Command in
+run_cmd liftCoreM do
+  let deps := proofClosure (← getEnv) [``ZInQ.Bridge.headline] {}
+  logInfo m!"the proof of headline depends on {deps.size} constants"
+  for n in [``OAI.NumberTheory.ABC.abc.variants.lt_constant_mul, ``OAI.NumberTheory.BSD.RADCOM.main,
+      ``OAI.NumberTheory.BSD.RADCOM.independent, ``OAI.NumberTheory.RankCircuits.LT.modularity,
+      ``OAI.NumberTheory.RankCircuits.XL.Modularity.completion, ``OAI.NumberTheory.EllipticRank.upper,
+      ``ZInQ.Manuscript.PoleS12.dimThreeCount, ``ZInQ.greenTaoDense, ``OAI.NumberTheory.ShaFiniteness.main,
+      ``ZInQ.Bridge.finite_sha, ``ZInQ.Bridge.restrictedConverseGenuine] do
+    logInfo m!"it depends on {n}: {deps.contains n}"
+  for n in [``ZInQ.Bridge.rootNumberNegOneCurves, ``ZInQ.Bridge.headline_of_rootNumber,
+      ``ZInQ.Bridge.RootNumber.rank_curve_959, ``ZInQ.Bridge.RootNumber.rank_curve_1139,
+      ``ZInQ.Bridge.RootNumber.exists_twist_completion, ``ZInQ.Bridge.RootNumber.sign_eq_of_eulerFactors_eq,
+      ``ZInQ.Bridge.sixContactMinExists, ``ZInQ.Bridge.poleCompleteness_of_vanishing] do
+    unless deps.contains n do throwError "Missing proof dependency {n}"
+  for n in [``ZInQ.Bridge.headline_of_casselsIV, ``ZInQ.Bridge.headline_of_casselsTateSquare,
+      ``ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves,
+      ``ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic] do
+    if deps.contains n then throwError "Unexpected proof dependency {n}"
