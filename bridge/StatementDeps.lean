@@ -3,14 +3,14 @@ open Lean
 
 /-!
 Run from `bridge/` with `lake env lean StatementDeps.lean`, after `lake build`. It writes `statement-deps.tsv`: for
-each kernel statement the bridge proves or assumes, one line for each constant that the statement depends on, with the
+each statement the bridge proves or assumes, one line for each constant that the statement depends on, with the
 statement, the constant's module, its kind, the declaration that holds it and that declaration's first and last line.
 A constant's dependencies are the constants in its type, and in its body unless it is a theorem.
 `statement_report.py` reads the file.
 -/
 
-/-- The kernel statements that the bridge proves, and the two forms of the one statement it assumes (the input of
-Lemma 5.4). -/
+/-- The kernel statements that the bridge proves, the two forms of the statement it assumes (the input of
+Lemma 5.4), and the two statements of this package from which it also proves the headline. -/
 def bridgeStatements : List Name :=
   [``ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine,
    ``ZInQ.LogContactMin,
@@ -19,7 +19,9 @@ def bridgeStatements : List Name :=
    ``ZInQ.Headline,
    ``ZInQ.PoleCompleteness,
    ``ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves,
-   ``ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic]
+   ``ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic,
+   ``ZInQ.Bridge.VanishingAtOneCurves,
+   ``ZInQ.Bridge.RootNumberNegOneCurves]
 
 /-- What the meaning of a constant depends on. -/
 def statementDeps (ci : ConstantInfo) : Array Name :=

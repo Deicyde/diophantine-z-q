@@ -27,6 +27,17 @@ example (hCT : ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves) : ZInQ.Headline 
 example (hCT : ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic) : ZInQ.Headline :=
   ZInQ.Bridge.headline_of_casselsIV hCT
 
+-- The headline from a weaker hypothesis: `L(E_ℓ, 1) = 0` at the curves of Lemma 5.4. The input of Lemma 5.4 gives
+-- that hypothesis, and so does the statement that the functional equation of `L(E_ℓ, s)` has sign `−1`.
+example (hV : ZInQ.Bridge.VanishingAtOneCurves) : ZInQ.Headline :=
+  ZInQ.Bridge.headline_of_vanishing hV
+example (hCT : ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves) : ZInQ.Bridge.VanishingAtOneCurves :=
+  ZInQ.Bridge.vanishingAtOneCurves_of_casselsTateSquare hCT
+example (hW : ZInQ.Bridge.RootNumberNegOneCurves) : ZInQ.Bridge.VanishingAtOneCurves :=
+  ZInQ.Bridge.vanishingAtOneCurves_of_rootNumber hW
+example (hW : ZInQ.Bridge.RootNumberNegOneCurves) : ZInQ.Headline :=
+  ZInQ.Bridge.headline_of_rootNumber hW
+
 -- The kernel's own step, compiled here: the headline from a height bound with any constant and pole completeness.
 example (hH : ZInQ.SixContactMinExists) (hPC : ZInQ.PoleCompleteness) : ZInQ.Headline :=
   ZInQ.headline_of_sixContactMinExists_poleCompleteness hH hPC
@@ -44,6 +55,11 @@ example (hH : ZInQ.SixContactMinExists) (hPC : ZInQ.PoleCompleteness) : ZInQ.Hea
 #print axioms ZInQ.headline_of_sixContactMinExists_poleCompleteness
 #print axioms ZInQ.Bridge.headline_of_casselsTateSquare
 #print axioms ZInQ.Bridge.headline_of_casselsIV
+#print axioms ZInQ.Bridge.exists_not_isOfFinAddOrder_of_vanishesAtOne
+#print axioms ZInQ.Bridge.vanishingAtOneCurves_of_casselsTateSquare
+#print axioms ZInQ.Bridge.vanishingAtOneCurves_of_rootNumber
+#print axioms ZInQ.Bridge.headline_of_vanishing
+#print axioms ZInQ.Bridge.headline_of_rootNumber
 
 /-- Every constant that the constants of `todo` depend on: through types, bodies of definitions and proofs of
 theorems. -/
@@ -74,4 +90,18 @@ run_cmd liftCoreM do
   logInfo m!"the proof of headline_of_casselsTateSquare depends on {closure.size} constants"
   for n in [``OAI.NumberTheory.ABC.abc.variants.lt_constant_mul, ``OAI.NumberTheory.ShaFiniteness.main,
       ``OAI.NumberTheory.BSD.RADCOM.main, ``ZInQ.Bridge.restrictedConverseGenuine, ``ZInQ.greenTaoDense] do
+    logInfo m!"it depends on {n}: {closure.contains n}"
+
+-- The same for the headline from the zeros of `L(E_ℓ, s)` at `s = 1`. Expected: OpenAI's abc theorem `true`; OpenAI's
+-- theorem on the rank `true` in both forms (`main` for the `L`-function, `independent` for the point); OpenAI's
+-- modularity theorem `true` (it identifies OpenAI's `L`-function with Mathlib's `L`-series); the bridge's Theorem 5.3
+-- and its finiteness of the Tate–Shafarevich group `false`; the kernel's Szemerédi theorem in the primes `true`.
+open Lean Elab Command in
+run_cmd liftCoreM do
+  let closure := proofClosure (← getEnv) [``ZInQ.Bridge.headline_of_vanishing] {}
+  logInfo m!"the proof of headline_of_vanishing depends on {closure.size} constants"
+  for n in [``OAI.NumberTheory.ABC.abc.variants.lt_constant_mul, ``OAI.NumberTheory.BSD.RADCOM.main,
+      ``OAI.NumberTheory.BSD.RADCOM.independent, ``OAI.NumberTheory.RankCircuits.LT.modularity,
+      ``OAI.NumberTheory.ShaFiniteness.main, ``ZInQ.Bridge.finite_sha, ``ZInQ.Bridge.restrictedConverseGenuine,
+      ``ZInQ.greenTaoDense] do
     logInfo m!"it depends on {n}: {closure.contains n}"

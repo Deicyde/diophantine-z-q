@@ -3,6 +3,19 @@
 One line per decision: date, what was decided, and where (issue, pull request or comment). Newest first. A decision
 that replaces an older one says so, and the older line stays.
 
+- 2026-12-20: The hypothesis left in the bridge's headline is also stated as a zero of L(E_ℓ, s) at s = 1, and a
+  proof of it through the sign of the functional equation is being tried. After the line below, an AI agent session
+  looked through openai/math at `25d68c07` for a Cassels–Tate pairing or a statement on the parity of a rank and found
+  neither; it found the functional equation of L(E, s), with a sign that openai/math does not compute. Asked "Add the
+  two checked theorems to bridge/ and open a pull request?", the maintainer answered "Open the PR"; the session also
+  proposed the task "Prove the sign of L(E_ℓ, s) in the bridge", and the maintainer started it. What the agent did
+  is the agent's choice and stands only if the maintainer accepts the pull request that carries it.
+  `bridge/ZInQBridge/RootNumber.lean` proves `ZInQ.Bridge.headline_of_vanishing : VanishingAtOneCurves → ZInQ.Headline`
+  and `ZInQ.Bridge.headline_of_rootNumber : RootNumberNegOneCurves → ZInQ.Headline`: a zero of L(E_ℓ, s) at s = 1
+  gives the rational point of infinite order by OpenAI's theorem on the rank, and sign −1 gives the zero. `hCT`
+  implies the first hypothesis, and none of the three is proved. `ZInQ.OneProof.frozenTarget`,
+  `docs/one-proof/OPEN.md` and every count are unchanged. Where: the maintainer's answers to the agent, 2026-12-20;
+  `bridge/README.md`.
 - 2026-12-20: The bridge proves the headline with `hCT` as its one hypothesis, and the kernel gains the step from a
   height bound with any constant. After the two lines below, the maintainer told the same AI agent: "Ok I want you to
   whatever is necessary to remove the height estimate and restricted converse assumptions from the proof. I want
