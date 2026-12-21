@@ -2,16 +2,27 @@
 
 The [fork’s notice](NOTICE) and [Apache 2.0 licence](LICENSE) apply to the fork’s original work.
 Existing work from the parent repository and all third-party material retain their respective terms.
-The original [source inventory](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/THIRD_PARTY_NOTICES.md) also covers material outside this submission.
+The original [source inventory](https://github.com/Deicyde/diophantine-z-q/blob/abbf6066d340594257f5ceca0844a57f58a83610/THIRD_PARTY_NOTICES.md) also covers material outside this submission.
 See the [contributor record](CONTRIBUTORS.md) for the mathematical sources and the [dependency index](licences/DEPENDENCIES.tsv)
 for the pinned library projects. The original source headers are preserved.
 
-The paths below are relative to the assembled `source/` directory. The proof files come from the
-[fork at 2eb9c7d](https://github.com/Deicyde/diophantine-z-q/tree/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/source). Its
-[compatibility changes](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/scratch%20work/check_source.py) adapt the original project to Lean 4.34.1.
+The paths below are relative to the assembled `src/` directory. The proof files come from the
+[fork at abbf606](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src). Its
+[compatibility changes](https://github.com/Deicyde/diophantine-z-q/blob/abbf6066d340594257f5ceca0844a57f58a83610/scratch%20work/check_source.py) adapt the original project to Lean 4.34.1.
 
 ## Code in the project
 
+* **Size estimates.** The four modules [ConstantsBound](proof/ConstantsBound.lean),
+  [HeightBound](proof/HeightBound.lean), [TemplateBound](proof/TemplateBound.lean) and
+  [SizeAssembly](proof/SizeAssembly.lean) are new in the fork. Their headers name what they adapt:
+  HeightBound adapts `HeightFromABC.lean`, `ABCAlgebra.lean`, `ABCHeight.lean` and `LogHeight.lean`
+  from `ZInQKernel/Contrib/OneProof/BhargavaBurungale`; TemplateBound adapts the argument of
+  `ZInQ.Size.admissible_cutoff` in `ZInQKernel/Size/Majorants/Cutoff.lean`; SizeAssembly extends the
+  variable count of `ZInQKernel/Qualitative/{FinitePolynomial,Headline}.lean`, which port
+  nasqret/z-in-q-lean (below, Apache 2.0). ConstantsBound and HeightBound
+  use the statement and proof of effective abc from
+  [openai/math at 25d68c0](https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective),
+  which the build imports and does not copy.
 * **Qualitative assembly.** The four files under [ZInQKernel/Qualitative](proof/ZInQKernel/Qualitative/)
   adapt the construction of [nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean/tree/de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6/bounded).
   The [notice](licences/ZInQLeanQualitative/NOTICE.md) describes the theorem, module and namespace changes
@@ -30,7 +41,7 @@ The paths below are relative to the assembled `source/` directory. The proof fil
   with imports redirected. In `ZInQKernel/Density/GaussSieve/SelbergSum.lean`, the adaptation
   `prod_factors_sum_pow_mult` of `Sieve.prod_factors_sum_pow_compMult` uses multiplicativity
   in place of complete multiplicativity. See the [Apache 2.0 licence](licences/Sieve/LICENSE) and
-  [original attribution](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/THIRD_PARTY_NOTICES.md#notice-vendored-selberg-sieve-primenumbertheoremand).
+  [original attribution](https://github.com/Deicyde/diophantine-z-q/blob/abbf6066d340594257f5ceca0844a57f58a83610/THIRD_PARTY_NOTICES.md#notice-vendored-selberg-sieve-primenumbertheoremand).
 
 ## Adaptations of library proofs
 

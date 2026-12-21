@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 FORK = "https://github.com/Deicyde/diophantine-z-q.git"
-REV = "2eb9c7df9ac8cf34ac4188eebccc1c00047146a9"
+REV = "abbf6066d340594257f5ceca0844a57f58a83610"
 TAU = ("ZInQKernel/Contrib/TauCeti/", "ZInQBridge/TauCetiMW/")
 
 
@@ -25,10 +25,10 @@ def tau_source():
                 subprocess.run(["git", "-C", tmp, *args], check=True)
             git("init", "-q")
             git("remote", "add", "origin", FORK)
-            git("sparse-checkout", "set", "--no-cone", *("/source/" + d for d in TAU))
+            git("sparse-checkout", "set", "--no-cone", *("/src/" + d for d in TAU))
             git("fetch", "-q", "--depth=1", "--filter=blob:none", "origin", REV)
             git("checkout", "-q", "--detach", REV)
-            (Path(tmp) / "source").rename(cache)
+            (Path(tmp) / "src").rename(cache)
     return cache
 
 
@@ -41,16 +41,16 @@ def upstream(rel):
 
 
 def main():
-    output = ROOT / "source"
+    output = ROOT / "src"
     proof = ROOT / "proof"
     targets = {}
     direct = {p.relative_to(proof).as_posix() for p in proof.rglob("*.lean")}
     tau = None
     for line in (ROOT / "audit/inputs.sha256").read_text().splitlines():
         digest, name = line.split("  ", 1)
-        if not name.startswith("source/"):
+        if not name.startswith("src/"):
             continue
-        rel = name[len("source/"):]
+        rel = name[len("src/"):]
         if Path(rel).is_absolute() or ".." in Path(rel).parts or not rel.endswith(".lean"):
             raise SystemExit(f"Invalid source path: {rel}")
         if rel in direct:
@@ -64,7 +64,7 @@ def main():
         if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != digest:
             raise SystemExit(f"Missing or changed input: {src}")
         targets[rel] = src
-    if direct - targets.keys() or len(targets) != 1369:
+    if direct - targets.keys() or len(targets) != 1373:
         raise SystemExit("The local proof files and verified source list disagree")
     if output.is_symlink():
         raise SystemExit("Expected an ordinary generated source directory")
