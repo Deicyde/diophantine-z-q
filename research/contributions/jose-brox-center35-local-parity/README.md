@@ -1,0 +1,13 @@
+# Local parity for the alternate Center 35 comparison
+
+This package isolates the local algebra used in [PR #183](https://github.com/elliotglazer/diophantine-z-q/pull/183) to exclude odd valuation of \(AB\). The conclusion holds at every depth, including negative input valuations and vanishing comparison coefficients.
+
+The [proof](local-parity.md) includes the complete matrix, comparison and terminal equations. It takes the four lower bounds on the comparison coefficients as hypotheses. In the alternate carrier they are supplied by the signed-root and local reduction arguments, not by formal algebra alone. The auxiliary-prime existence, all signed-root bounds, the global height estimates and the lift of every integer are not proved here.
+
+## Source correspondence
+
+- [Alternate transfer, literal rows](https://github.com/JoseBrox/diophantine-z-q_fork/blob/5a352fc5522d8fa1cd34c4f5f2505b07e09f4b82/research/contributions/jose-brox/conditional-compact35-20261214/source/papers/conditional_few_variables/alternate_carrier_20261213/transfer.md#L22-L36) uses \(\eta=2,\ R=R_g,\ V=V_g,\ Y=Y_g,\ K=K_c,\ S_0=\gamma A\) in the matrix and comparison equations. Its row \(a=W^2\) gives \(a^2=W^4\).
+- [The five terminal equations](https://github.com/JoseBrox/diophantine-z-q_fork/blob/5a352fc5522d8fa1cd34c4f5f2505b07e09f4b82/research/contributions/jose-brox/conditional-compact35-20261214/source/papers/conditional_few_variables/center35_20261212/README.md#L51-L55) supply the preceding parity condition. We include the full equations and derive that condition in the proof, without dividing by the terminal variables.
+- [Alternate transfer, application](https://github.com/JoseBrox/diophantine-z-q_fork/blob/5a352fc5522d8fa1cd34c4f5f2505b07e09f4b82/research/contributions/jose-brox/conditional-compact35-20261214/source/papers/conditional_few_variables/alternate_carrier_20261213/transfer.md#L81-L87) assumes the coefficient bounds at each split auxiliary prime and at the selected inert prime. [The original local argument](https://github.com/JoseBrox/diophantine-z-q_fork/blob/5a352fc5522d8fa1cd34c4f5f2505b07e09f4b82/research/contributions/jose-brox/conditional-compact35-20261214/source/papers/conditional_few_variables/alternate_carrier_20261213/gamma_minus_locks_20261212.md#L10-L65) states the general integral-\(\eta\) version. The accepted [finite arithmetic package](https://github.com/elliotglazer/diophantine-z-q/pull/190) certifies particular reductions and depths, not the general coefficient bounds.
+
+Run `python3 -B check_all.py` to check the algebraic identities and replay the integer inequalities over the finite range stated in the checker. The unbounded conclusion follows from the proof, not this replay.
