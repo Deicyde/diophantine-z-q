@@ -162,7 +162,7 @@ class PortabilityTests(unittest.TestCase):
         sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
         self.assertEqual(sha(ROOT / 'scripts/check_quartic394.py'),
                          'faa43aab6431a9cb7ae14f92a47f649c494825ea5f3d56e798d73ad41e59ebd0')
-        packet = ROOT / 'quartics/quartic-394-411'
+        packet = ROOT / 'research/quartics/quartic-394-411'
         self.assertEqual(sha(packet / 'PACKAGE-MANIFEST.json'),
                          'b3bc37df3fcb06d622808d3a23741d602b27c0ff0b2179ad28ef313a8489fe22')
         manifest = json.loads((packet / 'PACKAGE-MANIFEST.json').read_bytes())

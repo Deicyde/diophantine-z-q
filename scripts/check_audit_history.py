@@ -84,7 +84,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
-    read = lambda p: (ROOT / p).read_bytes()
+    # Records keep the paths they were written with; research/RELOCATION.json gives the current ones.
+    from relocation import recorded_reader
+    read = recorded_reader()
     record = json.loads(read(REGISTER))
     validate(record, read)
     print('PASS: 9 historical dispositions, evidence pins and manuscript passages. Not a mathematical proof check.')

@@ -54,7 +54,7 @@ The parent is Gabriel Conant's supplied `H10-quartic198.zip`, SHA-256 `33439f62e
 
 ## Version 9 contribution
 
-Gabriel Conant with ChatGPT supplied the November 7, 2026 odd-product reduction and the November 6 point-chart note. The contributed files in `quartics/quartic-523-540/` preserve their credits. `INTEGRATION.json` identifies the exact source archive and the two verifier repairs. The current manuscript incorporates these arguments and explicitly connects their inherited inputs to its earlier proofs. The original project license does not relicense contributed or cited third-party material.
+Gabriel Conant with ChatGPT supplied the November 7, 2026 odd-product reduction and the November 6 point-chart note. The contributed files in `research/quartics/quartic-523-540/` preserve their credits. `INTEGRATION.json` identifies the exact source archive and the two verifier repairs. The current manuscript incorporates these arguments and explicitly connects their inherited inputs to its earlier proofs. The original project license does not relicense contributed or cited third-party material.
 
 ## Version 6 sources
 
@@ -64,7 +64,7 @@ Version 6 proves the required fixed Gaussian ray-field special case within the m
 
 ## Version 5 sources, preserved
 
-The Version 5 quartic reconstructs formulas from José Brox's [public improvements manuscript](https://github.com/JoseBrox/diophantine-z-q_improvements), pinned by commit and hash in the [package provenance](quartics/quartic-1272/PROVENANCE.json). Brox receives credit for the shared-point construction, detector formulas, fixed scales and affine anchor change. The reconstruction, gate program and independent checking are identified separately. This is not a redistribution of an unavailable original coefficient archive.
+The Version 5 quartic reconstructs formulas from José Brox's [public improvements manuscript](https://github.com/JoseBrox/diophantine-z-q_improvements), pinned by commit and hash in the [package provenance](research/quartics/quartic-1272/PROVENANCE.json). Brox receives credit for the shared-point construction, detector formulas, fixed scales and affine anchor change. The reconstruction, gate program and independent checking are identified separately. This is not a redistribution of an unavailable original coefficient archive.
 
 Zhi-Wei Sun's [arXiv:2610.20691](https://arxiv.org/abs/2610.20691) supplies the simultaneous prime-pattern argument. The manuscript includes its application and the audited derivation, with individual published and preprint inputs recorded in the [Version 5 inventory](docs/quartic-1272/README.md). In particular, publication status for Frei–Tinková is not inferred from its arXiv upload. Preserved source material retains its own authorship and terms; repository licensing applies only to original project material.
 
