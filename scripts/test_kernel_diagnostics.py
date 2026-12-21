@@ -41,6 +41,23 @@ class DiagnosticsTests(unittest.TestCase):
             data = snapshot(1, Path(tmp) / "missing", Path(tmp) / "missing")
             self.assertIsNone(data["sampled_tree_rss_kib"])
             self.assertIsNone(data["host_kib"]["MemAvailable"])
+            self.assertEqual(data["host_pressure_total_us"], {})
+
+    def test_pressure_is_optional_and_reports_only_host_stall_totals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pressure = root / "pressure"
+            pressure.mkdir()
+            (pressure / "memory").write_text(
+                "some avg10=0.20 avg60=1.23 avg300=2.10 total=123456\nfull avg10=0.02 total=789\n"
+                "extra total=55\nsome total=999999999999999999999\nfull total=malformed\n")
+            (pressure / "cpu").write_text("some total=45\nfull total=0\n")
+            (pressure / "io").write_bytes(b"\xff")
+            expected = {"memory_some": 123456, "memory_full": 789, "cpu_some": 45}
+            self.assertEqual(snapshot(1, root)["host_pressure_total_us"], expected)
+            (pressure / "io").write_text("some total=4\nfull total=0\n")
+            self.assertEqual(snapshot(1, root)["host_pressure_total_us"],
+                             dict(expected, io_some=4, io_full=0))
 
     def test_quiet_process_gets_heartbeat_and_flushed_samples(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as captured:
@@ -70,10 +87,22 @@ class DiagnosticsTests(unittest.TestCase):
                 cwd=output, audit_metrics=True)
             self.assertEqual(json.loads((output / "kernel-audit-timing.json").read_text())["exit_code"], 0)
 
+    def test_search_scheduler_override_is_local_and_recorded(self):
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()), \
+                patch.dict(os.environ, LEAN_NUM_THREADS="2"):
+            output = Path(tmp)
+            command = [sys.executable, "-c", "import os; print(os.environ['LEAN_NUM_THREADS'])"]
+            for name, options, expected in [("search-build", {"lean_threads": 1}, "1"), ("root-build", {}, "2")]:
+                run(command, output, name, cwd=output, audit_metrics=True, **options)
+                self.assertEqual((output / (name + ".log")).read_text().splitlines()[-1], expected)
+                timing = json.loads((output / (name + "-timing.json")).read_text())
+                self.assertEqual(timing["lean_num_threads"], expected)
+                self.assertEqual(os.environ["LEAN_NUM_THREADS"], "2")
+
     def test_build_phases_have_separate_resource_files(self):
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as captured:
             output = Path(tmp)
-            for name in ("root-build", "modules-0"):
+            for name in ("search-build", "root-build", "modules-0"):
                 with AuditDiagnostics(os.getpid(), output, name=name):
                     pass
                 samples = [json.loads(line) for line in (output / (name + "-memory.jsonl")).read_text().splitlines()]

@@ -4,13 +4,56 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const {EventEmitter} = require('node:events');
-const {snapshot, observe, runUpload, MAX_FILE_BYTES, MAX_UPLOADS, INTERVAL_MS} = require('./progress.cjs');
+const {reportedReuse, snapshot, observe, runUpload, MAX_FILE_BYTES, MAX_UPLOADS, INTERVAL_MS} = require('./progress.cjs');
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kernel-progress-test-'));
   t.after(() => fs.rmSync(root, {recursive:true, force:true}));
   const source = path.join(root, 'source'); fs.mkdirSync(source);
   return {root, source, dest: n => path.join(root, 'chunk-'+n)};
 }
+test('first five captures fit in one minute excluding upload time, then return to normal',async t=>{
+  let elapsed=0;
+  t.mock.method(Date,'now',()=>elapsed);
+  const calls=[];
+  await observe(async(sequence,final)=>{calls.push([sequence,elapsed,final]);},
+    ()=>elapsed>=180000,{sleep: async ms=>{elapsed+=ms;}});
+  assert.deepEqual(calls,[[1,0,false],[2,15000,false],[3,30000,false],[4,45000,false],
+    [5,60000,false],[6,180000,true]]);
+});
+test('preparation result is diagnostic only, with no raw driver fields',t=>{
+  const f=fixture(t), dir=path.join(f.root,'kernel-main-reuse');
+  fs.mkdirSync(dir);
+  const file=path.join(dir,'prepared.json');
+  for (const status of ['cold','restored']) {
+    for (const has_context of [true,false]) {
+      fs.writeFileSync(file,JSON.stringify({schema:'kernel-build-driver/v1',has_context,
+        workspace:'private path',result:{status,detail:'private error',modules:['private module']}}));
+      assert.deepEqual(reportedReuse(f.root),{status,has_context});
+    }
+  }
+});
+test('unavailable or malformed driver data cannot interrupt observation',t=>{
+  const f=fixture(t), dir=path.join(f.root,'kernel-main-reuse');
+  const unknown={status:'unknown'};
+  assert.deepEqual(reportedReuse(f.root),unknown);
+  fs.mkdirSync(dir);
+  const file=path.join(dir,'prepared.json');
+  for(const value of ['','{','null','{}','x'.repeat(4*1024*1024+1),
+    JSON.stringify({schema:'other',has_context:true,result:{status:'cold'}}),
+    JSON.stringify({schema:'kernel-build-driver/v1',has_context:'raw',result:{status:'cold'}}),
+    JSON.stringify({schema:'kernel-build-driver/v1',has_context:true,result:{status:'raw'}})]) {
+    fs.writeFileSync(file,value);
+    assert.deepEqual(reportedReuse(f.root),unknown);
+  }
+});
+test('refuse a link in place of prepared.json', {skip:process.platform==='win32'},t=>{
+  const f=fixture(t), dir=path.join(f.root,'kernel-main-reuse');
+  fs.mkdirSync(dir);
+  const outside=path.join(f.root,'other');
+  fs.writeFileSync(outside,JSON.stringify({schema:'kernel-build-driver/v1',has_context:true,result:{status:'cold'}}));
+  fs.symlinkSync(outside,path.join(dir,'prepared.json'));
+  assert.deepEqual(reportedReuse(f.root),{status:'unknown'});
+});
 test('observer uploads during the job, then a final chunk when stopped',async()=>{
   let stop=false;const calls=[];
   await observe(async(sequence,final)=>{calls.push(final);if(sequence===2)stop=true;},()=>stop,{intervalMs:5,pollMs:1});
@@ -53,6 +96,18 @@ test('complete JSONL chunks have exact ranges and do not consume an unfinished l
   assert.equal(second.manifest.files[0].start,8);
   const retry=snapshot(f.source,f.dest(3),first.next,{});
   assert.equal(retry.manifest.files[0].sha256,second.manifest.files[0].sha256);
+});
+test('the isolated search has its own bounded diagnostics and no raw log',t=>{
+  const f=fixture(t);
+  const allowed=['search-build-memory.jsonl','search-build-resource-usage.txt','search-build-timing.json'];
+  for(const name of [...allowed,'search-build.log','search-build-env.json','search-build-other-memory.jsonl'])
+    fs.writeFileSync(path.join(f.source,name),'{}\n');
+  const first=snapshot(f.source,f.dest(1),{},{});
+  assert.deepEqual(first.manifest.files.map(row=>row.name),allowed);
+  fs.writeFileSync(path.join(f.source,'root-build-memory.jsonl'),'{}\n');
+  const second=snapshot(f.source,f.dest(2),first.next,{});
+  assert.deepEqual(second.manifest.files.map(row=>row.name),['root-build-memory.jsonl',...allowed.slice(1)]);
+  assert.equal(second.manifest.acceptance,false);
 });
 test('partial sample never appears in an artifact',t=>{
   const f=fixture(t); fs.writeFileSync(path.join(f.source,'kernel-audit-memory.jsonl'),'{"unfinished":');
@@ -137,6 +192,10 @@ test('separate start and stop steps preserve an uploaded chunk while a kernel st
   const env={...process.env,INPUT_MODE:'start',GITHUB_WORKSPACE:workspace,RUNNER_TEMP:fs.realpathSync(root),
     GITHUB_RUN_ATTEMPT:'1',GITHUB_RUN_ID:'123',GITHUB_SHA:'a'.repeat(40),GITHUB_ENV:envFile,
     GITHUB_STEP_SUMMARY:summary,TEST_REMOTE_DIR:remote};
+  const reuse=path.join(root,'kernel-main-reuse');
+  fs.mkdirSync(reuse);
+  fs.writeFileSync(path.join(reuse,'prepared.json'),JSON.stringify({schema:'kernel-build-driver/v1',
+    has_context:true,result:{status:'cold',detail:'not for upload'}}));
   const kernel=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{stdio:'ignore'});
   let observerDirectory;
   t.after(async()=>{
@@ -150,6 +209,9 @@ test('separate start and stop steps preserve an uploaded chunk while a kernel st
   for(let i=0;i<100&&!fs.readdirSync(remote).length;i++)await new Promise(r=>setTimeout(r,50));
   assert.ok(fs.readdirSync(remote).length);assert.equal(kernel.exitCode,null);
   const first=JSON.parse(fs.readFileSync(path.join(remote,fs.readdirSync(remote)[0]),'utf8'));
+  assert.deepEqual(first.reported_reuse,{status:'cold',has_context:true});
+  assert.equal(first.acceptance,false);
+  assert.equal(JSON.stringify(first).includes('not for upload'),false);
   assert.equal(first.files[0].name,'root-build-memory.jsonl');assert.equal(first.acceptance,false);
   const stopped=spawnSync(process.execPath,[path.join(action,'index.cjs')],{cwd:workspace,
     env:{...env,INPUT_MODE:'stop',KERNEL_PROGRESS_DIR:observerDirectory},encoding:'utf8',timeout:10000});
