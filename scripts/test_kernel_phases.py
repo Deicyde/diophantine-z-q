@@ -26,6 +26,7 @@ class PhaseTests(unittest.TestCase):
         self.output = Path(self.temp.name)
         self.contract = {"manifest_sha256": "b" * 64,
                          "modules": {f"Example.M{i:03}": "source" for i in range(201)}}
+        self.contract["modules"]["ZInQKernel.Model.Heights.SearchKernel"] = "source"
         self.commands = []
         self.patches = [patch.object(kernel, "validate", return_value=self.contract),
                         patch.object(kernel, "check_dependencies"),
@@ -53,7 +54,14 @@ class PhaseTests(unittest.TestCase):
     def test_all_module_batches_and_frozen_target_precede_marker(self):
         self.build()
         self.assertEqual([name for _, name, _ in self.commands],
-                         ["root-build", "modules-0", "modules-1", "modules-2", "frozen-target-build"])
+                         ["search-build", "root-build", "modules-0", "modules-1", "modules-2",
+                          "frozen-target-build"])
+        self.assertEqual(self.commands[0][0], ["lake", "--rehash", "build",
+                                                "+ZInQKernel.Model.Heights.SearchKernel"])
+        self.assertEqual(self.commands[0][2]["lean_threads"], 1)
+        self.assertEqual(self.commands[1][0], ["lake", "--rehash", "build", "ZInQKernel", "GreenTaoVendor"])
+        for _, name, options in self.commands[1:]:
+            self.assertNotIn("lean_threads", options, name)
         built = [arg[1:] for command, name, _ in self.commands if name.startswith("modules-")
                  for arg in command[3:]]
         self.assertEqual(built, sorted(self.contract["modules"]))
@@ -61,6 +69,7 @@ class PhaseTests(unittest.TestCase):
             self.assertEqual(command[:3], ["lake", "--rehash", "build"])
             self.assertTrue(options["audit_metrics"], name)
         marker = json.loads((self.output / "build-complete.json").read_text())
+        self.assertEqual(marker["phases"], [n for _, n, _ in self.commands[:-1]])
         self.assertEqual(marker["identity"]["head_sha"], HEAD)
         self.assertFalse(marker["acceptance"])
         self.assertFalse((self.output / "audit.json").exists())
@@ -71,8 +80,24 @@ class PhaseTests(unittest.TestCase):
         self.mocks[-1].side_effect = RuntimeError("build failed")
         with self.assertRaisesRegex(RuntimeError, "build failed"):
             self.build()
+        self.assertEqual(self.mocks[-1].call_count, 1)
+        self.assertEqual(self.mocks[-1].call_args.args[2], "search-build")
         for name in ("build-complete.json", "audit.json", "progress.md"):
             self.assertFalse((self.output / name).exists())
+
+    def test_successful_search_does_not_substitute_for_later_build_steps(self):
+        for failure in ("root-build", "modules-1", "frozen-target-build"):
+            def fail(command, output, name, **options):
+                self.run_command(command, output, name, **options)
+                if name == failure:
+                    raise RuntimeError("later failure")
+            self.commands.clear()
+            self.mocks[-1].side_effect = fail
+            with self.subTest(phase=failure), self.assertRaisesRegex(RuntimeError, "later failure"):
+                self.build()
+            self.assertEqual(self.commands[0][1], "search-build")
+            self.assertEqual(self.commands[-1][1], failure)
+            self.assertFalse((self.output / "build-complete.json").exists())
 
     def test_source_drift_or_dependency_failure_prevents_marker(self):
         changed = {**self.contract, "manifest_sha256": "c" * 64}

@@ -15,8 +15,9 @@ from check_kernel_contract import ROOT, git, validate
 from kernel_diagnostics import AuditDiagnostics
 
 
-def run(command, output, name, cwd=ROOT, audit_metrics=False):
+def run(command, output, name, cwd=ROOT, audit_metrics=False, *, lean_threads=None):
     start = time.monotonic()
+    env = None if lean_threads is None else dict(os.environ, LEAN_NUM_THREADS=str(lean_threads))
     usage_path = output / (name + "-resource-usage.txt")
     if audit_metrics and sys.platform.startswith("linux") and Path("/usr/bin/time").is_file():
         # GNU time records the OS high-water RSS as well as CPU, faults and swaps.
@@ -25,7 +26,7 @@ def run(command, output, name, cwd=ROOT, audit_metrics=False):
     with (output / (name + ".log")).open("w", encoding="utf-8") as log:
         log.write(json.dumps(command) + "\n")
         log.flush()
-        proc = subprocess.Popen(command, cwd=cwd, stdout=subprocess.PIPE,
+        proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, text=True, errors="replace")
         with proc.stdout, (AuditDiagnostics(proc.pid, output, name=name) if audit_metrics else nullcontext()):
             for line in proc.stdout:
@@ -38,7 +39,7 @@ def run(command, output, name, cwd=ROOT, audit_metrics=False):
         print(usage_path.read_text(encoding="utf-8", errors="replace"), flush=True)
     (output / (name + "-timing.json")).write_text(json.dumps({
         "seconds": round(time.monotonic() - start, 3), "exit_code": code,
-        "lean_num_threads": os.environ.get("LEAN_NUM_THREADS"),
+        "lean_num_threads": (os.environ if env is None else env).get("LEAN_NUM_THREADS"),
         "command": command}), encoding="utf-8")
     if code:
         raise RuntimeError(f"{name} failed ({code}); see {output / (name + '.log')}")
@@ -89,7 +90,12 @@ def build_modules(contract, version, output):
     for name in ("build-complete.json", "audit.json", "progress.md"):
         (output / name).unlink(missing_ok=True)
     identity = build_identity(contract, version)
-    phases = ["root-build"]
+    # Keep the long decide +kernel search out of the parallel project build.
+    # The separate target isolates it. LEAN_NUM_THREADS configures Lake's
+    # scheduler and does not impose a process or thread limit on the compiler.
+    phases = ["search-build", "root-build"]
+    run(["lake", "--rehash", "build", "+ZInQKernel.Model.Heights.SearchKernel"], output,
+        "search-build", audit_metrics=True, lean_threads=1)
     run(["lake", "--rehash", "build", "ZInQKernel", "GreenTaoVendor"], output,
         "root-build", audit_metrics=True)
     # Explicit targets also build new Contrib files not imported by a root.

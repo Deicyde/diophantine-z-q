@@ -29,6 +29,22 @@ def number(value):
         return None
 
 
+def pressure_totals(proc):
+    """Optional Linux PSI counters. Differences measure host stalls across sample gaps."""
+    totals = {}
+    for resource in ("memory", "io", "cpu"):
+        try:
+            lines = (proc / "pressure" / resource).read_text(encoding="ascii").splitlines()
+        except (OSError, UnicodeError):
+            continue
+        for line in lines:
+            match = re.fullmatch(r"(some|full)\s+(?:avg\d+=[0-9.]+\s+)*total=([0-9]{1,20})", line)
+            # CPU 'full' is undefined at host level.
+            if match and (resource != "cpu" or match[1] == "some"):
+                totals[f"{resource}_{match[1]}"] = int(match[2])
+    return totals
+
+
 def snapshot(pid, proc=Path("/proc"), cgroup=Path("/sys/fs/cgroup")):
     """KiB for /proc values; cgroup v2 values retain their native byte units."""
     statuses = {}
@@ -58,6 +74,7 @@ def snapshot(pid, proc=Path("/proc"), cgroup=Path("/sys/fs/cgroup")):
         "sampled_tree_swap_kib": sum(p["VmSwap"] or 0 for p in processes) if processes else None,
         "host_kib": {k: number(host.get(k)) for k in
                      ("MemTotal", "MemAvailable", "SwapTotal", "SwapFree")},
+        "host_pressure_total_us": pressure_totals(proc),
         "cgroup": {},
     }
     # Use this process's cgroup, not a potentially unrelated cgroup-root limit.
