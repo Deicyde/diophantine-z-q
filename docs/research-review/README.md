@@ -12,6 +12,25 @@ Future pull requests are reviewed under [Protocol B, edition 2](https://github.c
 
 ## How review runs
 
+**Check the current commit.** Look for the designated App's `Protocol B / review`
+check and the review reports on the PR. Green builds alone can leave a PR
+waiting for its first review. GitHub's [default event policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)
+blocked the automatic trigger on [December 14](https://github.com/elliotglazer/diophantine-z-q/actions/runs/49303203225)
+and [December 18](https://github.com/elliotglazer/diophantine-z-q/actions/runs/50285323614).
+Both runs stopped before any review job started.
+
+**PRs by write collaborators.** The hourly and computation-completion checks
+skip PR authors with write, maintain or admin access, including those working
+from forks. If the automatic trigger is blocked, a current write collaborator
+can post `/protocol-b review` as the entire text of a new PR comment. First
+check that the PR is ready, current with the default branch, and has no
+review in progress or unresolved attempt. The command can spend review
+credits. The live workflow can merge a collaborator's PR, including a Lean
+PR, after acceptance and all required checks, without another merge command.
+
+**PRs by outside contributors.** The following admission and separate merge
+rules apply when the author lacks write access.
+
 Outside contributors can receive one unattended review attempt after the
 [mechanical screen and bounded triage](protocol-b-setup.md#unattended-outside-reviews).
 Complete the PR template, including AI use, and wait for the required computation
@@ -38,11 +57,11 @@ a current write collaborator's `/protocol-b merge <full head SHA>` comment.
 That command uses an existing successful App check and all required merge
 checks without calling a model. A review command alone does not approve merging.
 
-Opening or updating a ready PR triggers the default-branch workflow. Contributors
-do not need access to the API keys or a local review runner. Both models read the
-changed sources and relevant history, and their reports appear on the PR.
-Repair a finding by updating the branch. A current collaborator can also request
-a review with `/protocol-b review`.
+Completion of Research checks or the Kernel build and the hourly maintenance
+run can each revisit eligible outside PRs. Contributors need no API keys or
+local review runner. Repair a finding by updating the branch. If a review
+is still needed, ask a write collaborator to check the current head and
+[request review](protocol-b-setup.md#collaborator-commands).
 
 Only the designated App's review check satisfies this policy. The workflow
 uses keys from the `protocol-b` Environment, whose `main`-only deployment rule
