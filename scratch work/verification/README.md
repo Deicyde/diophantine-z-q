@@ -1,8 +1,13 @@
 # Verification of ZInQ.Bridge.headline
 
-## Dependency build
+**The solution passed on its own and in both comparisons.**
+The [challenge](../../comparator/Challenge.lean) contains only the proposition that ℤ is Diophantine in ℚ.
+The [proof](../../source/ZInQBridge/RootNumber/Sign.lean) imports neither the challenge nor any comparison code.
 
-The original Linux run began at 2026-12-21 03:41:53 UTC. The full `lake build` took 38 minutes 22 seconds
+## Linux builds
+
+
+The first Linux run began at 2026-12-21 03:41:53 UTC. The full `lake build` took 38 minutes 22 seconds
 with 48 jobs. Project and openai/math build directories were empty at the start. The pinned toolchain,
 Mathlib and third-party dependencies were available locally. Private mounts kept shared caches unchanged.
 
@@ -19,6 +24,13 @@ Lake completed 26,382 jobs. The build included 16,068 fresh openai/math modules,
 project modules, the original checker target and 18 native build jobs.
 The [compressed build log](dependency-build.log.gz) records that run. The solution is unchanged.
 The new [statement](../../comparator/Challenge.lean) removes the checker target from the source file.
+
+The [second build](lake-build.log.gz) used an empty project build directory and the pinned openai/math
+cache. It started at 2026-12-21 04:52:50 UTC, took 8 minutes 9 seconds,
+and rebuilt all 1,369 project modules and the statement-only challenge. The build had 26,382 Lake jobs.
+Both builds finished successfully. Neither build log contains `sorry`.
+See the [run log](run.log), [input digests](../inputs.sha256), [script digests](scripts.sha256)
+and [machine-readable results](summary.json).
 
 ## Proof and statement
 
@@ -48,6 +60,43 @@ With only Lean and the pinned third-party packages on the search path, the stand
 [statement check](standalone.log) passed. Its [foundational dependencies](statement.log) are the usual
 three Lean axioms. For the [negative test](negative.log), the same comparison was given
 `theorem ZInQ.Bridge.headline : True := True.intro`. The checker rejected its type.
+
+## External checks of the proof
+
+The [solution-only run](solution-only.log) accepted the complete proof export in verified mode.
+It read one file. That file contains no goal placeholder. To repeat it after producing the exports, run
+
+```sh
+(cd .lake/recheck/exports && "$CON_LECHE" --verified --jobs=16 solution.ndjson)
+```
+
+[verify.sh](../../verify.sh) also runs [con-leche --compare](https://github.com/leanprover/con-leche#--compare).
+After Lake has finished building, the script creates a temporary module with two lines.
+
+```lean
+import Challenge
+theorem ZInQ.Bridge.headline : ZInQ.Headline := sorry
+```
+
+This is the checker's request for a proof. The temporary module exists only during the comparison.
+The checker labels its total “axioms justified” even for a theorem request. The last line of each
+comparison log names `theorem ZInQ.Bridge.headline`. The script fails if the checker accepts zero
+requests or omits that exact result. Neither comparison uses trusted mode or a trusted search path.
+
+| Input | Solution records accepted | Goal records accepted | Theorems matched |
+| --- | ---: | ---: | ---: |
+| [Compiled closure](modules.log) | 483,181 | 2,845 | 1 |
+| [Theorem-only exports](exports.log) | 483,180 | 2,845 | 1 |
+
+The compiled comparison [starts its solution check from all records requested by the goal](https://github.com/leanprover/con-leche/blob/2605918cd2ebcb897eb357b29d3a3b7f8298a31e/ConLeche/Driver/Compare.lean#L170-L174).
+It read one extra record relative to the independent solution export, which starts at the theorem alone.
+The solution-only run and the export comparison each checked the same 483,180 solution records.
+
+The [exports](exports.sha256) matched the solution from the first build and the
+[goal compiled separately](independent-challenge.sha256) with the project and openai/math excluded.
+The raw solution export occupies 9,822,740,761 bytes. The project includes
+the checksums and instructions to reproduce both exports. The bounded theorem `ZInQ.FrozenTarget`
+is outside this challenge.
 
 ## Scope of the check
 

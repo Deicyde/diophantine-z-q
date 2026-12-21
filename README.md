@@ -38,10 +38,17 @@ Its Lean 4.35 build and contribution checks run from that directory.
 
 ## Verification
 
-The [standalone check](scratch%20work/verification/standalone.log) accepted the statement.
-As a [negative test](scratch%20work/verification/negative.log), the checker rejected a proof of
-`True` with the same name as the solution. See the [build record](scratch%20work/verification/README.md)
-for the source of the dependency graph and the checks that produced it.
+**The [proof alone](scratch%20work/verification/solution-only.log) and both comparisons passed in verified mode.**
+The statement was also checked on its own. As a negative test, the checker rejected a proof of `True` with the same name as the solution.
+
+| Comparison | Theorem checked | Accepted solution records |
+| --- | --- | ---: |
+| [Compiled dependencies](scratch%20work/verification/modules.log) | `ZInQ.Bridge.headline` | 483,181 |
+| [Theorem-only exports](scratch%20work/verification/exports.log) | `ZInQ.Bridge.headline` | 483,180 |
+
+The [verification record](scratch%20work/verification/README.md) includes the build inputs and logs.
+The first build compiled all 16,068 imported openai/math modules from source. The second used that
+pinned dependency version and rebuilt the project with the statement-only challenge.
 
 A separate check of **every declaration in every imported module** stopped on the checker’s 32-bit
 exponent limit in the private theorem `ZInQ.ExplicitCutoffBounds.d_def`. That module contributes zero
