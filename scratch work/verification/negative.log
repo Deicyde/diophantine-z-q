@@ -1,7 +1,0 @@
-con-leche: stats: phases: parse 7.2s (index 0.0s), check 0.4s
-con-leche: stats: check pool: 0.391s wall, 3 workers, 2927 records, busy 1.168s (99.5%); tail 0.000s after the last start, 3 busy then, 0.000s worker-time in it (10.8%)
-con-leche: stats: peak RSS 1.18 GiB
-con-leche: stats: phases: parse 7.7s (index 0.0s), check 0.4s
-con-leche: stats: check pool: 0.385s wall, 3 workers, 2927 records, busy 1.151s (99.6%); tail 0.000s after the last start, 3 busy then, 0.000s worker-time in it (21.0%)
-con-leche: stats: peak RSS 1.18 GiB
-con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified) t=8.8s

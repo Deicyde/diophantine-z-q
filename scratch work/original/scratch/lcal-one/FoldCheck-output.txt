@@ -1,2 +1,0 @@
-'ZInQ.Contrib.TYZChain.frozenTarget_lcalOne' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ZInQ.Contrib.TYZChain.frozenTarget_lcalOne'' depends on axioms: [propext, Classical.choice, Quot.sound]

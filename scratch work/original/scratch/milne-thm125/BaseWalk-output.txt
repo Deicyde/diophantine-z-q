@@ -1,1 +1,0 @@
-base walk: 341409 constants, 794 held stops, 2 watch hits, 27 open hypotheses

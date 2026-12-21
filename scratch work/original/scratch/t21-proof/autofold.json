@@ -1,4 +1,0 @@
-{"name": "t21-proof",
- "imports": ["ZInQKernel.Contrib.OneProof.TYZThm21At31"],
- "discharges": [
-   {"field": "hT21", "proof": "_root_.ZInQ.Contrib.T21Proof.tyzThm21At31", "leaves": []}]}

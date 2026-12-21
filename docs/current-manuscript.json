@@ -1,0 +1,17 @@
+{
+  "schema": "current-manuscript/v1",
+  "version": 22,
+  "tex": {
+    "path": "manuscripts/quartic_v22.tex",
+    "sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193"
+  },
+  "pdf": {
+    "path": "manuscripts/quartic_v22.pdf",
+    "sha256": "11b5217654f5f1f9476b19fcb387fc90498509ca62ad637a1b8bdf85274ef264"
+  },
+  "build_record": {
+    "path": "research/version22/BUILD.json",
+    "sha256": "81a083f2602ed227427cf913bd7317849eb4d784a820e2e97989f795046fdf05"
+  },
+  "required_tex_inputs": []
+}

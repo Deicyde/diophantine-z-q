@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "builder": {
+    "path": "scripts/build_paper.py",
+    "sha256": "f62e565f8543b7ff44a66d3cac6aa47189d1f8d7802e169ed4f9f3864bf4f86f"
+  },
+  "profile": {
+    "path": "docs/current-manuscript.json",
+    "sha256": "f02699858435925ffdb3fb0cc8cb36020156d43d4a3c633ee1f7724fa3104887"
+  },
+  "historical_review": {
+    "path": "docs/audit-history/current.json",
+    "sha256": "2b0dd7653076633f53c1e32b43dd4c11a664b5ace5b5685ff6afc30ed4b82ca4"
+  },
+  "selected_manuscript": {
+    "path": "manuscripts/quartic_v22.tex",
+    "sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193"
+  },
+  "review": {
+    "path": "research/version22/reviews/fable-v22-builder-review.json",
+    "sha256": "f7902ba81a3d3f41ddd2615562840c98a40a17aec0451192c6de35492cc370ae"
+  },
+  "scope": "Claude Fable 5.2 independently rebuilt the exact Version 22 PDF byte-identically, checked source/build correspondence and the eighteen repairs at 7521f41d, within the scope and exclusions of the unchanged reviewer-authored record. This is not whole-proof, protected gate or release acceptance."
+}

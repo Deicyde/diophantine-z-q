@@ -8,7 +8,7 @@ packagesDir = "openai-math/lean/.lake/packages"
 name = "OAI"
 path = "openai-math/lean"
 
-# Exactly the project imports of ZInQBridge.RootNumber.Sign.
+# The project modules imported by the solution.
 [[lean_lib]]
 name = "ZInQBridge"
 srcDir = "src"
@@ -35,10 +35,17 @@ name = "SizeBounds"
 srcDir = "src"
 roots = ["ConstantsBound", "HeightBound", "TemplateBound", "SizeAssembly"]
 
-# The challenge imports only Mathlib. The solution imports the challenge.
+# Corollaries of the headline: the answers to the Mazur and Hilbert10Q challenges.
+[[lean_lib]]
+name = "Corollaries"
+srcDir = "src"
+globs = ["Corollaries.+"]
+
+# The three challenges import only Mathlib. The solution imports them.
 [[lean_lib]]
 name = "challenge"
 srcDir = "comparator"
+roots = ["challenge", "Mazur", "Hilbert10Q"]
 
 [[lean_lib]]
 name = "solution"

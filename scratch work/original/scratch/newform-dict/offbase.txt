@@ -1,3 +1,0 @@
-'OffBase.CarayolLevel.iff_newform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OffBase.EigenformHTExists.iff_newform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'OffBase.R16Used.shapeJ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

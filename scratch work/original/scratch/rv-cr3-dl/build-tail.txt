@@ -1,3 +1,0 @@
-✔ [9912/9913] Built ZInQKernel (4.1s)
-Build completed successfully (9913 jobs).
-EXIT 0

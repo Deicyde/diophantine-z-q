@@ -1,7 +1,0 @@
-*.tex -text
-*.pdf binary
-construction/** -text
-lean/** -text
-docs/reviews/** -text
-docs/theorem-application-audit/** -text
-ZInQKernel.lean merge=union

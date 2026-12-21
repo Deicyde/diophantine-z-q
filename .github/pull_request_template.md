@@ -1,11 +1,24 @@
-<!-- Describe the change and how you tested it. For proof changes include the theorem, axiom output
-and the con-leche comparison result. The build instructions are in the root README. -->
+## Change and scope
 
-<!-- Board rows: if this change removes, renames or adds rows of scratch work/original/docs/one-proof/OPEN.md, write the real lines
-outside this comment, each on a line of its own: the fields that disappear, for example `Removes-rows: hFoo, hBar`,
-and the fields that appear (a new hypothesis, or the new name of a renamed row), for example `Adds-rows: hBaz`.
-Lines inside a comment do not count. The PR guard fails when rows that main has disappear, or rows that main does
-not have appear, without being listed. A branch built on an older main shows up the same way, since it can drop
-newer rows or bring back rows that a fold removed: merge current main and regenerate instead of listing them. -->
+Describe the problem, resulting statement or behavior, and affected claims and consumers. State whether this changes mathematics, evidence, computation, documentation or infrastructure.
 
-<!-- Footprint: the directories and board rows this change writes, so parallel work can avoid them. -->
+## Review evidence
+
+Follow the [contributor review guide](https://github.com/elliotglazer/diophantine-z-q/blob/main/docs/research-review/README.md). Link evidence for each applicable item; explain any item that does not apply. Do not mark incomplete work as accepted.
+
+- Exact revision, proposed edits and affected claims:
+- Published theorems applied, with the version read and the hypothesis and convention comparisons:
+- Explicit construction or computational specification, certificates, reproduction commands and results:
+- Reviews received: who or what reviewed which revision, and what they concluded:
+- All received audits and findings, their resolutions and remaining objections:
+- For an official new record: complete current `.tex` project and matching `.pdf`, with the improvement and necessary project arguments incorporated. A short proposal may leave integration pending, but must not promote the official record before these requirements are met:
+
+## Validation and limits
+
+List checks run, their results and what they establish. Report `python -B scripts/check_audit_history.py --self-test` when relevant. Identify unrun checks and unresolved assumptions.
+
+Check the live [public ruleset](https://github.com/elliotglazer/diophantine-z-q/rules/26781429) for current enforcement. The private repository has no ruleset. Green CI alone does not certify a proof.
+
+## AI use
+
+State whether AI tools were used. If so, name the tools and describe their role and what you checked yourself. If none were used, say so. Replace this instruction with your answer.

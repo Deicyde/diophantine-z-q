@@ -1,4 +1,0 @@
-wrote docs/one-proof/OPEN.md
-wrote docs/one-proof/CONTRIBUTING.md
-wrote STATUS.md
-28 H hypotheses, strictest 11/17, 6 others

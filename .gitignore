@@ -1,8 +1,16 @@
-/.lake/
-/openai-math
-/scratch work/exports/
-/scratch work/lean4export/
-/scratch work/closure/declarations.tsv
-/scratch work/closure/dependencies.tsv
+/build/
+/.tools/
+/.cache/
 **/__pycache__/
-.DS_Store
+**/.lake/
+/openai-math
+**/.checks/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+/research/quartics/quartic-498-514/build/
+# Immutable inputs under work/ are explicitly tracked from MANIFEST.json.
+# The verifier also puts reproducible intermediate outputs here.
+/research/quartics/quartic-498-514/work/

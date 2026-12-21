@@ -1,2 +1,0 @@
-OK: 776 articles, 2337 dependencies
-    645 fully proved · 5 proved · 36 ready to state · 15 planned

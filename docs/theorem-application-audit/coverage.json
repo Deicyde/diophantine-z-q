@@ -1,0 +1,31 @@
+{
+  "manuscript_path": "docs/theorem-application-audit/source/audited-baseline.tex",
+  "manuscript_sha256": "cb1148cd6c7769d2af3f1636b60ff0ada4b40431978d1e98d0c339274b3d792b",
+  "manuscript_lines": 11259,
+  "citation_occurrences": 147,
+  "citation_key_occurrences": 163,
+  "cited_works": 62,
+  "bibliography_works": 62,
+  "citation_roles": {
+    "provenance": 1,
+    "application": 134,
+    "summary": 10,
+    "source-scope declaration": 2
+  },
+  "applications": 82,
+  "uncited_application_records": 18,
+  "applications_with_open_items": 0,
+  "source_records": 72,
+  "sources_byte_pinned": 71,
+  "anchored_application_contexts": 443,
+  "fresh_source_interface_checks": 60,
+  "citation_strength_findings": [],
+  "internal_reference_occurrences": 228,
+  "unresolved_internal_references": [],
+  "duplicate_labels": {},
+  "named_input_signals": 155,
+  "mechanically_complete_citation_classification": true,
+  "semantic_exhaustiveness": "NOT CERTIFIED: this is a manuscript-wide inventory of explicit citations and identified uncited substantive inputs; a lexical search cannot prove absence of further implicit uses.",
+  "application_correctness": "NOT CERTIFIED: source pinning, inventory coverage and inherited reviews do not prove the applications.",
+  "frozen_date": "2026-11-05"
+}

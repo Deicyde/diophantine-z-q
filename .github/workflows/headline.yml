@@ -11,38 +11,24 @@ permissions:
 
 jobs:
   inputs:
-    name: Headline sources, statement and dependency graph
+    name: Lean proof sources and statements
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Confirm the migration preserves the entire previous project
-        if: github.event_name == 'pull_request'
+      # The full build needs openai/math (about 16,000 modules and 100 GB of disk) and runs
+      # offline with scripts/lean/verify.sh; scripts/lean/results.txt records the last run.
+      - name: Check the scripts, the recorded inputs, the statements and the import closure
         run: |
           set -euo pipefail
-          if ! git cat-file -e 'HEAD^1:scratch work/original'; then
-            test "$(git rev-parse 'HEAD^1^{tree}')" = "$(git rev-parse 'HEAD:scratch work/original')"
-          fi
-      - name: Check the verified inputs and replay the source extraction
-        run: |
-          set -euo pipefail
-          test -x setup.sh && test -x verify.sh
-          bash -n verify.sh
-          sh -n setup.sh
-          sha256sum -c 'scratch work/verification/scripts.sha256'
-          python3 -B 'scratch work/check_source.py' --recorded --original
-      - name: Validate the graph and compare its digests to the Lean extraction
-        run: |
-          set -euo pipefail
-          python3 -B 'scratch work/check_graph.py'
-          git diff --exit-code -- 'scratch work/closure'
-          cd 'scratch work/closure'
-          for table in declarations.tsv dependencies.tsv; do
-            gzip -dc "$table.gz" > "$RUNNER_TEMP/$table"
-          done
-          cp imports.txt modules.tsv "$RUNNER_TEMP/"
-          cd "$RUNNER_TEMP"
-          sha256sum -c "$GITHUB_WORKSPACE/scratch work/verification/graph.sha256"
+          test -x scripts/lean/setup.sh && test -x scripts/lean/verify.sh
+          bash -n scripts/lean/verify.sh
+          sh -n scripts/lean/setup.sh
+          sha256sum -c scripts/lean/scripts.sha256
+          python3 -B scripts/lean/check_source.py --recorded
+      - name: Check that the frozen target statement is unchanged
+        run: python3 -B scripts/check_target.py
+      - name: Test the source and frozen-target checks on altered copies
+        run: python3 -B scripts/lean/test_checks.py
