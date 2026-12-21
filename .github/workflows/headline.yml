@@ -33,13 +33,13 @@ jobs:
           bash -n verify.sh
           sh -n setup.sh
           sha256sum -c 'scratch work/verification/scripts.sha256'
-          python3 -B 'scratch work/check_source.py' --original
+          python3 -B 'scratch work/check_source.py' --recorded --original
       - name: Validate the graph and compare its digests to the Lean extraction
         run: |
           set -euo pipefail
           python3 -B 'scratch work/check_graph.py'
-          git diff --exit-code -- source/closure
-          cd source/closure
+          git diff --exit-code -- 'scratch work/closure'
+          cd 'scratch work/closure'
           for table in declarations.tsv dependencies.tsv; do
             gzip -dc "$table.gz" > "$RUNNER_TEMP/$table"
           done

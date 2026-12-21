@@ -1,0 +1,35 @@
+name = "z_in_q_bridge"
+version = "0.1.0"
+defaultTargets = ["ZInQBridge", "Challenge"]
+# Use openai/math's patched dependencies in the location its lakefile requires.
+packagesDir = "openai-math/lean/.lake/packages"
+
+[[require]]
+name = "OAI"
+path = "openai-math/lean"
+
+# Exactly the project imports of ZInQBridge.RootNumber.Sign.
+[[lean_lib]]
+name = "ZInQBridge"
+srcDir = "source"
+globs = ["ZInQBridge.+"]
+
+[[lean_lib]]
+name = "ZInQKernel"
+srcDir = "source"
+globs = ["ZInQKernel.+"]
+
+[[lean_lib]]
+name = "ZInQ"
+srcDir = "source"
+globs = ["ZInQ.+"]
+
+[[lean_lib]]
+name = "GreenTaoVendor"
+srcDir = "source"
+roots = ["Submission", "ChallengeDeps"]
+
+# This target shares no project imports with the solution.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator"

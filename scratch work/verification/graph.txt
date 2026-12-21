@@ -1,18 +1,19 @@
-Theorem: ZInQ.Bridge.headline
-Reachable constants: 496,680
-Distinct direct dependency edges: 22,274,950
-Modules in the solution environment: 28,702
-Modules containing reachable constants: 19,404
-Project modules in the import closure: 1,369
-Project modules containing reachable constants: 594
-Reachable constants from project sources: 16,650
+Theorem: ZInQ.DegreeBound.headline_bounded
+Reachable constants: 500,640
+Distinct direct dependency edges: 22,489,892
+Modules in the solution environment: 28,786
+Modules containing reachable constants: 19,557
+Project modules in the import closure: 1,375
+Project modules containing reachable constants: 666
+Reachable constants from project sources: 18,248
 Axioms: Classical.choice, Quot.sound, propext
 axiom: 3
-constructor: 12,047
-def: 88,531
-inductive: 11,112
-opaque: 117
+constructor: 12,092
+def: 89,091
+inductive: 11,140
+opaque: 118
 quotient: 4
-recursor: 1,452
-theorem: 383,414
-Every ID is reachable. All expected proof steps are present. No Cassels–Tate assumption or sorryAx occurs.
+recursor: 1,464
+theorem: 386,728
+Every ID is reachable. The challenge, size estimates and root-number proof are present.
+No forbidden dependency, including sorryAx or the Cassels–Tate assumptions, occurs.

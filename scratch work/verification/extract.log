@@ -1,2 +1,2 @@
-'ZInQ.Bridge.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
-ZInQ.Bridge.headline : ZInQ.Headline has 496680 reachable constants
+'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target has 500640 reachable constants

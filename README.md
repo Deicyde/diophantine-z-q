@@ -1,143 +1,108 @@
-# ℤ is Diophantine in ℚ
+# A bounded Diophantine definition of ℤ in ℚ
 
-The theorem [`ZInQ.Bridge.headline`](source/ZInQBridge/RootNumber/Sign.lean) proves that one polynomial
-P with integer coefficients has the following property. For each rational q, there is a rational tuple w
-with P(q, w) = 0 exactly when q is an integer. The theorem quantifies over the number of witnesses and over P.
-It imposes no explicit bounds on the number of witnesses, the degree or the coefficients.
+The [Lean solution](comparator/solution.lean) proves that **one integer polynomial**
+$P(q,w_1,\ldots,w_n)$ has a rational witness tuple exactly when $q$ is an integer.
+The polynomial is fixed before $q$ is chosen. The same polynomial meets all three bounds below.
 
-```lean
-import ZInQBridge.RootNumber.Sign
+Let $T = 2^{2^{3\cdot 2^{41\,600\,000}}}$ and $D = T^{65\,536}$.
 
-example : ZInQ.Headline := ZInQ.Bridge.headline
-```
+| Quantity | Inclusive upper bound | Setting in [challenge.lean](comparator/challenge.lean) |
+| --- | ---: | --- |
+| Variables, including $q$ | 292,890,231,498 | `maxVariables` |
+| Total degree | $D$ | `maxDegree` |
+| Absolute value of every coefficient | $2^D$ | `maxAbsCoefficient` |
 
-The starting point was [PR #583](https://github.com/Deicyde/diophantine-z-q/pull/583), merged at
-[`30e94efb0`](https://github.com/Deicyde/diophantine-z-q/commit/30e94efb0f485dc9484c8a8b8135924f8416c9d1).
-The [target](source/ZInQKernel/Target.lean) and the proof are unchanged. The build uses Lean 4.34.1,
-Mathlib `d13f23b7` and openai/math `25d68c07`.
+These are upper bounds. The proof establishes existence without writing out the coefficients.
+The earlier [unbounded statement](src/ZInQKernel/Target.lean) and its [proof](src/ZInQBridge/RootNumber/Sign.lean)
+remain available. The more restrictive manuscript target is a separate problem.
 
-## What to inspect
+## Change a bound
 
-| Location | Contents |
+The root [comparator](comparator/) contains exactly two Lean files.
+
+* [challenge.lean](comparator/challenge.lean) imports only Mathlib. It defines
+  `ZInQ.BoundedHeadline v d c`, the three current limits and `ZInQ.Bounds.target`.
+  It contains no axioms, proof declarations or placeholders.
+* [solution.lean](comparator/solution.lean) combines the estimates and proves
+  `ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target` without hypotheses.
+
+Edit the three `max…` definitions at the end of the challenge to set a new target.
+Each accepts any natural number expression. The degree and coefficient settings use
+separate calls to the reference functions. Changing `maxDegree` leaves `maxAbsCoefficient`
+unchanged. Keep large numbers symbolic.
+
+Run `lake build challenge` to check the statement, then `lake build` to check the solution.
+A lower target needs a proof of the improved estimate. The [tests](scratch%20work/ComparatorTest.lean)
+expand the general proposition and prove that each zero limit is impossible, independently of the other two.
+
+## How the proof obtains the numbers
+
+All 1,373 local modules imported by the comparator are in [src/](src/).
+Four new files extend the existing proof.
+
+| Source | What it proves |
 | --- | --- |
-| [source](source/) | The 1,369 project modules reachable by imports from `ZInQBridge.RootNumber.Sign`. |
-| [source/closure](source/closure/) | The names and direct references of the 496,680 constants reachable from the theorem, including dependencies in other packages. |
-| [comparator](comparator/) | Only the [statement that ℤ is Diophantine in ℚ](comparator/Challenge.lean). |
-| [scratch work](scratch%20work/) | The [original project](scratch%20work/original/), extraction tools, input checksums and verification records. |
+| [ConstantsBound](src/ConstantsBound.lean) | At $\delta=1/11$ the effective abc cutoff is $3^T$. The product of the relevant primes is at most $2^{2^{4618}}$. |
+| [HeightBound](src/HeightBound.lean) | The six-contact height estimate holds with the explicit multiplier $m=4T$. |
+| [TemplateBound](src/TemplateBound.lean) | With $B=(48m)^{13}+1$, the three polynomial templates satisfy the required size estimates and $B^{2048}\le D$. |
+| [SizeAssembly](src/SizeAssembly.lean) | Substitution, sums of squares, projection and the six exceptional values preserve the bounds. The coefficient estimate follows from a bound on the sum of absolute coefficients. |
 
-The [statement](comparator/Challenge.lean) imports three Mathlib modules and defines one proposition,
-`ZInQ.Headline`. It declares no axioms and contains no proof or placeholder.
-The [solution](source/ZInQBridge/RootNumber/Sign.lean) proves that proposition independently.
-Lean [reports](scratch%20work/verification/extract.log) only its standard foundations
-`propext`, `Classical.choice` and `Quot.sound` for the proof.
+The variable count includes 15 point coordinates, up to 35,282 value-test witnesses,
+one scalar witness, up to 292,890,196,199 closeness witnesses, and the distinguished input.
+The proof uses the [root-number argument](src/ZInQBridge/RootNumber/Sign.lean) and the
+[pinned effective abc theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ABC/Effective/Main.lean).
 
-The [manuscript](scratch%20work/original/diophantine_zq.pdf),
-[blueprint](scratch%20work/original/blueprint/), [contributors](scratch%20work/original/CONTRIBUTORS.md)
-and [research board](scratch%20work/original/docs/one-proof/OPEN.md) live with the original project.
-Its Lean 4.35 build and contribution checks run from that directory.
+## Verification and graph
 
-## Verification
-
-**The [proof alone](scratch%20work/verification/solution-only.log) and both comparisons passed in verified mode.**
-The statement was also checked on its own. As a negative test, the checker rejected a proof of `True` with the same name as the solution.
-
-| Comparison | Theorem checked | Accepted solution records |
-| --- | --- | ---: |
-| [Compiled dependencies](scratch%20work/verification/modules.log) | `ZInQ.Bridge.headline` | 483,181 |
-| [Theorem-only exports](scratch%20work/verification/exports.log) | `ZInQ.Bridge.headline` | 483,180 |
-
-The [verification record](scratch%20work/verification/README.md) includes the build inputs and logs.
-The first build compiled all 16,068 imported openai/math modules from source. The second used that
-pinned dependency version and rebuilt the project with the statement-only challenge.
-
-A separate check of **every declaration in every imported module** stopped on the checker’s 32-bit
-exponent limit in the private theorem `ZInQ.ExplicitCutoffBounds.d_def`. That module contributes zero
-declarations to the headline. The [scope note](scratch%20work/verification/README.md#scope-of-the-check)
-records the diagnostic.
-
-## Read the closure
-
-The [module table](source/closure/modules.tsv) lists each module loaded for the solution, whether its
-source is in this project and how many reachable declarations it contains. An import can contain
-declarations the proof never uses. All imported project files remain intact so that Lean can elaborate
-their syntax, notation, attributes, instances and tactics.
-
-The declaration graph follows references in types, proofs, definitions and opaque bodies. It also tracks
-inductive constructors, their parent types and the inductives associated with recursors. Row zero is the
-headline. Each row of `declarations.tsv.gz` gives an ID, Lean name, module and kind. The matching row of
-`dependencies.tsv.gz` lists the IDs that declaration directly references. IDs are assigned in breadth-first
-order. This graph uses the same rules as the proof audit in #583. The independent export also includes the
-complete inductive blocks needed by the checker.
+See the [verification record](scratch%20work/verification/README.md) for the Linux build, negative test with
+an incorrect theorem type, the standalone proof check and the challenge comparison.
+The [dependency graph](scratch%20work/closure/) follows the types and proof terms of the bounded theorem.
+Its [module table](scratch%20work/closure/modules.tsv) distinguishes imported modules from those
+that contribute reachable declarations. Only `propext`, `Classical.choice` and `Quot.sound` are used as axioms.
 
 ```sh
-python3 'scratch work/check_graph.py'
-python3 'scratch work/why.py' ZInQ.Bridge.RootNumber.rank_curve_959
-python3 'scratch work/why.py' OAI.NumberTheory.BSD.RADCOM.independent
+python3 -B 'scratch work/check_source.py' --recorded --original
+python3 -B 'scratch work/check_graph.py'
+python3 'scratch work/why.py' ZInQ.DegreeBound.uniform_of_abc
 ```
+
+The optional `--recorded` flag compares the checkout with the checked input hashes.
+Omit it while trying different bounds. The `--original` flag replays the 65 compatibility
+adaptations on the original sources and checks all 1,369 inherited modules byte for byte.
 
 ## Rebuild on Linux
 
-Start at the project root, with elan, Python 3 and Git installed. Use a large machine and allow at least
-100 GB of free space for compilation, dependency caches and the two optional raw exports.
+Start at the project root with elan, Python 3 and Git installed. Use a large machine
+with at least 100 GB of free space for the build and dependency caches.
+The project uses Lean 4.34.1, Mathlib `d13f23b7` and openai/math `25d68c07`.
+Run `lake update` only inside the pinned dependency, where its lakefile applies compatibility patches.
 
 ```sh
-python3 -B 'scratch work/check_source.py'
 ./setup.sh
 (cd openai-math/lean && lake update && lake exe cache get)
-LEAN_NUM_THREADS=48 lake build
-```
-
-The three pinned inputs are `lean-toolchain`, `lake-manifest.json` and `openai-math.rev`.
-Only run `lake update` in `openai-math/lean`. Its lakefile applies the compatibility patches to its dependencies.
-The build here has two default targets, the solution library and the single challenge.
-
-To check the compiled modules and regenerate the graph, use a con-leche binary from Lean 4.37.0.
-Keep the project's own toolchain at 4.34.1. Fresh results go under `.lake/recheck/`.
-
-```sh
+lake build
 elan toolchain install leanprover/lean4:v4.37.0
 export CON_LECHE="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.0 elan which con-leche)"
 ./verify.sh
 ```
 
-To repeat both comparisons, also build [lean4export](https://github.com/leanprover/lean4export/tree/076e8e57707e813375e8f9da8bf989799ace9680)
-using the project's compiler. In the same shell, run these commands to write the large NDJSON files
-under `.lake/recheck/exports`.
+[verify.sh](verify.sh) runs the tests and both con-leche checks and regenerates the graph
+under `.lake/recheck/`. Use `PARALLEL=1` only if the machine can run two checkers
+and the extractor at once. The optional `LEAN4EXPORT` variable adds a comparison of theorem-only exports.
 
-```sh
-git clone https://github.com/leanprover/lean4export 'scratch work/lean4export'
-git -C 'scratch work/lean4export' checkout --detach 076e8e57707e813375e8f9da8bf989799ace9680
-(cd 'scratch work/lean4export' && ELAN_TOOLCHAIN=leanprover/lean4:v4.34.1 lake build lean4export)
-export LEAN4EXPORT="$PWD/scratch work/lean4export/.lake/build/bin/lean4export"
-./verify.sh
-```
+## Contributors and history
 
-### How the comparison works
+This proof builds on Elliot Glazer's [upstream project](https://github.com/elliotglazer/diophantine-z-q),
+the [manuscript](scratch%20work/original/diophantine_zq.pdf), the open-source formalization
+and the external libraries listed in [third-party notices](THIRD_PARTY_NOTICES.md).
+See the [full contributor list](scratch%20work/original/CONTRIBUTORS.md),
+[individual proof and review credits](scratch%20work/original/docs/one-proof/credits.tsv)
+and [research board](scratch%20work/original/docs/one-proof/OPEN.md#credits).
 
-A definition of a proposition alone gives [con-leche](https://github.com/leanprover/con-leche#--compare)
-no theorem to check. After the build, [verify.sh](verify.sh) generates a temporary module that imports
-`Challenge` and requests a proof of `ZInQ.Bridge.headline : ZInQ.Headline` using a `sorry` placeholder.
-Only the checker reads that module as a goal. The solution has already compiled, and its exported proof
-has no dependency on the temporary module or on `sorryAx`.
-
-The checker counts every requested proof in its generic “axioms justified” total. The script requires
-one requested proof, a successful exit in verified mode and the explicit result
-`theorem ZInQ.Bridge.headline justified by the solution`. It removes the temporary module on exit.
-For compiled modules `--constant=ZInQ.Bridge.headline` selects the theorem and its dependencies.
-The NDJSON inputs contain the corresponding declarations and the blocks needed to check them.
-
-## Provenance
-
-At the reorganization, [scratch work/original](scratch%20work/original/) preserved all 33,943 tracked files
-of [the merged repository](https://github.com/Deicyde/diophantine-z-q/tree/30e94efb0f485dc9484c8a8b8135924f8416c9d1).
-The original Git tree is `b78b8cdb208697946c8d9cbf524eb474d1568cad`.
-The root Lake project imports no modules from that directory.
-Run `python3 -B 'scratch work/check_source.py' --original` to replay the 65 compatibility changes
-in memory and compare all 1,369 active Lean files byte for byte.
-
-The [headline workflow](.github/workflows/headline.yml) checks the source correspondence, challenge,
-graph and recorded digests. Rebuilding and running the external checker require the Linux setup above.
-The separate research, contributor and Pages workflows use the project under `scratch work/original`.
-
-See [NOTICE](NOTICE), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
-Original upstream material with no stated licence keeps that status.
+The [original repository](scratch%20work/original/) is preserved at the state of
+[PR #583](https://github.com/Deicyde/diophantine-z-q/pull/583).
+The [previous verification](scratch%20work/qualitative/) covers the unbounded headline from
+[PR #584](https://github.com/Deicyde/diophantine-z-q/pull/584).
+The active proof imports no code from `scratch work/`.
+See [NOTICE](NOTICE), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md)
+for licensing and attribution.
