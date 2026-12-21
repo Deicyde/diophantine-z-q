@@ -9,8 +9,8 @@ A constant's dependencies are the constants in its type, and in its body unless 
 `statement_report.py` reads the file.
 -/
 
-/-- The kernel statements that the bridge proves, the two forms of the statement it assumes (the input of
-Lemma 5.4), and the two statements of this package from which it also proves the headline. -/
+/-- Kernel statements used in the bridge, the two forms of the input of Lemma 5.4 in the conditional
+proofs, and the vanishing and sign statements used to prove the headline without hypotheses. -/
 def bridgeStatements : List Name :=
   [``ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine,
    ``ZInQ.LogContactMin,

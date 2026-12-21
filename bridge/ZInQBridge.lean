@@ -3,11 +3,18 @@ import ZInQBridge.Height
 import ZInQBridge.PoleCompleteness
 import ZInQBridge.Headline
 import ZInQBridge.RootNumber
+import ZInQBridge.RootNumber.Sign
 
 /-!
 # The bridge to openai/math
 
-Statements of the kernel, proved in one Lean environment with Lean proofs that OpenAI published in openai/math:
+* `ZInQ.Bridge.rootNumberNegOneCurves` proves the sign is −1 for every positive squarefree
+  `ℓ ≡ 11 (mod 12)`. The twists at 959 and 1139 determine the sign without computing the full conductor.
+* `ZInQ.Bridge.headline : ZInQ.Headline` applies `headline_of_rootNumber` to this result, proving that
+  ℤ is Diophantine in ℚ with no hypotheses.
+
+The intermediate and conditional results are listed below.
+
 
 * `ZInQ.Bridge.restrictedConverseGenuine` proves Theorem 5.3 of the manuscript
   (`ZInQ.Manuscript.SelmerTwoPower.RestrictedConverseGenuine`, the hypothesis `hRC` of `ZInQ.OneProof.frozenTarget`)

@@ -28,9 +28,10 @@ Two statements give `VanishingAtOneCurves`:
   `OAI.NumberTheory.RankCircuits.LT.modularity`), and does not say which sign a curve has. If `w = −1`, then
   `Λ(1) = 0`, so `L(E, 1) = 0`.
 
-Neither `VanishingAtOneCurves` nor `RootNumberNegOneCurves` is proved here. On the second route no Selmer
-group enters and every `E_ℓ` gets its point; what is missing is the sign, which is `−1` on paper because
-`E_ℓ` is the twist of a curve of conductor 48 and sign `+1` by the quadratic character of `ℚ(√−ℓ)`.
+`ZInQBridge.RootNumber.Sign` proves `RootNumberNegOneCurves` by twisting the modular form of
+`E_{−1}` and determining its sign on two curves of rank one. It then applies `headline_of_rootNumber`
+to obtain `ZInQ.Bridge.headline` without a hypothesis. Every admissible `E_ℓ` gets a point of infinite
+order. The two calibration curves use the kernel's 2-Selmer count.
 -/
 
 namespace ZInQ.Bridge
