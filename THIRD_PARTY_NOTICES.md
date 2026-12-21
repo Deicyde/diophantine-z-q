@@ -79,6 +79,10 @@ Before making the historical archive public, complete the per-source rights revi
   `lean/OAI/NumberTheory/BSD/WeakBSD.lean`, commit `25d68c071b4859f800ddbe07a3d51f37830104d2`, under the Apache
   License 2.0. Copyright 2026 The Formal Conjectures Authors; that file states that it was modified. They are private
   there, and unchanged here apart from that.
+- `bridge/ZInQBridge/RootNumber/PointCount.lean` adapts the proof of `HW.eventually_lp` from openai/math,
+  [`lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Model.lean`](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Model.lean),
+  commit `25d68c071b4859f800ddbe07a3d51f37830104d2`, under the Apache License 2.0. The adapted lemma
+  `lp_eq_of_isUnit` works at a single prime and takes the good-reduction and unit hypotheses explicitly.
 - `bridge/ZInQBridge/MathlibPort/QuadraticAlgebraInt.lean`: declarations of Mathlib `v4.35.0` on quadratic algebras
   over ℤ, which the Mathlib revision of openai/math does not have yet and the kernel uses for ℤ[√2]: the sections
   `mapRingHom` and `baseChange` of `Mathlib/Algebra/QuadraticAlgebra/Basic.lean`, the lemmas `discr_algebraMap` and
