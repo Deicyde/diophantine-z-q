@@ -65,7 +65,10 @@ Since 2026-12-20 there is a second theorem, outside the kernel. In `bridge/`, a 
 OpenAI's Lean proofs of the abc conjecture and of the finiteness of Tate–Shafarevich groups. `ZInQ.Headline` says that
 ℤ is a Diophantine subset of ℚ and bounds nothing about the polynomial, so this is not Theorem 1.1 in the frozen
 form. The sections on H and on pole completeness below say how each part is replaced. The 25 hypotheses of
-`frozenTarget` and every count are as they were, because the kernel cannot import the bridge.
+`frozenTarget` and every count are as they were, because the kernel cannot import the bridge. A further theorem of
+the bridge, `ZInQ.Bridge.headline_of_vanishing`, proves `ZInQ.Headline` from a hypothesis that `hCT` implies: that
+the L-function of E_ℓ vanishes at s = 1, for the curves E_ℓ at which Lemma 5.4 is applied. Neither hypothesis is
+proved.
 
 ## How far to trust each part
 
@@ -274,6 +277,16 @@ theorem is printed with its proof, and neither Mathlib nor openai/math has it in
 compiles the kernel's main proof with Lean 4.34.1 from the kernel's own files: 1,338 modules, 65 of them adapted to
 the older Mathlib by a patch. They are theorems of the bridge, not of the kernel, so `frozenTarget` still takes its
 25 hypotheses and no count changes; bridge/README.md says what was checked and what was not.
+
+Since 2026-12-20 the bridge also proves the headline from a hypothesis that `hCT` implies
+(`ZInQ.Bridge.headline_of_vanishing : VanishingAtOneCurves → ZInQ.Headline`): for the positive squarefree
+ℓ ≡ 11 (mod 12) whose 2-Selmer system has 8 elements, L(E_ℓ, s) vanishes at s = 1. OpenAI's theorem on the rank
+turns that zero into a rational point of infinite order, which is what the kernel's 2-descent on E_ℓ needs; this
+proof does not use the finiteness of Tate–Shafarevich groups. The same hypothesis follows from the statement that
+the functional equation of L(E_ℓ, s) has sign −1 (`ZInQ.Bridge.headline_of_rootNumber`). openai/math proves that
+functional equation with a sign that is 1 or −1 and does not say which, and it has no Cassels–Tate pairing and no
+statement on the parity of a rank, so none of the three hypotheses is proved; bridge/README.md says what a proof of
+the sign would need. No count changes.
 
 ## What is proved in Lean with no hypotheses
 

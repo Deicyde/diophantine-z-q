@@ -11,6 +11,11 @@ theorem ZInQ.Bridge.headline_of_casselsTateSquare
 theorem ZInQ.Bridge.headline_of_casselsIV
     (hCT : ZInQ.Manuscript.SelmerTwoPower.CasselsIVThm11Elliptic) : ZInQ.Headline
 
+-- the same from a weaker hypothesis, L(E_ℓ, 1) = 0 at the curves of Lemma 5.4, and from the statement
+-- that the functional equation of L(E_ℓ, s) has sign −1
+theorem ZInQ.Bridge.headline_of_vanishing (hV : ZInQ.Bridge.VanishingAtOneCurves) : ZInQ.Headline
+theorem ZInQ.Bridge.headline_of_rootNumber (hW : ZInQ.Bridge.RootNumberNegOneCurves) : ZInQ.Headline
+
 -- pole completeness, the manuscript's Theorem 5.2, from the same input
 theorem ZInQ.Bridge.poleCompleteness_of_casselsTateSquare
     (hCT : ZInQ.Manuscript.PoleS12.CasselsTateSquareCurves) : ZInQ.PoleCompleteness
@@ -27,7 +32,8 @@ theorem ZInQ.Bridge.sixContactMinExists : ZInQ.SixContactMinExists
 Theorem 5.3 comes from OpenAI's proofs that Tate–Shafarevich groups are finite and of the rank part of the conjecture of
 Birch and Swinnerton-Dyer, and the height bound from OpenAI's proof of the abc conjecture. The first three theorems put
 the height bound and the finiteness of Tate–Shafarevich groups into the kernel's own proof, which the bridge compiles
-from the kernel's source text.
+from the kernel's source text. The two theorems after them take the rational point they need from OpenAI's theorem
+on the rank instead.
 
 What the headline theorems assume. `ZInQ.OneProof.frozenTarget` has 25 open statements as hypotheses: 20 behind the
 height estimate H, and `hRC`, `hCT`, `es24`, `gzThm73NonTorsionAtLevel` and `atkinLiTwistNewform`, from which Lean
@@ -35,6 +41,11 @@ proves pole completeness. The headline theorems have one, `hCT`. The height boun
 kernel uses `hRC` and the last three for one thing, a rational point of infinite order on curves whose 2^∞-Selmer
 group has corank one, and the finiteness of the Tate–Shafarevich group gives that point without them. What is left,
 Cassels's Theorem 1.1 of 1962, is printed with its proof; neither Mathlib nor openai/math has it in Lean.
+
+`headline_of_vanishing` assumes less than `hCT`: that the L-function of E_ℓ vanishes at s = 1, for the curves
+E_ℓ : y² = x(x − ℓ)(x + 3ℓ) at which Lemma 5.4 is applied. `hCT` implies that, and so does the statement that the
+functional equation of L(E_ℓ, s) has sign −1, which is the hypothesis of `headline_of_rootNumber`. None of the three
+is proved here. "What is left" below says what openai/math has for each.
 
 What they conclude. `ZInQ.Headline` says that there are n and a polynomial P in n + 1 variables with integer
 coefficients such that a rational number q is an integer exactly when P(q, w) = 0 for some n rational numbers w. It
@@ -54,7 +65,9 @@ the two.
 
 ### What it uses
 
-From openai/math at commit `25d68c071b4859f800ddbe07a3d51f37830104d2`:
+This and the next subsection are about the two theorems whose hypothesis is the input of Lemma 5.4,
+`headline_of_casselsTateSquare` and `headline_of_casselsIV`. From openai/math at commit
+`25d68c071b4859f800ddbe07a3d51f37830104d2`:
 
 - `OAI.NumberTheory.ABC.abc.variants.lt_constant_mul`, the abc conjecture, through `ZInQ.Bridge.sixContactMinExists`
   (see "The height bound" below);
@@ -104,9 +117,53 @@ analytic rank one, and three printed theorems (Ligozat's newform for Cremona's c
 proves (`PoleRC.crm_of_restrictedConverse_proved_pt` with `restrictedConverseGenuine`). The theorems above do not go
 through it.
 
+### From a zero of L(E_ℓ, s) at s = 1
+
+`ZInQBridge/RootNumber.lean` gets the same point of infinite order from the L-function. It states three
+propositions that the kernel does not have:
+
+```lean
+-- L(E, 1) = 0, in the convention of the kernel's `AnalyticRankOne`
+def ZInQ.Bridge.VanishesAtOne (E : WeierstrassCurve ℚ) : Prop :=
+  ∃ F : ℂ → ℂ, Differentiable ℂ F ∧ (∀ s : ℂ, 3 / 2 < s.re → F s = E.LSeries s) ∧ F 1 = 0
+
+-- L(E_ℓ, 1) = 0 at the curves of Lemma 5.4
+def ZInQ.Bridge.VanishingAtOneCurves : Prop :=
+  ∀ ℓ : ℕ, 0 < ℓ → Squarefree ℓ → ℓ % 12 = 11 → (PoleRC.SelM ℓ).ncard = 8 → VanishesAtOne (curve ℓ)
+
+-- the functional equation of L(E_ℓ, s) has sign −1
+def ZInQ.Bridge.RootNumberNegOneCurves : Prop :=
+  ∀ ℓ : ℕ, 0 < ℓ → Squarefree ℓ → ℓ % 12 = 11 →
+    ∃ L Λ : ℂ → ℂ, RankCircuits.HW.IsCompletion (curve (ℓ : ℚ)) L Λ ∧ ∀ s : ℂ, Λ (2 - s) = -Λ s
+```
+
+`VanishesAtOne` needs only Mathlib's `E.LSeries`. `OAI.NumberTheory.RankCircuits.HW.IsCompletion E L Λ` is OpenAI's
+definition of a completed L-function: L is the entire continuation of the Euler product of E, Λ is entire,
+Λ(s) = N^(s/2) (2π)^(−s) Γ(s) L(s) for Re s > 0 and some positive integer N, and Λ(2 − s) = w Λ(s) for every s, with
+w = 1 or w = −1.
+
+| Step | Lean |
+| --- | --- |
+| A zero at s = 1 gives a rational point of infinite order. An entire function that agrees with `E.LSeries` for Re s > 3/2 is OpenAI's L-function of E, and OpenAI's theorem makes m points that are independent modulo torsion from a zero of order at least m. | `isLFunction_of_eq_lSeries`, `exists_not_isOfFinAddOrder_of_vanishesAtOne`, from `OAI.NumberTheory.BSD.RADCOM.independent` |
+| CR_M, pole completeness and the headline from `VanishingAtOneCurves`, by the kernel's 2-descent, Mordell's theorem for E_ℓ and the simultaneous construction, as in the table above. | `crm_of_vanishing`, `poleCompleteness_of_vanishing`, `headline_of_vanishing` |
+| The input of Lemma 5.4 gives `VanishingAtOneCurves`: Lemma 5.4 gives corank one where the 2-Selmer system has 8 elements, and Theorem 5.3, which this package proves, turns corank one into analytic rank one. | `vanishingAtOneCurves_of_casselsTateSquare` |
+| Sign −1 gives a zero at s = 1, at every E_ℓ: Λ(1) = −Λ(1), and Λ and L have the same zeros for Re s > 0. | `vanishesAtOne_of_sign`, `vanishingAtOneCurves_of_rootNumber`, `headline_of_rootNumber` |
+
+So `headline_of_casselsTateSquare` is a case of `headline_of_vanishing`; an `example` in the file checks that. The
+two proofs take different things from openai/math. `headline_of_vanishing` uses the abc conjecture, OpenAI's theorem
+on the rank (`RADCOM.independent` for the point, `RADCOM.main` for the existence of the L-function) and OpenAI's
+modularity theorem (`OAI.NumberTheory.RankCircuits.LT.modularity`, through `lSeries_eq`, which identifies OpenAI's
+L-function with Mathlib's L-series). It does not use the finiteness of Tate–Shafarevich groups: `ProofCheck.lean`
+walks the 496,130 constants that its proof depends on, and `OAI.NumberTheory.ShaFiniteness.main`,
+`ZInQ.Bridge.finite_sha` and `ZInQ.Bridge.restrictedConverseGenuine` are not among them.
+
 ### What is left
 
-The hypothesis is the input of Lemma 5.4. The kernel states it in three forms, each implying the next:
+The weakest statement from which this package proves the headline is `VanishingAtOneCurves`: L(E_ℓ, 1) = 0 for the
+positive squarefree ℓ ≡ 11 (mod 12) whose 2-Selmer system has 8 elements. Two statements give it, the input of
+Lemma 5.4 and the sign of the functional equation, and neither is proved.
+
+The input of Lemma 5.4. The kernel states it in three forms, each implying the next:
 
 - `SelmerTwoPower.CasselsIVThm11Elliptic`, Cassels's Theorem 1.1 (*Arithmetic on curves of genus 1, IV*, 1962) for
   every elliptic curve E over ℚ: there is a bilinear form l on the Tate–Shafarevich group Ш(E/ℚ) with values in ℚ/ℤ
@@ -119,7 +176,25 @@ The hypothesis is the input of Lemma 5.4. The kernel states it in three forms, e
 
 `headline_of_casselsIV` takes the first and `headline_of_casselsTateSquare` the third. openai/math has no
 Cassels–Tate pairing: no file under its `lean/OAI`, `lean/docs` or `lean/ComparatorChallenges` contains the word
-"Cassels". Mathlib has none either.
+"Cassels". Mathlib has none either. openai/math also has no statement that the order of a Tate–Shafarevich group is
+a square, or that a rank or a Selmer corank is even or odd. What it proves about these groups is that they are
+finite and, in a file this package does not compile, that the p-primary Selmer corank of an abelian variety over a
+number field is its rank (`SAV.cor10`).
+
+The sign of the functional equation. openai/math proves the functional equation itself: for every elliptic curve E
+over ℚ there are L and Λ with `HW.IsCompletion E L Λ` (`OAI.NumberTheory.RankCircuits.LT.modularity.completion`), from
+a weight-2 cusp form on Γ₀(N) that the Fricke involution maps to itself or to its negative
+(`OAI.NumberTheory.RankCircuits.XL.Classic.Atlas.StrongAt`). It says that the sign is 1 or −1 and not which, it fixes
+the level N only up to its exponents at the primes of additive reduction, and none of its theorems computes the sign
+of a curve or relates the signs of two curves. On paper the sign of E_ℓ is −1. E_ℓ is the twist of
+y² = x(x + 1)(x − 3), a curve of conductor 48 and sign +1, by the quadratic character χ of ℚ(√−ℓ), whose conductor ℓ
+is prime to 48, and such a twist multiplies the sign by χ(−48) = −1. A Lean proof along these lines needs three
+things that are theorems of neither library: the functional equation of the twist of a cusp form by a quadratic
+character, with its sign; that the Euler factors of E_ℓ are the twisted Euler factors at all but finitely many
+primes; and the sign of one curve E_ℓ in each class of ℓ modulo 8, because Lean knows the level 48 only as 2^a · 3^b
+and the twist then gives the sign up to χ(2)^a. The kernel lists the sign of a twist as a printed input, for prime
+conductors (`AtkinLiTwistSign`, `ZInQKernel/Contrib/OneProof/RC/Even/AppEKatoRouteATwist.lean`). On this route the
+point of infinite order needs no Selmer group, and every E_ℓ gets one.
 
 ## Theorem 5.3
 
@@ -194,7 +269,9 @@ are as they were.
 
 ## How the statements are shared with the kernel
 
-The bridge restates neither the statements it proves nor the kernel's proofs. `sync_kernel.py` copies into
+The bridge restates neither the statements it proves nor the kernel's proofs. Its own statements are the three
+propositions of `ZInQBridge/RootNumber.lean`, which are hypotheses of two of its theorems and are written with
+Mathlib's definitions, OpenAI's and the kernel's `curve` and `SelM`. `sync_kernel.py` copies into
 `kernel-src/` every module that the bridge imports from the kernel's checkout, 1,338 in all, and Lake compiles those
 copies with Lean 4.34.1:
 
@@ -249,11 +326,16 @@ python3 statement_report.py
 | `PoleCompleteness` | 628 | 530 | 4 (1) | 0 |
 | `PoleS12.CasselsTateSquareCurves` | 4,666 | 3,187 | 48 (14) | 0 |
 | `SelmerTwoPower.CasselsIVThm11Elliptic` | 4,268 | 2,944 | 46 (13) | 0 |
+| `Bridge.VanishingAtOneCurves` | 6,349 | 4,090 | 3 (2) | 0 |
+| `Bridge.RootNumberNegOneCurves` | 6,504 | 4,346 | 1 (1) | 0 |
 
-The last four rows are the conclusion of the headline theorems, the statement of Theorem 5.2 and the two forms of
-the hypothesis. A few constants in a row (6, 4, 4, 1, 0, 0, 2 and 1) are compiler-made helpers without a source
-position of their own; none of them is the kernel's. One kernel module under any of the statements is adapted,
-`…/ContCohomology/ExplicitFunctoriality.lean`, which is under Theorem 5.3 and under both forms of the hypothesis:
+The last six rows are the conclusion of the headline theorems, the statement of Theorem 5.2, the two forms of the
+input of Lemma 5.4, and the two hypotheses that this package states itself. Under those two the kernel's
+declarations are `Manuscript.curve`, and for the first also `PoleRC.SelM` and `PoleRC.LocM`. A few constants in a
+row (6, 4, 4, 1, 0, 0, 2, 1, 6 and 14) are compiler-made helpers without a source position of their own; none of
+them is the kernel's. One kernel module under any of the statements is adapted,
+`…/ContCohomology/ExplicitFunctoriality.lean`, which is under Theorem 5.3 and under both forms of the input of
+Lemma 5.4:
 the patch changes its line 1002, inside a proof, and the four definitions the statements use are declared at lines
 68–76, 239–244, 357–362 and 738–743. So every kernel declaration that a statement depends on is compiled from text
 the patch leaves alone. `statement_report.py` fails if that stops being true.
@@ -274,8 +356,11 @@ Mathlib `d13f23b7`, the kernel Lean 4.35.0 and Mathlib `56a00585`. Given the sou
 | `PoleCompleteness` | 105 (4) | 1 | 404 | 16 | 0 |
 | `PoleS12.CasselsTateSquareCurves` | 2,453 (55) | 48 | 615 | 17 | 6 |
 | `SelmerTwoPower.CasselsIVThm11Elliptic` | 2,248 (55) | 42 | 586 | 16 | 6 |
+| `Bridge.VanishingAtOneCurves` | 3,323 (59) | 68 | 664 | 21 | 9 |
+| `Bridge.RootNumberNegOneCurves` | 3,592 (53) | 70 | 650 | 21 | 6 |
 
-103 declarations differ in all, and `--list FILE` writes them to a file. Under Theorem 5.3 the 100 range from an added
+121 declarations differ in all, 103 of them under the eight statements of the kernel, and `--list FILE` writes them
+to a file. Under Theorem 5.3 the 100 range from an added
 attribute (`Complex.cos`) or a proof term written another way (`Multiset.Mem`) to definitions that changed: Lean
 4.35.0 makes `Decidable` a structure where Lean 4.34.1 has an inductive type with two constructors; the kernel's
 Mathlib calls `MonoidHom.ofClass` what the bridge's calls `MonoidHomClass.toMonoidHom`; `Valued` and the order on
@@ -286,10 +371,19 @@ out (`zsmulRec`, `SubNegMonoid.sub'`), a doc comment (`DistribLattice`), and pro
 other three are in `QuadraticAlgebra`, which reaches the statement through the field ℚ(√2) in the definition of the
 constant c_* of `Mult.S_mul`: the kernel's Mathlib writes the cast of a rational q as `.C q` where the bridge's writes
 `⟨q, 0⟩`, which is what `.C q` unfolds to (`instRatCast`, `instNNRatCast`), and one proof inside
-`instAddCommGroupWithOne` differs. The last four statements add none: the 65 declarations that differ under either
-form of the hypothesis are among the 100 under Theorem 5.3, and the 14 under the headline and 17 under pole
+`instAddCommGroupWithOne` differs. The headline, pole completeness and the two forms of the input of Lemma 5.4 add
+none: the 65 declarations that differ under either form of that input are among the 100 under Theorem 5.3, and the
+14 under the headline and 17 under pole
 completeness are `Multiset.Mem`, `Decidable` with the definitions of Lean built on it, and `Lean.SourceInfo`. So each
 statement is the same text in both builds, but the two builds do not unfold it to the same term.
+
+The two hypotheses of this package are not statements of the kernel, so for them the comparison says only how far
+the Mathlib and Lean beneath them have moved. `VanishingAtOneCurves` adds no declaration: the 89 that differ under
+it are among the 100 under Theorem 5.3. `RootNumberNegOneCurves` adds 18, under Mathlib's Γ-function and under ℤ_p:
+the definitions of a measurable space and of the Borel σ-algebra, of the L^p seminorm, of `PadicInt`, and others. It
+also rests on four definitions of openai/math (`HW.IsCompletion`, `HW.IsLFunction`, `HW.Euler`, `HW.localFactor`),
+which the kernel's build does not have and the comparison leaves out, as it does the two declarations of this
+package under each.
 
 ## Build it
 
@@ -313,10 +407,13 @@ lake env lean ProofCheck.lean                 # the types of the theorems, their
 
 `ProofCheck.lean` checks that the bridge's theorems have the types written at the top of this file, with the
 kernel's statements as hypotheses and conclusions, and prints the axioms that they and their main steps depend on.
-Each of its 13 lines of axioms should end with `[propext, Classical.choice, Quot.sound]`. Six more lines say what the
-proof of the headline depends on: 248,639 constants, with OpenAI's abc theorem, OpenAI's finiteness theorem and the
-kernel's `ZInQ.greenTaoDense` among them (`true`), and OpenAI's theorem on the rank and the bridge's Theorem 5.3 not
-among them (`false`).
+Each of its 18 lines of axioms should end with `[propext, Classical.choice, Quot.sound]`. Six more lines say what the
+proof of `headline_of_casselsTateSquare` depends on: 248,639 constants, with OpenAI's abc theorem, OpenAI's
+finiteness theorem and the kernel's `ZInQ.greenTaoDense` among them (`true`), and OpenAI's theorem on the rank and
+the bridge's Theorem 5.3 not among them (`false`). Nine more say the same for `headline_of_vanishing`: 496,130
+constants, with OpenAI's abc theorem, OpenAI's theorem on the rank in both forms used, OpenAI's modularity theorem
+and `ZInQ.greenTaoDense` among them, and OpenAI's finiteness theorem, the bridge's `finite_sha` and the bridge's
+Theorem 5.3 not among them.
 
 Three things to know:
 
@@ -404,6 +501,11 @@ Not checked:
   Lean version or the kernel on Lean 4.34.1.
 - `hCT` is not proved. The headline theorems assume the Cassels–Tate input of Lemma 5.4, and nothing here formalizes
   the pairing.
+- `VanishingAtOneCurves` and `RootNumberNegOneCurves` are not proved either. Nothing here computes the sign of a
+  functional equation, and the only zero of an L-function at s = 1 that this package proves is the one that comes
+  out of Lemma 5.4 and Theorem 5.3. That the sign of E_ℓ is −1, and that y² = x(x + 1)(x − 3) has conductor 48 and
+  sign +1, is taken from the literature and from a numerical check of the functional equation for a few ℓ, not from
+  Lean.
 - `ZInQ.FrozenTarget` is not reached. `ZInQ.SixContactMin`, hypothesis H with its fixed constant, is not proved, and
   the polynomial of the headline theorems has no bound. openai/math also proves abc with an explicit constant,
   `OAI.NumberTheory.ABC.Effective.explicit_abc_bound`: c ≤ cutoff(δ) · rad(abc)^(1+δ), where cutoff(δ) = 3^T and T =
@@ -437,7 +539,7 @@ Not checked:
 
 `kernel-src/` is made from the kernel's files as they are in the checkout, so the bridge follows main. When a kernel
 file the bridge imports changes, run `./setup.sh` and build again, and run `statement_report.py` again: it fails if a
-kernel declaration under one of the eight statements has come to lie on a line the patch changes. `sync_kernel.py`
+kernel declaration under one of the ten statements has come to lie on a line the patch changes. `sync_kernel.py`
 stops if a hunk of `kernel-4.34.1.patch` no longer matches the kernel's text line for line, or if the patch names a
 file the bridge no longer imports; port the change on Lean 4.34.1 and make the patch again with `git diff --no-index`
 between the kernel's files and the adapted ones.
