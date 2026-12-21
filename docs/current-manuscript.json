@@ -3,15 +3,15 @@
   "version": 23,
   "tex": {
     "path": "manuscripts/quartic_v23.tex",
-    "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+    "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
   },
   "pdf": {
     "path": "manuscripts/quartic_v23.pdf",
-    "sha256": "561fc1a20dfe74e19c022ad293d9aed5b449b80215e4fac842264a06272811be"
+    "sha256": "a14c0003f1d422503a3682552ab95f8f30142222771c0a485c8b5d931987d78d"
   },
   "build_record": {
     "path": "research/version23/BUILD.json",
-    "sha256": "c5362ce4024627fb4b10823589d306c943c6e4a49e34f8630c2f854c0cae61be"
+    "sha256": "e7ebc8eaadecf9159c1ab071212a2f30b6a7eaf3a4f767ebefe3cd1b9809be2c"
   },
   "required_tex_inputs": []
 }

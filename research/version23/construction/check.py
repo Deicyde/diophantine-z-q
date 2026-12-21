@@ -99,7 +99,7 @@ def replay():
     return result.stdout.decode("utf8").strip()
 
 
-def main():
+def generate_report():
     require(__debug__, "retained checks need assertions")
     data = SOURCE.read_bytes()
     tex = data.decode("utf-8")
@@ -114,15 +114,21 @@ def main():
                   retained=changes, census=census, reference=reference.verify(rows, tex),
                   arithmetic=arithmetic.verify(tex), endpoint=endpoint.verify(),
                   corruptions_rejected=controls(tex, rows), previous_check=replay())
+    output = (json.dumps(report, indent=2, sort_keys=True)+"\n").encode("ascii")
+    return data, report, output
+
+
+def main():
+    data, report, output = generate_report()
+    bindings.verify(data, output)
     out = ROOT/"build/version23/construction.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    output = (json.dumps(report, indent=2, sort_keys=True)+"\n").encode("ascii")
-    bindings.verify(data, output)
     out.write_bytes(output)
     print("All seven application comparisons match their TeX passages and evidence.")
     print(report["previous_check"])
-    print(json.dumps(census, sort_keys=True))
-    print(f"Version 23 finite checks passed. {report['corruptions_rejected']} mutations rejected.")
+    print(json.dumps(report['census'], sort_keys=True))
+    print(f"Version 23 finite checks passed. {report['corruptions_rejected']} row mutations and "
+          f"{report['arithmetic']['product_corruptions_rejected']} product mutations rejected.")
     print(f"{out.relative_to(ROOT).as_posix()} SHA-256 {digest(out.read_bytes())}")
 
 

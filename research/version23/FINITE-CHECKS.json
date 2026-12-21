@@ -43,6 +43,7 @@
       "third": 192,
       "zero": 768
     },
+    "product_corruptions_rejected": 3,
     "scalar": {
       "gamma_double": 906526294260864827720302,
       "modulus": 193,
@@ -233,11 +234,11 @@
   "retained": {
     "base_sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193",
     "changes": 18,
-    "ledger_sha256": "6345bf570daf198579704e5a420d087adbd15eef0d378ec859befc994f72d0f6",
+    "ledger_sha256": "7125aedcb029bb961f2ea4969606edd13b3b1b59be53fb33bc75cd04ba60738a",
     "retained_lines": 57302
   },
   "schema": "version23-construction-check/v1",
   "scope": "Exact finite identities and regression cases. Arithmetic proof and source correspondence require separate review.",
   "source": "manuscripts/quartic_v23.tex",
-  "source_sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+  "source_sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
 }

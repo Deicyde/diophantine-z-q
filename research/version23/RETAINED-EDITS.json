@@ -3,7 +3,7 @@
   "base": "manuscripts/quartic_v22.tex",
   "base_sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193",
   "target": "manuscripts/quartic_v23.tex",
-  "target_sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd",
+  "target_sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d",
   "line_numbers": "One-based inclusive. A reversed range is an insertion.",
   "edits": [
     {
@@ -69,7 +69,7 @@
       ],
       "reason": "Version 23 part",
       "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "new_sha256": "82e8431b89073341eb0d78d7364db36617eb90cf3e90dac774e93a86efe10b4c"
+      "new_sha256": "c40583617112170bb705d976aeb912b3d466e96cad71cfb354638f4e2b143d10"
     },
     {
       "v22_lines": [

@@ -198,7 +198,7 @@
       "historical_dependency_impact": "The published Version 22 cites Bhargava and Burungale as a premise in this direction. The current proof derives the needed assertion, including the full published sums. It makes no new claim of source verification for another use of the older preprint.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -448,7 +448,7 @@
       "historical_dependency_impact": "The retained field equations and order-four precision are reused. The two reference outputs, the three scaled charts, both tag components and the new linear tower are compared afresh. Earlier tables and their approvals remain tied to their own editions.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -467,7 +467,7 @@
           "role": "construction",
           "start_line": 836,
           "end_line": 976,
-          "sha256": "775d8d90e2066582bdb9b98a416212a7bf650260e3f458efcf6e59767d5beac8"
+          "sha256": "b2a20109dd562118f7599d3c6f9b69cda3d1570064a9f2e98560c6a4e77021d0"
         },
         {
           "role": "construction",
@@ -718,7 +718,7 @@
       "historical_dependency_impact": "The geometry, modularity interfaces and height normalizations enter from the retained text. The signs, twists, multiplicity and estimate on this line are proved here. Prior review of the general height theorem alone would not verify this step.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -938,7 +938,7 @@
       "historical_dependency_impact": "Version 21 provides the individual duplication estimate and common formal principal parts. The three-point aggregate, contact transport, sharp endpoint and Pell step are computed for the current scaling.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -1174,7 +1174,7 @@
       "historical_dependency_impact": "The simultaneous prime theorem and two reduction formulas are retained. The prepared slots, shifted positions, 7-adic separation and depth matching are checked here for three lists and the actual parameters.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -1398,7 +1398,7 @@
       "historical_dependency_impact": "This is the ordered use for the linear construction. The printed theorem was read directly. The previous source-access decision remains a record of the earlier review only.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -1660,7 +1660,7 @@
       "historical_dependency_impact": "The original progression lemma, half-generator rules and formal estimates are present in the retained proof. The issue was the identification of the neighborhood and the needed bound. This edition specifies their use and corrects the notation while retaining the original table.",
       "manuscript": {
         "path": "manuscripts/quartic_v23.tex",
-        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+        "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
       },
       "manuscript_spans": [
         {
@@ -1716,7 +1716,7 @@
   ],
   "manuscript": {
     "path": "manuscripts/quartic_v23.tex",
-    "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+    "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
   },
   "sources": {
     "tyz": {
@@ -1933,15 +1933,15 @@
     },
     "finite": {
       "path": "research/version23/FINITE-CHECKS.json",
-      "sha256": "0d8e55833b7dda3cd3f7617d5d78b20cd6e0470b3e157b4f56f764e60d8df255"
+      "sha256": "765d5e8caba2f6ec57304edab93cfe76c94968d39bba6f60ca3483f1de270f95"
     },
     "ledger": {
       "path": "research/version23/RETAINED-EDITS.json",
-      "sha256": "6345bf570daf198579704e5a420d087adbd15eef0d378ec859befc994f72d0f6"
+      "sha256": "7125aedcb029bb961f2ea4969606edd13b3b1b59be53fb33bc75cd04ba60738a"
     },
     "corrections": {
       "path": "research/version23/CORRECTIONS.md",
-      "sha256": "49457757b04e3e1452031db1ba4243dc245bc562fb7304f8686b76bc4b13d76e"
+      "sha256": "c8846bf44d873b42b2fd1dac61cca2b7c64f7da52f1ccafa7c2a93ff3d87316e"
     }
   }
 }

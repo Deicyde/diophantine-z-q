@@ -1,6 +1,7 @@
 """Exact local data and algebraic identities used in both projections."""
 from fractions import Fraction as Q
 from itertools import product
+import re
 
 from direct import Field, Poly, require, x
 from endpoint import P, L, A0, B0, D0, FIXED, SMALL
@@ -88,6 +89,38 @@ def scalar():
             4-Q(1, 2) == Q(7, 2), "three shift differences")
     return dict(modulus=p, residues_checked=p, products=residues,
                 gamma_double=2*45441143*p**7)
+
+
+def product_display(tex):
+    """Check the intermediate equality as printed, in both field projections."""
+    body = tex.split(r"\label{v23:product}", 1)[1].split(r"\label{v23:local}", 1)[0]
+    compact = "".join(body.split())
+    require(compact.count("W_j=1+cU^4-c^3V^4+c^2F^2+c^4G^4") == 1 and
+            compact.count("c^2Y_j=W_j") == 1, "ordinary weight display")
+    pattern = r"vY_j=v\^2\+M\^-M\^\+([+-])\(F/c\)\^2([+-])\(G\^2\)\^2,"
+    prefix = "vY_j=v^2+M^-M^+"
+    require(compact.count(prefix) == 1, "unique product row")
+    a, b, f, g, c = (x(i) for i in range(1, 6))
+    U, V, F = c*a, c*b, c*f
+    W = 1+c*U**4-c**3*V**4+c**2*F**2+c**4*g**4
+    plus, minus = a**2+c*b**2, a**2-c*b**2
+
+    def evaluate(display):
+        matches = re.findall(pattern, display)
+        require(len(matches) == 1, "ordinary product syntax")
+        sign = {"+": 1, "-": -1}
+        i, j = (sign[z] for z in matches[0])
+        # Multiply vY_j by c^4, with v = c^-2. Either inverse system
+        # places the extra c in one member of the product.
+        return 1+c**4*(c*minus*plus+i*f**2+j*g**4)
+
+    require(evaluate(compact) == W, "ordinary product signs")
+    rejected = 0
+    for i, j in [("-", "+"), ("+", "-"), ("-", "-")]:
+        changed = compact.replace(prefix+"+(F/c)^2+", prefix+i+"(F/c)^2"+j)
+        require(changed != compact and evaluate(changed) != W, "missed product mutation")
+        rejected += 1
+    return rejected
 
 
 def identities():
@@ -207,4 +240,4 @@ def tower():
 
 def verify(tex):
     return dict(carrier=carrier(tex), scalar=scalar(), identities=identities(),
-                local_regressions=tower())
+                product_corruptions_rejected=product_display(tex), local_regressions=tower())

@@ -51,3 +51,7 @@ I checked [issue 129](https://github.com/elliotglazer/diophantine-z-q/issues/129
 | `47924984270-1-fable-N6` | Corrected by removing the separate job. Its checkout digest also matches the [upstream v4.4.0 tag](https://github.com/actions/checkout/releases/tag/v4.4.0). The pinned contribution sandbox separately disables credential persistence. |
 
 No class C manuscript item in this list is deferred. The contribution changes are incorporated in the new proof and verifier. The versioned table and historical documents stay available for comparison. The [arithmetic audit](ARITHMETIC-AUDIT.md) also records the two source passages which earlier reviewers could not access.
+
+## Version 23 draft
+
+I found two incorrect minus signs on [line 965 of the initial draft](https://github.com/elliotglazer/diophantine-z-q/blob/40d56801dad694e517313400319b35121d239e8a/manuscripts/quartic_v23.tex#L965). Solving Q80–Q81, Q86–Q87 and Q92–Q93 for $vY_j$ gives positive signs on both $(F/c)^2$ and $(G^2)^2$. The corrected display gives $c^2Y_j=W_j$ after multiplication by $c^4$. The defining table, decimal expansion and endpoint are unchanged. The [algebra check](construction/arithmetic.py) reads the signs from this display, verifies the polynomial identity and tests each wrong sign and the original pair.
