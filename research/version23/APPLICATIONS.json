@@ -1,0 +1,1947 @@
+{
+  "schema": "version23-application-comparisons/v1",
+  "scope": "Preparing author's comparisons under docs/audit-history/PROTOCOL.md. No independent verdict is issued by these data. Bind any review to this file's byte digest and the manuscript digest. Only the named passages and applications are in scope.",
+  "lines": "One-based inclusive TeX line numbers. Hash raw bytes with line endings.",
+  "contracts": [
+    {
+      "id": "V23-points-and-poles",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "tyz",
+        "stevenhagen",
+        "redei55",
+        "redei60",
+        "bb-ideas",
+        "native"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "Positive squarefree coprime j,k of residues 7,1 mod 8 and mutual quadratic residues.",
+          "constructed": "For d=A/D² in (0,1), j and k are the squarefree parts of A and D²−A.",
+          "justification": "Lowest terms give coprimality. The denominator is odd and 16 divides A. The dyadic class fixes j and the complement fixes k. At each odd prime on one side the complementary fraction is one modulo the prime.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "The printed genus-point results need an odd squarefree parameter congruent to 5 mod 8 and the point in the prescribed compositum.",
+          "constructed": "Use n and nk built from j, the centre and distinct new insertions, with the centre 3 and insertions 1 mod 8.",
+          "justification": "Reciprocity, CRT and Dirichlet apply at each finite stage. The primes avoid k. The two resulting parameters have the required residues. The point and torsion field are those on pp. 739–740, 754 of the journal article.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Both unordered sums, all factors greater than one, including the possibility of a marked second factor.",
+          "constructed": "The second sum admits both (5,1) and (7,3), with all further factors 1. The first includes the singleton.",
+          "justification": "The insertion involution preserves original vertices, all residues and any mark. Only the singleton and the separated stars can remain. The sums are γ(D) and either 1 or 1+γ(D), never both zero.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "An infinite-order rational point on the manuscript model for each parameter, then the pole variables.",
+          "constructed": "Theorem 3.5(2) excludes the minus subgroup plus 4-torsion. Lemma 3.18 bounds the torsion. Apply Theorem 3.5(1) to the double, and then the rational isogeny.",
+          "justification": "The isogeny has finite kernel. Send (u,v√−D) to (−Du,D²v) on the manuscript model. For the second native point further scale by (η²,η³) where 1−d=kη². Lines 2742–2754 give every factor in the native equations.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "The actual abscissae must be in j times the nonzero squares, with nonzero ordinates.",
+          "constructed": "A point nondivisible in the free quotient is normalized by two-torsion. Its two squareclasses give a nonzero descent solution.",
+          "justification": "A trivial pair would give the explicit tangent half. Summing on original vertices and solving at the leaves forces the first support to be exactly the prime set of j in both systems. This identifies the class needed for d.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Use the order of the subgroup of squares, and reconcile the Rédei matrix orientation and the ramified prime two.",
+          "constructed": "The narrow and ordinary groups coincide for these imaginary fields. Use additive Legendre symbols, row sums zero and the supplementary law.",
+          "justification": "Odd order is zero 4-rank. Transferring the printed column convention gives the odd cofactor for discriminant −h, or the odd block augmented by the 2-column for −4h. The latter includes residue 5.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "The two rational quotients must have square denominator, dyadic class seven and depth at least four, and lie strictly between zero and one.",
+          "constructed": "The scalar quotient is controlled at the prepared places and exterior odd valuations. The ordinary quotient is controlled after both conics.",
+          "justification": "The lower bounds and the odd pole obstruction use the exact same variables as Q22–26 and Q102–106. The converse uses sign changes before forming ratios, so no new zero denominators are introduced.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Include k=1, single vertices, missing neighbours and a possible zero comparison in the older obstruction.",
+          "constructed": "Empty determinants are one. Insertions missing their second neighbour stay with the centre. The native construction treats k=1 directly and sets v(0)=+∞.",
+          "justification": "The genus calculation preserves factors even when one star is trivial. The obstruction starts only at a finite negative odd valuation. The projective converse excludes e=0 by the dyadic class and allows e=1.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "Produce the exact native and projective rational solutions without a uniform height assumption.",
+          "constructed": "Use the two points separately for each admissible quotient. The elementary transformation of V23.3.4 keeps R′,d′,s′ fixed.",
+          "justification": "Substitution gives the factors of the last row and the UV product. These are the pole equations used at the end of V23.8 and in the retained V22.6. No point count or height bound is used.",
+          "sources": [
+            "tyz",
+            "stevenhagen",
+            "redei55",
+            "redei60",
+            "bb-ideas",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "Theorem V23.2.1 supplies the points for Lemma V22.2.1, which in turn supplies both projective poles in the 138 construction and the native systems in the retained 175 construction.",
+      "historical_dependency_impact": "The published Version 22 cites Bhargava and Burungale as a premise in this direction. The current proof derives the needed assertion, including the full published sums. It makes no new claim of source verification for another use of the older preprint.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 158,
+          "end_line": 290,
+          "sha256": "d14953be1033d4f61bd50faf3d1174f2df9180fe2ad3fa4f1054123de71a07fa"
+        },
+        {
+          "role": "construction",
+          "start_line": 2706,
+          "end_line": 2736,
+          "sha256": "7ed84bfbc6f0f0ab8e75787b580f4f291e41fd59db8825f3a7b0930951a8593b"
+        },
+        {
+          "role": "application",
+          "start_line": 291,
+          "end_line": 440,
+          "sha256": "d241d4967e14af666b7796c6b5058332c5edf636ca937f004e47afa765c4c4de"
+        },
+        {
+          "role": "application",
+          "start_line": 2737,
+          "end_line": 2772,
+          "sha256": "6776827e4570cfc6283f1db3e1b16be7e82d36cc550b3589cf612edc3441257c"
+        },
+        {
+          "role": "application",
+          "start_line": 642,
+          "end_line": 690,
+          "sha256": "37eb2ead12b204270d2a9339848521ca34e1f355a2f3ce5ab76357d0b9068db2"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1537,
+          "end_line": 1609,
+          "sha256": "75ce9c0206537a1998082b5d4c0cf3b0c5c81764c5494367cd2e92fb6aba41d4"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1830,
+          "end_line": 1899,
+          "sha256": "fa531ddd731229ebcd49b8597f8373acf8869c610f4571c164570a63c14a9a6c"
+        },
+        {
+          "role": "consumer",
+          "start_line": 3313,
+          "end_line": 3340,
+          "sha256": "9656f928b8e72203a91c1ade7bf828af831d39a32f2314d42bde62cf8bd1fc40"
+        },
+        {
+          "role": "consumer",
+          "start_line": 4462,
+          "end_line": 4481,
+          "sha256": "382bd17aea8f65a27caebc5a1a097104a170d385af479b2f34f07dcd175d5f52"
+        },
+        {
+          "role": "consumer",
+          "start_line": 2552,
+          "end_line": 2574,
+          "sha256": "5c33c68dd91fe218b7bebbee6e8b1f71c6a34348548078291914314ee94df3e6"
+        }
+      ]
+    },
+    {
+      "id": "V23-local-comparisons",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "curve",
+        "reference",
+        "formal",
+        "system",
+        "contribution"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "Rational coefficients and one rational input, with actual finite points on the retained curve.",
+          "constructed": "Work in Q(√2), with D=(3−√2)², the stated generator R₀, P=2R₀, and ν([j]R₀+T)=j/2.",
+          "justification": "The two component rows give each field equation. The reference elimination forces the curve before using the shifted point. The two chart equations and chord or tangent give finite difference points.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "An invertible interpretation of the six reference rows preserving the input.",
+          "constructed": "Take the matrix on the six displayed monomials after eliminating the square auxiliaries. The inverse gives the retained forms in order 1,3,2.",
+          "justification": "The determinant is nonzero. The cofactor products, determinant identity, three reduced Laurent pairs and direct multiplication are checked in reference.py. The matrix acts on rows alone.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Every scalar contact, the fixed prime and all contacts on each ordinary list, including overlaps and poles.",
+          "constructed": "M omits the specified scalar set and D*. Each M_j omits the ordinary set and D*, with a separate fixed-position case. Only the three actual lists are used.",
+          "justification": "Odd scalar contacts give odd depth of R. Scalar primes 19 and 23 remain eligible. Each ordinary prime is at least 29. Its own list forces an odd pole of c independently of the others. No pairwise coprimality is assumed for the three radicals.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "The unscaled products must give the trace object used in the obstruction.",
+          "constructed": "Undo the c multipliers separately for n,m,z, use the two inverse formulas for the product helpers, and use both coordinates of the 193^7 equation.",
+          "justification": "Q66–67 give N=γ_* s_n−4S since 1−7p I_s=e/r is nonzero. The product rows yield [17]=𝒲/c² and the trace identity after proving 𝒲 nonzero. The scalar quotient is treated separately.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "A single successful slot for all tests, with the correct reference shift and index.",
+          "constructed": "The scalar valuation test forces positive depth at 193, so the chord recovers H−P uniquely. At each ordinary prime the trace bound selects a slot for the entire product.",
+          "justification": "Every factor has nonpositive valuation, so the bound on the product applies to every factor there. The opposite comparison uses the conjugate of the shifted point. The resulting ratios refer to the same U_i,V_i as the original chart.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Integer labels and fourth-power precision after clearing the field denominators.",
+          "constructed": "Use k_n=4 and k_m=k_z=2. Normalize v(ℓ)=1 in each unramified slot. Use u=1/c and v=u² only as the displayed rational scaling coordinates.",
+          "justification": "For a formal point, the logarithm divided by its parameter is one modulo the fourth power. One of ν(H),ν(H)−1 is a unit. Equality of the two local ratios to precision four transfers integrality and subtraction gives k_i ν(Q_i).",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "Exact depth at both primes above 193, and the good slot at every ordinary prime.",
+          "constructed": "The two roots lift modulo 193². P is outside two-torsion, 13P has nonzero two-torsion reduction, and doubling gives depth one.",
+          "justification": "Taking a common multiple kills two-torsion and the formal logarithm adds the multiplier valuation. The successive bounds give depths at least 12, 38 and 45. Ordinary valuation classes preclude cancellation in the product.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Do not divide on the equal-abscissa, vanishing auxiliary, fixed slope, zero tower or zero norm strata.",
+          "constructed": "The tangent case and (0,0) difference are included. The rational weight c is invertible and q may vanish. The outer variable W avoids 0, 1 and a. At fixed slopes use M_j=1.",
+          "justification": "The tower lemma treats the third pole even for q=0. A contact excludes zero product before trace inversion. If no list has contacts the height inequalities contradict B≥B₀. Q56–59 enforce nonzero scalar divisors.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "Pass the actual rational discrepancies to the integer endpoint and lift the chosen data back to the same coordinates.",
+          "constructed": "The cubic is evaluated at the three recovered ratios. The other discrepancy uses the reduced numerator of γ*−n.",
+          "justification": "Squarefreeness gives M_j^4 dividing Δ and M_j² dividing the numerator separately. The construction later supplies nonzero abscissae, distinct chart points and all denominators for the reverse use.",
+          "sources": [
+            "curve",
+            "reference",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "Divisibilities (V23.5) and Proposition V23.5.2 pass to the fixed endpoint. The same charts, scalings and congruences are used in reverse only for the specially chosen witnesses.",
+      "historical_dependency_impact": "The retained field equations and order-four precision are reused. The two reference outputs, the three scaled charts, both tag components and the new linear tower are compared afresh. Earlier tables and their approvals remain tied to their own editions.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 441,
+          "end_line": 641,
+          "sha256": "1583b4241dec1b406795be7b81f9fb5a5845c841fca185bd2734d55e330de696"
+        },
+        {
+          "role": "construction",
+          "start_line": 691,
+          "end_line": 751,
+          "sha256": "edb5e43acea2f2dec05bda56f713e76f90a5068519a5eea9e91f7237fb4eee3c"
+        },
+        {
+          "role": "construction",
+          "start_line": 836,
+          "end_line": 976,
+          "sha256": "775d8d90e2066582bdb9b98a416212a7bf650260e3f458efcf6e59767d5beac8"
+        },
+        {
+          "role": "construction",
+          "start_line": 1900,
+          "end_line": 2551,
+          "sha256": "d46c8aef3feda1b2f1896355c910b7e5f53f1c5922366a42d806c98c7773d151"
+        },
+        {
+          "role": "application",
+          "start_line": 642,
+          "end_line": 669,
+          "sha256": "0ba659b3db89eb12a9cfdbbc522ab956841221bbf8636aa2ed172e6cc222fa3b"
+        },
+        {
+          "role": "application",
+          "start_line": 752,
+          "end_line": 835,
+          "sha256": "2c0e65e2af516d1c1ef2f74b9f59f13ab772173024446fb612b524523bbbcc6f"
+        },
+        {
+          "role": "application",
+          "start_line": 977,
+          "end_line": 1048,
+          "sha256": "2426f0ffdb7cd795fb8088cd4da40641f638c7de92ef8ecd037bb9128731ca19"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1356,
+          "end_line": 1529,
+          "sha256": "8b6e40d45ab2ed84eaffcab359b2cdf2cb375b2475d6e33eb9ff07ddd68978ea"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1692,
+          "end_line": 1750,
+          "sha256": "50cc0e7d3cd95c4e873e8838780ea110b04c78d772178a6dd930842cc20532a1"
+        },
+        {
+          "role": "consumer",
+          "start_line": 2552,
+          "end_line": 2607,
+          "sha256": "0652f69950af8ebb235f4466ff7f672d354c24baef697ea819b786d54b876028"
+        }
+      ]
+    },
+    {
+      "id": "V23-split-specialization",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "geometry",
+        "level",
+        "modularity",
+        "height",
+        "averaging",
+        "li",
+        "contribution"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "A rational specialization off the branch locus, tame models and the applicable fixed-prime set of the marked surface.",
+          "constructed": "Take y=2401+5145(2¹⁰x)² for nonzero rational x and the five-contact radical outside the ten primes of S.",
+          "justification": "The coordinate exceeds 2401. Pole and 2401 orders are even outside S. At the other three possible sections the displayed ratios have classes −105,−70,−30, giving the local splitting test.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "Use the actual non-CM endomorphism algebra and a family of compatible isogenies.",
+          "constructed": "The marked-fiber field L is normal of degree dividing 576. All endomorphisms are defined there. Use normalized quaternion-linear maps with e the positive square root of the map degree.",
+          "justification": "The level construction computes the degree as the square of the reduced norm up to rational scaling. Marking changes have degree one. The inertia image determines the squareclass of e.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Treat every variable contact, every fixed exponent, all twists and every coefficient conjugate required by the product bound.",
+          "constructed": "At ℓ dividing M′, one section is met to odd order. At the fixed primes use H0.2. At all k exponent-one variable primes take all products of their quadratic characters.",
+          "justification": "Distinct sections and the étale marking give inertia order two in the normal field. Each further twist preserves the conductor and determinant. Absolute irreducibility on restriction rules out nontrivial self twists. Conjugate determinants distinguish the remaining groups.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "Determine the sign of the determinant and the local action after untwisting.",
+          "constructed": "Tangent descent gives the sign class times the four Kummer cups. Use the local Hilbert symbols and the controlled splitting in M1. On Tate modules, the added coefficient scalars have trivial Galois action.",
+          "justification": "The local product is (m/ℓ). The orthogonal involution forces the alternating factor on the two-dimensional constituent. Its determinant is χ⁻¹ times the cyclotomic character. Hence the inertia eigencharacters are separately fixed by Frobenius, giving the reducing Dirichlet twist.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "The modular factors must yield a power of the same surface over the field where heights will be compared.",
+          "constructed": "Work over L″=L′Q(ζ_M′), include one factor per orbit in the common diamond quotient, and count the normalized differentials.",
+          "justification": "The added twists vanish on restriction. The good Frobenius-power trace is rational, so conjugation preserves the half-trace. Semisimplicity and the isogeny theorem give a product isogenous to A^r over L″ and 2r≥φ(s′)2^k.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Primitive weight-two forms of their actual level, with character, in the retained Shimura and height normalizations.",
+          "constructed": "Take primitive representatives after twisting, using both Tate realizations. Li p. 296 applies with coefficient conjugation K and the individual level M. Use the original stable Faltings normalization.",
+          "justification": "The Fricke scalar is nonzero by invertibility, so the span of coefficient conjugates is stable. Multiplicity counts constituents within an orbit, never extra whole factors. The bound for s′/r absorbs the variable Euler product.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "Use actual conductor exponents, including the coefficient prime, and the field degree for the product comparison.",
+          "constructed": "Use the realization at 5 at variable primes and the companion at 3 for conductors at 5. Inertia becomes trivial or the pair of the trivial and tame quadratic characters.",
+          "justification": "There is no monodromy. The level is at most C_N B_S² M′. Over L″ the degree is bounded by 1152 U(R)φ(M′). The product averaging and dimension-two isogeny inequality use this very degree.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Check CM, M′=1, empty twist sets, trivial character and X=0.",
+          "constructed": "Use H0.1 separately in the CM case. Empty products are one and the order-one case satisfies the same multiplicity inequality. Apply the specialized theorem only to X≠0.",
+          "justification": "The CM comparison at M′=1 persists by monotonicity. The nonspecialized integer zero needs no input height comparison. Removing X=0 from this argument removes no possible nonintegral input.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "Transfer the bound to the input discrepancy with the correct omitted primes.",
+          "constructed": "Use x=X/7, so the factor 5145 becomes 105. The full variable radical divides D* M.",
+          "justification": "The projective height inequalities for X², g and r give h(γ*)<2^274 M(1+log M). Only this bound is used in the second contradiction.",
+          "sources": [
+            "geometry",
+            "level",
+            "modularity",
+            "height",
+            "averaging",
+            "li",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "Theorem V23.6.1 supplies the linear radical estimate in Corollary V23.6.2, needed for the final comparison with the Pell exponent. The ordinary slopes separately use the retained quadratic bound.",
+      "historical_dependency_impact": "The geometry, modularity interfaces and height normalizations enter from the retained text. The signs, twists, multiplicity and estimate on this line are proved here. Prior review of the general height theorem alone would not verify this step.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 1049,
+          "end_line": 1146,
+          "sha256": "e9b7f8da6ab946c1b11f16f3511f23a52f81543ac28b66962b4c176da20dffde"
+        },
+        {
+          "role": "construction",
+          "start_line": 691,
+          "end_line": 715,
+          "sha256": "2ce84bf2b883988bfc6af78373b1b559bc0e0bf9bbead1b500684d4d8813cd26"
+        },
+        {
+          "role": "application",
+          "start_line": 1147,
+          "end_line": 1336,
+          "sha256": "988aab4df19d0964f81a3727d1c4ef8f42447f055928317264770f9a4409c273"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1337,
+          "end_line": 1355,
+          "sha256": "2a513f82ae3643995d551a649a17489710d9143f798859c7441d9c49381e15c7"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1502,
+          "end_line": 1529,
+          "sha256": "48fcb6f6151fac1783cdb066052d043c92fd9e0a042a12e22085969092c5ce71"
+        }
+      ]
+    },
+    {
+      "id": "V23-aggregate-and-Pell",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "height",
+        "sum",
+        "formal",
+        "system",
+        "contribution"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "A large maximal label and a full field sum of abscissae for the actual signed points.",
+          "constructed": "Set m_i=2ν(Q_i) and take their maximum absolute value with one. The scalar depths imply the maximum exceeds 1000. The two shifts recover both coefficients of the sum.",
+          "justification": "The maximal label gives the individual quadratic lower bound even with a two-torsion addend. The expression in the three rational slopes has algebraic integer coefficients with both real sums of magnitudes below 128.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "At each pole compare the common principal parts and bound the total loss.",
+          "constructed": "For the maximal index take the subset J of points reducing to the origin. The common logarithm factor leaves a positive rational sum of reciprocal squares.",
+          "justification": "The numerator before cancellation is bounded by |J| times the maximal label to exponent 2(|J|−1). Weighting each local loss by its absolute-height degree gives the logarithm of this numerator at most once per subset.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Cover all possible subsets and all ordinary slope contacts, including the point at infinity.",
+          "constructed": "There are four subsets containing the maximal index. The transformation maps the six positions to infinity, 0, 1, 2401, −343/32 and −189/11.",
+          "justification": "The determinant is a unit outside Γ. A slope pole goes to −49 away from the exceptional set. Good projective reduction preserves local contact orders, so the argument of H4.1 divides J*D*M_j.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "Use the same shifted sum and inverse projective map in both height comparisons.",
+          "constructed": "V23.7.1 gives B²<17 times the sum of ordinary heights plus 85. Inverting the displayed projective map costs log 1600<8.",
+          "justification": "Monotonicity under divisibility and log(J*D*)<52 give (V23.11) with the stated K_o. Fixed positions have the separate height bound log 77.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "The discrepancy in the divisibility tests must be exactly the one in the Pell equation.",
+          "constructed": "Δ=t(t+2)−2nz(t+1)+z² with t=m+z. Its vanishing gives y=t+1−nz and y²−(n²−1)z²=1.",
+          "justification": "For nonzero Δ the fourth-power bounds and (V23.10)–(V23.11) contradict B≥B₀. Thus the labels used in the local test are the Pell pair in the integer order.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "The quantitative endpoint must use exact constants and natural logarithms for heights.",
+          "constructed": "Use C=193^10, the tag exponent 7, the depth factors, 201/100, the prime product from 29 to 97, and the exact rational E₀ and K_o.",
+          "justification": "The certificate clears denominators and bounds base-two logarithms only to report margin. H₀²T₀<(9/10)²B₀⁴, while 493<B₀²/10 and the growth exponent is less than two.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "Extract exponent divisibility at every prime in 193M.",
+          "constructed": "There z vanishes and t/z is one modulo the prime, hence y is one and n is one modulo that prime. With a=|n| this implies ℓ divides a²−1.",
+          "justification": "The first term of the binomial expansion of the second Pell coefficient has valuation vℓ(j). Later terms have strictly greater valuation since b>vℓ(2b+1). Thus 193^37 M divides the exponent.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Allow repeated points, integral abscissae, torsion, zero input and both signs of each label.",
+          "constructed": "Only poles enter J, so their indices are nonzero. The real estimates use x(Q)+d≥0. The maximal bound already rules out three empty lists.",
+          "justification": "Use absolute values in the norm-one group, with |z|>1 and n even to exclude 0 and ±1. For X=0 the conclusion holds directly.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "A nonzero reduced numerator I of γ*−n must be impossible.",
+          "constructed": "Each M_j² divides I and I≤2B exp(h(γ*)). The upper bound after moving the power of B has exponent 129/127 on the input height.",
+          "justification": "Corollary V23.6.2 yields log B<2^275 M(1+log M), contradicting the Pell lower bound because 193^37>8·2^275. Thus γ*=n and the denominator lemma gives integral X.",
+          "sources": [
+            "height",
+            "sum",
+            "formal",
+            "system",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "Together the bounds force the cubic identity and equality of the even label with the reflected input. This proves the rational-zero to integer direction.",
+      "historical_dependency_impact": "Version 21 provides the individual duplication estimate and common formal principal parts. The three-point aggregate, contact transport, sharp endpoint and Pell step are computed for the current scaling.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 464,
+          "end_line": 503,
+          "sha256": "b5dae95ff70366951720753d65c7f4b07faf601315f7ced983883e643bfbd96e"
+        },
+        {
+          "role": "construction",
+          "start_line": 797,
+          "end_line": 844,
+          "sha256": "0b6893a44957e0acba69ab703bcfe4c0b309a2e12e2f63acf27d9ae13723334a"
+        },
+        {
+          "role": "construction",
+          "start_line": 977,
+          "end_line": 986,
+          "sha256": "485e2facd7f9ac3994a25ab32d51ca8ce47fde47658f6d7c79bffb940291bf94"
+        },
+        {
+          "role": "application",
+          "start_line": 1337,
+          "end_line": 1529,
+          "sha256": "889ad73bbe5885d5a2f8e5ca9fc5825eb9938459e97d5cf6c3655e30142bd4a1"
+        },
+        {
+          "role": "application",
+          "start_line": 4776,
+          "end_line": 4963,
+          "sha256": "bc6d4a15202141cf0ad4f8a9f77cb0219d747d6f630836485eea924e133e6281"
+        },
+        {
+          "role": "consumer",
+          "start_line": 2552,
+          "end_line": 2574,
+          "sha256": "5c33c68dd91fe218b7bebbee6e8b1f71c6a34348548078291914314ee94df3e6"
+        }
+      ]
+    },
+    {
+      "id": "V23-simultaneous-primes",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "primes",
+        "reductions",
+        "progressions",
+        "formal",
+        "curve",
+        "contribution"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "Fix an integer X and prepare all primes with positive v(R), before fixing any slope primes.",
+          "constructed": "The reflected label n is a positive multiple of four. Take h* divisible by the entry moduli and 64. Then choose the exponent of n+√(n²−1).",
+          "justification": "The order in each finite unit group makes z and y−1 simultaneously divisible as required. Include twice the point entry orders. The ratios m/z and p_z/p_m then have the asserted nonzero limits.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "Obtain three positive index multipliers, scalar quotients meeting the native pole conditions, and a fixed progression for the reference.",
+          "constructed": "Use n/4,m/2,z/2. The preliminary point makes f small. The Pell power makes Z small and fixes T near k*(n−1)².",
+          "justification": "At 193 the valuation bound is 18+14>63/2. At two the limit gives depth ten after the R factor. The open conditions survive the progression h=h* modulo L and imply the prepared scalar quotient.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "All required shifted rational positions must be distinct after clearing one common square denominator.",
+          "constructed": "Use all ten positions on each of three lists, and subsequently keep the designated six per list. The shifts use both real coordinates of the sum of abscissae.",
+          "justification": "The real separations exceed the diameter. The 7-adic separations hold for the same sufficiently divisible exponent, with the unequal coefficient valuations in the last comparison preventing a tie.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "Convert the retained prime pattern to the precise linear factors in G(t_j).",
+          "constructed": "Use c=(D′)²(δ_j−θ), clearing denominators by one common square. Divide u′+c(w′)² by (D′w′)².",
+          "justification": "The differences t_j−θ have individually prime numerators. The common multiplier 32⁶/(D′w′)¹² is a rational square. The six designated factors give exactly each required squareclass.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "Ensure the actual points for the final reference have the three original differences.",
+          "constructed": "After fixing the selected primes choose h and take U_i=[b_i]H and V_i=[b_i](H−P).",
+          "justification": "Their differences are the already fixed Q_i. The chosen positive unequal multiples avoid a vertical chart and zero ordinates. Unit b_i preserve the synchronized depth at both places.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Respect the Gaussian generator, quarter-order and half-index conventions.",
+          "constructed": "Generators are 9 modulo 16, 1+3i modulo 7 and i at all other odd avoided primes. The two group orders are the norms of π±1.",
+          "justification": "Full two-torsion makes the images of doubling have quarter order. They kill P. The lcm conditions are compatible with h≡h* modulo L because the relevant gcds are 1,16 and 1 and 64 divides h*.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "Keep the earlier finite conditions and ensure cross-list local squares, including the exceptional prime 7.",
+          "constructed": "All prior moduli, differences, multipliers and denominators enter avoidance. At another list's prime every prime divisor of a difference contributes a square except possibly 7.",
+          "justification": "The six differences have the same 7-valuation, so the product symbol is positive. At fixed places the slopes are simultaneously large by divisibility of w′ and u′ a unit. No individual cross-symbol assertion is needed.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "No selected prime may interfere with the intrinsic depths or earlier progression.",
+          "constructed": "The interval ratio is below 11/9 with least prime above 76176. The Hasse bound makes all orders less than twice the least prime and each order is divisible by four.",
+          "justification": "No selected prime divides any order or L. Add exactly the missing valuation to h or h−1, or take h≡2 if depths already agree. Simultaneous CRT preserves the preliminary choices.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "Supply a single good slot and an admissible scalar quotient for the subsequent construction of c.",
+          "constructed": "The formal comparisons have precision 4d at common depth d. Clearing gives depths 3d for N and at least 2d for E_i and H*.",
+          "justification": "With c of valuation −1 the product reduces to one there. All point data are fixed before requiring c to be small at the finitely many fixed places and over the reals.",
+          "sources": [
+            "primes",
+            "reductions",
+            "progressions",
+            "formal",
+            "curve",
+            "contribution"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "The same positive labels, slopes, prime lists and final reference feed both the product test and the two conic stages.",
+      "historical_dependency_impact": "The simultaneous prime theorem and two reduction formulas are retained. The prepared slots, shifted positions, 7-adic separation and depth matching are checked here for three lists and the actual parameters.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 1530,
+          "end_line": 1636,
+          "sha256": "920076dfaf123c9afa8bee2c84b887ae595312028d6bc6c084c9b02e878857cf"
+        },
+        {
+          "role": "application",
+          "start_line": 1637,
+          "end_line": 1750,
+          "sha256": "5fa0920a37f45b266b245faec596923b7cf507370d9ab1de7c7ffef00aa49060"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1751,
+          "end_line": 1899,
+          "sha256": "be0b2b6ec2f40deac8e258ea10198c92050868be61fb0b59a9c19293102c82d3"
+        },
+        {
+          "role": "consumer",
+          "start_line": 2552,
+          "end_line": 2574,
+          "sha256": "5c33c68dd91fe218b7bebbee6e8b1f71c6a34348548078291914314ee94df3e6"
+        }
+      ]
+    },
+    {
+      "id": "V23-Chatelet-and-second-conic",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "ctssd",
+        "contribution",
+        "system",
+        "primes",
+        "progressions",
+        "native"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "finite"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "Use Part II Theorem 8.11(b),(d) over a number field on a smooth proper model of an irreducible quartic Châtelet surface.",
+          "constructed": "Over Q use the norm equation for −g₂ with right side g₁(U²−a g₀D_c²) in a rational parametrization of the first conic.",
+          "justification": "Nonempty disjoint odd supports make −g₂ nonsquare and the classes of g₀,g₁ independent. The first conic is everywhere locally soluble, hence rational by Hasse–Minkowski.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "The quartic must be irreducible and separable of full degree after choosing the chart.",
+          "constructed": "The fiber over a=25/16 consists of four points with coordinates ±√(a g₀) and ±√((a−1)g₁).",
+          "justification": "Both a and a−1 are nonzero rational squares. The four points form one orbit of degree four. None is at a rational parameter infinity, so dehomogenization preserves all four roots.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Every place must admit a local point before weak approximation is used.",
+          "constructed": "The first two lists give a split norm locally. The third list, fixed places and infinity allow q square. All other places give a split or unramified algebra and a unit after square removal.",
+          "justification": "The first conic loses at most sixteen points from four fibers in the remaining odd residue fields of size at least 29. A smooth point lifts. Nonzero squareclasses are open so omitted chart points can be avoided.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "The norm surface must encode precisely the second conic used by the rows.",
+          "constructed": "The rational class of q=w(w−1)/(w−a) equals that of the dehomogenized quartic. A norm representation q=A²+g₂B² yields W=q/A², r₀=q/A and b=g₂B/A.",
+          "justification": "Then qW=r₀² and g₂(W−1)=b². Conversely W is a norm and qW is a square. A nonzero square change scales a norm by a norm.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "The first weak approximation must supply a single rational w and leave later approximations available.",
+          "constructed": "Use (b) for existence on the proper model and (d) for the finite fixed and designated opens and the real open in the affine chart.",
+          "justification": "This w gives nonzero rational q and a soluble second conic. Only after w is fixed are all other poles known and the second set of conditions imposed.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Use the exact affine correction in the received equations.",
+          "constructed": "L_c=w−9/16, S_c=1+L_c(W−1), c=S_c²(W−a)/(W(W−1)).",
+          "justification": "At the first two lists S_c is a unit. Near w=a with W small the correction has positive valuation, reversing the extra odd pole. No change of the weight squareclass is used to discard the correction.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "Control every negative odd valuation, the real interval and the dyadic squareclass.",
+          "constructed": "At the designated primes v(c)=−1. At exterior odd q valuations the split norm allows W of valuation one. At other exterior poles of w avoid four second-conic fibers.",
+          "justification": "The latter map has degree two, removing at most eight points. At remaining primes W,W−1 have even valuations and a possible odd valuation near a is positive. At fixed places the weight can be an arbitrarily small square.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Avoid singular chart values and noninvertible helpers without changing the previous selections.",
+          "constructed": "The real open avoids the exceptional fibers. A soluble smooth conic over the infinite local field allows A≠0. Shrink the finite set of opens on the parametrized second conic.",
+          "justification": "In particular the correction is nonzero and the product is nonzero by the real bound. Positive odd exterior c gives integral reciprocals. Negative odd valuations have already been controlled.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "The ordinary pole quotient and each square root must fill the printed contact equations.",
+          "constructed": "At a designated prime the two reciprocals reduce to one and either zero or one, so the trace is a unit. At fixed places the trace correction tends to zero with c.",
+          "justification": "The quotient has a square reduced denominator, the required real interval and dyadic class and depth. Apply the pole converse independently. The conics and nonzero factors then give the three partial products and all scaled helpers.",
+          "sources": [
+            "ctssd",
+            "contribution",
+            "system",
+            "primes",
+            "progressions",
+            "native"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "finite"
+          ]
+        }
+      },
+      "dependency_impact": "The rational parameter and the second conic point together give the ordinary pole data and hence the remaining witnesses for V23.10.1.",
+      "historical_dependency_impact": "This is the ordered use for the linear construction. The printed theorem was read directly. The previous source-access decision remains a record of the earlier review only.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 845,
+          "end_line": 914,
+          "sha256": "b8c9906e519bd779a37eea681939a3c1ecf7032ce71251183bed373986aaea9b"
+        },
+        {
+          "role": "construction",
+          "start_line": 1637,
+          "end_line": 1691,
+          "sha256": "78d7866f9fe9a7e7667f0b37a7197a4c5cd9083dac245825b686cfbe5a1e64f3"
+        },
+        {
+          "role": "construction",
+          "start_line": 1751,
+          "end_line": 1814,
+          "sha256": "1d8599229d8c11098027ed405cf61aaf80c5a516483d22dc79c2c4f35d0666e3"
+        },
+        {
+          "role": "application",
+          "start_line": 1751,
+          "end_line": 1829,
+          "sha256": "3b876b71be5597b89e0a5bfc52697ec4293bedbf8decd0bb2779d225db277f18"
+        },
+        {
+          "role": "consumer",
+          "start_line": 1830,
+          "end_line": 1899,
+          "sha256": "fa531ddd731229ebcd49b8597f8373acf8869c610f4571c164570a63c14a9a6c"
+        },
+        {
+          "role": "consumer",
+          "start_line": 642,
+          "end_line": 690,
+          "sha256": "37eb2ead12b204270d2a9339848521ca34e1f355a2f3ce5ab76357d0b9068db2"
+        },
+        {
+          "role": "consumer",
+          "start_line": 2552,
+          "end_line": 2574,
+          "sha256": "5c33c68dd91fe218b7bebbee6e8b1f71c6a34348548078291914314ee94df3e6"
+        }
+      ]
+    },
+    {
+      "id": "V23-retained-175",
+      "authors": [
+        "6 Astra (manuscript integration and application comparison)"
+      ],
+      "sources": [
+        "native",
+        "half",
+        "progressions",
+        "formal",
+        "sum",
+        "reductions",
+        "primes"
+      ],
+      "evidence": [
+        "map",
+        "audit",
+        "ledger",
+        "corrections"
+      ],
+      "obligations": {
+        "source_hypotheses": {
+          "status": "author comparison",
+          "required": "At both real places the scalar ratio must lie in a fixed interval, with the required exact finite depths.",
+          "constructed": "Fix t_p first and take h* divisible by 64 times the real component order and by deep entry moduli. Choose H*=[h*]P₀ near the identity with nonzero finite parameter.",
+          "justification": "Arbitrarily deep formal entry is a finite congruence. The simultaneous real progression lemma provides the required real images on the same progression.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "constructed_objects": {
+          "status": "author comparison",
+          "required": "The moving point must have the right label relative to H*.",
+          "constructed": "Set a₀=h*r, a=2a₀, Q₂=[r]H* and v_p(2r)=t_p at all prepared primes.",
+          "justification": "Exact congruences allow positive r arbitrarily large. Multiplication by 2h* maps the original real closure onto the connected component. A finite-index progression on that component remains dense.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "index_domain_coverage": {
+          "status": "author comparison",
+          "required": "Cover both embeddings simultaneously and all prepared places including two and three.",
+          "constructed": "Choose Q₂ near H* so 1<|2z(Q₂)/z(H*)|<3 in each real image, with the strict abscissa and chart conditions.",
+          "justification": "The neighborhood is open and H* is off the excluded points. Choose the later progression for h only after fixing a₀. Shrinking the real target preserves all finite congruences.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "transition_maps": {
+          "status": "author comparison",
+          "required": "Relate the actual formal parameter ratios to the chosen label and scalar trace.",
+          "constructed": "The formal expansion gives Z=(2r)(1+ε) at depth d_w, with error tending to zero to order four. Take d_w large relative to t_p.",
+          "justification": "The two trace terms then have the same leading term. Use one extra dyadic digit. This yields the valuation 2t_p−5v_p(R)−v_p(2) and the required approximation for the prepared quotient.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "limiting_object_identity": {
+          "status": "author comparison",
+          "required": "The E₂* bound must use the actual opposite-slot factors after the last reference choice.",
+          "constructed": "Fix all labels and exclude the primes where any fixed multiplier or either coordinate of P₀ or Q₂ is a nonunit in either slot.",
+          "justification": "At the opposite place H reduces to P₀. Hence Z is a unit there. The conjugate Zt₂ has valuation −d. The comparison gives valuation at least 4d for C₂, so the product has valuation at least 3d.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "coefficient_conventions": {
+          "status": "author comparison",
+          "required": "Use the retained half-generator conventions and the exact chart residual identities.",
+          "constructed": "Synchronize the depths of quarter-order multiples. For odd half-indices double first. In the chart use r₁ and r₂ in the two respective residual combinations.",
+          "justification": "Doubling preserves depth at the chosen odd primes. Unit multipliers preserve it too. Lines 2985–2994 give the two finite identities and line 3142 uses the label maximum throughout.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "local_conditions": {
+          "status": "author comparison",
+          "required": "The selected primes must respect prior depths and yield a single good slot at each detector.",
+          "constructed": "Take a short interval with full rational two-torsion after reduction and order below twice the least prime. Impose the exact missing depth only on h or h−1.",
+          "justification": "The selected primes are prime to the entry orders and earlier moduli. The two congruences have the same synchronized depth. The six resulting lower bounds make the test terms positive.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "exceptional_cases": {
+          "status": "author comparison",
+          "required": "Allow extra cancellation in E₂*, a zero comparison input, and finitely many excluded real values.",
+          "constructed": "Use an inequality for the product. Extend the obstruction to all rational d with v(0)=+∞. Shrink the compact real neighborhood after choosing the labels.",
+          "justification": "Extra cancellation increases the depth. A zero argument needs no division. Nonconstant translates or multiplication maps remove only finitely many exceptional points in either projection.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        },
+        "downstream_consumption": {
+          "status": "author comparison",
+          "required": "All three contact comparisons and the scalar quotient must satisfy the native hypotheses simultaneously.",
+          "constructed": "At designated primes the required valuation is one. At fixed and real places the shrunk neighborhoods and the large slope parameter keep the displayed limits.",
+          "justification": "The native equations can now be filled independently for all four arguments. Their forward use is the retained 175 theorem. The shared point assertion is supplied by the new V23.2 proof.",
+          "sources": [
+            "native",
+            "half",
+            "progressions",
+            "formal",
+            "sum",
+            "reductions",
+            "primes"
+          ],
+          "evidence": [
+            "map",
+            "audit",
+            "ledger",
+            "corrections"
+          ]
+        }
+      },
+      "dependency_impact": "The retained theorem V22.9.1 uses the revised native pole and simultaneous completeness proof. The new point result also feeds the projective poles of the 138 proof.",
+      "historical_dependency_impact": "The original progression lemma, half-generator rules and formal estimates are present in the retained proof. The issue was the identification of the neighborhood and the needed bound. This edition specifies their use and corrects the notation while retaining the original table.",
+      "manuscript": {
+        "path": "manuscripts/quartic_v23.tex",
+        "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+      },
+      "manuscript_spans": [
+        {
+          "role": "construction",
+          "start_line": 2706,
+          "end_line": 2772,
+          "sha256": "f7d417813d8a310c586c147ce1e65a2da6068b6f0e42223c7b8ed1af68cb4e37"
+        },
+        {
+          "role": "construction",
+          "start_line": 2978,
+          "end_line": 2995,
+          "sha256": "e38ed07a80b791295395efbda2375e923937bb48d25935284bcb4b003f51a19a"
+        },
+        {
+          "role": "construction",
+          "start_line": 3112,
+          "end_line": 3144,
+          "sha256": "37203cf46fb502aa53585d228e10e42ae29f7a7d27e8f90f631b025427f0a5cb"
+        },
+        {
+          "role": "construction",
+          "start_line": 3185,
+          "end_line": 3196,
+          "sha256": "a26bf4093d1331d27516333b0e8310ac913545f944e8c89656b9b5fd60d2b2a5"
+        },
+        {
+          "role": "application",
+          "start_line": 3197,
+          "end_line": 3312,
+          "sha256": "fcee4a0c31fd9d5169bcfe2aea505eacc855bdfe0405707b6d52fda4fbc85584"
+        },
+        {
+          "role": "consumer",
+          "start_line": 3313,
+          "end_line": 3340,
+          "sha256": "9656f928b8e72203a91c1ade7bf828af831d39a32f2314d42bde62cf8bd1fc40"
+        },
+        {
+          "role": "consumer",
+          "start_line": 4462,
+          "end_line": 4481,
+          "sha256": "382bd17aea8f65a27caebc5a1a097104a170d385af479b2f34f07dcd175d5f52"
+        },
+        {
+          "role": "consumer",
+          "start_line": 642,
+          "end_line": 690,
+          "sha256": "37eb2ead12b204270d2a9339848521ca34e1f355a2f3ce5ab76357d0b9068db2"
+        }
+      ]
+    }
+  ],
+  "manuscript": {
+    "path": "manuscripts/quartic_v23.tex",
+    "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
+  },
+  "sources": {
+    "tyz": {
+      "citation": "Tian, Yuan, Zhang (2017), Asian J. Math. 21, 721–774",
+      "locator": "pp. 722–724, 736–740 and 754. Theorems 1.4, 3.5(1)–(2) and Lemma 3.18",
+      "url": "https://web.math.princeton.edu/~shouwu/publications/cn.pdf",
+      "sha256": "417f6bbe7f7b775f77a2593cc2f32cbab2f2782cf07d0ba0a15f2708b2475595",
+      "consumer": "v23:genus"
+    },
+    "stevenhagen": {
+      "citation": "Stevenhagen (2022), Math. Proc. Camb. Phil. Soc. 172, 627–654",
+      "locator": "pp. 629–632. Theorems 2.1 and 3.1 and formula (16)",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/128E98F4B96AB15B77CDF63E6E27D447/S0305004121000335a.pdf/redei-reciprocity-governing-fields-and-negative-pell.pdf",
+      "sha256": "58397b1e9976782d2b151e88c0efcba8553bd26f233de73e4189d238e1c75be2",
+      "consumer": "v23:redei"
+    },
+    "redei55": {
+      "citation": "Rédei (1934), J. reine angew. Math. 171, 55–60",
+      "locator": "p. 55, §1. Definition for historical attribution.",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0171:00000059/full/1250,/0/default.jpg",
+      "sha256": "ea498c29418dc5b4fa6066bdbe61d385958734bae68d76c1c100b4cb106685fe",
+      "consumer": "v23:redei"
+    },
+    "redei60": {
+      "citation": "Rédei (1934), J. reine angew. Math. 171, 55–60",
+      "locator": "p. 60, §9, Satz. Historical attribution.",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0171:00000064/full/1250,/0/default.jpg",
+      "sha256": "cfe3a09b09e51ce9f4c4c81718feff26d460a0e9724d448a757a6625c5d9a7d0",
+      "consumer": "v23:redei"
+    },
+    "li": {
+      "citation": "Li (1975), Math. Ann. 212, 285–315",
+      "locator": "p. 296, normalized newform paragraph before Lemma 6",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0212:00000304/full/1800,/0/default.jpg",
+      "sha256": "11f38136cd27108d507c7662d1ddb46d8c572874b314b69aa1ad8be16395aad3",
+      "consumer": "v23:split-thm"
+    },
+    "ctssd": {
+      "citation": "Colliot-Thélène, Sansuc, Swinnerton-Dyer (1987), J. reine angew. Math. 374, Part II",
+      "locator": "p. 92, Theorem 8.11(b) and (d)",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0374:00000098/full/1600,/0/default.jpg",
+      "sha256": "9a8dc363a3bd0777dde2546986171541f1b39e369bd0dcf7a9d469017eba589d",
+      "consumer": "v23:surface"
+    },
+    "bb-ideas": {
+      "citation": "Bhargava and Burungale, arXiv:2611.16130v2",
+      "locator": "Section 2, especially Theorem 2.3, Lemma 2.4 and the example on p. 5. Attribution only.",
+      "url": "https://arxiv.org/pdf/2611.16130v2",
+      "sha256": "11ab4dc80292a06dffedf5b3afadf5c11b5d56a0d916afb1910d1a04d62cf38f",
+      "consumer": "v23:twists"
+    },
+    "native": {
+      "locator": "V22.2.1, native pole, as revised in this edition",
+      "manuscript_spans": [
+        {
+          "start_line": 2705,
+          "end_line": 2773,
+          "sha256": "e6915c690943e994c41a0676da44f9ebdffe0f198df5a79feab6280d329ba277"
+        }
+      ]
+    },
+    "curve": {
+      "locator": "V22.1, group and model",
+      "manuscript_spans": [
+        {
+          "start_line": 2617,
+          "end_line": 2704,
+          "sha256": "5a9390121fb859ec459ce6d50647bdd00fb2ba3353354be1ddaaeb470949d900"
+        }
+      ]
+    },
+    "reference": {
+      "locator": "A33.3, polynomial reference forms",
+      "manuscript_spans": [
+        {
+          "start_line": 57226,
+          "end_line": 57350,
+          "sha256": "206888dbead4dd57188df85a3aa6d93c401f7ac91228e9087cf7b5a96ac9cb5c"
+        }
+      ]
+    },
+    "formal": {
+      "locator": "V21.3.2, formal extraction",
+      "manuscript_spans": [
+        {
+          "start_line": 4964,
+          "end_line": 5004,
+          "sha256": "f677b6b9b3e2106674a50245fa97869b39225b72347d65f3cf91f3d5c2e1b786"
+        }
+      ]
+    },
+    "sum": {
+      "locator": "V21.3.1, individual heights and common formal principal parts",
+      "manuscript_spans": [
+        {
+          "start_line": 4776,
+          "end_line": 4963,
+          "sha256": "bc6d4a15202141cf0ad4f8a9f77cb0219d747d6f630836485eea924e133e6281"
+        }
+      ]
+    },
+    "geometry": {
+      "locator": "Theorem 14.3 and II.7–8, especially P3",
+      "manuscript_spans": [
+        {
+          "start_line": 32555,
+          "end_line": 32561,
+          "sha256": "ea3619bafc51bac8ce50434f6699c2067d74c9f628b5b341d700831a85b0e395"
+        },
+        {
+          "start_line": 21941,
+          "end_line": 22132,
+          "sha256": "95211c5ff86cf53ebe38c51892a4281f61200910698805ca7fe3894f7f848bad"
+        }
+      ]
+    },
+    "level": {
+      "locator": "Section 14.1, normalizer construction and transfer",
+      "manuscript_spans": [
+        {
+          "start_line": 33061,
+          "end_line": 33454,
+          "sha256": "05ef3d46362a39e7985aab54065cf41d0da773dd948bcd9d98395ac8b1f49c5f"
+        }
+      ]
+    },
+    "modularity": {
+      "locator": "II.9, M0–M6",
+      "manuscript_spans": [
+        {
+          "start_line": 22133,
+          "end_line": 22294,
+          "sha256": "40964ff81a65cdb52214fe7bde3c99a57a4cd30027e00c0ebc5ff61076c874b6"
+        }
+      ]
+    },
+    "height": {
+      "locator": "II.14, H0–H4",
+      "manuscript_spans": [
+        {
+          "start_line": 22677,
+          "end_line": 22818,
+          "sha256": "8850dab1aaa7b729cbf00e13e58184bc862133e3b27e9a0bdf9ab066f5962b57"
+        }
+      ]
+    },
+    "averaging": {
+      "locator": "II.15, fixed-field product argument",
+      "manuscript_spans": [
+        {
+          "start_line": 22819,
+          "end_line": 22891,
+          "sha256": "0e67db631e402aa00643b61d6356eb3adf1c7786798fd6089ae10c1756a06e28"
+        }
+      ]
+    },
+    "primes": {
+      "locator": "Theorem A8.1",
+      "manuscript_spans": [
+        {
+          "start_line": 42516,
+          "end_line": 42540,
+          "sha256": "348c98050f778bb326b1811565deb2b37471a3104eeaf3be847bd6584c9f779e"
+        }
+      ]
+    },
+    "reductions": {
+      "locator": "Lemma 17.7",
+      "manuscript_spans": [
+        {
+          "start_line": 37148,
+          "end_line": 37174,
+          "sha256": "2df2f7a060b7c904d866e575aa8175fba934958a9e82ee87508f065a6ca0b3d0"
+        }
+      ]
+    },
+    "progressions": {
+      "locator": "A27.1–4, avoidance and progressions",
+      "manuscript_spans": [
+        {
+          "start_line": 52159,
+          "end_line": 52276,
+          "sha256": "d86ea8eae7d14493dc8fac32e4c61e7e31407ac8e04b3d957725dca199f0ac01"
+        }
+      ]
+    },
+    "half": {
+      "locator": "Half-generator reduction and progression",
+      "manuscript_spans": [
+        {
+          "start_line": 13866,
+          "end_line": 13963,
+          "sha256": "efe3413ec1376ee51db23b1acbf233d65c4124b9ae4cd87a4d4a34aa7e74a152"
+        }
+      ]
+    },
+    "system": {
+      "path": "research/version23/construction/INPUTS.json",
+      "sha256": "154e26e7eccf90e7b87b75adcae7ac03eedb1ee38a0feb87ea34dcfeb2d96575"
+    },
+    "contribution": {
+      "path": "research/contributions/brox_explicit138_20261207/SOURCE-PINS.json",
+      "sha256": "4d29e33d3a976b6b37c3328936aca463488865591bde60b42d85664512fff8fa"
+    }
+  },
+  "evidence": {
+    "map": {
+      "path": "research/version23/DEPENDENCIES.md",
+      "sha256": "0a0951cdc4a96885032d6cee4881bac08b65bf976b0c06d079c082ef26a6c75a"
+    },
+    "audit": {
+      "path": "research/version23/ARITHMETIC-AUDIT.md",
+      "sha256": "4996b8d25eec06c0e7e0110835b26389dbbdf0adff082119edc4a0ad0c836bb5"
+    },
+    "finite": {
+      "path": "research/version23/FINITE-CHECKS.json",
+      "sha256": "0d8e55833b7dda3cd3f7617d5d78b20cd6e0470b3e157b4f56f764e60d8df255"
+    },
+    "ledger": {
+      "path": "research/version23/RETAINED-EDITS.json",
+      "sha256": "6345bf570daf198579704e5a420d087adbd15eef0d378ec859befc994f72d0f6"
+    },
+    "corrections": {
+      "path": "research/version23/CORRECTIONS.md",
+      "sha256": "49457757b04e3e1452031db1ba4243dc245bc562fb7304f8686b76bc4b13d76e"
+    }
+  }
+}

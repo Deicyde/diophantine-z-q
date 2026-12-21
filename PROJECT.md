@@ -80,13 +80,19 @@ Protocol reference: [Protocol B, edition 2](https://github.com/elliotglazer/prot
 
 ## Load-bearing steps
 
-This is a review map, not a new acceptance of the historical arguments. Follow
-the current-manuscript profile above before using the labels below. For Version
-20, the following parts need outside review when changed, along with their
-affected consumers:
+Use the [Version 23 application inventory](docs/theorem-application-audit/version23.md)
+and [source map](research/version23/DEPENDENCIES.md) with the current manuscript profile.
+Review each changed step and its consumers. Earlier constructions retain their
+own assumptions and review scopes.
 
 | Step | Current manuscript labels | Why it is load-bearing |
 |---|---|---|
+| Explicit 138 polynomial | `v23:decode`, `v23:reference`, `v23:charts`, `v23:table`, `v23:138-fixed` | Check the matrix, reference outputs, degenerate cases, coordinate scalings, all rows, preservation of the input, and the exact expansion. |
+| Two simultaneous points | `v23:two-points`, `v23:genus`, `v23:redei`, `v23:involution`, `v22:native-pole`, `v23:pole-rule` | Both twists need the specified abscissa class. Check the two published sums, the column at two, the torsion field, and the point to pole conversion. |
+| Local comparisons | `v23:anchor`, `v23:weight`, `v23:product`, `v23:ordinary-div` | The scalar depth gaps, three lists including zero boundaries and one common slot must imply the individual congruences for these same labels. |
+| Split heights and endpoint | `v23:split-thm`, `v23:sign`, `v23:input-height`, `v23:aggregate`, `v23:sharp`, `v23:pell` | Check the special line, tame signs, determinant, conductor, multiplicities over the common field, effective constants and the two successive contradictions. |
+| Simultaneous realization | `v23:preliminary`, `v23:seven`, `v23:primes`, `v23:crt`, `v23:surface`, `v23:finish` | The prepared primes, shifted lists, two reductions, surface and second conic must give one rational choice satisfying all the rows for each integer. |
+| Retained 175 and 229 polynomials | `v22:native-pole`, `v22:weighted`, `v22:175-fixed`, `v21:torsion-sum`, `v21:229-fixed` | Check the changed pole input, preserved real and finite depths, valuation lower bound, and uses of the retained height estimates. |
 | Explicit 247 polynomial | `v20:normalization`, `v20:ladder`, `v20:247-rows`, `v20:247-fixed` | The coordinate scaling, invertible row matrix, ladder and permutation must preserve both rational-solution directions and the input. The printed rows must give the reported coefficients and decimal expression. |
 | Selected 195 Busy Beaver polynomial | `v19:195-reduction`, `v19:195-rows`, `v19:195-fixed` | Both directions of the guarded coordinate changes, the primitive row basis and the coefficient specialization must agree with the retained 196 parent. |
 | Explicit 250 polynomial | `v19:sum-height`, `v19:reflected-height`, `v19:250-soundness`, `v19:250-completeness`, `v19:250-maps`, `v19:250-rows` | Effective constants, the fixed parameter 10220, simultaneous witnesses and the full decimal expansion must agree. |

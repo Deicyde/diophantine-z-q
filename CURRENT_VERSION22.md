@@ -4,11 +4,11 @@
 adopt Jose Brox's explicit 175-variable quartic: 3,196 monomials,
 coefficients below 2^802 and 73,080 bytes of plain decimal notation.
 
-Version 22 is the published record. It was merged through PR178 and
-[released](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) on 28 November 2026; the release page states what each
-review covered. Version 21 is preserved as the previous release.
-The integer-to-zero direction for the 175 uses Bhargava–Burungale
-arXiv:2611.16130v2, Theorem 2.3; soundness does not use that preprint.
+Version 22 merged through [PR 178](https://github.com/elliotglazer/diophantine-z-q/pull/178).
+The [28 November 2026 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) states what each review covered.
+Its integer-to-zero direction uses [Bhargava–Burungale, Theorem 2.3](https://arxiv.org/abs/2611.16130v2).
+The reverse direction is independent of that preprint.
+[Version 23](CURRENT_VERSION23.md) proves the point assertion for the retained argument.
 See [dependencies](research/version22/DEPENDENCIES.md),
 [review repairs](research/version22/FABLE-REPAIR-RECORD.md), and
 [release preparation](research/version22/RELEASE-MANIFEST.json).

@@ -1,17 +1,17 @@
 {
   "schema": "current-manuscript/v1",
-  "version": 22,
+  "version": 23,
   "tex": {
-    "path": "manuscripts/quartic_v22.tex",
-    "sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193"
+    "path": "manuscripts/quartic_v23.tex",
+    "sha256": "dc3d0d268db240a758b0bff5d14a734f2cdf6443630b4f828f231a68234d48fd"
   },
   "pdf": {
-    "path": "manuscripts/quartic_v22.pdf",
-    "sha256": "11b5217654f5f1f9476b19fcb387fc90498509ca62ad637a1b8bdf85274ef264"
+    "path": "manuscripts/quartic_v23.pdf",
+    "sha256": "561fc1a20dfe74e19c022ad293d9aed5b449b80215e4fac842264a06272811be"
   },
   "build_record": {
-    "path": "research/version22/BUILD.json",
-    "sha256": "81a083f2602ed227427cf913bd7317849eb4d784a820e2e97989f795046fdf05"
+    "path": "research/version23/BUILD.json",
+    "sha256": "c5362ce4024627fb4b10823589d306c943c6e4a49e34f8630c2f854c0cae61be"
   },
   "required_tex_inputs": []
 }
