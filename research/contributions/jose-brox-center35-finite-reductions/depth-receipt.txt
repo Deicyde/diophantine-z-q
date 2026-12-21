@@ -1,0 +1,2 @@
+rho: v(x(2R))=2, v(x(2R+T))=-2, v(t(4R))=3
+7: v(t(8R))=1 at rho=3, v(t(8R))=2 at rho=4
