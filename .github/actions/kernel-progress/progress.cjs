@@ -4,11 +4,41 @@ const crypto = require('node:crypto');
 const {spawn} = require('node:child_process');
 
 const INTERVAL_MS = 120_000;
+const EARLY_INTERVAL_MS = 15_000;
 const UPLOAD_TIMEOUT_MS = 45_000;
 const MAX_UPLOADS = 200; // At most 200 across the job, below the job's 500 limit.
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
 const MAX_CHUNK_BYTES = 8 * 1024 * 1024;
-const allowed = /^(?:(?:root-build|modules-\d+|kernel-audit)-(?:memory\.jsonl|timing\.json|resource-usage\.txt)|swap-status\.json|build-complete\.json)$/;
+const allowed = /^(?:(?:search-build|root-build|modules-\d+|kernel-audit)-(?:memory\.jsonl|timing\.json|resource-usage\.txt)|swap-status\.json|build-complete\.json)$/;
+
+// An early runner loss can prevent the final reuse-evidence upload. Record
+// only a fixed vocabulary in the diagnostic manifest. No paths, messages,
+// input lists, environment data or credentials are copied from the driver.
+function reportedReuse(runnerTemp) {
+  const unknown = {status: 'unknown'};
+  try {
+    const dir = path.join(fs.realpathSync(runnerTemp), 'kernel-main-reuse');
+    const file = path.join(dir, 'prepared.json');
+    if (!fs.lstatSync(dir).isDirectory() || !fs.lstatSync(file).isFile()) return unknown;
+    const fd = fs.openSync(file, fs.constants.O_RDONLY | (fs.constants.O_NOFOLLOW || 0));
+    try {
+      const info = fs.fstatSync(fd);
+      if (!info.isFile() || !info.size || info.size > 4 * 1024 * 1024) return unknown;
+      const bytes = Buffer.alloc(info.size);
+      if (fs.readSync(fd, bytes, 0, info.size, 0) !== info.size) return unknown;
+      const state = JSON.parse(bytes.toString('utf8'));
+      if (state?.schema !== 'kernel-build-driver/v1' || typeof state.has_context !== 'boolean')
+        return unknown;
+      const status = state.result?.status;
+      if (status !== 'cold' && status !== 'restored') return unknown;
+      return {status, has_context: state.has_context};
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return unknown;
+  }
+}
 
 function snapshot(source, destination, offsets, identity) {
   fs.mkdirSync(destination, {recursive: true});
@@ -73,7 +103,7 @@ function runUpload(directory, name, {spawnImpl = spawn, timeoutMs = UPLOAD_TIMEO
 }
 
 async function observe(captureAndUpload, stopping, {
-  intervalMs = INTERVAL_MS, pollMs = 1000, maxUploads = MAX_UPLOADS,
+  intervalMs, pollMs = 1000, maxUploads = MAX_UPLOADS,
   sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))
 } = {}) {
   for (let sequence = 1; sequence <= maxUploads; sequence++) {
@@ -81,11 +111,14 @@ async function observe(captureAndUpload, stopping, {
     try { await captureAndUpload(sequence, final); }
     catch (error) { console.log('Resource evidence unavailable: '+error.message); }
     if (final) return;
-    const deadline = Date.now() + intervalMs;
+    // Chunk 001 can precede the first memory sample. Get four early updates,
+    // then keep the existing two-minute cadence and total upload limit.
+    const delay = intervalMs ?? (sequence <= 4 ? EARLY_INTERVAL_MS : INTERVAL_MS);
+    const deadline = Date.now() + delay;
     while (!stopping() && Date.now() < deadline) await sleep(Math.min(pollMs, deadline-Date.now()));
   }
   console.log('Periodic resource upload limit reached; normal final uploads remain.');
 }
 
-module.exports = {snapshot, runUpload, observe, INTERVAL_MS, MAX_UPLOADS,
+module.exports = {reportedReuse, snapshot, runUpload, observe, INTERVAL_MS, MAX_UPLOADS,
   MAX_FILE_BYTES, MAX_CHUNK_BYTES};

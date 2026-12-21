@@ -1,10 +1,11 @@
 // Only first-party code runs in the long-lived observer. npm is loaded by upload.cjs alone.
 const fs=require('node:fs');
 const path=require('node:path');
-const {snapshot,observe,runUpload}=require('./progress.cjs');
+const {reportedReuse,snapshot,observe,runUpload}=require('./progress.cjs');
 (async()=>{
   const [workspace,directory]=process.argv.slice(2);
   const identity=JSON.parse(fs.readFileSync(path.join(directory,'identity.json'),'utf8'));
+  identity.reported_reuse=reportedReuse(path.dirname(directory));
   const status={...identity,acceptance:false,last_confirmed_artifact:null,failed_uploads:0};
   let offsets={};
   fs.writeFileSync(path.join(directory,'started'),'');
