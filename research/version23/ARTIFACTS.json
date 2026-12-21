@@ -120,8 +120,8 @@
     },
     {
       "path": "research/version23/RELEASE-MANIFEST.json",
-      "sha256": "4693339c5ffed8d474d6f6df6a20079992eebef2ca08e863e99e04a7d450d3f3",
-      "bytes": 7664
+      "sha256": "208988f15786ef6386c91bd1b749e3ca47c6618c5698082875a1f7550016f0bd",
+      "bytes": 8646
     },
     {
       "path": "research/version23/RELEASE-NOTES.md",
@@ -132,6 +132,11 @@
       "path": "research/version23/RETAINED-EDITS.json",
       "sha256": "7125aedcb029bb961f2ea4969606edd13b3b1b59be53fb33bc75cd04ba60738a",
       "bytes": 6817
+    },
+    {
+      "path": "research/version23/reviews/fable-v23-builder-review.json",
+      "sha256": "b72d6ff9177d1552bc41f451a3e78f859cb32f5505f5144fad2e455679386eea",
+      "bytes": 13336
     },
     {
       "path": "research/version23/SOURCE-READINGS.json",

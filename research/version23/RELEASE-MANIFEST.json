@@ -151,9 +151,25 @@
   },
   "independent_review": {
     "source_pdf_correspondence": {
-      "status": "Pending independent review. The historical Version 22 binding gives no acceptance of this edition."
+      "binding": {
+        "path": "docs/audit-history/builder-binding.json",
+        "sha256": "cf66782e15184b4a62f8eb252ab33e1b3d906fa82a75dd44cd37ad06346d979a",
+        "bytes": 1271
+      },
+      "record": {
+        "path": "research/version23/reviews/fable-v23-builder-review.json",
+        "sha256": "b72d6ff9177d1552bc41f451a3e78f859cb32f5505f5144fad2e455679386eea",
+        "bytes": 13336
+      },
+      "scope": "Claude Fable 5.2 independently rebuilt the 887-page Version 23 PDF byte for byte from the selected TeX at 17e9a8c8cc0aca3c79a9db6c408d322293ca2738, checked the build record and profile, compared the fourteen retained manuscript files and checked the new arithmetic within the limits of the linked record. The report distinguishes exact expansion, sampled row comparisons and the retained inputs left unread. It gives no whole-proof, protected gate or release approval."
     },
-    "reports": [],
+    "reports": [
+      {
+        "path": "research/version23/reviews/fable-v23-builder-review.json",
+        "sha256": "b72d6ff9177d1552bc41f451a3e78f859cb32f5505f5144fad2e455679386eea",
+        "bytes": 13336
+      }
+    ],
     "incorporation_and_assembled_argument": "The exact-head Protocol B reports and the public dispositions on the version pull request govern the reviewed scope. See the release acceptance record for their links, decisions, remaining limitations and any overrides.",
     "release_and_credit_approval": "The pull request must link the eligible approval naming Version 23 and its exact head, including credit and AI-use confirmation. This preparation manifest supplies no approval."
   },
