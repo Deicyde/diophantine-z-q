@@ -1,0 +1,53 @@
+Linux verification of ZInQ.Bridge.headline
+==========================================
+
+Parent checkout      c0cfcbc7ec7c1a81d63c768e5e4e99a7aef82d98
+Proof snapshot       2eb9c7df9ac8cf34ac4188eebccc1c00047146a9
+OpenAI math          25d68c071b4859f800ddbe07a3d51f37830104d2
+Mathlib              d13f23b723b8a846827a245b89c10fc7d3f11612
+Checker              con-leche from Lean 4.37.0, verified mode
+
+Fresh project build with pinned prebuilt dependencies and a local Tau Ceti
+snapshot. The 705 parent inputs were supplied from byte-identical copies.
+The preparer also passed a separate test using a fresh sparse download.
+The project build used LEAN_NUM_THREADS=48. The check ran ./verify.sh with
+JOBS=24 and PARALLEL=1, using compiled modules and regenerating the graph.
+The optional export checks are recorded at the linked proof snapshot in README.md.
+The comparator's one request is the named theorem. Only the three Lean axioms
+listed below are reachable from the proof.
+
+Selected output (UTC)
+---------------------
+Verified 1,375 inputs, including 1,369 project modules and one independent challenge.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Building 2026-12-21T05:28:10Z
+Build completed successfully (26382 jobs).
+Rechecking 2026-12-21T05:36:12Z
+'ZInQ.Bridge.headline' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZInQ.Bridge.headline : ZInQ.Headline has 496680 reachable constants
+con-leche: accepted 2845 declarations, 1 axioms justified by the solution ZInQBridge.RootNumber.Sign (483181 declarations accepted) (--verified)
+con-leche: theorem ZInQ.Bridge.headline justified by the solution
+Theorem: ZInQ.Bridge.headline
+Reachable constants: 496,680
+Distinct direct dependency edges: 22,274,950
+Modules in the solution environment: 28,702
+Modules containing reachable constants: 19,404
+Project modules in the import closure: 1,369
+Project modules containing reachable constants: 594
+Reachable constants from project sources: 16,650
+Axioms: Classical.choice, Quot.sound, propext
+axiom: 3
+constructor: 12,047
+def: 88,531
+inductive: 11,112
+opaque: 117
+quotient: 4
+recursor: 1,452
+theorem: 383,414
+Every ID is reachable. All expected proof steps are present. No Cassels–Tate assumption or sorryAx occurs.
+declarations.tsv: OK
+dependencies.tsv: OK
+imports.txt: OK
+modules.tsv: OK
+Verified 2026-12-21T05:41:18Z
+bf77cb20b7832f17aa0a42f50987ef014134d1bb82f33fcb6db92f3bf348e446  audit/inputs.sha256

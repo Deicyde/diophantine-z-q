@@ -1,0 +1,47 @@
+# Sources, licences and modifications
+
+The [fork’s notice](NOTICE) and [Apache 2.0 licence](LICENSE) apply to the fork’s original work.
+Existing work from the parent repository and all third-party material retain their respective terms.
+The original [source inventory](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/THIRD_PARTY_NOTICES.md) also covers material outside this submission.
+See the [contributor record](CONTRIBUTORS.md) for the mathematical sources and the [dependency index](licences/DEPENDENCIES.tsv)
+for the pinned library projects. The original source headers are preserved.
+
+The paths below are relative to the assembled `source/` directory. The proof files come from the
+[fork at 2eb9c7d](https://github.com/Deicyde/diophantine-z-q/tree/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/source). Its
+[compatibility changes](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/scratch%20work/check_source.py) adapt the original project to Lean 4.34.1.
+
+## Code in the project
+
+* **Qualitative assembly.** The four files under [ZInQKernel/Qualitative](proof/ZInQKernel/Qualitative/)
+  adapt the construction of [nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean/tree/de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6/bounded).
+  The [notice](licences/ZInQLeanQualitative/NOTICE.md) describes the theorem, module and namespace changes
+  and the [licence](licences/ZInQLeanQualitative/LICENSE) is Apache 2.0.
+* **Green–Tao.** `Submission` and `ChallengeDeps` come from this repository’s
+  [Green–Tao tree](../ThirdParty/GreenTao/). Vasily Ilin directed the original work with GPT-5.6 Sol in Codex.
+  See the [port notice](licences/GreenTao/NOTICE.md) and [Apache 2.0 licence](licences/GreenTao/LICENSE).
+* **Tau Ceti.** Copyright 2026 The Tau Ceti contributors. The build imports 530 modules under
+  `ZInQKernel/Contrib/TauCeti` from the port described in the [notice](licences/TauCeti/NOTICE).
+  Six further modules under `ZInQBridge/TauCetiMW` come from
+  [3bed7e3](https://github.com/TauCetiProject/TauCeti/tree/3bed7e37f3c504a99e8c07e9f309540812a7aa90).
+  The port redirects imports, preserves namespaces and adjusts the proof of `valuation_algebraMap_eq`
+  in `BadPrimes.lean`. The [Apache 2.0 licence](licences/TauCeti/LICENSE) covers both groups.
+* **Selberg sieve.** Copyright 2023 Arend Mellendijk. The four modules under `ZInQKernel/Sieve` use
+  [PrimeNumberTheoremAnd at 127b50e](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
+  with imports redirected. In `ZInQKernel/Density/GaussSieve/SelbergSum.lean`, the adaptation
+  `prod_factors_sum_pow_mult` of `Sieve.prod_factors_sum_pow_compMult` uses multiplicativity
+  in place of complete multiplicativity. See the [Apache 2.0 licence](licences/Sieve/LICENSE) and
+  [original attribution](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/THIRD_PARTY_NOTICES.md#notice-vendored-selberg-sieve-primenumbertheoremand).
+
+## Adaptations of library proofs
+
+* **OpenAI math.** Copyright 2026 The Formal Conjectures Authors, Apache 2.0.
+  [AnalyticRank.lean](proof/ZInQBridge/AnalyticRank.lean) makes `atlas_coeff` and `lSeries_eq` from
+  [WeakBSD.lean](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean) available outside their original file.
+  [PointCount.lean](proof/ZInQBridge/RootNumber/PointCount.lean) adapts `HW.eventually_lp` from
+  [Model.lean](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/Analytic/HW/Model.lean)
+  to a single prime with explicit good-reduction and unit hypotheses.
+* **Mathlib.** Copyright 2025 Antoine Chambert-Loir and 2026 Xavier Roblot, Apache 2.0.
+  [QuadraticAlgebraInt.lean](proof/ZInQBridge/MathlibPort/QuadraticAlgebraInt.lean) ports declarations from
+  [Mathlib v4.35.0](https://github.com/leanprover-community/mathlib4/tree/v4.35.0/Mathlib/Algebra/QuadraticAlgebra)
+  into one file for the pinned Mathlib revision. Its header lists the sections used, the omitted
+  `QuadraticAlgebra.Int.isDomain_iff` and the different proof of the domain instance.
