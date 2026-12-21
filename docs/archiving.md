@@ -14,7 +14,7 @@ The [Version 13 supplement guide](../research/version13/README.md) identifies `z
 
 ## Version 6 handoffs
 
-The [Version 6 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-962-version-6) provides a [full handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-6/z-in-q-version6-full-handoff.zip) and a [current-only handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-6/z-in-q-version6-current-handoff.zip). Both contain the Version 6 public snapshot and selected research notes. The full handoff also embeds the unchanged Version 5 full archive, which preserves the earlier November 4 archive. The current-only handoff references that baseline externally. The [handoff guide](../handoff/README.md) records the included collections, manifests and verification procedure.
+The [Version 6 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-962-version-6) provides a [full handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-6/z-in-q-version6-full-handoff.zip) and a [current-only handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-6/z-in-q-version6-current-handoff.zip). Both contain the Version 6 public snapshot and selected research notes. The full handoff also embeds the unchanged Version 5 full archive, which preserves the earlier November 4 archive. The current-only handoff references that baseline externally. The [handoff guide](../research/handoff/README.md) records the included collections, manifests and verification procedure.
 
 ## Historical archive
 

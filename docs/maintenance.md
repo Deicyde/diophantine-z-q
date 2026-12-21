@@ -1,6 +1,6 @@
 # Maintaining the repository: a guide for collaborators and their agents
 
-This file describes how the repository is run day to day. It summarizes other documents and does not replace them: where it disagrees with the [research review guide](research-review/README.md), the [Protocol B setup guide](research-review/protocol-b-setup.md), the [release policy](release-policy.md), the [kernel scope rule](kernel-ci-scope.md) or `AGENTS.md`, those documents win. The gate changes often; check anything here against them before relying on it.
+This file describes how the repository is run day to day. It summarizes other documents and does not replace them: where it disagrees with the [research review guide](research-review/README.md), the [Protocol B setup guide](research-review/protocol-b-setup.md), the [release policy](release-policy.md), the [kernel scope rule](../research/docs/kernel-ci-scope.md) or `AGENTS.md`, those documents win. The gate changes often; check anything here against them before relying on it.
 
 ## 1. Who may do what
 
