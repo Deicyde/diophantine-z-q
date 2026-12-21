@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        One report per statement. The rules are in docs/one-proof/STATEMENT-CHECKS.md. A reading counts as a
+        One report per statement. The rules are in scratch work/original/docs/one-proof/STATEMENT-CHECKS.md. A reading counts as a
         human reading only if it states AI use and quotes the printed statement verbatim, with edition and page.
         If you claimed a packet, you may post the same fields as a comment in the thread where you claimed it instead.
   - type: input

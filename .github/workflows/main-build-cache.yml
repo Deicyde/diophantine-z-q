@@ -4,10 +4,10 @@
 # project. Pull request runs can read this cache but never write to it: GitHub scopes the caches a pull request
 # run saves to that pull request's own ref. This workflow builds only commits on main.
 #
-# It is also the only hosted check of the headline theorem. When the build finishes, the job asks Lean for the
+# This checks the archived kernel’s bounded theorem. When the build finishes, the job asks Lean for the
 # axioms of ZInQ.OneProof.frozenTarget and fails unless they are among propext, Classical.choice and Quot.sound
-# (scripts/one_proof/check_axioms.py). A run that passes is the evidence that this commit's proof compiles on a
-# hosted runner; blueprint-pages.yml deploys the site only for such a commit.
+# (scripts/one_proof/check_axioms.py). Blueprint Pages deploys only after this check passes.
+# The separate Lean 4.34.1 proof in source/ has its own verification record.
 #
 # For that reason it also runs after a push that changes what the site is built from besides Lean and the
 # blueprint: the formal companion, the theme and mkdocs.yml. Such a change would otherwise wait, unpublished, for
@@ -19,22 +19,26 @@ on:
   push:
     branches: [main]
     paths:
-      - '**.lean'
-      - 'lakefile.toml'
-      - 'lake-manifest.json'
-      - 'lean-toolchain'
-      - 'lean/lakefile.toml'
+      - 'scratch work/original/**.lean'
+      - 'scratch work/original/lakefile.toml'
+      - 'scratch work/original/lake-manifest.json'
+      - 'scratch work/original/lean-toolchain'
+      - 'scratch work/original/lean/lakefile.toml'
       - '.github/workflows/main-build-cache.yml'
       # Site inputs that are not Lean (see the note above). blueprint/ is not listed: it changes with nearly
       # every pull request, almost always beside the Lean it describes.
-      - 'docs/companion/**'
-      - 'theme/**'
-      - 'mkdocs.yml'
+      - 'scratch work/original/docs/companion/**'
+      - 'scratch work/original/theme/**'
+      - 'scratch work/original/mkdocs.yml'
       # scratch/ is outside every build target.
-      - '!scratch/**'
+      - '!scratch work/original/scratch/**'
       # bridge/ is a Lake package of its own, on another Lean version; no job here builds it.
-      - '!bridge/**'
+      - '!scratch work/original/bridge/**'
   workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: scratch work/original
 
 permissions:
   contents: read
@@ -127,11 +131,11 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .lake/build
-            lean/.lake/build
-          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+            scratch work/original/.lake/build
+            scratch work/original/lean/.lake/build
+          key: zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
-            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+            zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-
 
       # The build stops itself at 310 minutes, before the step's time limit, so that the save step keeps an
       # unfinished build and the next run continues from it. It also stops if / falls below 15 GB, to keep room
@@ -198,9 +202,9 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .lake/build
-            lean/.lake/build
-          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+            scratch work/original/.lake/build
+            scratch work/original/lean/.lake/build
+          key: zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # Main.lean prints these axioms only while it compiles, which a cached build skips, so ask again here.
       # The summary records the commit and the list; the step fails on any other axiom, `sorryAx` included.
@@ -221,7 +225,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: autoform-ileans
-          path: .lake/build/lib/lean/**/*.ilean
+          path: scratch work/original/.lake/build/lib/lean/**/*.ilean
           include-hidden-files: true
 
       # actions/cache/save only warns when it keeps nothing (an archive over 10 GB, for one), so ask the cache API
@@ -233,7 +237,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          KEY: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          KEY: zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
           for attempt in 1 2 3; do

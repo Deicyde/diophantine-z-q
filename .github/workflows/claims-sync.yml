@@ -1,6 +1,6 @@
 name: Claims sync
 
-# The only writer of docs/one-proof/claims.tsv (OWNERS.tsv). On every comment on the claims issue, and on a schedule
+# The only writer of scratch work/original/docs/one-proof/claims.tsv. On each comment and on a schedule
 # for claims made elsewhere (pull requests, upstream area issues), it reads the public claim lines
 # (scripts/claims/sync_claims.py) and commits claims.tsv to main when it changed. It never touches OPEN.md: the folds
 # render the holder column from claims.tsv.
@@ -30,29 +30,38 @@ jobs:
         with:
           ref: main
           sparse-checkout: |
-            scripts/claims
-            docs/one-proof
+            scratch work/original/scripts/claims
+            scratch work/original/docs/one-proof
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12.14'
       - name: Read the public claims
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/claims/sync_claims.py --fetch "$RUNNER_TEMP/claims.json"
+        working-directory: scratch work/original
+        run: python -I scripts/claims/sync_claims.py --fetch "$RUNNER_TEMP/claims.json"
       - name: Update claims.tsv on the newest main and push it
         # Each try recomputes claims.tsv from a fresh main, so a push that lost a race is redone, never rebased.
         run: |
+          set -euo pipefail
+          project='scratch work/original'
+          claims="$project/docs/one-proof/claims.tsv"
           git config user.name "claims-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main
             git reset -q --hard FETCH_HEAD
-            python scripts/claims/sync_claims.py --from-json "$RUNNER_TEMP/claims.json" --write --project-claims
-            other=$(git status --porcelain | grep -vxF ' M docs/one-proof/claims.tsv' || true)
-            if [ -n "$other" ]; then echo "unexpected changes besides claims.tsv:"; echo "$other"; exit 1; fi
-            if git diff --quiet -- docs/one-proof/claims.tsv; then echo "claims.tsv unchanged"; exit 0; fi
-            git add docs/one-proof/claims.tsv
-            git commit -q -m "claims: sync from the public claim lines"
+            python -I "$project/scripts/claims/sync_claims.py" --from-json "$RUNNER_TEMP/claims.json" --write --project-claims
+            # Compare raw NUL-terminated bytes. Quoted paths and embedded line breaks cannot hide another change.
+            python -I - "$claims" <<'PY'
+          import os, subprocess, sys
+          status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--untracked-files=all"])
+          if status not in (b"", b" M " + os.fsencode(sys.argv[1]) + b"\0"):
+              raise SystemExit("Unexpected changes besides claims.tsv: " + repr(status))
+          PY
+            if git diff --quiet -- "$claims"; then echo "claims.tsv unchanged"; exit 0; fi
+            git add -- "$claims"
+            git commit -q --only -m "claims: sync from the public claim lines" -- "$claims"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 10))
           done

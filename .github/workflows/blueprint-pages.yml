@@ -1,7 +1,7 @@
 name: Blueprint Pages
 
 # The site publishes only a commit that `main build cache` passed on main: the
-# build of the headline theorem finished there and its axioms were checked. So
+# archived kernel build finished there and its axioms were checked. So
 # the site never shows progress Lean did not check, and it keeps the last
 # verified site while main is red. Pull requests and manual runs build the
 # site to check it, and never deploy.
@@ -12,16 +12,19 @@ on:
     branches: [main]
   pull_request:
     paths:
-      - "blueprint/**"
-      - "**.lean"
-      - "mkdocs.yml"
-      - "theme/**"
-      - "docs/companion/**"
+      - "scratch work/original/blueprint/**"
+      - "scratch work/original/**.lean"
+      - "scratch work/original/mkdocs.yml"
+      - "scratch work/original/theme/**"
+      - "scratch work/original/docs/companion/**"
       - ".github/workflows/blueprint-pages.yml"
   workflow_dispatch:
 
-# The build job reads the verify run's .ilean files, below; the deploy job has
-# permissions of its own.
+defaults:
+  run:
+    working-directory: scratch work/original
+
+# The build job reads the verify run's .ilean files. The deploy job has its own permissions.
 permissions:
   contents: read
   actions: read
@@ -142,6 +145,27 @@ jobs:
             --ref "$PAGES_REF" \
             "${ileans[@]}"
 
+          # Autoform resolves declarations relative to --lean-root. Point its links and
+          # the roadmap's existing main links at the archive in this exact checkout.
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          ref = os.environ["PAGES_REF"]
+          for path in Path("site-src").rglob("*"):
+              if path.suffix not in {".md", ".html", ".json"} or not path.is_file():
+                  continue
+              original = text = path.read_text(encoding="utf-8")
+              for kind in ("blob", "tree"):
+                  base = f"https://github.com/{repo}/{kind}/"
+                  target = f"{base}{ref}/scratch%20work/original/"
+                  for old_ref in (ref, "main"):
+                      text = text.replace(f"{base}{old_ref}/", target)
+              if text != original:
+                  path.write_text(text, encoding="utf-8")
+          PYTHON
+
       - name: Build the Markdown site
         run: >-
           uvx --from mkdocs==1.6.1
@@ -179,7 +203,7 @@ jobs:
         if: github.event_name == 'workflow_run'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site
+          path: scratch work/original/site
 
   deploy:
     if: github.event_name == 'workflow_run'

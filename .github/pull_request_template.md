@@ -1,6 +1,7 @@
-<!-- What the change does, in a sentence or two. -->
+<!-- Describe the change and how you tested it. For proof changes include the theorem, axiom output
+and the con-leche comparison result. The build instructions are in the root README. -->
 
-<!-- Board rows: if this change removes, renames or adds rows of docs/one-proof/OPEN.md, write the real lines
+<!-- Board rows: if this change removes, renames or adds rows of scratch work/original/docs/one-proof/OPEN.md, write the real lines
 outside this comment, each on a line of its own: the fields that disappear, for example `Removes-rows: hFoo, hBar`,
 and the fields that appear (a new hypothesis, or the new name of a renamed row), for example `Adds-rows: hBaz`.
 Lines inside a comment do not count. The PR guard fails when rows that main has disappear, or rows that main does

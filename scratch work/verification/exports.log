@@ -1,0 +1,19 @@
+con-leche: reading challenge.ndjson
+con-leche: reading solution.ndjson
+con-leche: checking: 483180 declarations on 16 workers t=12.6s
+con-leche: check 436747 (90%) t=72.6s busy=15/16, oldest theorem ZInQ.Syntax.specLib_wf_1 (#85532) 55.956s
+con-leche: check 483177 (99%) t=257.3s busy=3/16, oldest theorem ZInQ.Syntax.specLib_wf_1 (#85532) 240.688s
+con-leche: check done: 483180 declarations t=259.6s (check 247.0s)
+con-leche: done: parse 12.6s, check 247.0s, 16 workers t=259.6s
+con-leche: stats: phases: parse 12.6s (index 0.7s), check 247.0s
+con-leche: stats: check pool: 247.018s wall, 16 workers, 483180 records, busy 1765.788s (44.6%); tail 181.631s after the last start, 16 busy then, 720.673s worker-time in it (24.7%)
+con-leche: stats: slowest checks: 242.873s theorem ZInQ.Syntax.specLib_wf_1 (#85532); 241.238s theorem ZInQ.Translation.precision_powerSetup (#87084); 240.641s theorem ZInQ.Translation.powerTemplateCheck_eq_true._proof_1_1 (#85740); 240.210s theorem ZInQ.Syntax.powerTemplateCircuit_translationStats._proof_1_1 (#87050); 45.281s theorem ZInQ.Search.searchCheck_eq_true._proof_1_1 (#70530)
+con-leche: stats: peak RSS 24.74 GiB
+con-leche: checking: 2846 declarations on 16 workers t=260.5s
+con-leche: check done: 2846 declarations t=260.6s (check 0.0s)
+con-leche: done: parse 260.5s, check 0.0s, 16 workers t=260.6s
+con-leche: stats: phases: parse 260.5s (index 0.2s), check 0.0s
+con-leche: stats: check pool: 0.072s wall, 16 workers, 2846 records, busy 0.697s (60.4%); tail 0.007s after the last start, 16 busy then, 0.016s worker-time in it (14.1%)
+con-leche: stats: peak RSS 24.74 GiB
+con-leche: accepted 2845 declarations, 1 axioms justified by the solution solution.ndjson (483180 declarations accepted) (--verified)
+con-leche: theorem ZInQ.Bridge.headline justified by the solution

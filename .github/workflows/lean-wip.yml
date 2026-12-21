@@ -1,4 +1,4 @@
-# Builds a work-in-progress branch on request, so that agents without a local
+# Builds the archived Lean 4.35 project on a work-in-progress branch on request, so that agents without a local
 # Lean toolchain can compile their changes. It checks nothing beyond `lake build`.
 # It runs only by workflow_dispatch: the agent fleet pushes wip/** branches every
 # few minutes, and a build per push was far more Actions time than they need.
@@ -19,9 +19,13 @@ on:
         required: false
         default: ""
       check:
-        description: "With targets: a .lean file in the branch whose #print axioms lines are checked"
+        description: "With targets: a .lean file relative to scratch work/original whose #print axioms lines are checked"
         required: false
         default: ""
+
+defaults:
+  run:
+    working-directory: scratch work/original
 
 permissions:
   contents: read
@@ -57,7 +61,8 @@ jobs:
               || { echo "::error::The check file must be an existing ZInQKernel/...lean file: $CHECK"; exit 1; }
           fi
           git fetch --quiet --depth=1 origin main
-          changed="$(git diff --name-only FETCH_HEAD HEAD -- lean-toolchain lake-manifest.json lakefile.toml lean/lakefile.toml)"
+          # These pathspecs are relative to scratch work/original, like the module names above.
+          changed="$(git diff --name-only --relative FETCH_HEAD HEAD -- lean-toolchain lake-manifest.json lakefile.toml lean/lakefile.toml)"
           if [ -n "$changed" ]; then
             echo "::error::This branch differs from main in $(echo $changed); targeted builds need main's versions."
             exit 1
@@ -90,11 +95,11 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            .lake/build
-            lean/.lake/build
-          key: zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-${{ github.sha }}
+            scratch work/original/.lake/build
+            scratch work/original/lean/.lake/build
+          key: zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
-            zinq-build-v1-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml', 'lean/lakefile.toml') }}-
+            zinq-build-v2-${{ runner.os }}-${{ hashFiles('scratch work/original/lean-toolchain', 'scratch work/original/lake-manifest.json', 'scratch work/original/lakefile.toml', 'scratch work/original/lean/lakefile.toml') }}-
 
       - name: Build
         if: ${{ inputs.targets == '' }}

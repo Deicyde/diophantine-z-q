@@ -1,0 +1,16 @@
+/build/
+/.tools/
+/.cache/
+**/__pycache__/
+**/.lake/
+**/.checks/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+.lake/
+site/
+site-src/
+.autoform-publication-*/
+.claude/worktrees/

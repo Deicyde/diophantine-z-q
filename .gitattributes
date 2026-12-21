@@ -1,7 +1,13 @@
-*.tex -text
-*.pdf binary
-construction/** -text
-lean/** -text
-docs/reviews/** -text
-docs/theorem-application-audit/** -text
-ZInQKernel.lean merge=union
+# Preserve the bytes of inputs checked against the Linux build.
+source/** -text
+comparator/** -text
+*.gz binary
+/lean-toolchain text eol=lf
+/lakefile.toml text eol=lf
+/lake-manifest.json text eol=lf
+/openai-math.rev text eol=lf
+/setup.sh text eol=lf
+/verify.sh text eol=lf
+"scratch work/*.py" text eol=lf
+"scratch work/*.lean" text eol=lf
+"scratch work/verification/**" -text

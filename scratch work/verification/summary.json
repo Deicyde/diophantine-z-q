@@ -1,0 +1,34 @@
+{
+  "project_modules_built": 1369,
+  "openai_math_modules_built": 0,
+  "openai_math_modules_imported": 16068,
+  "challenge_modules_built": 1,
+  "other_jobs_built": 0,
+  "lake_jobs": 26382,
+  "checks": {
+    "modules": {
+      "goal": 2845,
+      "solution": 483181
+    },
+    "exports": {
+      "goal": 2845,
+      "solution": 483180
+    },
+    "solution_only": {
+      "solution": 483180
+    }
+  },
+  "statement_only_declarations": 2843,
+  "wrong_type_rejected": true,
+  "graph_matches_original_extraction": true,
+  "solution_matches_clean_dependency_build": true,
+  "isolated_goal_matches": true,
+  "export_bytes": {
+    "challenge.ndjson": 10107395,
+    "solution.ndjson": 9822740761
+  },
+  "sha256": {
+    "challenge.ndjson": "54afd46e66aafe7fa72c9fadb2bd13fbe16b123a057fb96e533b28afd51aacb0",
+    "solution.ndjson": "e1a0edd5b510da62c6b2eac77e1803eead9c58d666626abcdc95da5e2597b09a"
+  }
+}
