@@ -495,6 +495,25 @@ For the headline, with the files of this folder as commit `ded0051d8` has them a
   (`PoleRC.crm_of_restrictedConverse_proved_pt`), and the package compiled that way too. That proof remains as an
   `example` in `ZInQBridge/PoleCompleteness.lean`.
 
+For `headline_of_vanishing` and `headline_of_rootNumber`, on 2026-12-21, with the files of commit `7492a092e`
+(main at `f0d2f4af7` and `ZInQBridge/RootNumber.lean` with the changes it brings to this folder, `STATUS.md` and
+`docs/DECISIONS.md`):
+
+- A clone of the pushed commit from GitHub into an empty folder on the server, with `openai-math` linked to the
+  checkout built before, read through a private overlay mount so that nothing was written into it. `./setup.sh` and
+  `lake build` with 48 jobs: exit code 0, no error and no line that mentions `sorry`, in 8 minutes, after compiling
+  the 1,338 copied modules and the 24 modules of the bridge and none of OpenAI's (26,373 jobs). No tracked file had
+  changed afterwards, and `lake-manifest.json` was unchanged.
+- `lake env lean ProofCheck.lean` accepted its `example`s and printed `[propext, Classical.choice, Quot.sound]` on
+  each of its 18 lines of axioms, and the dependency lines given above under "Build it".
+- A file that is not in the package checked that the type of each of 15 theorems is the implication between the
+  named statement constants, among them `headline_of_vanishing : VanishingAtOneCurves → ZInQ.Headline`,
+  `headline_of_rootNumber : RootNumberNegOneCurves → ZInQ.Headline` and
+  `vanishingAtOneCurves_of_casselsTateSquare : PoleS12.CasselsTateSquareCurves → VanishingAtOneCurves`.
+- `StatementDeps.lean` and `statement_report.py`, with and without the comparison against the kernel's Mathlib and
+  Lean sources, with the results given above. The kernel modules under the two new statements (`PoleManuscript` and
+  `PoleRC/Defs`) are compiled from copies byte-identical to the repository's files.
+
 Not checked:
 
 - The kernel on Lean 4.35.0 never sees these proofs. Folding them into it needs either openai/math on the kernel's
