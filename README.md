@@ -14,6 +14,20 @@ Cite this work as "ℤℚ Diophantine Project contributors. ℤ _is Diophantine 
 
 [Read the manuscript](manuscripts/quartic_v22.pdf) or [open the TeX source](manuscripts/quartic_v22.tex). Version 22 is the published release ([release page](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22), 28 November 2026). It adopts Jose Brox's explicit 175-variable quartic: 3,196 monomials, coefficients below `2^802`, and [73,080 bytes of decimal text](research/version22/construction/inputs/expanded175.txt). The new pole and contact arithmetic is included in the manuscript. For this polynomial, the implication from an integer input to a rational zero uses Theorem 2.3 of the unrefereed Bhargava–Burungale preprint arXiv:2611.16130v2; the reverse implication does not. The release page states what each review covered and did not cover. [Review scope and reproduction](research/version22/README.md) is the preparation record written before publication, and distinguishes author checks from independent acceptance.
 
+## Formal proof in Lean
+
+The Lean project at the root of this repository proves, with no hypotheses, that one polynomial with integer coefficients defines ℤ in ℚ: for every rational number $q$, the equation $P(q,\mathbf w)=0$ has a rational solution $\mathbf w$ exactly when $q$ is an integer. With $T=2^{2^{3\cdot 2^{41\,600\,000}}}$ and $D=T^{65\,536}$, the same polynomial has at most 292,890,231,498 variables, including $q$, total degree at most $D$, and coefficients of absolute value at most $2^D$. These bounds are far larger than those of the explicit quartics and are not a record. The [frozen target](docs/frozen-target/BoundedIntegerPolynomial.lean), with 292,890,231,905 variables, degree below $2\uparrow\uparrow7$ and coefficients below $2\uparrow\uparrow8$, remains unproved.
+
+- [comparator/](comparator/) holds the statements, each importing only Mathlib, and one solution file:
+  - [challenge.lean](comparator/challenge.lean): the bounded statement `ZInQ.Bounds.target`, whose three limits are editable definitions;
+  - [Mazur.lean](comparator/Mazur.lean): Mazur's conjecture on the topology of rational points is false;
+  - [Hilbert10Q.lean](comparator/Hilbert10Q.lean): Hilbert's tenth problem over ℚ has a negative answer, assuming its negative answer over ℤ (Matiyasevich's theorem), which is proved in other Lean projects such as [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10) but not yet included here;
+  - [solution.lean](comparator/solution.lean) proves all three.
+- [src/](src/README.md) holds the proof: Lean 4.34.1 modules on Mathlib and the [OpenAI math library](https://github.com/openai/math) at the revision in `openai-math.rev`, whose proofs of the effective abc theorem and of rank and modularity results for elliptic curves it uses.
+- [scripts/lean/](scripts/lean/README.md) builds the project and checks the three theorems with [con-leche](https://github.com/leanprover/con-leche). A full build needs a large Linux machine with about 100 GB of disk; [results.txt](scripts/lean/results.txt) records the last run. CI checks the sources, the statements and the import closure without building.
+
+The proof comes from the [Deicyde/diophantine-z-q](https://github.com/Deicyde/diophantine-z-q) fork; [src/README.md](src/README.md) describes its sources, credits and licence.
+
 ## Version 21
 
 [Read the manuscript](manuscripts/quartic_v21.pdf) or [open the TeX source](manuscripts/quartic_v21.tex).
@@ -107,7 +121,7 @@ This repository also preserves *Z is Diophantine in Q*, Version 14, dated Novemb
 | Read collaborator notes and the height replacement | [Research update](research/2026-11-06-collaborator-notes/README.md) |
 | Read the October 11 manuscript | [Manuscript and provenance](October%2011%20Manuscript/README.md) |
 | Find earlier manuscripts and research history | [Manuscript archive](manuscripts/README.md), [research guide](docs/research-guide.md) |
-| Inspect the partial formalization | [Accepted Lean helpers](lean/README.md) |
+| Read the formal proof in Lean | [Statements](comparator/), [proof](src/README.md), [build and check](scripts/lean/README.md) |
 | Cite the manuscript or report an issue | [BibTeX](CITATION.bib), [contribution guide](CONTRIBUTING.md) |
 
 Version 9 integrates the odd-product argument, smaller anchor, direct targets and asymmetric formal-depth refinement. The new inventory binds every addition and preserves the existing literature-version qualifications. Version 8 remains in the [manuscript archive](manuscripts/README.md).
@@ -163,8 +177,8 @@ The earlier 962-variable polynomial builds on an independent reconstruction of t
 
 ## Verification scope
 
-For the conditional Lean formalization, contribution targets and CI checks, see
-the [Lean contribution guide](docs/lean-contributions.md). The root kernel project
+For the Lean proof, its scope and its checks, see [Formal proof in Lean](#formal-proof-in-lean)
+and the [Lean contribution guide](docs/lean-contributions.md). The Lean proof
 and the manuscript's explicit quartic have distinct proof status.
 
 The finite checks verify the source program, algebraic coordinate changes, projection-preserving eliminations, complete sum-of-squares expansion and coefficient statistics. Independent checks and rejection tests accompany the package. These checks do not prove the source system's arithmetic characterization of the integers.
@@ -175,7 +189,7 @@ Historical inventories retain their original source-version qualifications, incl
 
 The [Version 4 inventory](docs/quartic-4973/README.md) and the [earlier 82-record inventory](docs/theorem-application-audit/README.md) retain their own frozen scopes. Structural inventory checks detect stale or mismatched records; they are not proofs of mathematical theorems.
 
-The Lean formalization is incomplete. The accepted snapshot contains 48 helper modules; the main bounded-polynomial declaration still contains `sorry`. AI review and successful finite checks do not constitute independent human peer review or a completed formal proof.
+The Lean proof does not formalize the explicit quartics, and the frozen target remains unproved. AI review and successful finite checks do not constitute independent human peer review or a formal proof of the explicit quartics.
 
 ## Earlier work and provenance
 

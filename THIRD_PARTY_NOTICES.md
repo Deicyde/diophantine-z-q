@@ -76,13 +76,14 @@ The mathematical articles and ledgers under `research/2026-11-06-collaborator-no
 
 | Dependency | License/source of terms | How it is used |
 | --- | --- | --- |
-| Lean 4 | [Apache 2.0](https://github.com/leanprover/lean4/blob/v4.35.0/LICENSE) | Compiler and proof kernel; installed separately |
-| Mathlib 4 and its dependencies | [Mathlib license](https://github.com/leanprover-community/mathlib4/blob/v4.35.0/LICENSE), plus each dependency's notices | Imported by Lean; exact repositories and revisions are in `lean/lake-manifest.json` |
+| Lean 4 | [Apache 2.0](https://github.com/leanprover/lean4/blob/v4.34.1/LICENSE) | Compiler and proof kernel; installed separately |
+| Mathlib 4, OpenAI math's other Lake dependencies and their dependencies | [Mathlib license](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/LICENSE), plus each dependency's notices ([index](src/licences/DEPENDENCIES.tsv)) | Imported by Lean; exact repositories and revisions are in `lake-manifest.json` |
+| OpenAI math | [Apache 2.0](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/LICENSE) | Lean dependency of the proof; fetched by `scripts/lean/setup.sh` at the revision in `openai-math.rev` |
 | Tectonic | [Upstream licenses](https://github.com/tectonic-typesetting/tectonic/tree/tectonic%400.17.0) | Downloaded, hash-checked paper compiler; not committed here |
 | TeX packages and fonts | Notices in the pinned Tectonic/TeX bundle and the respective package sources | Downloaded build inputs; not committed here |
 | GitHub Actions | Each pinned action's upstream license | CI orchestration; referenced by commit hash |
 
-The curated Lean files retain their original comments and attributions. A clean checkout fetches dependencies from their declared upstream repositories; it does not substitute a private dependency tree.
+The curated Lean files retain their original comments and attributions. The vendored Lean code in `src/`, its sources and its licences are listed in [src/THIRD_PARTY_NOTICES.md](src/THIRD_PARTY_NOTICES.md). A clean checkout fetches dependencies from their declared upstream repositories; it does not substitute a private dependency tree.
 
 ## Historical research archive
 
@@ -94,7 +95,7 @@ The archive inventory does not establish permission to redistribute every source
 
 ## Integer-to-rational polynomial compiler
 
-`ZInQKernel/Contrib/H10Reduction.lean` uses the compiler from The Omega Institute's
+`src/ZInQKernel/Contrib/H10Reduction.lean` uses the compiler from The Omega Institute's
 trureturing at commit `1441f3643dbae388fc0b90e134bb5677637045d0` through loning's
 port preserved in the Deicyde fork. The file header records the original source
-and adaptation. [Source](https://github.com/the-omega-institute/trureturing/blob/1441f3643dbae388fc0b90e134bb5677637045d0/D5/S0/Computability/Diophantine/IntegerToRational.lean) · [Archived port](https://github.com/Deicyde/diophantine-z-q/blob/717d8e1c90b1f9a271c865de6e094de68a0a1ed4/contrib-upstream/pr150/ZInQKernel/Contrib/H10Reduction.lean) · [Apache 2.0 license](ThirdParty/H10Reduction.LICENSE)
+and adaptation. [Source](https://github.com/the-omega-institute/trureturing/blob/1441f3643dbae388fc0b90e134bb5677637045d0/D5/S0/Computability/Diophantine/IntegerToRational.lean) · [Archived port](https://github.com/Deicyde/diophantine-z-q/blob/717d8e1c90b1f9a271c865de6e094de68a0a1ed4/contrib-upstream/pr150/ZInQKernel/Contrib/H10Reduction.lean) · [Apache 2.0 license](src/licences/H10Reduction/LICENSE)

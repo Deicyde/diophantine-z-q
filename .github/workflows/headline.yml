@@ -1,0 +1,34 @@
+name: Headline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inputs:
+    name: Lean proof sources and statements
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # The full build needs openai/math (about 16,000 modules and 100 GB of disk) and runs
+      # offline with scripts/lean/verify.sh; scripts/lean/results.txt records the last run.
+      - name: Check the scripts, the recorded inputs, the statements and the import closure
+        run: |
+          set -euo pipefail
+          test -x scripts/lean/setup.sh && test -x scripts/lean/verify.sh
+          bash -n scripts/lean/verify.sh
+          sh -n scripts/lean/setup.sh
+          sha256sum -c scripts/lean/scripts.sha256
+          python3 -B scripts/lean/check_source.py --recorded
+      - name: Check that the frozen target statement is unchanged
+        run: python3 -B scripts/check_target.py
+      - name: Test the source and frozen-target checks on altered copies
+        run: python3 -B scripts/lean/test_checks.py

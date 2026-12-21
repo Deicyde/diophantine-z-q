@@ -3,6 +3,7 @@
 /.cache/
 **/__pycache__/
 **/.lake/
+/openai-math
 **/.checks/
 *.aux
 *.log

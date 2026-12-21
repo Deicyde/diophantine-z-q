@@ -1,7 +1,6 @@
 *.tex -text
 *.pdf binary
 construction/** -text
-lean/** -text
 docs/reviews/** -text
 docs/theorem-application-audit/** -text
 quartics/** -text
@@ -60,28 +59,15 @@ docs/building.md -text
 # Preserve the exact current-profile bytes bound by its reviewed selector.
 docs/current-manuscript.json -text
 
-# The kernel contract hashes these source bytes on every platform.
-.gitattributes -text
-ZInQKernel.lean -text
-ZInQKernel/** -text
-ThirdParty/** -text
+# The Lean proof keeps the bytes recorded in scripts/lean/inputs.sha256 and scripts.sha256.
+src/** -text
+comparator/** -text
 lakefile.toml -text
 lake-manifest.json -text
 lean-toolchain -text
-KERNEL_CONTRACT.json text eol=lf
-scripts/check_kernel*.py text eol=lf
-scripts/test_kernel*.py text eol=lf
-scripts/audit_kernel.lean text eol=lf
-scripts/kernel_base_report.py text eol=lf
-scripts/kernel_diagnostics.py text eol=lf
-scripts/kernel_pr_scope.py text eol=lf
-scripts/check_target.py -text
-scripts/print_axioms.lean -text
-.github/workflows/kernel-lean.yml text eol=lf
-scripts/kernel_build_*.py text eol=lf
-scripts/validate_kernel_reuse_linux.py text eol=lf
-scripts/validate_kernel_reuse_project.py text eol=lf
-.github/workflows/kernel-reuse-validation.yml text eol=lf
+openai-math.rev -text
+scripts/lean/** -text
 
-# Byte-pinned periodic kernel evidence action.
-.github/actions/kernel-progress/** text eol=lf
+# The frozen target statement and its check keep their bytes.
+docs/frozen-target/** -text
+scripts/check_target.py -text

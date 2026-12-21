@@ -27,7 +27,7 @@ The [organized collaborator collection](../research/2026-11-06-collaborator-note
 
 ## Historical materials
 
-The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../construction/README.md) and [accepted Lean helpers](../lean/README.md) remain available in this checkout.
+The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../construction/README.md) remains available in this checkout, and the [accepted Lean helpers](https://github.com/elliotglazer/diophantine-z-q/tree/a2c4bbf42ad099e0321efb3ef70b0bfc35862fe1/lean/README.md) in its history.
 
 ## Reading the archived manuscript
 
@@ -122,7 +122,7 @@ Start with these records:
 
 The complete elliptic model, height, restricted-converse, pole-completeness, multiplication, computation, and construction/bounds groups, and their ordinary-value composition, remain open as complete formalized interfaces. Proven helper results do not by themselves close those interfaces. Integration 32's observation was interrupted and was not accepted.
 
-The archive omits dependency caches and compiled Lean binaries. The current repository now includes the accepted helper snapshot and [a procedure that compiles it into fresh project artifacts](building.md#lean-helpers). The saved historical compiler receipts describe their particular checked inputs, not every file in the archive.
+The archive omits dependency caches and compiled Lean binaries. The accepted helper snapshot and its build procedure were later removed from the tree and remain in its history ([lean/ at a2c4bbf](https://github.com/elliotglazer/diophantine-z-q/tree/a2c4bbf42ad099e0321efb3ef70b0bfc35862fe1/lean)); [Lean contributions](lean-contributions.md) describes the current Lean proof. The saved historical compiler receipts describe their particular checked inputs, not every file in the archive.
 
 ## Archive scope
 

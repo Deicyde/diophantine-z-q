@@ -128,30 +128,21 @@ python scripts/check_construction.py --report build/construction-checks.json
 
 It regenerates the original rational expression from its pinned natural-polynomial input, checks hashes and wiring, recalculates syntactic bounds, and runs the supplied finite arithmetic checks. See the [original construction README](../construction/README.md) for each check's scope. This is separate from the quartic reproduction above.
 
-## Lean helpers
+## Lean proof
 
-Install [elan](https://github.com/leanprover/elan), then run:
-
-```sh
-cd lean
-lake exe cache get
-cd ..
-python scripts/check_lean.py --build --output build/lean-local
-```
-
-The output directory must not already exist. The checked-in toolchain and Lake manifest pin Lean and Mathlib. The checker validates source hashes and dependency revisions, compiles the 48 accepted helper modules and their root into fresh project artifacts, and runs the axiom audit. Dependency binaries come from the pinned Mathlib cache and are not rebuilt by this command.
-
-For the quick source and quarantine checks without compiling:
+The Lean proof is the root Lake project: its statements are in `comparator/`, the proof is in `src/`, and the build and check tools are in `scripts/lean/`. A full build needs a Linux machine with about 100 GB of free disk; [scripts/lean/README.md](../scripts/lean/README.md) gives the commands and [Lean contributions](lean-contributions.md) the scope. Without building:
 
 ```sh
-python scripts/check_lean.py
+python3 -B scripts/lean/check_source.py --recorded
+python3 -B scripts/check_target.py
+python3 -B scripts/lean/test_checks.py
 ```
 
-Read the [Lean README](../lean/README.md) for the trust boundary and allowed axioms. The main theorem remains unproved; its frozen `sorry` is excluded from the default imports and accepted-helper audit.
+The first compares every Lean source with the recorded digests and checks the statements and the solution's import closure. The second checks the [frozen target](frozen-target/README.md), which remains unproved, and the third tests both checks on altered copies. The accepted helper snapshot `lean/` and its build procedure were removed from the tree and remain in its history.
 
 ## Continuous integration
 
-The [Version 15 workflow](../.github/workflows/version15-current.yml) checks the selected 222-variable package. The retained [manuscript workflow](../.github/workflows/manuscript-integration.yml) reproduces the Version 14 quartics, validates its manuscript inventories, and compiles that edition. Run it by manual dispatch; the research workflow also runs on pushes. The [research workflow](../.github/workflows/research-checks.yml) checks the original construction, the historical inventory, manuscript compilation and the accepted Lean helpers.
+The [Version 15 workflow](../.github/workflows/version15-current.yml) checks the selected 222-variable package. The retained [manuscript workflow](../.github/workflows/manuscript-integration.yml) reproduces the Version 14 quartics, validates its manuscript inventories, and compiles that edition. Run it by manual dispatch; the research workflow also runs on pushes. The [research workflow](../.github/workflows/research-checks.yml) checks the original construction, the historical inventory and manuscript compilation.
 
 GitHub Actions dependencies are pinned to commit hashes; the elan installer and Tectonic archives are pinned by SHA-256. Workflows upload their reports and logs. A green run means the named checks passed on that commit. It does not certify the global arithmetic inputs or complete the main Lean proof.
 
