@@ -188,4 +188,12 @@ An all-imports check is known to stop at con-leche’s 32-bit exponent limit in 
 records no reachable declarations from that module. The checks cover the named theorem and its
 dependencies. No claim is made for every unrelated declaration in every imported file.
 
+The kernel check is relative to the pinned OpenAI library. The theorem has no hypotheses because the proof
+applies that library's Lean proofs of the abc theorem (in its effective form for the bounds), of
+`BSD.RADCOM.independent`, which turns a zero of order at least one at $s=1$ into a rational point of
+infinite order, of modularity and the functional equation for the curves used, and of the other results named in
+[How the proof fits together](#how-the-proof-fits-together). Those proofs are recent and have not been refereed as
+mathematics. The result in this directory has been checked by its contributors, as [results.txt](audit/results.txt)
+records. It has not been reviewed upstream or by outside reviewers.
+
 See [contributors](CONTRIBUTORS.md) and [third-party notices](THIRD_PARTY_NOTICES.md) for authorship, adaptations and licences.
