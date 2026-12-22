@@ -69,14 +69,14 @@
       "sha256": "1a720f7857ad2a8eecf3cabbbfe75b6ab71bf61fe2d1ea3360ba5d891fcc33fe"
     },
     "CURRENT_VERSION21.md": {
-      "bytes": 759,
+      "bytes": 832,
       "path": "research/release-notes/CURRENT_VERSION21.md",
-      "sha256": "2f12c9df5b07da1e70eb4f8195f8e3949c6b97c424d970826c92f3c2117cc7ce"
+      "sha256": "a03d71be7e148b668f82e1dd1ccdae77711637f9c81879c2dd59c2c01c794042"
     },
     "CURRENT_VERSION22.md": {
-      "bytes": 833,
+      "bytes": 905,
       "path": "research/release-notes/CURRENT_VERSION22.md",
-      "sha256": "dadd9f163feb1e5360b88bb49cdb17de4d4a50521c35317a1c21b7ccf5b2b5dc"
+      "sha256": "4af694bb6b75eef52133c35c3bf213d8e416b6fdc08bb62fc28504e682003400"
     },
     "KERNEL_PLAN.md": {
       "bytes": 28976,

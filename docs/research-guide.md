@@ -1,11 +1,8 @@
 # Research guide
 
-The [Version21 candidate](../research/release-notes/CURRENT_VERSION21.md) incorporates the explicit
-229-variable result. Its [source and consumer map](../research/version21/DEPENDENCIES.md)
-and [preparation guide](../research/version21/README.md) record what is ready
-and what still needs review. Version20 remains the published release.
+[Version 23](../CURRENT_VERSION23.md) gives an explicit quartic in 138 variables. Start with the [manuscript](../manuscripts/quartic_v23.pdf), [TeX](../manuscripts/quartic_v23.tex), [proof map](../research/version23/DEPENDENCIES.md), [source audit](../research/version23/ARITHMETIC-AUDIT.md) and [exact reproduction](../research/version23/README.md). The [release pages](https://github.com/elliotglazer/diophantine-z-q/releases) give publication status and review coverage.
 
-The current manuscript is [*Z is Diophantine in Q*, Version 20](../manuscripts/quartic_v20.pdf), dated November 17, 2026, with [TeX source](../manuscripts/quartic_v20.tex). Start with the [195-variable Busy Beaver quartic and explicit 247-variable result](../research/release-notes/CURRENT_VERSION20.md), [reproduction instructions](../research/version20/README.md#reproduction) and [source and review index](../research/version20/ARTIFACT-INDEX.md). The original construction and earlier quartics remain in the manuscript. The material below describes earlier editions; its historical scope is preserved.
+The [Version 22 release](../research/release-notes/CURRENT_VERSION22.md) gives a 175-variable quartic. Its original use of the Bhargava–Burungale preprint in the integer-to-zero implication is replaced by an internal proof in Version 23. The [Version 21 guide](../research/version21/README.md) describes the 229-variable polynomial and the retained 195-variable result. For Version 20 see the [195-variable Busy Beaver quartic and explicit 247-variable result](../research/release-notes/CURRENT_VERSION20.md), [reproduction](../research/version20/README.md#reproduction) and [source index](../research/version20/ARTIFACT-INDEX.md).
 
 Version 14 is [*Z is Diophantine in Q*, Version 14](../manuscripts/quartic_v14.pdf), dated November 9, 2026, with [TeX source](../manuscripts/quartic_v14.tex). Start with the [299/314-variable constructions and review scopes](manuscript-revisions/version14/GUIDE.md), [application inventory](manuscript-revisions/version14/APPLICATIONS.json) and [cumulative supplement](../research/version14/README.md). The original construction and earlier proof baselines remain in the manuscript.
 
@@ -41,7 +38,7 @@ The archived November 5 TeX source has descriptive labels such as `thm:target`, 
 
 ## Map of the argument
 
-Revision 2 of the November 4 research handoff added the later audit campaigns and the reviewed height replacement. Start with `current/diophantine_zq.tex`, its matching PDF, and `current/height-review.md`. The old height routes do not supply extra premises for Section 4 of that archived manuscript. The archive's revision number is distinct from the current manuscript's title, Version 14.
+Revision 2 of the November 4 research handoff added the later audit campaigns and the reviewed height replacement. Start with `current/diophantine_zq.tex`, its matching PDF, and `current/height-review.md`. The old height routes do not supply extra premises for Section 4 of that archived manuscript. The archive's revision number is distinct from the numbering of manuscript editions.
 
 The paths below are **original project-relative paths recorded in the archive manifest**. Search for them in `INDEX.html`, or restore them with `restore_history.py`. They are not paths in this Git checkout. Some files predate the archived November 5 manuscript; compare their scope with that revision and later audits.
 
