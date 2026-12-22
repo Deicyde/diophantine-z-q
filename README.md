@@ -1,20 +1,25 @@
 # ℤ is Diophantine in ℚ
 
 This repository holds a Lean proof that one polynomial with integer coefficients defines ℤ in ℚ, with
-explicit bounds, together with two corollaries. It also carries the manuscripts and research records of
+explicit bounds, together with its corollaries: Mazur's conjecture is false, and Hilbert's tenth problem over ℚ
+has a negative answer. It also carries the manuscripts and research records of
 [elliotglazer/diophantine-z-q](https://github.com/elliotglazer/diophantine-z-q), in the same layout.
 
 ## The theorems
 
-The three statements in [comparator/](comparator/) import only Mathlib. [solution.lean](comparator/solution.lean)
-proves all three from the modules in [src/](src/README.md), with no hypotheses. Each theorem depends only on
-Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The statements are in [comparator/](comparator/) and import only Mathlib. The first three are definitions, and
+[solution.lean](comparator/solution.lean) proves all three from the modules in [src/](src/README.md), with no
+hypotheses. The fourth is a [reference statement](comparator/Hilbert10/Challenge.lean): it repeats the
+definitions it needs and ends with the theorem, whose proof it leaves open, and
+[Hilbert10/Solution.lean](comparator/Hilbert10/Solution.lean) proves it without importing that file. Each
+theorem depends only on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Statement | Challenge | Theorem |
 | --- | --- | --- |
 | For every rational $q$, the equation $P(q,\mathbf w)=0$ has a rational solution $\mathbf w$ exactly when $q$ is an integer, for one integer polynomial $P$ with the bounds below | [`ZInQ.Bounds.target`](comparator/challenge.lean) | `ZInQ.DegreeBound.headline_bounded` |
 | Mazur's conjecture on the topology of rational points is false | [`ZInQ.Mazur.target`](comparator/Mazur.lean) | `ZInQ.Mazur.conjecture_false` |
 | If Hilbert's tenth problem over ℤ has a negative answer, so does Hilbert's tenth problem over ℚ | [`ZInQ.Hilbert10.target`](comparator/Hilbert10Q.lean) | `ZInQ.Hilbert10.rationals_of_integers` |
+| Hilbert's tenth problem over ℚ has a negative answer: no algorithm decides whether a polynomial with integer coefficients has a rational zero | [`ZInQ.Hilbert10.rationals_undecidable`](comparator/Hilbert10/Challenge.lean) | `ZInQ.Hilbert10.rationals_undecidable` |
 
 Let $T = 2^{2^{3\cdot 2^{41\,600\,000}}}$ and $D = T^{65\,536}$. The polynomial is fixed before $q$ is
 chosen, and it meets all three bounds:
@@ -29,9 +34,12 @@ These are upper bounds, far larger than those of the explicit quartics in the ma
 establishes existence without writing out the coefficients. The upstream project's
 [frozen target](docs/frozen-target/BoundedIntegerPolynomial.lean) is a separate statement and remains unproved.
 
-The third statement takes Matiyasevich's theorem, the negative answer over ℤ, as its hypothesis. That theorem
-is proved in Lean in [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10) but is not yet
-included here.
+The third statement takes the negative answer over ℤ, the theorem of Davis, Putnam, Robinson and
+Matiyasevich, as its hypothesis. The fourth has no hypothesis: it follows from the third and from that
+theorem, proved in Lean in Cameron Freer's [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10).
+[src/ZInQKernel/Contrib/Hilbert10](src/ZInQKernel/Contrib/Hilbert10/) ports that proof to the Lean and Mathlib
+used here, and [Corollaries/Hilbert10Z](src/Corollaries/Hilbert10Z.lean) proves that its encoding of
+polynomials and the one of this repository are many-one equivalent.
 
 ## Check the proof
 
@@ -60,7 +68,9 @@ NEGATIVE=1 scripts/lean/verify.sh
 The project uses Lean 4.34.1, Mathlib `d13f23b7` and [openai/math](https://github.com/openai/math)
 `25d68c07`. `verify.sh` runs the tests, then checks each theorem with
 [con-leche](https://github.com/leanprover/con-leche) in verified mode, on the solution alone and against
-the challenges. It also checks that a theorem of type `True` under each name is rejected, and compares the
+the challenges and the reference statement. It also checks that a theorem of type `True` under each of the
+first three names is rejected, and that three wrong solutions of the reference statement are: one with the
+proof left open, one with a weaker statement and one with altered definitions. It compares the
 dependency graph of the bounded theorem with the recorded one. [results.txt](scripts/lean/results.txt)
 records the last run, and [scripts/lean/README.md](scripts/lean/README.md) describes each step.
 
