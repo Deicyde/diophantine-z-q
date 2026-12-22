@@ -15,6 +15,12 @@ from test_gate import gate, FakeGH, FakeApp, HEAD, BASE, changed, comment, envel
 ROOT = Path(__file__).resolve().parents[2]
 TREE_HEAD, TREE_BUILT, BUILT = '1' * 40, '2' * 40, 'e' * 40
 NAME = 'ZInQ.DegreeBound.headline_bounded'
+PIN_BLOBS = {'qualitative/openai-math.rev': b'c' * 40 + b'\n',
+             'qualitative/lean-toolchain': b'leanprover/lean4:v4.34.1\n',
+             'qualitative/audit/inputs.sha256': b'0' * 64 + b'  proof/HeightBound.lean\n',
+             'qualitative/prepare.py': b'FORK = "https://example.invalid/fork.git"\nREV = "' + b'f' * 40 + b'"\n'}
+PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1', 'fork_commit': 'f' * 40,
+        'input_list_sha256': hashlib.sha256(PIN_BLOBS['qualitative/audit/inputs.sha256']).hexdigest()}
 
 
 def blob(path, sha='9' * 40, mode='100644'):
@@ -45,9 +51,8 @@ def record(binding=None, **changes):
         'schema': 'lean-evidence/v1', 'status': 'passed', 'provenance': 'owner_attested_local',
         'pull_request': 1, 'built_commit': HEAD, 'built_tree': TREE_HEAD, 'base_at_run': BASE,
         'input_binding': binding or gate.owner_lean_binding(tree()),
-        'pins': {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1', 'fork_commit': 'f' * 40,
-                 'input_list_sha256': '1' * 64, 'library_inventory_sha256': '2' * 64,
-                 'input_list_records': 1380, 'own_source_check_verified': 1380},
+        'pins': dict(PINS, library_inventory_sha256='2' * 64, input_list_records=1380,
+                     own_source_check_verified=1380),
         'build': {'lake_exit_code': 0, 'error_lines': 0, 'sorry_lines': 0, 'library_modules_rebuilt': 0,
                   'dependency_tree_differences': 0, 'dependency_tree_entries_same': 667208,
                   'patched_package_files': {'matched': 761, 'missing': 0, 'changed': 0},
@@ -95,6 +100,7 @@ class OwnerGH(FakeGH):
         self.pr['changed_files'] = len(self.files)
         self.trees = {HEAD: (TREE_HEAD, tree())}
         self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
+        self.blobs = dict(PIN_BLOBS)
 
     @staticmethod
     def folder_id(tree_id, folder):
@@ -118,14 +124,14 @@ class OwnerGH(FakeGH):
     def pages(self, path):
         return self.files if path.endswith('/files') else super().pages(path)
 
-    def text(self, path, ref):
+    def blob(self, path, ref):
         if path in self.missing:
-            raise gate.RequestError({'status': 404, 'path': path})
-        if path == 'qualitative/openai-math.rev':
-            return 'c' * 40 + '\n'
-        if path == 'qualitative/lean-toolchain':
-            return 'leanprover/lean4:v4.34.1\n'
-        return super().text(path, ref)
+            # The real client turns a 404 into this ValueError.
+            raise ValueError(f'File {path!r} was not found at commit {ref} (HTTP 404).')
+        return self.blobs[path]
+
+    def text(self, path, ref):
+        return self.blob(path, ref).decode() if path in self.blobs else super().text(path, ref)
 
     def call(self, path, method='GET', data=None):
         if path.startswith('/git/commits/'):
@@ -259,7 +265,7 @@ class Binding(unittest.TestCase):
 
 
 class Record(unittest.TestCase):
-    PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1'}
+    PINS = PINS
 
     def check(self, value, number=1, entries=None, pins=None):
         gate.validate_owner_lean_record(value, number, gate.owner_lean_binding(entries or tree()), pins or self.PINS)
@@ -293,8 +299,9 @@ class Record(unittest.TestCase):
         self.refused(lambda r: None, 'pin differs from this head: toolchain', pins=dict(self.PINS, toolchain='leanprover/lean4:v4.35.0'))
         self.refused(lambda r: None, 'pin differs', pins=dict(self.PINS, library_commit=''))
         self.refused(lambda r: r['pins'].update(own_source_check_verified=1379), 'input list counts')
-        self.refused(lambda r: r['pins'].update(fork_commit='main'), 'fork commit')
-        self.refused(lambda r: r['pins'].pop('library_inventory_sha256'), 'input list or library inventory')
+        self.refused(lambda r: r['pins'].update(fork_commit='main'), 'pin differs from this head: fork_commit')
+        self.refused(lambda r: r['pins'].update(input_list_sha256='1' * 64), 'pin differs from this head: input_list_sha256')
+        self.refused(lambda r: r['pins'].pop('library_inventory_sha256'), 'library inventory')
 
     def test_build(self):
         for field in ('lake_exit_code', 'error_lines', 'sorry_lines', 'library_modules_rebuilt', 'dependency_tree_differences'):
@@ -349,6 +356,7 @@ class Evidence(unittest.TestCase):
         got = self.read(gh)
         self.assertEqual((got['comment'], got['admin'], got['provenance']), (31, 'owner', 'owner_attested_local'))
         self.assertEqual((got['head'], got['base'], got['attested_head'], got['built_tree']), (HEAD, BASE, HEAD, TREE_HEAD))
+        self.assertEqual((got['built_commit'], got['base_at_run'], got['pins']), (HEAD, BASE, PINS))
         self.assertEqual(got['input_binding'], gate.owner_lean_binding(tree()))
         self.assertEqual(got['theorems'], [NAME])
         self.assertEqual(got['record_sha256'], hashlib.sha256(json.dumps(record(), sort_keys=True).encode()).hexdigest())
@@ -452,8 +460,38 @@ class Evidence(unittest.TestCase):
             self.read(gh)
         gh = OwnerGH()
         gh.comments, gh.missing = [posted()], {'qualitative/lean-toolchain'}
-        with self.assertRaisesRegex(ValueError, 'this head has no qualitative/lean-toolchain'):
+        with self.assertRaisesRegex(ValueError, 'this head has no readable qualitative/lean-toolchain'):
             self.read(gh)
+
+    def test_the_input_list_and_the_fork_pin_are_read_from_the_head(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.blobs['qualitative/audit/inputs.sha256'] += b'1' * 64 + b'  proof/Added.lean\n'
+        with self.assertRaisesRegex(ValueError, 'pin differs from this head: input_list_sha256'):
+            self.read(gh)
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.blobs['qualitative/prepare.py'] = PIN_BLOBS['qualitative/prepare.py'].replace(b'f' * 40, b'a' * 40)
+        with self.assertRaisesRegex(ValueError, 'pin differs from this head: fork_commit'):
+            self.read(gh)
+        for script in (b'REV = "main"\n', b'# REV = "' + b'f' * 40 + b'"\n',
+                       PIN_BLOBS['qualitative/prepare.py'] * 2, b'    REV = "' + b'f' * 40 + b'"\n'):
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            gh.blobs['qualitative/prepare.py'] = script
+            with self.assertRaisesRegex(ValueError, 'prepare.py at this head names no single fork commit'):
+                self.read(gh)
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.blobs['qualitative/prepare.py'] = PIN_BLOBS['qualitative/prepare.py'].replace(b'\n', b'\r\n')
+        self.assertEqual(self.read(gh)['pins']['fork_commit'], 'f' * 40)
+
+    def test_the_package_script_on_the_default_branch_names_one_fork_commit(self):
+        path, pattern = gate.OWNER_LEAN_FORK_PIN
+        self.assertEqual(len(gate.re.findall(pattern, (ROOT / path).read_text(encoding='utf-8'), gate.re.M)), 1)
+        self.assertTrue((ROOT / gate.OWNER_LEAN_INPUT_LIST).is_file())
+        for path in gate.OWNER_LEAN_PIN_FILES.values():
+            self.assertTrue((ROOT / path).is_file())
 
 
 class Lane(unittest.TestCase):
@@ -519,10 +557,13 @@ class Lane(unittest.TestCase):
         summary = app.final['output']['summary']
         for text in ('an owner-attested local build, not a hosted CI run', 'Admin owner posted the record',
                      'issuecomment-31', 'The gate cannot check that the run happened or was isolated',
-                     'accepted as pinned and unreviewed', NAME, 'c' * 40):
+                     'accepted as pinned and unreviewed', NAME, 'library ' + 'c' * 40, 'fork ' + 'f' * 40,
+                     'The command names head ' + HEAD, 'built commit ' + HEAD,
+                     'when the default branch was at ' + BASE, "the admin's acceptance of the pins it names"):
             self.assertIn(text, summary)
         stored = json.loads(gate.decision_text(state, state['reports'], []))['owner_lean_provenance']
         self.assertEqual((stored['admin'], stored['comment'], stored['built_commit']), ('owner', 31, HEAD))
+        self.assertEqual((stored['attested_head'], stored['base_at_run'], stored['pins']), (HEAD, BASE, PINS))
         self.assertEqual(stored['input_binding'], gate.owner_lean_binding(tree()))
         self.assertNotIn('record', stored)
 

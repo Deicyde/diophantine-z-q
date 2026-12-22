@@ -1419,8 +1419,12 @@ that reports a failed run therefore blocks.
 3. **Built commit.** The commit the record says it built must be in this
    repository, have the tree the record states, and have the same build inputs
    as the head.
-4. **Pins.** The record's library commit and toolchain must equal
-   `qualitative/openai-math.rev` and `qualitative/lean-toolchain` at the head.
+4. **Pins.** The gate reads four pins from the head and the record must
+   repeat each one. The library commit is `qualitative/openai-math.rev`. The
+   toolchain is `qualitative/lean-toolchain`. The input list is the SHA-256 of
+   `qualitative/audit/inputs.sha256`. The fork commit is the one `REV = "..."`
+   line of `qualitative/prepare.py`. A head with no such line, or with two,
+   is refused.
 5. **Targets.** The record's theorems must be exactly the
    [registered targets](lean-targets/README.md), with the registered statement
    files' hashes.
@@ -1454,14 +1458,26 @@ head `9d6c4b66`, which differed by a README change and a merge of main.
   operator.
 - **The mathematics of library proofs.** The checker replays them. No person
   or model reviews them.
-- **Fetched inputs.** The library and the fork are identified by commit and by
-  the hashes in the input list. By posting a record the admin accepts them as
-  pinned and unreviewed. A changed pin changes the build inputs, so it needs a
-  new record and with it a new acceptance.
+- **Fetched inputs.** The gate compares the four pins and the input list's
+  hash with the head. It does not fetch the library or the fork. That the
+  build used exactly those commits, and that the 536 fork sources matched the
+  input list, is the operator's attestation.
+
+The record comment is the admin's acceptance of the pins it names, as pinned
+and unreviewed sources. No other comment or file carries that acceptance. A
+changed pin changes a build input, so the old record stops applying, and the
+new record is the acceptance of the new pin.
+
+Three commits can differ, and the summary names each one: the head named on
+the command line, the commit the record says it built, and the default
+branch's commit when the run started. The gate accepts a record at a later
+head only through equal build inputs. It never treats the command's head or
+the recorded base as the reviewed head or base.
 
 The summary of every decision that uses a record carries one fixed sentence
-with these limits, the admin's name, the comment, the record's SHA-256 and the
-input hash. The App record keeps the same provenance without the record body.
+with these limits, the admin's name, the comment, the record's SHA-256, the
+three commits, the four pins and the input hash. The App record keeps the same
+provenance without the record body.
 
 ### What the reviewers do
 
@@ -1503,5 +1519,8 @@ The build for PR 185 ran on a full checkout and did not record its base. Steps
 - A pull request that changes `lean/ZInQ/`, `ThirdParty/GreenTao/` or
   `ZInQKernel/` without touching `qualitative/` is outside this lane. It can
   leave the package unable to build until its input list is updated.
-- The roots and the targets are constants in the gate. A change of layout or a
-  new theorem needs a gate change first, with its own review.
+- The roots, the pin locations and the targets are constants in the gate. A
+  change of layout or a new theorem needs a gate change first, with its own
+  review. A pull request that moves or removes `qualitative/` therefore needs
+  a reviewed update of the roots and targets on the default branch before it
+  can be reviewed, and this lane stays until the replacement is tested.

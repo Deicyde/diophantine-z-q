@@ -44,8 +44,10 @@ registered gets no evidence for it.
 
 ## Origin
 
-Astra, the project's `gpt-6-astra` agent, wrote the three `headline_bounded`
-files on 21 December 2026 for the independent check of
+Astra wrote the three `headline_bounded` files on 21 December 2026. Astra
+here is the owner's local Codex assistant on the machine that ran the check.
+It is a separate session from the gate's two protected reviewers, and its work
+is not a Protocol B review. It wrote the files for the independent check of
 [PR 185](https://github.com/elliotglazer/diophantine-z-q/pull/185), before the
 proof data reached the verifier. Astra matched the statement against that pull
 request's `comparator/challenge.lean` by tokens, apart from comments, binder

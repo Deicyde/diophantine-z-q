@@ -1655,6 +1655,10 @@ jobs:
                                    'qualitative/THIRD_PARTY_NOTICES.md', 'qualitative/licences/')
           OWNER_LEAN_PIN_FILES = {'library_commit': 'qualitative/openai-math.rev',
                                   'toolchain': 'qualitative/lean-toolchain'}
+          # The package's list of every source it builds from, and the line of its
+          # preparation script that names the fork commit those sources come from.
+          OWNER_LEAN_INPUT_LIST = 'qualitative/audit/inputs.sha256'
+          OWNER_LEAN_FORK_PIN = ('qualitative/prepare.py', r'^REV = "([0-9a-f]{40})"$')
           # Registered statements, written apart from any proof and importing Mathlib
           # only. The clean verifier compiles these files, never a PR's own statement.
           # tests/protocol_b/test_owner_lean_evidence.py keeps these hashes and the
@@ -1785,9 +1789,7 @@ jobs:
               for field, expected in pins.items():
                   need(isinstance(expected, str) and expected != '' and recorded.get(field) == expected,
                        'pin differs from this head: '+field)
-              need(digest(recorded.get('fork_commit'), 40), 'fork commit')
-              need(digest(recorded.get('input_list_sha256')) and digest(recorded.get('library_inventory_sha256')),
-                   'input list or library inventory')
+              need(digest(recorded.get('library_inventory_sha256')), 'library inventory')
               need(count(recorded.get('input_list_records')) and recorded['input_list_records'] > 0
                    and type(recorded.get('own_source_check_verified')) is int
                    and recorded['own_source_check_verified'] == recorded['input_list_records'], 'input list counts')
@@ -1897,6 +1899,26 @@ jobs:
               return entries
 
 
+          def owner_lean_pins(gh, head):
+              """The pins a record must repeat, read from the head itself."""
+              def read(path):
+                  try:
+                      return gh.blob(path, head)
+                  except (ValueError, RequestError) as error:
+                      if isinstance(error, RequestError) and error.status != 404:
+                          raise
+                      raise ValueError('Lean evidence refused: this head has no readable '+path) from None
+
+              pins = {field: read(path).decode('utf-8', 'replace').strip() for field, path in OWNER_LEAN_PIN_FILES.items()}
+              pins['input_list_sha256'] = hashlib.sha256(read(OWNER_LEAN_INPUT_LIST)).hexdigest()
+              path, pattern = OWNER_LEAN_FORK_PIN
+              found = re.findall(pattern, read(path).decode('utf-8', 'replace').replace('\r\n', '\n'), re.M)
+              if len(found) != 1:
+                  raise ValueError('Lean evidence refused: '+path+' at this head names no single fork commit')
+              pins['fork_commit'] = found[0]
+              return pins
+
+
           def owner_lean_evidence(gh, pr, comments):
               """The newest unedited admin record decides. A ValueError explains a refusal.
 
@@ -1914,14 +1936,7 @@ jobs:
               if comparison.get('behind_by') != 0 or comparison.get('merge_base_commit', {}).get('sha') != base:
                   raise ValueError('Update the PR branch before Lean evidence can apply.')
               head_tree, binding = owner_lean_tree(gh, head)
-              pins = {}
-              for field, path in OWNER_LEAN_PIN_FILES.items():
-                  try:
-                      pins[field] = gh.text(path, head).strip()
-                  except RequestError as error:
-                      if error.status != 404:
-                          raise
-                      raise ValueError('Lean evidence refused: this head has no '+path)
+              pins = owner_lean_pins(gh, head)
               for comment in reversed(comments):
                   parsed = parse_owner_lean_command(comment.get('body'))
                   if not parsed:
@@ -1942,7 +1957,8 @@ jobs:
                       raise ValueError('Lean evidence refused: the built commit has another tree than the record states')
                   return {'provenance': OWNER_LEAN_PROVENANCE, 'head': head, 'base': base,
                           'attested_head': attested_head, 'built_commit': value['built_commit'],
-                          'built_tree': built_tree, 'comment': comment['id'], 'comment_url': comment.get('html_url'),
+                          'built_tree': built_tree, 'base_at_run': value['base_at_run'],
+                          'comment': comment['id'], 'comment_url': comment.get('html_url'),
                           'admin': comment['user']['login'], 'input_binding': binding, 'pins': pins,
                           'theorems': sorted(t['name'] for t in value['theorems']),
                           'record_sha256': hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest(),
@@ -1955,20 +1971,24 @@ jobs:
               if not evidence:
                   return None
               return {k: evidence[k] for k in ('provenance', 'head', 'base', 'attested_head', 'built_commit',
-                      'built_tree', 'comment', 'comment_url', 'admin', 'input_binding', 'pins', 'theorems',
-                      'record_sha256')}
+                      'built_tree', 'base_at_run', 'comment', 'comment_url', 'admin', 'input_binding', 'pins',
+                      'theorems', 'record_sha256')}
 
 
           def owner_lean_disclosure(evidence):
               return ('Lean evidence: an owner-attested local build, not a hosted CI run. Admin ' + evidence['admin']
                       + ' posted the record in ' + str(evidence['comment_url']) + ' (record SHA-256 '
-                      + evidence['record_sha256'] + ', built commit ' + evidence['built_commit'] + '). The gate checked '
-                      'that the record names this head\'s ' + str(evidence['input_binding']['files'])
-                      + ' build inputs (' + evidence['input_binding']['sha256'] + '), its library pin '
-                      + evidence['pins']['library_commit'] + ' and the registered statements of '
+                      + evidence['record_sha256'] + '). The command names head ' + evidence['attested_head']
+                      + '. The record says it built commit ' + evidence['built_commit'] + ' when the default branch '
+                      'was at ' + evidence['base_at_run'] + '. The gate checked that the record names this head\'s '
+                      + str(evidence['input_binding']['files']) + ' build inputs (' + evidence['input_binding']['sha256']
+                      + '), its pins (library ' + evidence['pins']['library_commit'] + ', fork '
+                      + evidence['pins']['fork_commit'] + ', toolchain ' + evidence['pins']['toolchain']
+                      + ', input list ' + evidence['pins']['input_list_sha256'] + ') and the registered statements of '
                       + ', '.join(evidence['theorems']) + '. The gate cannot check that the run happened or was '
                       'isolated. Proof modules were kernel-checked and not read by the reviewers. Fetched inputs '
-                      'are accepted as pinned and unreviewed.')
+                      'are accepted as pinned and unreviewed, and this record is the admin\'s acceptance of the '
+                      'pins it names.')
 
 
           def action_pages(gh, path, key):
