@@ -45,6 +45,15 @@ The variable count is 15 point coordinates, up to 35,282 value-test witnesses, o
 `ZInQ.Headline` and its proof `ZInQ.Bridge.headline` are in [ZInQKernel/Target.lean](ZInQKernel/Target.lean) and
 [ZInQBridge/RootNumber/Sign.lean](ZInQBridge/RootNumber/Sign.lean).
 
+The kernel check is relative to the pinned OpenAI library. The theorems have no hypotheses because the proof
+applies that library's Lean proofs of the abc theorem (in its effective form for the bounds), of
+`BSD.RADCOM.independent`, which turns a zero of order at least one at $s=1$ into a rational point of
+infinite order, of modularity and the functional equation for the curves used, and of the other results named
+above. Those proofs are recent and have not been refereed as mathematics. The bounded theorem was accepted in
+[#185](https://github.com/elliotglazer/diophantine-z-q/pull/185) by a [recorded owner decision](https://github.com/elliotglazer/diophantine-z-q/pull/185#issuecomment-7937564141), not by
+the review gate's two reviewers, after the owner's [local build and check](https://github.com/elliotglazer/diophantine-z-q/pull/185#issuecomment-7937530436)
+of that version. It has not been reviewed by outside reviewers. The two corollaries came after that decision.
+
 ## Where the modules come from
 
 The modules are those of the Deicyde fork's proof at
