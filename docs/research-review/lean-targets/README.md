@@ -33,8 +33,11 @@ the default branch, and it refuses the record if a file differs from its pin.
 `tests/protocol_b/test_owner_lean_evidence.py` fails when a pin and a file
 differ, and a pull request that changes a file here runs that test.
 
-Both reviewers read these files in every review that uses a record, and decide
-whether they state what the pull request claims.
+Each reviewer that runs in a review that uses a record reads these files and
+decides whether they state what the pull request claims. A report that the
+gate reuses from an earlier round was written with that round's record. When
+a pull request and its documents claim no theorem, the reviewer still reads
+these files and says that there is no claim to compare them with.
 
 ## Changing a target or adding one
 
@@ -53,5 +56,8 @@ is not a Protocol B review. It wrote the files for the independent check of
 [PR 185](https://github.com/elliotglazer/diophantine-z-q/pull/185), before the
 proof data reached the verifier. Astra matched the statement against that pull
 request's `comparator/challenge.lean` by tokens, apart from comments, binder
-names and parentheses. The check that used them accepted the proof's theorem
-and rejected `WrongBound.lean`.
+names and parentheses. The owner reports that the check that used them
+accepted the proof's theorem and rejected `WrongBound.lean`. That run was
+local, and nothing in this repository records it.
+`qualitative/audit/results.txt` says that the export comparison was not run
+in the contributors' own rerun.
