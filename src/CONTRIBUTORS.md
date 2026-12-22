@@ -36,13 +36,16 @@ Those records give the original authorship and AI disclosures for individual con
 
 The qualitative assembly relies particularly on the work of **nasqret / Lean Edition**.
 **Vasily Ilin** directed the Green–Tao formalization. The **OpenAI math contributors** supplied
-the formal abc, modularity and elliptic-rank results used here. The following index preserves credits
+the formal abc, modularity and elliptic-rank results used here. **Cameron Freer**'s formalization of the
+theorem of Davis, Putnam, Robinson and Matiyasevich supplies the negative answer to Hilbert's tenth problem
+over ℤ. The following index preserves credits
 from package notices and source headers, including work imported indirectly through Tau Ceti.
 
 | Contributor or project | Contribution | Attribution |
 | --- | --- | --- |
 | [Vasily Ilin (Vilin97), with GPT-5.6 Sol](https://github.com/Vilin97/Autoformalization/tree/0dc67d87416c19690dd641a178ada32cca95c651/green-tao) | Green–Tao proof and lean-eval benchmark statement | [Source](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/scratch%20work/original/ThirdParty/GreenTao/NOTICE.md#L18-L27) |
 | [nasqret/z-in-q-lean, commits signed “Lean Edition”](https://github.com/nasqret/z-in-q-lean/tree/de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6/bounded) | Qualitative assembly of the integer polynomial | [Source](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/scratch%20work/original/ThirdParty/ZInQLeanQualitative/NOTICE.md#L1-L18) |
+| [Cameron Freer, hilbert10](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf) | The DPRM theorem and the undecidability of Hilbert's tenth problem over ℤ. Its README discloses assistance from Claude-family and OpenAI GPT/Codex models. | [Notice](licences/Hilbert10/NOTICE.md) |
 | [The Tau Ceti contributors](https://github.com/TauCetiProject/TauCeti) | Number theory, arithmetic geometry, Mordell–Weil | [Source](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/scratch%20work/original/ThirdParty/TauCeti/NOTICE) |
 | [Chris Birkbeck](https://github.com/CBirkbeck/AINTLIB) | AINTLIB HasseWeil | [Source](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/source/ZInQKernel/Contrib/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Derivative.lean) |
 | [Birkbeck–Brasca](https://github.com/CBirkbeck/chebotarev-density/tree/8575c9df1ae0a61120ab5c964c7911414254bec7) | Chebotarev density | [Source](https://github.com/Deicyde/diophantine-z-q/blob/2eb9c7df9ac8cf34ac4188eebccc1c00047146a9/source/ZInQKernel/Contrib/TauCeti/Algebra/Group/Subgroup/ZPowers.lean#L32-L36) |

@@ -52,6 +52,14 @@ The paths below are relative to `src/`. The modules come from the
   Copyright 2026 The Omega Institute; the file header records the port, and the
   [Apache 2.0 licence](licences/H10Reduction/LICENSE) applies; the header's `ThirdParty/H10Reduction.LICENSE` is
   now that file.
+* **The negative answer over ℤ.** Copyright 2026 Cameron Freer. The 55 modules under
+  `ZInQKernel/Contrib/Hilbert10` port the proof of the theorem of Davis, Putnam, Robinson and Matiyasevich from
+  [cameronfreer/hilbert10 at 53313aa](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf):
+  `Hilbert10/Endpoints.lean` and the modules it imports, with imports redirected and namespaces preserved, and
+  one file restored from an earlier commit because the pinned Mathlib lacks two lemmas. The
+  [notice](licences/Hilbert10/NOTICE.md) lists the files and the changes, and the
+  [licence](licences/Hilbert10/LICENSE) is Apache 2.0. `Corollaries/Hilbert10Z.lean`, which relates that
+  project's encoding of polynomials to the one of `comparator/Hilbert10Q.lean`, is original to the fork.
 
 ## Adaptations of library proofs
 

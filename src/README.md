@@ -1,13 +1,15 @@
 # The Lean proof
 
-This folder holds the proof of the three statements in [comparator/](../comparator/). Each statement file
-imports only Mathlib; [solution.lean](../comparator/solution.lean) proves all three from the modules here.
+This folder holds the proof of the four statements in [comparator/](../comparator/). Each statement file
+imports only Mathlib; [solution.lean](../comparator/solution.lean) proves the first three from the modules here,
+and [Hilbert10/Solution.lean](../comparator/Hilbert10/Solution.lean) the fourth.
 
 | Statement | Challenge | Solution |
 | --- | --- | --- |
 | One integer polynomial defines ℤ in ℚ, with explicit bounds on its variables, degree and coefficients | `ZInQ.Bounds.target` | `ZInQ.DegreeBound.headline_bounded` |
 | Mazur's conjecture on the topology of rational points is false | `ZInQ.Mazur.target` | `ZInQ.Mazur.conjecture_false` |
 | Hilbert's tenth problem over ℚ has a negative answer if it has one over ℤ | `ZInQ.Hilbert10.target` | `ZInQ.Hilbert10.rationals_of_integers` |
+| Hilbert's tenth problem over ℚ has a negative answer | `ZInQ.Hilbert10.rationals_undecidable` in the [reference statement](../comparator/Hilbert10/Challenge.lean) | `ZInQ.Hilbert10.rationals_undecidable` |
 
 Each depends only on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`. The
 [Linux run](../scripts/lean/results.txt) records the build and the checks.
@@ -39,6 +41,13 @@ Each depends only on Lean's standard axioms `propext`, `Classical.choice` and `Q
    the rational zeros, constant on each connected component and onto ℤ. [Corollaries/Hilbert10Q](Corollaries/Hilbert10Q.lean)
    applies the computable reduction of [H10Reduction](ZInQKernel/Contrib/H10Reduction.lean) from integer to
    rational solvability.
+6. **Hilbert's tenth problem.** [ZInQKernel/Contrib/Hilbert10](ZInQKernel/Contrib/Hilbert10/) is Cameron Freer's
+   proof of the theorem of Davis, Putnam, Robinson and Matiyasevich, and of its consequence that no algorithm
+   decides whether a polynomial has an integer zero, for polynomials given as lists of coefficients and exponent
+   vectors. [Corollaries/Hilbert10Z](Corollaries/Hilbert10Z.lean) translates between those codes and the codes of
+   [Hilbert10Q.lean](../comparator/Hilbert10Q.lean) by two primitive recursive maps that preserve solvability
+   over ℤ, so the two decision problems are many-one equivalent, and `ZInQ.Hilbert10.integers_undecidable`
+   follows. With step 5 this gives the negative answer over ℚ.
 
 The variable count is 15 point coordinates, up to 35,282 value-test witnesses, one scalar witness, up to
 292,890,196,199 closeness witnesses, and the input: at most 292,890,231,498 in all. The unbounded statement
@@ -51,7 +60,10 @@ The modules are those of the Deicyde fork's proof at
 [abbf606](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src)
 (fork PRs [583](https://github.com/Deicyde/diophantine-z-q/pull/583), [584](https://github.com/Deicyde/diophantine-z-q/pull/584)
 and [585](https://github.com/Deicyde/diophantine-z-q/pull/585)), byte for byte, plus the reduction
-`ZInQKernel/Contrib/H10Reduction.lean` from this repository and the two `Corollaries` modules. Of the fork's
+`ZInQKernel/Contrib/H10Reduction.lean` from this repository, the three `Corollaries` modules and the 55 modules
+of `ZInQKernel/Contrib/Hilbert10`, ported from
+[cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf)
+with imports redirected (see the [notice](licences/Hilbert10/NOTICE.md)). Of the fork's
 1,373 modules, 705 were in this repository's former `ZInQKernel/`, `lean/ZInQ/` and `ThirdParty/GreenTao/`
 unchanged, 40 are the fork's versions of files there, 92 are new, and 536 are the two Tau Ceti ports. Of the 40,
 35 differ only in module syntax or in a few lines. The other five change the proof:
@@ -67,8 +79,9 @@ of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, n
 header of `ZInQKernel/Contrib/H10Reduction.lean` names `ThirdParty/H10Reduction.LICENSE`, now
 [licences/H10Reduction/LICENSE](licences/H10Reduction/LICENSE).
 
-[scripts/lean/check_source.py](../scripts/lean/check_source.py) checks that every module here is in the solution's
-import closure and that the challenge files import only Mathlib; with `--recorded` it compares every source with
+[scripts/lean/check_source.py](../scripts/lean/check_source.py) checks that every module here is in the import
+closure of `Hilbert10.Solution`, which imports `solution`, and that the challenge files and the reference
+statement import only Mathlib; with `--recorded` it compares every source with
 [inputs.sha256](../scripts/lean/inputs.sha256).
 
 ## Licences and credits
