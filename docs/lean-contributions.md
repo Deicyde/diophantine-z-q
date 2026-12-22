@@ -1,7 +1,7 @@
 # Contributing to the Lean formalization
 
 The root Lake project proves, with no hypotheses, that `ℤ` is Diophantine in `ℚ` with explicit bounds,
-together with two corollaries. The statements are in `comparator/`, the proof is in `src/`, and the build and
+together with its corollaries on Mazur's conjecture and on Hilbert's tenth problem over `ℚ`. The statements are in `comparator/`, the proof is in `src/`, and the build and
 check tools are in `scripts/lean/`. The project uses Lean 4.34.1, the Mathlib and dependency revisions in
 `lake-manifest.json`, and OpenAI math at the revision in `openai-math.rev`. Do not update these pins
 incidentally to a proof.
@@ -13,12 +13,20 @@ incidentally to a proof.
 | One integer polynomial defines `ℤ` in `ℚ` with at most 292,890,231,498 variables, degree at most `D` and coefficients at most `2^D` | `ZInQ.Bounds.target` in `comparator/challenge.lean` | `ZInQ.DegreeBound.headline_bounded` |
 | Mazur's conjecture on the topology of rational points is false | `ZInQ.Mazur.target` in `comparator/Mazur.lean` | `ZInQ.Mazur.conjecture_false` |
 | Hilbert's tenth problem over `ℚ` has a negative answer if it has one over `ℤ` | `ZInQ.Hilbert10.target` in `comparator/Hilbert10Q.lean` | `ZInQ.Hilbert10.rationals_of_integers` |
+| Hilbert's tenth problem over `ℚ` has a negative answer | `ZInQ.Hilbert10.rationals_undecidable` in `comparator/Hilbert10/Challenge.lean` | `ZInQ.Hilbert10.rationals_undecidable` |
 
-Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. The challenge files import only Mathlib and contain
-definitions only; `comparator/solution.lean` proves all three. The negative answer over `ℤ` (Matiyasevich's
-theorem) is a hypothesis of the third statement. Other Lean projects prove it, for example
-[cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10) (`not_computablePred_intSolvable`, for its own
-encoding of polynomials), but this project does not yet include such a proof.
+Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. The first three challenge files import only Mathlib and
+contain definitions only; `comparator/solution.lean` proves all three. The negative answer over `ℤ`, the
+theorem of Davis, Putnam, Robinson and Matiyasevich, is a hypothesis of the third statement.
+
+The fourth statement has no hypothesis. `comparator/Hilbert10/Challenge.lean` is its reference statement: it
+imports only Mathlib, repeats the definitions of `comparator/Hilbert10Q.lean` that the statement needs, and
+ends with the theorem, proved by `sorry`. `comparator/Hilbert10/Solution.lean` proves the theorem and does not
+import the reference. Its proof combines the third theorem with `ZInQ.Hilbert10.integers_undecidable`
+(`src/Corollaries/Hilbert10Z.lean`), which rests on `Hilbert10.not_computablePred_intSolvable` of
+[cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10), ported in
+`src/ZInQKernel/Contrib/Hilbert10/`. The two files under `comparator/Hilbert10/ExpectedFailures/` are solutions
+that the checker must reject.
 
 This does not formalize the manuscript's explicit quartics. The frozen target,
 `docs/frozen-target/BoundedIntegerPolynomial.lean` (292,890,231,905 variables, degree below `2↑↑7`,
@@ -29,9 +37,11 @@ premises and the accepted helper snapshot `lean/` were removed from the tree and
 ## Submit a focused proof
 
 Put new modules in `src/` with imports of the specific declarations they use, and import them from
-`comparator/solution.lean` or from a module it imports: `scripts/lean/check_source.py` rejects modules outside
-the solution's import closure. A change to a file in `comparator/` changes a statement. Keep it separate and
-explain why it is needed.
+`comparator/solution.lean`, from `comparator/Hilbert10/Solution.lean` or from a module one of them imports:
+`scripts/lean/check_source.py` rejects modules outside the import closure of `Hilbert10.Solution`, which
+imports `solution`. A change to a challenge file or to the reference statement in `comparator/` changes a
+statement. Keep it separate and explain why it is needed. The reference statement must keep its definitions
+identical to those of `comparator/Hilbert10Q.lean`; the same script checks this.
 
 ## Build and check
 
@@ -46,9 +56,9 @@ export CON_LECHE="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.0 elan which con-leche
 NEGATIVE=1 scripts/lean/verify.sh
 ```
 
-`verify.sh` runs the statement tests, then checks the three theorems with con-leche in verified mode, alone
-and against requests built from the challenges, and compares the dependency graph of the bounded theorem with
-`scripts/lean/graph.sha256`. A pull request that changes Lean sources records its run in
+`verify.sh` runs the statement tests, then checks the four theorems with con-leche in verified mode, alone,
+against requests built from the challenges and against the reference statement, and compares the dependency
+graph of the bounded theorem with `scripts/lean/graph.sha256`. A pull request that changes Lean sources records its run in
 `scripts/lean/results.txt` and updates `scripts/lean/inputs.sha256` (and `scripts/lean/scripts.sha256` when
 a script changes).
 
