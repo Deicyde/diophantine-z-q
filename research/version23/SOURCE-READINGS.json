@@ -1,0 +1,56 @@
+{
+  "schema": "version23-source-observations/v1",
+  "date": "2026-12-21",
+  "scope": "External copies consulted for the new part. Digests identify the bytes read. No images or papers are redistributed here. The retained applications have their own source records.",
+  "sources": [
+    {
+      "citation": "Tian, Yuan, Zhang (2017), Asian J. Math. 21, 721–774",
+      "locator": "pp. 722–724, 736–740 and 754. Theorems 1.4, 3.5(1)–(2) and Lemma 3.18",
+      "url": "https://web.math.princeton.edu/~shouwu/publications/cn.pdf",
+      "sha256": "417f6bbe7f7b775f77a2593cc2f32cbab2f2782cf07d0ba0a15f2708b2475595",
+      "consumer": "v23:genus"
+    },
+    {
+      "citation": "Stevenhagen (2022), Math. Proc. Camb. Phil. Soc. 172, 627–654",
+      "locator": "pp. 629–632. Theorems 2.1 and 3.1 and formula (16)",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/128E98F4B96AB15B77CDF63E6E27D447/S0305004121000335a.pdf/redei-reciprocity-governing-fields-and-negative-pell.pdf",
+      "sha256": "58397b1e9976782d2b151e88c0efcba8553bd26f233de73e4189d238e1c75be2",
+      "consumer": "v23:redei"
+    },
+    {
+      "citation": "Rédei (1934), J. reine angew. Math. 171, 55–60",
+      "locator": "p. 55, §1. Definition for historical attribution.",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0171:00000059/full/1250,/0/default.jpg",
+      "sha256": "ea498c29418dc5b4fa6066bdbe61d385958734bae68d76c1c100b4cb106685fe",
+      "consumer": "v23:redei"
+    },
+    {
+      "citation": "Rédei (1934), J. reine angew. Math. 171, 55–60",
+      "locator": "p. 60, §9, Satz. Historical attribution.",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0171:00000064/full/1250,/0/default.jpg",
+      "sha256": "cfe3a09b09e51ce9f4c4c81718feff26d460a0e9724d448a757a6625c5d9a7d0",
+      "consumer": "v23:redei"
+    },
+    {
+      "citation": "Li (1975), Math. Ann. 212, 285–315",
+      "locator": "p. 296, normalized newform paragraph before Lemma 6",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN235181684_0212:00000304/full/1800,/0/default.jpg",
+      "sha256": "11f38136cd27108d507c7662d1ddb46d8c572874b314b69aa1ad8be16395aad3",
+      "consumer": "v23:split-thm"
+    },
+    {
+      "citation": "Colliot-Thélène, Sansuc, Swinnerton-Dyer (1987), J. reine angew. Math. 374, Part II",
+      "locator": "p. 92, Theorem 8.11(b) and (d)",
+      "url": "https://images.p.sub.uni-goettingen.de/iiif/image/gdz:PPN243919689_0374:00000098/full/1600,/0/default.jpg",
+      "sha256": "9a8dc363a3bd0777dde2546986171541f1b39e369bd0dcf7a9d469017eba589d",
+      "consumer": "v23:surface"
+    },
+    {
+      "citation": "Bhargava and Burungale, arXiv:2611.16130v2",
+      "locator": "Section 2, especially Theorem 2.3, Lemma 2.4 and the example on p. 5. Attribution only.",
+      "url": "https://arxiv.org/pdf/2611.16130v2",
+      "sha256": "11ab4dc80292a06dffedf5b3afadf5c11b5d56a0d916afb1910d1a04d62cf38f",
+      "consumer": "v23:twists"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "record-manuscript-policy-review/v1",
+  "decision": "accepted_within_scope",
+  "reviewer": "Claude Fable 5.2, in Elliot Glazer's Claude Code session (local review, not the Protocol B gate reviewer)",
+  "author_of_policy_or_implementation": false,
+  "reviewed_at": "2026-12-21T12:26:00+00:00",
+  "reviewed_commit": "17e9a8c8cc0aca3c79a9db6c408d322293ca2738",
+  "reviewed_root": "A scratch folder on the owner's computer holding files of the pushed commit above, each fetched through the GitHub contents API at that commit and checked against its Git blob id. No checkout was made and no program from the repository was run.",
+  "request": "https://github.com/elliotglazer/diophantine-z-q/pull/188 at head 17e9a8c8cc0aca3c79a9db6c408d322293ca2738: the author's request for an independent rebuild and review of the Version 23 candidate",
+  "files": [
+    {
+      "path": "scripts/build_paper.py",
+      "sha256": "f62e565f8543b7ff44a66d3cac6aa47189d1f8d7802e169ed4f9f3864bf4f86f",
+      "bytes": 9646
+    },
+    {
+      "path": "scripts/check_current_manuscript.py",
+      "sha256": "da533c8d5a480f152b9879bde10d944b035580d77d648e80afc4329c48099154",
+      "bytes": 5527
+    },
+    {
+      "path": "docs/current-manuscript.json",
+      "sha256": "1c4ba229f29204f9d0070ac12dd4cbc34ced26cefb2b49ecc683e01ec49752eb",
+      "bytes": 534
+    },
+    {
+      "path": "docs/audit-history/current.json",
+      "sha256": "2b0dd7653076633f53c1e32b43dd4c11a664b5ace5b5685ff6afc30ed4b82ca4",
+      "bytes": 372544
+    },
+    {
+      "path": "manuscripts/quartic_v23.tex",
+      "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d",
+      "bytes": 2996544
+    },
+    {
+      "path": "manuscripts/quartic_v23.pdf",
+      "sha256": "a14c0003f1d422503a3682552ab95f8f30142222771c0a485c8b5d931987d78d",
+      "bytes": 4243836
+    },
+    {
+      "path": "research/version23/BUILD.json",
+      "sha256": "e7ebc8eaadecf9159c1ab071212a2f30b6a7eaf3a4f767ebefe3cd1b9809be2c",
+      "bytes": 257643
+    },
+    {
+      "path": "research/version18/build_pdf.py",
+      "sha256": "5afbf7050dd8b5ea45546560fc5e4f20b415c5c66c580e128fa93f8a349edf41",
+      "bytes": 17800
+    },
+    {
+      "path": "research/version23/construction/inputs/expanded138.txt",
+      "sha256": "45de8d89a265b7a35f764b4333e5e0c8fb874e421077f648d5191cbf7a8b9192",
+      "bytes": 53652
+    }
+  ],
+  "scope": "Build selection and recorded source/PDF/build correspondence for this exact Version 23 candidate; byte preservation of the fourteen released Version 16 to 22 manuscript files; and my own arithmetic checks of the new part, Sections V23.1 to V23.10 (TeX lines 92 to 2612), as listed under checks. Within that scope I found no error. It is not whole-proof acceptance, not protected gate acceptance and not release approval.",
+  "checks": [
+    "Files. I fetched the 41 added or modified files of commit 17e9a8c8 and the unchanged files listed above through the GitHub contents API at that commit and checked every one against its Git blob id, with no mismatch. The TeX, PDF, BUILD.json and docs/current-manuscript.json hashes equal the four values the author sent me with the request.",
+    "Independent rebuild. I copied manuscripts/quartic_v23.tex alone into an empty folder and ran the command recorded in BUILD.json (pdflatex -no-shell-escape -no-parse-first-line -interaction=nonstopmode -halt-on-error -file-line-error -recorder -jobname=quartic_v23 -output-directory=../../tex ./quartic_v23.tex, three serial passes, SOURCE_DATE_EPOCH=1797850800, FORCE_SOURCE_DATE=1, TZ=UTC, empty TEXMFHOME, TEXMFVAR and TEXMFCONFIG). The engine was my own unpacked copy of TinyTeX v2026.12.04, whose archive has SHA-256 9f9bcabca00fa0a776cb709c090176baf8cf1e210ec4cd23d13ead35ba24cf97, equal to the digest GitHub publishes for that asset of rstudio/tinytex-releases. It reports pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), and pdflatex.exe has the SHA-256 recorded in BUILD.json. Each pass exited 0. The auxiliary file is identical after passes two and three. The resulting PDF has 887 pages and 4,243,836 bytes with SHA-256 a14c0003f1d422503a3682552ab95f8f30142222771c0a485c8b5d931987d78d: byte-identical to the committed PDF. Passes two and three report no undefined reference, no multiply defined label, no rerun request and no error line.",
+    "TeX inputs. The recorder file of my last pass lists 187 files outside the build folder. Each appears in BUILD.json's tex_inputs with the same SHA-256. The two further entries there, ec-lmbx9.tfm and lmbx9.pfb, are read only in the first pass and have the recorded hashes in my copy.",
+    "research/version23/BUILD.json: manuscript_version 23, status success, source and PDF hashes equal to the files, pdf_bytes 4243836, builder_sha256 equal to research/version18/build_pdf.py (unchanged from main), serial_passes 3, tex_errors 0, unresolved_references 0, shell escape off, 887 pages.",
+    "docs/current-manuscript.json selects version 23 with the TeX, PDF and BUILD.json hashes above and no required TeX inputs. It has CRLF line endings on 17 of 17 lines, as on main. scripts/build_paper.py and scripts/check_current_manuscript.py are byte-identical to the files my Version 22 record lists.",
+    "PDF with pdfinfo and pdftotext from Poppler 26.09.0 (archive SHA-256 7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0, equal to the digest GitHub publishes for oschwartz10612/poppler-windows v26.09.0-0): 887 pages; title 'Z is Diophantine in Q, Version 23'; the text from pdftotext -enc UTF-8 has the SHA-256 recorded as pdf_text_sha256; no '??' in the text; the abstract states 138 variables including the input, 2 252 nonzero monomials, coefficients smaller than 2^413 and 53 652 bytes.",
+    "Released files and change set. The fourteen Version 16 to 22 manuscript files have the same Git blob ids at this commit as on main 9f3615f9. The commit is two commits ahead of that main and none behind. Outside research/version23/, manuscripts/quartic_v23.*, docs/ and top-level text files, the pull request changes two workflow files only: it removes .github/workflows/brox-explicit138-replay.yml and adds to research-checks.yml one step that runs research/version23/construction/check.py and one artifact path.",
+    "Table to polynomial, with my own parser and integer arithmetic. The 116 rows printed between the V23_ROW markers have 745 terms. Squared and summed they equal, as a polynomial, research/version23/construction/inputs/expanded138.txt (53,652 bytes, SHA-256 45de8d89a265b7a35f764b4333e5e0c8fb874e421077f648d5191cbf7a8b9192): 2,252 monomials, all 138 variables, degree four, content one, x1^4 with coefficient one, largest absolute coefficient the printed 125-digit integer at x56 x57 x96 x97 in [2^412, 2^413), terms in the stated order with no final newline.",
+    "Rows to prose. For rows Q1 to Q5, Q12 to Q116 I wrote the equations of Sections V23.3 to V23.5 as polynomials in the coordinates and checked, by exact evaluation at forty random rational points per group, that each group of rows spans the same space as its equations (26 groups, 110 rows; rows Q98 and Q99 use the stored square [10]' for f^2). For Q6 to Q11 I rebuilt the six-by-six matrix, obtained the printed determinant, applied the inverse and confirmed that the first two forms involve f, S, T_H only, that the third is linear in w_H, and that ad' - bc = -(667923+144962 rho)/658952 (f S^2 + D f^2 - 1) exactly; the chord outputs satisfy the six rows exactly at four points of E(K). Rows Q80, Q81, Q86, Q87, Q92, Q93 agree with the corrected display at TeX line 965, with both squares entering with a plus sign.",
+    "Section V23.2 (simultaneous points). Compared with the draft I reviewed earlier, whose descent system, two-star construction, Redei determinant formula and involution I rederived and tested numerically on nine systems and 89 divisors. The integrated text differs in the passage from the two genus sums to a point, which now uses Tian, Yuan and Zhang, Theorem 3.5(1)-(2) and Lemma 3.18. I read these in the printed paper (pp. 736, 739, 740, 754) and checked the deduction, including the map (u, v sqrt(-D)) to (-Du, D^2 v) onto E_D. Stevenhagen's Theorem 2.1 is on p. 630 as cited. Lemma v22:native-pole applies the theorem with exactly its hypotheses.",
+    "Sections V23.3 to V23.5 by hand: the identities for r, e and R behind Q4 and Q5; Lemma v23:reflection at every prime; both directions of Lemma v23:pole-rule; the residue products 21 and 67 modulo 193; every valuation bound at 193 and at the primes of M, and the divisibilities (V23.div) with B_max >= B_0; the table modulo 193^2 (eight entries, depth one of y([13]P), the unit 3x^2 - D), recomputed with my own curve arithmetic; (V23.shifts) from Q115 and Q116; Lemma v23:weight case by case; the label gamma_* from Q66 and Q67; identity (V23.delta); every step of Proposition v23:ordinary-div.",
+    "Section V23.6. Checked the squareclass table, the eigenvalue sign, the bounds N' <= C_N B_S^2 M', 2r >= phi(s') 2^k and d'/r <= 4T', the absorption of the additive terms into c_0 = 8 * 9339/1000 + 10^-6, the bound 2^(7557/32) (I get 236.1412 for the binary logarithm), and Corollary v23:input-height. I read H0 to H4 in the retained part (TeX lines 22685 to 22795) and confirmed that the theorem uses (H0.1), (H0.2), (H0.3), (H1.1), (H1.3), (H3.1) and the constants of H4 as stated there.",
+    "Section V23.7, every displayed constant in exact integer or rational arithmetic with my own code: J_0, T_0 < (2718/1000)^508, T_0 < J_0^4 (23/20)^1792, H_0^2 T_0 < (9/10)^2 B_0^4 with binary logarithms in (1350.749, 1350.750) and (1350.770, 1350.771) and margin 0.020395 bit, 493 < B_0^2/10, 17(3(8+52K_o)+5) < B_0^2, (98/97)^448 > 97, (102/101)^448 < 101, (30/29)^96 < 29, A_ord < 2^306, 300 A_ord + 5000 < 2^315 and 193^37 > 8 * 2^275. By hand: the formula for Z_agg, the losses 8 log M' + log 12 + (1/2) log 7, (V23.aggregate), the projective change and its six images, the chain to B^2 < B^2, the Pell valuations and (V23.pell-lower), and the final contradiction.",
+    "Section V23.8 by hand: the 2-, 3-, 7- and 193-adic values of R and of k_*(n-1)^2; the conditions on b_s; the separation by more than 25 and the 7-adic argument with residues 3 and 6 and the product 7/2; the cross-symbol argument; the valuations 8d_1 - 7, 8d_1 - 5, 12d_1 - 7, 4d_1 - 2 and 8d_1 - 4; both conics, the squareclass of q and the irreducible quartic; the four local cases for W; the conditions on b_o. I read Colliot-Thelene, Sansuc and Swinnerton-Dyer II, p. 92, on the page image (SHA-256 9a8dc363a3bd0777dde2546986171541f1b39e369bd0dcf7a9d469017eba589d): Theorem 8.11(b) and (d) say what the text uses."
+  ],
+  "observations": [
+    "I request no change to the TeX. Any TeX edit changes the source and PDF hashes, and this record then no longer applies.",
+    "The inequality H_0^2 T_0 < (9/10)^2 B_0^4 holds with 0.0204 bit to spare, as the text says. It depends on the exact form of (H4.1), which I confirmed in the retained part, and on reading E(J_* D_*) as the product over the fifteen primes of J_* and D_*.",
+    "In Corollary v23:input-height the constant log 686 is not sharp; with Y > 0 the cubic gives 375. The stated bound holds.",
+    "docs/audit-history/builder-binding.json at this commit still binds Version 22. The audit-history check is expected to stop there until a binding for this record is committed.",
+    "The credits, the AI usage statement and the release decision are the owner's and are not covered here."
+  ],
+  "limitations": [
+    "I ran no program from the repository: not research/version23/construction/check.py, not scripts/check_current_manuscript.py, not scripts/check_audit_history.py. The finite claims above rest on my own scripts, and the profile and build-record checks on my own comparison of the fields.",
+    "I did not inspect page images of the PDF. Its content is covered by the byte-identical rebuild from the TeX I read, and by text extraction.",
+    "Section V23.6: I read the paragraphs on inertia, the sign calculation, the determinant, the reducing twist and the count of forms and found nothing inconsistent, but I did not check them against M1, M3 to M6 and P3, and I did not re-derive H0 to H4 themselves.",
+    "Section V23.7 takes h(x(Q_i)) >= M'^2/4 - 6 and the principal parts from the retained Version 21 passages; I did not recheck those. Section V23.8 uses the retained simultaneous-prime theorem, the two-reductions lemma and the compatible-progressions corollary; I did not recheck those or their hypotheses beyond what the section states.",
+    "I did not read the parts after TeX line 2612 on this head, except Lemma v22:native-pole and H0 to H4, and I did not verify RETAINED-EDITS.json, CORRECTIONS.md, APPLICATIONS.json, DEPENDENCIES.md, RELEASE-MANIFEST.json or the handoff files.",
+    "Sources not read by me: Redei 1934, Li 1975 p. 296 on this occasion, and the proofs of the cited theorems of Tian, Yuan and Zhang and of Stevenhagen. I read their statements only.",
+    "The row-to-prose check is polynomial identity testing at random rational points with exact arithmetic. It is evidence of agreement, not a symbolic proof.",
+    "This is reviewer-authored evidence from a local session. It is not model authentication and not protected App acceptance."
+  ]
+}

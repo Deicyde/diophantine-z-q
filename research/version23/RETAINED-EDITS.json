@@ -1,0 +1,244 @@
+{
+  "schema": "version23-retained-edits/v1",
+  "base": "manuscripts/quartic_v22.tex",
+  "base_sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193",
+  "target": "manuscripts/quartic_v23.tex",
+  "target_sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d",
+  "line_numbers": "One-based inclusive. A reversed range is an insertion.",
+  "edits": [
+    {
+      "v22_lines": [
+        42,
+        42
+      ],
+      "v23_lines": [
+        42,
+        42
+      ],
+      "reason": "Version subtitle",
+      "old_sha256": "b4575a2962adc4504813d0dfd5d9901ae7b66a3e96439492f582dad6e0f61f72",
+      "new_sha256": "24f9b36413217f4e8b51572208ad14bdb8d60d2e0ea3a16b9efdd076f6d626f5"
+    },
+    {
+      "v22_lines": [
+        44,
+        44
+      ],
+      "v23_lines": [
+        44,
+        44
+      ],
+      "reason": "Publication date",
+      "old_sha256": "d28dfbe73e57bf460ce6d696aa7e05c5e4539ed4eaf60bf16d3eaccdaca454cd",
+      "new_sha256": "4900ad396f4d3dba63ad17648e88c81896a09cd9df544e7851c8fbe34096b6fc"
+    },
+    {
+      "v22_lines": [
+        60,
+        60
+      ],
+      "v23_lines": [
+        60,
+        60
+      ],
+      "reason": "PDF title",
+      "old_sha256": "ccc22872ec57d944da514c378271581efae66e56d3dc00b20239a8d864b616f5",
+      "new_sha256": "7a58d0b2e4a4ace71d0e92d1199f833fe14449f3c6c2b3ada3c10ed53fe26ca6"
+    },
+    {
+      "v22_lines": [
+        75,
+        83
+      ],
+      "v23_lines": [
+        75,
+        85
+      ],
+      "reason": "Headline, fixed parameters and point input",
+      "old_sha256": "d76f82210e115d62ef9e1ed869f1bff30b8719103896f276d58048654da1c99d",
+      "new_sha256": "9b0ca74674f21e25528317a3daea683a0b0c9b5e180c8285cb0de9d536facba8"
+    },
+    {
+      "v22_lines": [
+        90,
+        89
+      ],
+      "v23_lines": [
+        92,
+        2612
+      ],
+      "reason": "Version 23 part",
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "c40583617112170bb705d976aeb912b3d466e96cad71cfb354638f4e2b143d10"
+    },
+    {
+      "v22_lines": [
+        102,
+        105
+      ],
+      "v23_lines": [
+        2625,
+        2630
+      ],
+      "reason": "Attribute the pole method and cite the internal proof",
+      "old_sha256": "7f82b108ca875c02e0068c647d03eacf71d1e7cccdd3d9dacb1d5b3bfdc68d5b",
+      "new_sha256": "ffd469b442ec76df49f23fe84d1c201d7fa297e5019b7fc9bfa732bac25d2c5e"
+    },
+    {
+      "v22_lines": [
+        182,
+        182
+      ],
+      "v23_lines": [
+        2707,
+        2707
+      ],
+      "reason": "Include a vanishing comparison argument",
+      "old_sha256": "5e064993605b52516f3147a033a4cabdda4c244fcee76c00a5823ead204702d9",
+      "new_sha256": "6c1d8e3e13987626256caff2700c128c19c5b6675f5a213e6d33979e0dd7a2af"
+    },
+    {
+      "v22_lines": [
+        212,
+        219
+      ],
+      "v23_lines": [
+        2737,
+        2740
+      ],
+      "reason": "Apply the internal simultaneous point theorem",
+      "old_sha256": "dd34351e52c453b850dfdcbd8b4c927ee71f29b772c8fafeed4be9b4350116fb",
+      "new_sha256": "4fd2260fce181e5b546c4350c09a2a873c4f9c1ad6b307c14613b84a42533f15"
+    },
+    {
+      "v22_lines": [
+        234,
+        235
+      ],
+      "v23_lines": [
+        2755,
+        2756
+      ],
+      "reason": "Clarify the pole attribution",
+      "old_sha256": "de8e37f31e078191b60e5a5e50f5b3bc105dc312a9d750cc2b576fd82999f738",
+      "new_sha256": "641a82b6588e63dd49b7e13fa3e794bfd3b53f2a1dff9c04c8b090942ea505c2"
+    },
+    {
+      "v22_lines": [
+        250,
+        251
+      ],
+      "v23_lines": [
+        2771,
+        2772
+      ],
+      "reason": "Record the zero case without division",
+      "old_sha256": "d5fb69e0b21cf8258f146f948d2f0351c8cd38a2630087d03e55c1401f74c361",
+      "new_sha256": "254cad00d2f175c278523f85235bdc1c548cb6c797bc2f0e38f57579485b7ce3"
+    },
+    {
+      "v22_lines": [
+        464,
+        466
+      ],
+      "v23_lines": [
+        2985,
+        2994
+      ],
+      "reason": "Give both exact finite chart residual identities",
+      "old_sha256": "5e3e26a6370a056e152bbb8080f6b357068616963689bb5834a05ee9ea95fd81",
+      "new_sha256": "f854c708764c79e6ca8205199fa7d4886f7ac22beefcbb8cd95403697aec8641"
+    },
+    {
+      "v22_lines": [
+        614,
+        614
+      ],
+      "v23_lines": [
+        3142,
+        3142
+      ],
+      "reason": "Correct the maximal label symbol",
+      "old_sha256": "e76bd1584a15fea5773e467ecbc3b41be3721934040eebf56b4896f04f3dd44f",
+      "new_sha256": "9a5f4b220de077502834e5482af082a6275ffa9ba901853031d2a159aea00537"
+    },
+    {
+      "v22_lines": [
+        669,
+        685
+      ],
+      "v23_lines": [
+        3197,
+        3235
+      ],
+      "reason": "Specify simultaneous real return and exact relative depths",
+      "old_sha256": "00bf05a4ebf50c486132049553c4160d98bfcea2c56a1dbc208ecdd983771e98",
+      "new_sha256": "2ace89b648442496fabfe3a357638eae883ce457c320363b7ab6479412934c8e"
+    },
+    {
+      "v22_lines": [
+        693,
+        695
+      ],
+      "v23_lines": [
+        3243,
+        3252
+      ],
+      "reason": "Keep the true real target on the final progression",
+      "old_sha256": "11b8739bfd6d0540cf7328b012755f7cdbfd6c668109a0a54e07acb2f87fc7db",
+      "new_sha256": "bd670b690c559342379d424bca8bf4add02e002b57efe3d286d088553dd8988f"
+    },
+    {
+      "v22_lines": [
+        703,
+        706
+      ],
+      "v23_lines": [
+        3260,
+        3266
+      ],
+      "reason": "Avoid all fixed nonunits of the scalar chart",
+      "old_sha256": "78379acb831f3451c8686c3ec6fbd8b8fb00e7ac26c0d2c676e3accf0e21e77f",
+      "new_sha256": "54cfadd25e2ab314cbb4d3973632ff34202ac13c43dfd1bbe0723375bb46a848"
+    },
+    {
+      "v22_lines": [
+        728,
+        737
+      ],
+      "v23_lines": [
+        3288,
+        3312
+      ],
+      "reason": "Prove the required alternate scalar lower bound",
+      "old_sha256": "c79b8fbca23ca4ccdbfa8c18bde60dab22b793fb13be87e4c0ee40e4017cc801",
+      "new_sha256": "23f1e879e7abfdf492bc6f90a63caa470500653a4131bff3a678e3706615d00e"
+    },
+    {
+      "v22_lines": [
+        1902,
+        1906
+      ],
+      "v23_lines": [
+        4477,
+        4479
+      ],
+      "reason": "Update the stated source for completeness",
+      "old_sha256": "98d9295ac03e478e6fe4b1bd3cb2424272e0c73d435a3fbc150bb19f3c0e5181",
+      "new_sha256": "e037a4bf474308ae78a412d05d62be2801020dc3e4a8a49c7c15c643a3564fd4"
+    },
+    {
+      "v22_lines": [
+        57374,
+        57374
+      ],
+      "v23_lines": [
+        59947,
+        59956
+      ],
+      "reason": "Credit the Version 23 work and retain the earlier contributors",
+      "old_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "new_sha256": "f698b46371078839576530305377e5fc236c320883062e62dad8560ae778c113"
+    }
+  ]
+}

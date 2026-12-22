@@ -1,5 +1,11 @@
 # Third-party sources and dependencies
 
+## Version 23 construction inputs
+
+Jose Brox with ChatGPT led the construction. Gemini 4 Carbon supplied the direct 141-variable compilation and reciprocal reduction. The Diophantine variable-bounds chat supplied the linear reduction to 138 and depth tags. The [merged note](https://github.com/elliotglazer/diophantine-z-q/pull/182) at `c0cfcbc7ec7c1a81d63c768e5e4e99a7aef82d98` records [the source snapshot](research/contributions/brox_explicit138_20261207/SOURCE-PINS.json) at `83a8676a39d7155cc4e209b925307a6215743ea4`.
+
+The [three selected inputs](research/version23/construction/INPUTS.json) reproduce the received system, expanded decimal text and polynomial JSON byte for byte under local filenames. The integration revises the proof and supplies new checking code. See the source project's [CC BY 4.0 licence](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/LICENSE), also [preserved locally](research/version19/construction/inputs/jose/LICENSE), and [third-party notices](https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/THIRD_PARTY.md). The [reading record](research/version23/SOURCE-READINGS.json) identifies the articles and page images consulted. The repository does not redistribute those copies.
+
 ## Version 22 construction inputs
 
 Jose Brox's 175-variable data are copied unchanged from the contribution note accepted in PR175 at `dda0439aa44a63a05d4ef7c58230caed6df8e628`, itself pinned to `JoseBrox/diophantine-z-q_improvements@6864691d536057574be873667936610da6a4ea99`. The contribution's source and licence notices remain authoritative. The [selected input hashes](research/version22/construction/INPUTS.json) and the [unchanged Fable lineage report](research/version22/reviews/fable-pr175-lineage.md) preserve provenance. No third-party program is executed by the new independent checker. The external mathematical input is cited by its exact arXiv v2 edition; no paper scan is redistributed.
@@ -15,10 +21,10 @@ Project licensing applies only to original project material. It does not relicen
 
 ## Version 21 construction sources
 
-José Brox supplied the explicit 229-variable construction accepted in PR158.
+Jose Brox supplied the explicit 229-variable construction accepted in PR158.
 It builds on Gemini 4 Carbon's three-detector construction and Brox's
-additive-detector framework. The source package also attributes its additional
-independent exact-integer computations and preparation to GPT-6.
+additive-detector framework. The retained Version 22 AI statement credits
+6 Astra for additional independent exact-integer computations and preparation.
 The [selected input inventory](research/version21/construction/INPUTS.json)
 pins nine original data files. The [construction notice](research/version21/construction/NOTICE.md)
 identifies their parent and inherited notices, and distinguishes them from
@@ -28,7 +34,7 @@ source is changed.
 ## Version 20 construction sources
 
 Gemini 4 Carbon supplied the explicit247 data and normalization certificate,
-building on José Brox's construction. The [selected input inventory](research/version20/construction/INPUTS.json)
+building on Jose Brox's construction. The [selected input inventory](research/version20/construction/INPUTS.json)
 preserves their original bytes. The unbalanced 244-coordinate input is identical
 to the retained Version 19 input; its upstream provenance and notices remain
 in that release. See the [Version 20 construction notice](research/version20/construction/NOTICE.md)
@@ -64,7 +70,7 @@ Version 6 proves the required fixed Gaussian ray-field special case within the m
 
 ## Version 5 sources, preserved
 
-The Version 5 quartic reconstructs formulas from José Brox's [public improvements manuscript](https://github.com/JoseBrox/diophantine-z-q_improvements), pinned by commit and hash in the [package provenance](quartics/quartic-1272/PROVENANCE.json). Brox receives credit for the shared-point construction, detector formulas, fixed scales and affine anchor change. The reconstruction, gate program and independent checking are identified separately. This is not a redistribution of an unavailable original coefficient archive.
+The Version 5 quartic reconstructs formulas from Jose Brox's [public improvements manuscript](https://github.com/JoseBrox/diophantine-z-q_improvements), pinned by commit and hash in the [package provenance](quartics/quartic-1272/PROVENANCE.json). Brox receives credit for the shared-point construction, detector formulas, fixed scales and affine anchor change. The reconstruction, gate program and independent checking are identified separately. This is not a redistribution of an unavailable original coefficient archive.
 
 Zhi-Wei Sun's [arXiv:2610.20691](https://arxiv.org/abs/2610.20691) supplies the simultaneous prime-pattern argument. The manuscript includes its application and the audited derivation, with individual published and preprint inputs recorded in the [Version 5 inventory](docs/quartic-1272/README.md). In particular, publication status for Frei–Tinková is not inferred from its arXiv upload. Preserved source material retains its own authorship and terms; repository licensing applies only to original project material.
 
