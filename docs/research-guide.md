@@ -24,7 +24,7 @@ The [organized collaborator collection](../research/2026-11-06-collaborator-note
 
 ## Historical materials
 
-The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../construction/README.md) and [accepted Lean helpers](../lean/README.md) remain available in this checkout.
+The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../research/quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../construction/README.md) and [accepted Lean helpers](../lean/README.md) remain available in this checkout.
 
 ## Reading the archived manuscript
 

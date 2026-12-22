@@ -57,31 +57,31 @@ Use a new output directory outside the frozen package. Python 3.10 or later and 
 
 ## Historical 1,272-variable baseline
 
-The [Version 5 package](../quartics/quartic-1272/README.md) contains its portable reproduction command and independent checks. Its complete table encodes the fixed integer coefficients using exact powers; reproduction does not expand those integers digit by digit. Use a fresh output directory as specified there.
+The [Version 5 package](../research/quartics/quartic-1272/README.md) contains its portable reproduction command and independent checks. Its complete table encodes the fixed integer coefficients using exact powers; reproduction does not expand those integers digit by digit. Use a fresh output directory as specified there.
 
 ```sh
 python -E -B scripts/check_quartic1272.py --out build/quartic-1272-reproduction
 ```
 
-This requires Python 3.10 or later and Node.js 18 or later, with no third-party packages or network access. It checks the package inventory, rebuilds the complete source and coefficient table, runs the independent checks, and requires byte identity with the released polynomial. The output directory must be new and outside `quartics/quartic-1272/`.
+This requires Python 3.10 or later and Node.js 18 or later, with no third-party packages or network access. It checks the package inventory, rebuilds the complete source and coefficient table, runs the independent checks, and requires byte identity with the released polynomial. The output directory must be new and outside `research/quartics/quartic-1272/`.
 
 ## Retained 4,973-variable quartic
 
 To replay the frozen certificate and reproduce the complete 4,973-variable construction:
 
 ```sh
-python3 -E -B quartics/quartic-4973/reproducibility/run.py --output build/quartic-reproduction --stage-seconds 180
+python3 -E -B research/quartics/quartic-4973/reproducibility/run.py --output build/quartic-reproduction --stage-seconds 180
 ```
 
-Use a fresh output directory outside the package. The runner reads the package without changing it and writes generated files, logs and reports to that directory. It requires Linux process groups and resource controls; the reference environment is CPython 3.12.14 with zlib 1.3. It requires at least 8 GiB available memory to start, stops if available memory falls below 4 GiB, and runs bounded stages sequentially with a 2 GiB child address-space limit. Standard public GitHub Linux runners satisfy the memory requirement; standard private runners may not. Mandatory reproduction rebuilds the source and base pipeline, then replays the exact selected certificate. Optional timed heuristic rediscovery is not a deterministic reproduction claim. See the [reproduction instructions](../quartics/quartic-4973/reproducibility/README.md) for its stages and failure conditions. The fresh receipt is `SUMMARY.json` in the output directory.
+Use a fresh output directory outside the package. The runner reads the package without changing it and writes generated files, logs and reports to that directory. It requires Linux process groups and resource controls; the reference environment is CPython 3.12.14 with zlib 1.3. It requires at least 8 GiB available memory to start, stops if available memory falls below 4 GiB, and runs bounded stages sequentially with a 2 GiB child address-space limit. Standard public GitHub Linux runners satisfy the memory requirement; standard private runners may not. Mandatory reproduction rebuilds the source and base pipeline, then replays the exact selected certificate. Optional timed heuristic rediscovery is not a deterministic reproduction claim. See the [reproduction instructions](../research/quartics/quartic-4973/reproducibility/README.md) for its stages and failure conditions. The fresh receipt is `SUMMARY.json` in the output directory.
 
-For the frozen artifact's algebraic replay alone, copy `quartics/quartic-4973/` to a writable directory and run:
+For the frozen artifact's algebraic replay alone, copy `research/quartics/quartic-4973/` to a writable directory and run:
 
 ```sh
 python -E -B /path/to/writable-copy/verify_certificate.py /path/to/writable-copy
 ```
 
-This portable checker writes `verification.json` in the supplied directory. Use the copy to keep the released package's exact file inventory unchanged. The packaged original receipt is [evidence/final-verification.json](../quartics/quartic-4973/evidence/final-verification.json). The checker verifies exact projection-preserving equivalence to the pinned source and the complete integer expansion, including the variable count, degree and coefficient bound. These checks do not prove the source system's arithmetic characterization of the integers. The [Version 4 evidence](quartic-4973/README.md) records that separate argument and its review scope.
+This portable checker writes `verification.json` in the supplied directory. Use the copy to keep the released package's exact file inventory unchanged. The packaged original receipt is [evidence/final-verification.json](../research/quartics/quartic-4973/evidence/final-verification.json). The checker verifies exact projection-preserving equivalence to the pinned source and the complete integer expansion, including the variable count, degree and coefficient bound. These checks do not prove the source system's arithmetic characterization of the integers. The [Version 4 evidence](quartic-4973/README.md) records that separate argument and its review scope.
 
 ## Retained Version 14 manuscript
 

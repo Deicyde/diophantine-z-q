@@ -51,7 +51,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B docs/manuscript-revisions/version13/portability/test_portability.py
       - run: python -B scripts/check_quartic394_portable.py
-      - run: python -B quartics/quartic-299-314/verify_lineage.py
+      - run: python -B research/quartics/quartic-299-314/verify_lineage.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

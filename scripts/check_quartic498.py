@@ -2,11 +2,11 @@
 from pathlib import Path
 import json,subprocess,sys,shutil
 ROOT=Path(__file__).resolve().parents[1]
-PACKET=ROOT/'quartics/quartic-498-514'
+PACKET=ROOT/'research/quartics/quartic-498-514'
 def main():
     out=ROOT/'build/quartic-498';out.mkdir(parents=True,exist_ok=True)
     try:
-        subprocess.run([sys.executable,'-B',str(PACKET/'verify_portable.py'),'--repo',str(ROOT)],check=True,cwd=ROOT)
+        subprocess.run([sys.executable,'-B',str(PACKET/'verify_portable.py'),'--repo',str(ROOT/'research')],check=True,cwd=ROOT)
     finally:
         for log in (PACKET/'build').glob('*.log'):
             shutil.copyfile(log,out/log.name)
@@ -16,7 +16,7 @@ def main():
         'quartic-514-ordinary-coefficients.txt':'quartic-514-fully-expanded.txt',
     }
     for source,download in copies.items():
-        if (PACKET/source).read_bytes()!=(ROOT/'quartics'/download).read_bytes():
+        if (PACKET/source).read_bytes()!=(ROOT/'research/quartics'/download).read_bytes():
             raise ValueError('Public coefficient download differs: '+download)
     result=json.loads((PACKET/'build/VERIFIED.json').read_bytes())
     (out/'verified.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
