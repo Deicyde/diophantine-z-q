@@ -6,19 +6,19 @@
   },
   "profile": {
     "path": "docs/current-manuscript.json",
-    "sha256": "f02699858435925ffdb3fb0cc8cb36020156d43d4a3c633ee1f7724fa3104887"
+    "sha256": "1c4ba229f29204f9d0070ac12dd4cbc34ced26cefb2b49ecc683e01ec49752eb"
   },
   "historical_review": {
     "path": "docs/audit-history/current.json",
     "sha256": "2b0dd7653076633f53c1e32b43dd4c11a664b5ace5b5685ff6afc30ed4b82ca4"
   },
   "selected_manuscript": {
-    "path": "manuscripts/quartic_v22.tex",
-    "sha256": "15576881d6ff053ebac0a064820486d3878b67a809837defe18e85dcbc3d7193"
+    "path": "manuscripts/quartic_v23.tex",
+    "sha256": "f73be776befe641fe90c11287eeae7a5c13c7700cfa51bb8a7857d7d137d444d"
   },
   "review": {
-    "path": "research/version22/reviews/fable-v22-builder-review.json",
-    "sha256": "f7902ba81a3d3f41ddd2615562840c98a40a17aec0451192c6de35492cc370ae"
+    "path": "research/version23/reviews/fable-v23-builder-review.json",
+    "sha256": "b72d6ff9177d1552bc41f451a3e78f859cb32f5505f5144fad2e455679386eea"
   },
-  "scope": "Claude Fable 5.2 independently rebuilt the exact Version 22 PDF byte-identically, checked source/build correspondence and the eighteen repairs at 7521f41d, within the scope and exclusions of the unchanged reviewer-authored record. This is not whole-proof, protected gate or release acceptance."
+  "scope": "Claude Fable 5.2 independently rebuilt the 887-page Version 23 PDF byte for byte from the selected TeX at 17e9a8c8cc0aca3c79a9db6c408d322293ca2738, checked the build record and profile, compared the fourteen retained manuscript files and checked the new arithmetic within the limits of the linked record. The report distinguishes exact expansion, sampled row comparisons and the retained inputs left unread. It gives no whole-proof, protected gate or release approval."
 }

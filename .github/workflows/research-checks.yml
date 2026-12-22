@@ -184,6 +184,8 @@ jobs:
           python -B scripts/check_v18_table_binding.py --root . --report build/version18/current-table-binding.json
       - name: Check the Version 19 transformations, printed tables and decimal expression
         run: python -B research/version19/construction/check.py
+      - name: Reproduce Version 23 and its retained checks through Version 22
+        run: python -B research/version23/construction/check.py
       - run: python scripts/check_construction.py --report build/construction-checks.json
       - run: python -B docs/audit-history/issue3/replay_row_hash.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -196,6 +198,7 @@ jobs:
             build/v18-predecessor-transport.json
             build/version18/*.json
             build/version19/*.json
+            build/version23/*.json
 
   paper:
     name: Paper build
