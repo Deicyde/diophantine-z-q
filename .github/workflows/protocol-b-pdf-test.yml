@@ -8,6 +8,8 @@ on:
       - '.github/scripts/test_protocol_b_admission.py'
       - 'tests/protocol_b/**'
       - 'docs/research-review/lean-targets/**'
+      - 'qualitative/prepare.py'
+      - 'qualitative/audit/inputs.sha256'
   workflow_dispatch:
   schedule:
     - cron: '29 6 * * 1'

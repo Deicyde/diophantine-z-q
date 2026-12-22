@@ -1714,7 +1714,7 @@ jobs:
           OWNER_LEAN_LANE_ROOTS = (OWNER_LEAN_ROOT, OWNER_LEAN_IMPORT_ROOT)
           OWNER_LEAN_LANE_NAMES = 'qualitative/ or src/'
           # The only folders where a new identical copy leaves the required scope: the
-          # sources the package fetches from the pinned fork commit. A listed path
+          # two that the TAU line of qualitative/prepare.py names. A listed path
           # anywhere else under the import root keeps ordinary review.
           OWNER_LEAN_COPY_DIRS = ('src/ZInQBridge/TauCetiMW/', 'src/ZInQKernel/Contrib/TauCeti/')
           # Kept in a saved decision. A decision made under another rule is not reused.
@@ -2124,19 +2124,25 @@ jobs:
                       and item.get('filename', '').startswith(OWNER_LEAN_IMPORT_ROOT)}
 
 
-          def owner_lean_exact_sources(gh, head, files, list_sha256):
+          def owner_lean_exact_sources(gh, head, base, files, list_sha256):
               """Which files a pull request adds under the import root are byte for byte a listed source.
 
-              The result depends on the head commit and on which files the pull request
-              changes, so on head and base alone. Both are part of a record's identity
-              and neither can change, so a later reading of the record does not hash
-              again. It requires the stored summary instead. None when the pull request
-              changes no file there that still exists.
+              The paths GitHub lists as added or changed there must be exactly the
+              paths that differ between the base tree and the head tree, so a list
+              read while the pull request showed another head is refused. With that,
+              the result depends on head and base alone. Both are part of a record's
+              identity and neither can change, so a later reading of the record does
+              not hash again. It requires the stored summary instead. None when the
+              list names no file there that still exists.
               """
               changed = owner_lean_import_changed(files)
               paths = sorted(changed)
               if not paths:
                   return None
+              if len(paths) != sum(1 for item in files if item.get('status') != 'removed'
+                                   and item.get('filename', '').startswith(OWNER_LEAN_IMPORT_ROOT)):
+                  raise ValueError('Incomplete changed files for Lean evidence: a path under '
+                                   +OWNER_LEAN_IMPORT_ROOT+' is listed twice')
               try:
                   data = gh.blob(OWNER_LEAN_INPUT_LIST, head)
               except (ValueError, RequestError) as error:
@@ -2146,20 +2152,33 @@ jobs:
               if hashlib.sha256(data).hexdigest() != list_sha256:
                   raise ValueError('Lean evidence refused: the input list at this head is not the one the record pins')
               listed = owner_lean_list_records(data)
-              commit = gh.call('/git/commits/'+head)
-              if commit.get('sha') != head:
-                  raise ValueError('Unexpected commit for Lean evidence')
-              at_head = {item['path']: item
-                         for item in owner_lean_entries(gh, commit['tree']['sha'], (OWNER_LEAN_IMPORT_ROOT,))}
+
+              def files_at(commit_id):
+                  commit = gh.call('/git/commits/'+commit_id)
+                  if commit.get('sha') != commit_id:
+                      raise ValueError('Unexpected commit for Lean evidence')
+                  return {item['path']: item
+                          for item in owner_lean_entries(gh, commit['tree']['sha'], (OWNER_LEAN_IMPORT_ROOT,))
+                          if item.get('type') != 'tree'}
+
+              def identity(entry):
+                  return tuple((entry or {}).get(key) for key in ('type', 'mode', 'sha'))
+
+              at_head, at_base = files_at(head), files_at(base)
+              # The lane requires the base to be the default-branch tip with nothing
+              # behind, so the pull request's diff is the difference of these two trees.
+              if paths != sorted(path for path in at_head if identity(at_head[path]) != identity(at_base.get(path))):
+                  raise ValueError('Incomplete changed files for Lean evidence: the files listed under '
+                                   +OWNER_LEAN_IMPORT_ROOT+' are not the difference between the base and this head')
               exact, other = [], []
               for path in paths:
-                  entry = at_head.get(path)
-                  if entry is None:
-                      raise ValueError('Incomplete source tree for Lean evidence: '+path+' is not at this head')
-                  # A new regular file in a staging folder only. A rename, a copy or a
+                  entry = at_head[path]
+                  # A new regular file in a staging folder only: absent at the base, and
+                  # listed by GitHub as added with no earlier path. A rename, a copy or a
                   # replacement leaves an old path to explain. A link, a submodule, an
                   # executable or an oversized file is never a copy, whatever its bytes.
-                  if (changed[path].get('status') == 'added' and not changed[path].get('previous_filename')
+                  if (path not in at_base
+                          and changed[path].get('status') == 'added' and not changed[path].get('previous_filename')
                           and path.startswith(OWNER_LEAN_COPY_DIRS)
                           and path in listed and path.endswith('.lean')
                           and entry.get('type') == 'blob' and entry.get('mode') == '100644'
@@ -2364,7 +2383,7 @@ jobs:
               return ('New files under ' + ' and '.join(exact['folders']) + ' that the gate found byte-identical to '
                       'entries of that input list: ' + str(exact['files']) + ' (SHA-256 over their hash and path lines '
                       + exact['sha256'] + '). Other files that this pull request adds or changes under '
-                      + exact['root'] + ', which no evidence covers and which stay in ordinary review: '
+                      + exact['root'] + ', which no evidence covers and which this rule leaves to ordinary review: '
                       + str(exact['other_files']) + '. The bound build '
                       'inputs are not under ' + exact['root'] + ', so the attested build read nothing from that folder. ')
 
@@ -2410,14 +2429,18 @@ jobs:
               default branch or a changed registered statement each end the acceptance.
               Each raises OwnerLeanChanged. A request that GitHub refuses raises
               something else and decides nothing about the record. A reading that
-              comes back incomplete, such as a truncated listing or a spent read
-              budget, counts as a record that no longer holds, because the gate
-              cannot then show that it does.
+              comes back incomplete, such as a truncated listing, an incomplete list
+              of changed files or a spent read budget, counts as a record that no
+              longer holds, because the gate cannot then show that it does.
               """
               if files is None:
-                  files = gh.pages(f"/pulls/{pr['number']}/files")
+                  try:
+                      files = gh.pages(f"/pulls/{pr['number']}/files")
+                  except ValueError as error:
+                      raise OwnerLeanChanged('The changed files could not be listed in full; Lean evidence cannot be '
+                                             'read again. '+str(error)) from None
                   if len(files) != pr.get('changed_files'):
-                      raise ValueError('GitHub omitted changed files; Lean evidence cannot be read again')
+                      raise OwnerLeanChanged('GitHub omitted changed files; Lean evidence cannot be read again')
               if not owner_lean_touched(files):
                   if recorded:
                       raise OwnerLeanChanged('Lean evidence is recorded for a pull request that changes nothing under '
@@ -4677,6 +4700,12 @@ jobs:
               packet = reviewer.initial_packet or {}
               if packet.get('patches_deferred') and packet.get('merge_base') != pr['base']['sha']:
                   raise ValueError('Deferred merge-base context may be read through untracked web tools; cross-head reuse disabled on a diverged base')
+              if getattr(reviewer, 'withheld', None):
+                  # Which files are identical copies depends on the head's input list and
+                  # on file modes. The diff identity holds neither, and a copy has no
+                  # passage to follow, so this report stays with the head it was written at.
+                  raise ValueError('Identical copies under '+OWNER_LEAN_IMPORT_ROOT+' were outside this review\'s scope by '
+                                   'this head\'s sorting; cross-head reuse disabled')
               # Text dependencies follow the exact returned passage across line movement.
               # Binary dependencies and trusted policy inputs require whole-file equality.
               whole = set(reviewer.binary_dependencies)
@@ -5342,7 +5371,8 @@ jobs:
                       # candidate itself, after the cheaper stops above.
                       try:
                           state['owner_lean_evidence']['exact_sources'] = owner_lean_exact_sources(
-                              gh, pr['head']['sha'], files, state['owner_lean_evidence']['pins']['input_list_sha256'])
+                              gh, pr['head']['sha'], pr['base']['sha'], files,
+                              state['owner_lean_evidence']['pins']['input_list_sha256'])
                       except ValueError as error:
                           state.update(conclusion='action_required', summary=
                               'Lean review could not compare the changed files under src/ with the input list. '

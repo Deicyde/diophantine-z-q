@@ -29,6 +29,11 @@ theorems. A model review is not formal verification or a guarantee of correctnes
    necessary context with `read_file`. A patch absent from GitHub likewise does
    not mean the file is unchanged. The review scope and acceptance requirements
    do not shrink when a patch is deferred.
+   "Owner-attested Lean evidence" below states the one exception. The gate
+   sends no patch for a file that `reduced_scope` lists as an identical copy
+   under `src/`, whatever the packet's size. That file is outside the required
+   scope, so you need not fetch it. Its unsent patch is still not read
+   evidence.
    Hunk old-side ranges refer to the PR's merge base, while `read_file(base)`
    serves the pinned current base tip; new-side ranges refer to head. The tool
    accepts only head/base revisions. A deferred packet identifies the pinned
@@ -400,7 +405,8 @@ build read nothing from that folder. `lean_owner_evidence.exact_sources` says
 how the gate sorted the changed files there.
 
 - Each path under `src/` in `reduced_scope` is a file this pull request adds
-  under `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`. The
+  under `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`, at a
+  path where the base has no file. The
   gate read the file at this head as a regular Git blob, checked the blob ID
   of the bytes it received, and found their SHA-256 equal to the entry for
   the same path in

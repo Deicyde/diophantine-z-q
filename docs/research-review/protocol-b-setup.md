@@ -139,11 +139,12 @@ merge decision. Git entry modes are read at the pinned revision; links,
 submodules, missing entries and incomplete trees do not qualify. A refusal identifies its reason and allows a collaborator to
 request review explicitly.
 
-The mechanical stage also refuses any change under `qualitative/`, on either
-side of a rename, with the reason `lean_owner_evidence`. A path that is already
-protected, such as `qualitative/lean-toolchain`, keeps the reason
+The mechanical stage also refuses any change under `qualitative/` or `src/`,
+on either side of a rename, with the reason `lean_owner_evidence`. A path that
+is already protected, such as `qualitative/lean-toolchain`, keeps the reason
 `protected_path`. The hosted runners configured for this repository do not
-build that project, so an unattended request has no evidence to offer. The
+build the project under `qualitative/`, and a change under `src/` needs the
+same record, so an unattended request has no evidence to offer. The
 refusal comes before any allowance is reserved and before the triage call. See
 [Owner-attested Lean evidence](#owner-attested-lean-evidence).
 
@@ -1597,9 +1598,10 @@ reason. A new acceptance needs a valid record and a new review command.
 
 A request that GitHub refuses fails the run and decides nothing about the
 record. A reading that comes back incomplete is treated differently. After a
-truncated listing, a page limit or a spent read budget the gate cannot show
-that the record still holds, so it counts the record as one that no longer
-holds. A new review command recovers from that.
+truncated listing, a page limit, an incomplete list of changed files or a
+spent read budget the gate cannot show that the record still holds, so it
+counts the record as one that no longer holds. A new review command recovers
+from that.
 
 For an outside contributor's pull request the admission step reads through a
 client that sends only reads and counts them against a limit of 240. Whether
@@ -1637,20 +1639,25 @@ sorts every file that the pull request adds or changes under `src/`:
 
 1. It reads the input list at the head and requires its SHA-256 to be the
    record's input-list pin.
-2. It reads `src/` at the head as its own Git subtree. A changed file that a
-   complete listing does not show stops the review.
-3. A file is an identical copy when all of the following hold. The pull
-   request adds it as a new file with no earlier path. It is in
-   `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`. Those
-   are the two folders whose sources `qualitative/prepare.py` fetches from
-   the pinned fork commit.
+2. It reads `src/` at the head and at the base, each as its own Git subtree.
+   The files that differ between the two listings must be exactly the files
+   that GitHub lists as added or changed under `src/`, each of them once. Any
+   other list stops the review. That refuses a list that GitHub produced
+   while the pull request showed another head.
+3. A file is an identical copy when all of the following hold. The base has
+   no file at its path, and GitHub lists it as added with no earlier path.
+   It is in `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`.
+   Those are the two folders that the `TAU` line of `qualitative/prepare.py`
+   names. The recipe takes a listed source there from the pinned fork commit,
+   unless `qualitative/proof/` has a file at the same relative path.
    The list has an entry with the same path, spelled from `src/` on. The name
    ends in `.lean`. The listing shows a regular file, mode `100644`, of at
    most 4,000,000 bytes. The SHA-256 of the file's bytes is that entry's
    hash. The gate fetches the blob by its ID and checks that the bytes it
    received have that ID before it hashes them.
 4. Every other file counts as other. That covers a renamed, copied or
-   modified file, a file in any other folder under `src/` even when the list
+   modified file, a file at a path that the base already has, a file in any
+   other folder under `src/` even when the list
    names it, a path the list does not name, a file that is not Lean, a link,
    a submodule, an executable file, a larger file and a listed path with
    other bytes.
@@ -1671,13 +1678,16 @@ What the gate shows itself is that a file at the head and an entry of the
 list at the head have equal bytes. That the attested build used that source
 is part of the operator's attestation.
 
-The sorting depends only on the head commit and on the pull request's list
-of changed files, with the status GitHub gives each one. The lane requires
-the base to be the default-branch tip, so the head and the base fix both, and
-both are part of the record's identity. The gate therefore sorts the files
-once in a run, after the record and the other required checks have passed and
-before a review or an override goes on. It does not hash them again at the
-later readings listed above. A saved
+The sorting depends on the head commit, on the base commit and on the status
+GitHub gives each listed file. Step 2 ties the listed paths to the two
+commits. A status can only move a file from the identical copies to the other
+files, because the gate takes "new" from the base's listing. The lane
+requires the base to be the default-branch tip with nothing behind, so the
+difference between the two listings is the pull request's own change. Head
+and base are both part of the record's identity. The gate therefore sorts the
+files once in a run, after the record and the other required checks have
+passed and before a review or an override goes on. It does not hash them
+again at the later readings listed above. A saved
 decision keeps the name of the rule, `new-exact-copy/v1`, the two folders,
 the list's hash, the two counts and the SHA-256 over the copies'
 `hash  path` lines. It does not keep the paths.
@@ -1694,6 +1704,12 @@ The gate does not send the reviewers the inline patch of an identical copy.
 The file stays in the list of changed files with its metadata and hunk
 ranges, and a reviewer can still read it. Every other changed file keeps its
 patch, unless the whole packet is too large and all patches are deferred.
+
+The gate does not reuse a report from such a round at another head. Which
+files are identical copies depends on the head's input list and on file
+modes. The diff that binds a reused report holds neither, and an unsent copy
+leaves no passage to compare. After a push to a pull request with identical
+copies, both reviewers run again. Reuse at the same head is unchanged.
 
 If the files cannot be sorted, the check reads "Lean review could not compare
 the changed files under src/ with the input list", and no reviewer is called.
@@ -1803,7 +1819,8 @@ the identical copies under `src/`. `exact_sources` holds the rule, the two
 counts, the SHA-256 over the copies and the paths of the other files that the
 pull request adds or changes under `src/`. A
 report that the gate reuses from an earlier round was written with that
-round's record. Every record must name the same registered theorems and
+round's record, and a report from a round with identical copies is reused
+only at the same head. Every record must name the same registered theorems and
 statement files, which are fixed in the gate. The reviewers read
 the registered statement files and decide whether those state what the pull
 request claims. They compare the pull request's own statement file and
@@ -1878,3 +1895,6 @@ is not in the repository yet. Until it is, the fields mean what
 - The rule for identical copies covers new files in two folders. The list
   names 837 other paths under `src/`, and a copy of one of those keeps
   ordinary review. Widening the rule is a gate change with its own review.
+- The comparison of GitHub's list of changed files with the two commits
+  covers `src/` only. For every other folder the gate uses the list as
+  GitHub returned it.
