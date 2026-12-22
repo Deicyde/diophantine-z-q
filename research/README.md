@@ -12,7 +12,7 @@ The reorganization moved these paths here and kept every file byte for byte:
 | [construction/](construction/README.md) | `construction/` |
 | [degree8-original/](degree8-original/) | `degree8-original/` |
 | [handoff/](handoff/README.md) | `handoff/` |
-| [release-notes/](release-notes/) | the `CURRENT_*.md` notes of earlier editions and `SHA256SUMS` from the root; the current edition's note, such as `CURRENT_VERSION23.md`, stays at the root |
+| [release-notes/](release-notes/) | `SHA256SUMS` from the root; the `CURRENT_*.md` notes of every edition stay at the root, because their links are written from there |
 | [KERNEL_PLAN.md](KERNEL_PLAN.md) | `KERNEL_PLAN.md` |
 | [docs/](docs/) | eighteen notes, folders and records from `docs/` |
 | [version14/build-paper/](version14/build-paper/) | `build/paper/` |

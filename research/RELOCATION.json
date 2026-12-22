@@ -3,14 +3,6 @@
   "scope": "Physical paths only. Every relocated file keeps its bytes. Published manuscripts, release notes, historical records and archived workflows keep the paths they were written with; this map gives the current path of each file they name.",
   "prefixes": {
     "quartics/": "research/quartics/",
-    "CURRENT_214_REVIEW.md": "research/release-notes/CURRENT_214_REVIEW.md",
-    "CURRENT_214_REVISION3.md": "research/release-notes/CURRENT_214_REVISION3.md",
-    "CURRENT_VERSION17.md": "research/release-notes/CURRENT_VERSION17.md",
-    "CURRENT_VERSION18.md": "research/release-notes/CURRENT_VERSION18.md",
-    "CURRENT_VERSION19.md": "research/release-notes/CURRENT_VERSION19.md",
-    "CURRENT_VERSION20.md": "research/release-notes/CURRENT_VERSION20.md",
-    "CURRENT_VERSION21.md": "research/release-notes/CURRENT_VERSION21.md",
-    "CURRENT_VERSION22.md": "research/release-notes/CURRENT_VERSION22.md",
     "KERNEL_PLAN.md": "research/KERNEL_PLAN.md",
     "October 11 Manuscript/": "manuscripts/october-11-manuscript/",
     "SHA256SUMS": "research/release-notes/SHA256SUMS",
@@ -38,46 +30,6 @@
     "handoff/": "research/handoff/"
   },
   "files": {
-    "CURRENT_214_REVIEW.md": {
-      "bytes": 1260,
-      "path": "research/release-notes/CURRENT_214_REVIEW.md",
-      "sha256": "96454b4f9d5e42ce19d269fd29d4600948722c08ce3e71261a6a4aed94fa15aa"
-    },
-    "CURRENT_214_REVISION3.md": {
-      "bytes": 1343,
-      "path": "research/release-notes/CURRENT_214_REVISION3.md",
-      "sha256": "afa98310c4c2e170eb6c917fd35e6ba1c707cfcaba8b007f7ca214f1bc9dad7d"
-    },
-    "CURRENT_VERSION17.md": {
-      "bytes": 1069,
-      "path": "research/release-notes/CURRENT_VERSION17.md",
-      "sha256": "4dc5adf07389e13e23adbf35ca77e6ecfb11cd8e55a75d09ca1fddaa9066d24b"
-    },
-    "CURRENT_VERSION18.md": {
-      "bytes": 1700,
-      "path": "research/release-notes/CURRENT_VERSION18.md",
-      "sha256": "0ea60bfdc30a79ac9265893072434cc92c392e560df7caf96daf883a4ed9416c"
-    },
-    "CURRENT_VERSION19.md": {
-      "bytes": 1509,
-      "path": "research/release-notes/CURRENT_VERSION19.md",
-      "sha256": "a4c84baf2eb485d89708c6745c88e2720eca1a93700abb7e81b85e063bdd8f77"
-    },
-    "CURRENT_VERSION20.md": {
-      "bytes": 602,
-      "path": "research/release-notes/CURRENT_VERSION20.md",
-      "sha256": "1a720f7857ad2a8eecf3cabbbfe75b6ab71bf61fe2d1ea3360ba5d891fcc33fe"
-    },
-    "CURRENT_VERSION21.md": {
-      "bytes": 832,
-      "path": "research/release-notes/CURRENT_VERSION21.md",
-      "sha256": "a03d71be7e148b668f82e1dd1ccdae77711637f9c81879c2dd59c2c01c794042"
-    },
-    "CURRENT_VERSION22.md": {
-      "bytes": 905,
-      "path": "research/release-notes/CURRENT_VERSION22.md",
-      "sha256": "4af694bb6b75eef52133c35c3bf213d8e416b6fdc08bb62fc28504e682003400"
-    },
     "KERNEL_PLAN.md": {
       "bytes": 28976,
       "path": "research/KERNEL_PLAN.md",

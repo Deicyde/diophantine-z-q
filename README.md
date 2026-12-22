@@ -155,7 +155,7 @@ $$
 | Construction | Total variables, including input | Degree | Nonzero monomials | Coefficient magnitude |
 | --- | ---: | ---: | ---: | --- |
 | [Version 23](CURRENT_VERSION23.md), explicit decimal polynomial | 138 | 4 | 2,252 | Less than `2^413` |
-| [Version 22](research/release-notes/CURRENT_VERSION22.md), explicit decimal polynomial. The original integer-to-zero direction uses [Bhargava–Burungale, Theorem 2.3](https://arxiv.org/abs/2611.16130v2) | 175 | 4 | 3,196 | Less than `2^802` |
+| [Version 22](CURRENT_VERSION22.md), explicit decimal polynomial. The original integer-to-zero direction uses [Bhargava–Burungale, Theorem 2.3](https://arxiv.org/abs/2611.16130v2) | 175 | 4 | 3,196 | Less than `2^802` |
 | Version 21, explicit decimal polynomial | 229 | 4 | 3,312 | `149^30 < 2^217` |
 | Version 20, explicit decimal polynomial | 247 | 4 | 3,385 | Less than `2^73780` |
 | Version 19, fixed Busy Beaver specification | 195 | 4 | 2,956 | `149^(2*BB(2^1000)+2) < BB(2^2000)` |
