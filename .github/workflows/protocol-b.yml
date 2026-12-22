@@ -512,10 +512,10 @@ jobs:
               protected = sorted(path for path in outside_paths(files) if outside_protected(path))
               if protected:
                   return refuse('protected_path', ', '.join(protected))
-              # The configured hosted runners do not build this Lean project, so an unattended request has
-              # no evidence to offer. Stop before any reservation or triage call.
+              # The configured hosted runners build no Lean project from these folders, so an unattended
+              # request has no evidence to offer. Stop before any reservation or triage call.
               if owner_lean_touched(files):
-                  return refuse('lean_owner_evidence', 'A change under qualitative/ needs a repository admin\'s '
+                  return refuse('lean_owner_evidence', 'A change under qualitative/ or src/ needs a repository admin\'s '
                                 '/protocol-b lean-evidence record, then a collaborator\'s /protocol-b review')
               if not outside_complete_diff(files, pr['changed_files']):
                   return refuse('incomplete_diff', 'A complete textual diff is required for unattended review')
@@ -1697,14 +1697,31 @@ jobs:
           # Owner-attested Lean evidence: a second evidence source beside the kernel
           # workflow, for the Lean project under qualitative/, which no GitHub-hosted
           # runner can build. A repository admin posts one record of a build and an
-          # independent kernel check run outside GitHub. The gate checks what the API
-          # can establish. That the run happened and was isolated is the admin's
-          # attestation, and every summary that uses a record says so.
+          # independent kernel check run outside GitHub. The gate checks the record
+          # against what it reads from the repository. That the run happened and was
+          # isolated is the admin's attestation, and every summary that uses a record
+          # says so. A change under src/ is in the lane too, as OWNER_LEAN_IMPORT_ROOT says.
           OWNER_LEAN_SCHEMA = 'lean-evidence/v1'
           OWNER_LEAN_COMMAND = '/protocol-b lean-evidence'
           OWNER_LEAN_PROVENANCE = 'owner_attested_local'
           OWNER_LEAN_LIMIT = 48 * 1024
           OWNER_LEAN_ROOT = 'qualitative/'
+          # No build reads this root yet. Until a gate change makes it an input root, a
+          # changed file there is either a new file that is byte for byte a source in
+          # the package's input list, which the gate checks itself, or a file that no
+          # evidence covers.
+          OWNER_LEAN_IMPORT_ROOT = 'src/'
+          OWNER_LEAN_LANE_ROOTS = (OWNER_LEAN_ROOT, OWNER_LEAN_IMPORT_ROOT)
+          OWNER_LEAN_LANE_NAMES = 'qualitative/ or src/'
+          # The only folders where a new identical copy leaves the required scope: the
+          # sources the package fetches from the pinned fork commit. A listed path
+          # anywhere else under the import root keeps ordinary review.
+          OWNER_LEAN_COPY_DIRS = ('src/ZInQBridge/TauCetiMW/', 'src/ZInQKernel/Contrib/TauCeti/')
+          # Kept in a saved decision. A decision made under another rule is not reused.
+          OWNER_LEAN_COPY_RULE = 'new-exact-copy/v1'
+          # A listed source is far smaller. A larger file under the import root is not
+          # fetched and keeps ordinary review.
+          OWNER_LEAN_COPY_LIMIT = 4_000_000
           # Every folder the build reads. qualitative/prepare.py copies sources out of
           # the other three, so a record binds them too. The binding names every staged
           # input from these roots, which is more than the build compiles.
@@ -1749,13 +1766,14 @@ jobs:
               'The record is no evidence for the root project\'s own targets, and the files it binds are '
               'more than the files its build compiles.',
               'What each reviewer read is in that reviewer\'s report. The proof bodies of changed Lean '
-              'modules under qualitative/ and the source of pinned fetched libraries are outside the '
-              'required review scope.',
+              'modules under qualitative/, the content of new files under src/ that the gate found '
+              'byte-identical to a listed source, and the source of pinned fetched libraries are outside '
+              'the required review scope.',
               'Fetched inputs are accepted as pinned and unreviewed, and this record is the admin\'s '
               'acceptance of the pins it names.')
           OWNER_LEAN_REVIEW_INSTRUCTION = (
-              'This PR changes the Lean project under qualitative/, which the hosted runners configured '
-              'for this repository do not build. '
+              'This PR changes files under qualitative/ or src/. The hosted runners configured for this '
+              'repository build no Lean project from either folder. '
               'The trusted runtime supplies lean_owner_evidence: a record, posted by a repository admin, '
               'of a build and an independent kernel check run on the owner\'s machine. The gate has '
               'checked that the record reports a passed run, names exactly this head\'s build inputs '
@@ -1787,35 +1805,61 @@ jobs:
               'them as pinned and unreviewed, and the summary discloses that. Say which pinned sources '
               'you inspected. An uninspected pinned source that the record covers is neither a blocking '
               'finding nor unread required scope. Outside the required scope: the proof bodies of the '
-              'changed Lean modules under qualitative/ that reduced_scope lists, and the source of '
+              'changed Lean modules under qualitative/ that reduced_scope lists, the content of the '
+              'files under src/ that reduced_scope lists, and the source of '
               'pinned fetched libraries. Do not set scope_complete to false and do not list those in '
               'not_reviewed for that reason alone. The temporary rule to inspect every changed Lean '
               'hunk for execution and environment effects does not apply to the modules in '
               'reduced_scope, and it applies to every other changed Lean file. The record attests an '
               'offline unprivileged build on a staged tree that held exactly the bound files, and a '
-              'separate clean verifier that never held candidate code. A mathematical error in a '
+              'separate clean verifier that never held candidate code. '
+              'Files under src/: the bound files are not under src/, so the attested build read '
+              'nothing from that folder. lean_owner_evidence.exact_sources says how the gate sorted '
+              'the changed files there. Each path under src/ in reduced_scope is a file this PR adds '
+              'under src/ZInQBridge/TauCetiMW/ or src/ZInQKernel/Contrib/TauCeti/. The gate read the '
+              'file at this head as a regular Git blob, checked the blob id of the bytes it received, '
+              'and found their SHA-256 equal to the entry for the same path in '
+              'qualitative/audit/inputs.sha256 at this head. The hash of that list is the record\'s '
+              'input-list pin. The record states that the attested build checked every source it used '
+              'against the list, and the gate compared the record\'s count with the number of records '
+              'in the list. So each such file has the bytes of a source of the attested build, and its '
+              'content is outside the required scope. exact_sources.other lists every other file this '
+              'PR adds or changes under src/: a renamed, copied or modified file, a file in another '
+              'folder, and a file with other bytes. No evidence covers those, Lean or not. A file this '
+              'PR removes from src/ is in neither list. Review each of these in full under '
+              'the ordinary rules, proof bodies and execution effects included, and say in your report '
+              'that no build covers them. Request changes if the PR or its documents present a file '
+              'under src/ as built from that folder, or as read by a reviewer when it was not. The '
+              'inline patch of each identical copy is not sent, and an unsent patch is not read '
+              'evidence. If the '
+              'PR and its documents claim no theorem, say so in your report. Items (1) and (3) still '
+              'apply: read the registered statement files and check the axioms. Only the comparison '
+              'in item (2) then has nothing to compare. '
+              'A mathematical error in a '
               'statement, a statement that differs from the claim, an unlisted axiom or a defect in a '
               'file outside reduced_scope blocks as usual.'
           )
 
 
           def owner_lean_touched(files):
-              """A changed, removed or renamed file under the root needs a record for this head."""
-              return any(path.startswith(OWNER_LEAN_ROOT)
+              """A changed, removed or renamed file under a lane root needs a record for this head."""
+              return any(path.startswith(OWNER_LEAN_LANE_ROOTS)
                          for item in files
                          for path in (item.get('filename', ''), item.get('previous_filename', '')) if path)
 
 
-          def owner_lean_reduced_scope(files):
-              """The changed Lean modules whose proof bodies a record lets reviewers leave unread.
+          def owner_lean_reduced_scope(files, exact=None):
+              """The changed files whose content a record lets reviewers leave unread.
 
-              Only modules under the package root. A changed Lean file under any other
-              input root keeps ordinary review of every hunk.
+              Lean modules under the package root, and the files under the import root
+              that the gate found identical to a listed source. A changed Lean file
+              under any other input root keeps ordinary review of every hunk.
               """
-              return sorted(item['filename'] for item in files
-                            if item.get('status') != 'removed'
-                            and item.get('filename', '').startswith(OWNER_LEAN_ROOT)
-                            and item['filename'].endswith('.lean'))
+              modules = {item['filename'] for item in files
+                         if item.get('status') != 'removed'
+                         and item.get('filename', '').startswith(OWNER_LEAN_ROOT)
+                         and item['filename'].endswith('.lean')}
+              return sorted(modules | set((exact or {}).get('paths', ())))
 
 
           def parse_owner_lean_command(body):
@@ -1893,7 +1937,9 @@ jobs:
               recorded = value.get('pins')
               need(isinstance(recorded, dict), 'pins')
               for field, expected in pins.items():
-                  need(isinstance(expected, str) and expected != '' and recorded.get(field) == expected,
+                  # Four strings and the number of records in the input list.
+                  need(type(expected) in (str, int) and expected not in ('', 0)
+                       and type(recorded.get(field)) is type(expected) and recorded[field] == expected,
                        'pin differs from this head: '+field)
               need(digest(recorded.get('library_inventory_sha256')), 'library inventory')
               need(count(recorded.get('input_list_records')) and recorded['input_list_records'] > 0
@@ -1989,8 +2035,8 @@ jobs:
               return tree_id, owner_lean_binding(owner_lean_entries(gh, tree_id))
 
 
-          def owner_lean_entries(gh, tree_id):
-              """Complete listings of every input root at one commit tree.
+          def owner_lean_entries(gh, tree_id, roots=OWNER_LEAN_INPUT_ROOTS):
+              """Complete listings of every input root, or of the roots named, at one commit tree.
 
               Each root is read as its own subtree. A recursive listing of the whole
               repository is close to GitHub's size limit and would come back truncated.
@@ -2002,7 +2048,7 @@ jobs:
                   return tree['tree']
 
               entries = []
-              for root in OWNER_LEAN_INPUT_ROOTS:
+              for root in roots:
                   ident = tree_id
                   for part in root.rstrip('/').split('/'):
                       found = [item for item in listing(ident) if item.get('path') == part]
@@ -2028,13 +2074,148 @@ jobs:
                       raise ValueError('Lean evidence refused: this head has no readable '+path) from None
 
               pins = {field: read(path).decode('utf-8', 'replace').strip() for field, path in OWNER_LEAN_PIN_FILES.items()}
-              pins['input_list_sha256'] = hashlib.sha256(read(OWNER_LEAN_INPUT_LIST)).hexdigest()
+              listed = read(OWNER_LEAN_INPUT_LIST)
+              pins['input_list_sha256'] = hashlib.sha256(listed).hexdigest()
+              pins['input_list_records'] = len(owner_lean_list_records(listed))
               path, pattern = OWNER_LEAN_FORK_PIN
               found = re.findall(pattern, read(path).decode('utf-8', 'replace').replace('\r\n', '\n'), re.M)
               if len(found) != 1:
                   raise ValueError('Lean evidence refused: '+path+' at this head names no single fork commit')
               pins['fork_commit'] = found[0]
               return pins
+
+
+          def owner_lean_list_records(data):
+              """The records of an input list by path. Only the plain text format of sha256sum is read."""
+              refusal = 'Lean evidence refused: '+OWNER_LEAN_INPUT_LIST+' at this head is not a well-formed list'
+              try:
+                  text = data.decode('utf-8')
+              except UnicodeDecodeError:
+                  raise ValueError(refusal) from None
+              if not text.endswith('\n'):
+                  raise ValueError(refusal)
+              records = {}
+              for line in text[:-1].split('\n'):
+                  match = re.fullmatch(r'([0-9a-f]{64})  (\S[^\x00-\x1f\\]*)', line)
+                  if not match or match[2] in records:
+                      raise ValueError(refusal)
+                  records[match[2]] = match[1]
+              return records
+
+
+          def owner_lean_blob_sha256(gh, ident):
+              """SHA-256 of one Git blob, once the bytes received are shown to be that blob."""
+              value = gh.call('/git/blobs/'+ident)
+              try:
+                  if not isinstance(value, dict) or value.get('sha') != ident or value.get('encoding') != 'base64':
+                      raise ValueError
+                  data = base64.b64decode(value['content'], validate=False)
+              except (ValueError, KeyError, TypeError):
+                  raise ValueError('Incomplete blob for Lean evidence: '+ident) from None
+              if hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest() != ident:
+                  raise ValueError('Incomplete blob for Lean evidence: '+ident)
+              return hashlib.sha256(data).hexdigest()
+
+
+          def owner_lean_import_changed(files):
+              """The changed files under the import root that exist at the head, each with how it changed."""
+              return {item['filename']: item for item in files
+                      if item.get('status') != 'removed'
+                      and item.get('filename', '').startswith(OWNER_LEAN_IMPORT_ROOT)}
+
+
+          def owner_lean_exact_sources(gh, head, files, list_sha256):
+              """Which files a pull request adds under the import root are byte for byte a listed source.
+
+              The result depends on the head commit and on which files the pull request
+              changes, so on head and base alone. Both are part of a record's identity
+              and neither can change, so a later reading of the record does not hash
+              again. It requires the stored summary instead. None when the pull request
+              changes no file there that still exists.
+              """
+              changed = owner_lean_import_changed(files)
+              paths = sorted(changed)
+              if not paths:
+                  return None
+              try:
+                  data = gh.blob(OWNER_LEAN_INPUT_LIST, head)
+              except (ValueError, RequestError) as error:
+                  if isinstance(error, RequestError) and error.status != 404:
+                      raise
+                  raise ValueError('Lean evidence refused: this head has no readable '+OWNER_LEAN_INPUT_LIST) from None
+              if hashlib.sha256(data).hexdigest() != list_sha256:
+                  raise ValueError('Lean evidence refused: the input list at this head is not the one the record pins')
+              listed = owner_lean_list_records(data)
+              commit = gh.call('/git/commits/'+head)
+              if commit.get('sha') != head:
+                  raise ValueError('Unexpected commit for Lean evidence')
+              at_head = {item['path']: item
+                         for item in owner_lean_entries(gh, commit['tree']['sha'], (OWNER_LEAN_IMPORT_ROOT,))}
+              exact, other = [], []
+              for path in paths:
+                  entry = at_head.get(path)
+                  if entry is None:
+                      raise ValueError('Incomplete source tree for Lean evidence: '+path+' is not at this head')
+                  # A new regular file in a staging folder only. A rename, a copy or a
+                  # replacement leaves an old path to explain. A link, a submodule, an
+                  # executable or an oversized file is never a copy, whatever its bytes.
+                  if (changed[path].get('status') == 'added' and not changed[path].get('previous_filename')
+                          and path.startswith(OWNER_LEAN_COPY_DIRS)
+                          and path in listed and path.endswith('.lean')
+                          and entry.get('type') == 'blob' and entry.get('mode') == '100644'
+                          and type(entry.get('size')) is int and entry['size'] <= OWNER_LEAN_COPY_LIMIT
+                          and owner_lean_blob_sha256(gh, entry['sha']) == listed[path]):
+                      exact.append(path)
+                  else:
+                      other.append(path)
+              lines = ''.join(f'{listed[path]}  {path}\n' for path in exact).encode()
+              return {'rule': OWNER_LEAN_COPY_RULE, 'root': OWNER_LEAN_IMPORT_ROOT, 'folders': list(OWNER_LEAN_COPY_DIRS),
+                      'list': OWNER_LEAN_INPUT_LIST, 'list_sha256': list_sha256,
+                      'files': len(exact), 'sha256': hashlib.sha256(lines).hexdigest(),
+                      'other_files': len(other), 'paths': exact, 'other': other}
+
+
+          def owner_lean_exact_summary(exact):
+              """What a saved decision keeps of that sorting: the rule, counts and hashes, no paths."""
+              if not exact:
+                  return None
+              return {key: exact.get(key) for key in ('rule', 'root', 'folders', 'list', 'list_sha256', 'files',
+                                                      'sha256', 'other_files')}
+
+
+          def owner_lean_exact_recorded(files, recorded, pins):
+              """A decision is reused only with the summary of the sorting it was made on.
+
+              The files are not hashed again, so nothing here is inferred from the
+              record's identity alone. The summary must be there, be made under the
+              current rule on the list this head pins, and count every changed file
+              under the import root.
+              """
+              changed = owner_lean_import_changed(files)
+              stored = recorded.get('exact_sources')
+              if not changed:
+                  if stored:
+                      raise OwnerLeanChanged('This acceptance records a comparison of files under src/ that this pull '
+                                             'request does not change')
+                  return
+              if (not isinstance(stored, dict) or stored.get('rule') != OWNER_LEAN_COPY_RULE
+                      or stored.get('folders') != list(OWNER_LEAN_COPY_DIRS)
+                      or stored.get('list_sha256') != pins['input_list_sha256']
+                      or type(stored.get('files')) is not int or type(stored.get('other_files')) is not int
+                      or min(stored['files'], stored['other_files']) < 0
+                      or stored['files'] + stored['other_files'] != len(changed)):
+                  raise OwnerLeanChanged('This acceptance does not record a comparison of the changed files under src/ '
+                                         'with the input list under the current rule')
+
+
+          def owner_lean_reviewer_view(evidence, files):
+              """What each reviewer receives: the record, the reduced scope and how src/ was sorted."""
+              exact = evidence.get('exact_sources')
+              view = {**evidence, 'reduced_scope': owner_lean_reduced_scope(files, exact)}
+              if exact:
+                  # The identical copies are in reduced_scope already.
+                  view['exact_sources'] = {**owner_lean_exact_summary(exact), 'other': exact['other']}
+              return view
 
 
           def owner_lean_targets_current(gh, base):
@@ -2150,6 +2331,7 @@ jobs:
               if not evidence:
                   return None
               return {**owner_lean_identity(evidence), 'comment_url': evidence.get('comment_url'),
+                      'exact_sources': owner_lean_exact_summary(evidence.get('exact_sources')),
                       'limits': list(OWNER_LEAN_LIMITS)}
 
 
@@ -2166,7 +2348,20 @@ jobs:
                       + ', input list ' + evidence['pins']['input_list_sha256'] + ') and the registered statements of '
                       + ', '.join(evidence['theorems']) + '. The record names its checker (con-leche, SHA-256 '
                       + evidence['tools_sha256']['con-leche'] + ') and the clean verifier\'s Mathlib commit '
-                      + evidence['clean_mathlib_commit'] + '. ' + ' '.join(OWNER_LEAN_LIMITS))
+                      + evidence['clean_mathlib_commit'] + '. ' + owner_lean_exact_said(evidence.get('exact_sources'))
+                      + ' '.join(OWNER_LEAN_LIMITS))
+
+
+          def owner_lean_exact_said(exact):
+              """The sentences a decision adds when the pull request changes files under the import root."""
+              if not exact:
+                  return ''
+              return ('New files under ' + ' and '.join(exact['folders']) + ' that the gate found byte-identical to '
+                      'entries of that input list: ' + str(exact['files']) + ' (SHA-256 over their hash and path lines '
+                      + exact['sha256'] + '). Other files that this pull request adds or changes under '
+                      + exact['root'] + ', which no evidence covers and which stay in ordinary review: '
+                      + str(exact['other_files']) + '. The bound build '
+                      'inputs are not under ' + exact['root'] + ', so the attested build read nothing from that folder. ')
 
 
           class OwnerLeanChanged(ValueError):
@@ -2208,8 +2403,11 @@ jobs:
               main, and on an outside contributor's, in outside_existing_attempt.
               A newer admin record, an edit, a deletion, a lost admin role, a moved
               default branch or a changed registered statement each end the acceptance.
-              Each raises OwnerLeanChanged. A failure to read GitHub raises something
-              else, and decides nothing about the record.
+              Each raises OwnerLeanChanged. A request that GitHub refuses raises
+              something else and decides nothing about the record. A reading that
+              comes back incomplete, such as a truncated listing or a spent read
+              budget, counts as a record that no longer holds, because the gate
+              cannot then show that it does.
               """
               if files is None:
                   files = gh.pages(f"/pulls/{pr['number']}/files")
@@ -2217,10 +2415,11 @@ jobs:
                       raise ValueError('GitHub omitted changed files; Lean evidence cannot be read again')
               if not owner_lean_touched(files):
                   if recorded:
-                      raise OwnerLeanChanged('Lean evidence is recorded for a pull request that does not change '+OWNER_LEAN_ROOT)
+                      raise OwnerLeanChanged('Lean evidence is recorded for a pull request that changes nothing under '
+                                             +OWNER_LEAN_LANE_NAMES)
                   return None
               if not recorded:
-                  raise OwnerLeanChanged('This acceptance records no Lean evidence for a change under '+OWNER_LEAN_ROOT)
+                  raise OwnerLeanChanged('This acceptance records no Lean evidence for a change under '+OWNER_LEAN_LANE_NAMES)
               try:
                   fresh = owner_lean_evidence(gh, pr, gh.pages(f"/issues/{pr['number']}/comments"))
               except ValueError as error:
@@ -2228,6 +2427,7 @@ jobs:
               if owner_lean_identity(fresh) != owner_lean_identity(recorded):
                   raise OwnerLeanChanged('The Lean evidence this acceptance used no longer holds. '
                                          'The newest admin record is another one')
+              owner_lean_exact_recorded(files, recorded, fresh['pins'])
               return fresh
 
 
@@ -3300,6 +3500,8 @@ jobs:
                   self.binary_dependencies = set()
                   self.ci_jobs, self.table_coverage = {}, []
                   self.initial_files = files
+                  # Paths whose inline patch is deferred whatever the packet's size.
+                  self.withheld = set()
                   self.initial_packet = None
                   self.original_files_digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
                   self.input = {"repository": gh.repo, "pull_request": pr["number"], "head": pr["head"]["sha"],
@@ -3459,27 +3661,43 @@ jobs:
                   raise ValueError("Unknown tool")
 
               def prepare_initial_input(self):
-                  """Defer oversized inline patches; never omit a changed file or prior turn."""
+                  """Defer oversized inline patches; never omit a changed file or prior turn.
+
+                  The inline patch of a path in self.withheld is deferred first, whatever
+                  the size. The owner lane names there the files under src/ that the
+                  gate found identical to a listed source. A deferred patch of either
+                  kind was not displayed, so it is not read evidence.
+                  """
+                  omitted = []
+
+                  def deferred(original, note):
+                      item = {k: v for k, v in original.items() if k != 'patch'}
+                      if 'patch' in original:
+                          omitted.append(original['filename'])
+                          item['patch_omitted'] = note
+                          item['patch_hunks'] = re.findall(r'^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@', original['patch'], re.M)
+                      return item
+
+                  if any('patch' in item and item.get('filename') in self.withheld for item in self.input['files']):
+                      # Short, because it is repeated for every copy.
+                      files = [deferred(item, 'Not sent. Identical copy of a listed source, outside the required scope. '
+                                        'Not read evidence.')
+                               if item.get('filename') in self.withheld else item for item in self.input['files']]
+                      self.input['files'] = files
+                      self.initial_files = files
                   conversation = [{"role": "user", "content": json.dumps(self.input)}]
                   before = context_estimate(self.family, self.instructions, conversation)
                   limit = CONTEXT_TOKEN_BUDGET - RECOVERY_TOKEN_RESERVE - REVIEWER_OUTPUT_RESERVE
-                  omitted = []
                   if before['estimated_total'] > limit:
-                      files = []
-                      for original in self.input['files']:
-                          item = {k: v for k, v in original.items() if k != 'patch'}
-                          if 'patch' in original:
-                              omitted.append(original['filename'])
-                              item['patch_omitted'] = ('Deferred from the initial packet. Old hunk ranges refer to the PR merge base, '
-                                  'not necessarily the base tip served by read_file(base); new ranges refer to head. '
-                                  'Read affected sources and verify old-side identity before judging. If base has diverged '
-                                  'and the removed text cannot be verified, report the limitation; do not assume ranges match.')
-                              item['patch_hunks'] = re.findall(r'^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@', original['patch'], re.M)
-                          files.append(item)
+                      files = [deferred(item, 'Deferred from the initial packet. Old hunk ranges refer to the PR merge base, '
+                                        'not necessarily the base tip served by read_file(base); new ranges refer to head. '
+                                        'Read affected sources and verify old-side identity before judging. If base has diverged '
+                                        'and the removed text cannot be verified, report the limitation; do not assume ranges match.')
+                               for item in self.input['files']]
                       self.input['files'] = files
                       self.initial_files = files
-                      if omitted:
-                          self.input['merge_base'] = reuse_refs(self.gh, self.pr, True)['merge_base']
+                  if omitted:
+                      self.input['merge_base'] = reuse_refs(self.gh, self.pr, True)['merge_base']
                   conversation = [{"role": "user", "content": json.dumps(self.input)}]
                   after = context_estimate(self.family, self.instructions, conversation)
                   self.initial_packet = {
@@ -5115,6 +5333,17 @@ jobs:
                               'that an accepted pull request merges at once. No model was called.')
                           record('decision.json', state)
                           return
+                      # Sort the changed files under the import root. The gate reads each
+                      # candidate itself, after the cheaper stops above.
+                      try:
+                          state['owner_lean_evidence']['exact_sources'] = owner_lean_exact_sources(
+                              gh, pr['head']['sha'], files, state['owner_lean_evidence']['pins']['input_list_sha256'])
+                      except ValueError as error:
+                          state.update(conclusion='action_required', summary=
+                              'Lean review could not compare the changed files under src/ with the input list. '
+                              'No model was called. '+str(error))
+                          record('decision.json', state)
+                          return
 
                   # Even missing patches remain listed so both reviewers must fetch sources.
                   declaration = "No mathematical content changed." in (pr.get("body") or "")
@@ -5268,8 +5497,10 @@ jobs:
                                   reviewer.instructions += '\n\n' + LEAN_REVIEW_INSTRUCTION
                           if state.get('owner_lean_evidence'):
                               for reviewer in reviewers.values():
-                                  reviewer.input['lean_owner_evidence'] = {
-                                      **state['owner_lean_evidence'], 'reduced_scope': owner_lean_reduced_scope(files)}
+                                  reviewer.input['lean_owner_evidence'] = owner_lean_reviewer_view(
+                                      state['owner_lean_evidence'], files)
+                                  # The text of an identical copy is outside the required scope, so it is not sent.
+                                  reviewer.withheld = set((state['owner_lean_evidence'].get('exact_sources') or {}).get('paths', ()))
                                   reviewer.instructions += '\n\n' + OWNER_LEAN_REVIEW_INSTRUCTION
                           for family, previous in supplements.items():
                               reviewers[family].input['retained_acceptance'] = previous
