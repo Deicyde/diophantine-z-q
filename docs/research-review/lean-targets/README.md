@@ -28,8 +28,10 @@ theorem is therefore fixed by these files and Mathlib.
 
 `OWNER_LEAN_TARGETS` in `.github/workflows/protocol-b.yml` pins the SHA-256 of
 every file. A record must name exactly the registered theorems and exactly
-these hashes. `tests/protocol_b/test_owner_lean_evidence.py` fails when a pin
-and a file differ.
+these hashes. Each time the gate reads a record it also hashes these files on
+the default branch, and it refuses the record if a file differs from its pin.
+`tests/protocol_b/test_owner_lean_evidence.py` fails when a pin and a file
+differ, and a pull request that changes a file here runs that test.
 
 Both reviewers read these files in every review that uses a record, and decide
 whether they state what the pull request claims.

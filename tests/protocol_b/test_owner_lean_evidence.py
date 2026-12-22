@@ -10,7 +10,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import Mock, patch
 
-from test_gate import gate, FakeGH, FakeApp, HEAD, BASE, changed, comment, envelope, report, report_comment, run_pipeline, workflow
+from test_gate import gate, FakeGH, FakeApp, APP_ID, HEAD, BASE, changed, comment, envelope, report, report_comment, run_pipeline, workflow
 import test_outside_runtime as outside_runtime
 from test_outside_admission import candidate, response
 from test_outside_screen import NOW, file as outside_file, pr as outside_pr
@@ -24,6 +24,12 @@ PIN_BLOBS = {'qualitative/openai-math.rev': b'c' * 40 + b'\n',
              'qualitative/prepare.py': b'FORK = "https://example.invalid/fork.git"\nREV = "' + b'f' * 40 + b'"\n'}
 PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1', 'fork_commit': 'f' * 40,
         'input_list_sha256': hashlib.sha256(PIN_BLOBS['qualitative/audit/inputs.sha256']).hexdigest()}
+# The registered statement files as the default branch holds them.
+TARGET_BLOBS = {gate.OWNER_LEAN_TARGET_DIR + target['directory'] + '/' + name:
+                (ROOT / gate.OWNER_LEAN_TARGET_DIR / target['directory'] / name).read_bytes()
+                for target in gate.OWNER_LEAN_TARGETS.values() for name in target['files']}
+TOOLS = {'con-leche': '7' * 64, 'lean': '8' * 64, 'lean4export': 'a' * 64}
+MATHLIB = 'd' * 40
 
 
 def blob(path, sha='9' * 40, mode='100644'):
@@ -50,16 +56,18 @@ def edited(path, **changes):
 
 
 def record(binding=None, **changes):
+    binding = binding or gate.owner_lean_binding(tree())
     value = {
         'schema': 'lean-evidence/v1', 'status': 'passed', 'provenance': 'owner_attested_local',
         'pull_request': 1, 'built_commit': HEAD, 'built_tree': TREE_HEAD, 'base_at_run': BASE,
-        'input_binding': binding or gate.owner_lean_binding(tree()),
+        'input_binding': binding,
         'pins': dict(PINS, library_inventory_sha256='2' * 64, input_list_records=1380,
                      own_source_check_verified=1380),
         'build': {'lake_exit_code': 0, 'error_lines': 0, 'sorry_lines': 0, 'library_modules_rebuilt': 0,
                   'dependency_tree_differences': 0, 'dependency_tree_entries_same': 667208,
                   'patched_package_files': {'matched': 761, 'missing': 0, 'changed': 0},
-                  'jobs': 26464, 'project_modules_built': 1375},
+                  'jobs': 26464, 'project_modules_built': 1375,
+                  'staged_tree': {'files': binding['files'], 'sha256': binding['sha256']}},
         'theorems': [{
             'name': NAME, 'statement_files_sha256': dict(gate.OWNER_LEAN_TARGETS[NAME]['files']),
             'axioms_printed_by_build': ['propext', 'Classical.choice', 'Quot.sound'],
@@ -77,7 +85,9 @@ def record(binding=None, **changes):
         'isolation': {'build_network': 'net=unreachable', 'build_uid': 1001,
                       'toolchain_unchanged_and_root_owned': 'yes',
                       'clean_guest_wall_check_before': {'pass': 12, 'fail': 0},
-                      'clean_guest_wall_check_after': {'pass': 12, 'fail': 0}},
+                      'clean_guest_wall_check_after': {'pass': 12, 'fail': 0},
+                      'clean_mathlib_commit': MATHLIB},
+        'tools_sha256': dict(TOOLS),
         'log_lists_sha256': {'build.sha256': '5' * 64, 'verify.sha256': '6' * 64}}
     value.update(changes)
     return value
@@ -103,7 +113,17 @@ class OwnerGH(FakeGH):
         self.pr['changed_files'] = len(self.files)
         self.trees = {HEAD: (TREE_HEAD, tree())}
         self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
-        self.blobs = dict(PIN_BLOBS)
+        self.blobs, self.blob_reads = {**PIN_BLOBS, **TARGET_BLOBS}, []
+        # Every required check but the review check itself has passed on this head.
+        self.check_runs = [{'id': i, 'name': name, 'head_sha': HEAD, 'status': 'completed',
+                            'conclusion': 'success', 'app': {'id': 15368}}
+                           for i, name in enumerate(sorted(self.required - {gate.CHECK}), 1)]
+
+    def review_check_passed(self):
+        """What GitHub shows once the App check is green, for a merge in live mode."""
+        self.check_runs.append({'id': 900, 'name': gate.CHECK, 'head_sha': HEAD, 'status': 'completed',
+                                'conclusion': 'success', 'app': {'id': APP_ID}})
+        return self
 
     @staticmethod
     def folder_id(tree_id, folder):
@@ -128,6 +148,7 @@ class OwnerGH(FakeGH):
         return self.files if path.endswith('/files') else super().pages(path)
 
     def blob(self, path, ref):
+        self.blob_reads.append((path, ref))
         if path in self.missing:
             # The real client turns a 404 into this ValueError.
             raise ValueError(f'File {path!r} was not found at commit {ref} (HTTP 404).')
@@ -315,6 +336,37 @@ class Record(unittest.TestCase):
         self.refused(lambda r: r['build']['patched_package_files'].update(missing=False), 'build: patched package files')
         self.refused(lambda r: r['build'].update(project_modules_built=0), 'build: project_modules_built')
 
+    def test_the_staged_tree_must_be_exactly_the_bound_files(self):
+        self.refused(lambda r: r['build'].pop('staged_tree'), 'build: the staged tree is not exactly the bound inputs')
+        self.refused(lambda r: r['build']['staged_tree'].update(sha256='0' * 64), 'build: the staged tree')
+        self.refused(lambda r: r['build'].update(staged_tree=r['input_binding']), 'build: the staged tree')
+
+    def test_a_build_that_could_read_a_left_out_document_is_refused(self):
+        # A module may read qualitative/README.md while it elaborates. The
+        # binding leaves that file out, so the folder that was built must not
+        # have held it. Here the build ran on all four roots as checked out.
+        with patch.object(gate, 'OWNER_LEAN_NOT_INPUTS', ()):
+            whole = gate.owner_lean_binding(tree())
+        self.assertEqual(whole['files'], gate.owner_lean_binding(tree())['files'] + 4)
+        self.refused(lambda r: r['build'].update(staged_tree={'files': whole['files'], 'sha256': whole['sha256']}),
+                     'build: the staged tree is not exactly the bound inputs')
+        # The same count with one left-out document in place of a bound file.
+        swapped = gate.owner_lean_binding([e for e in tree() if e['path'] != 'ZInQKernel/Model/A.lean']
+                                          + [blob('qualitative/proof/README.lean')])
+        self.assertEqual(swapped['files'], gate.owner_lean_binding(tree())['files'])
+        self.refused(lambda r: r['build'].update(staged_tree={'files': swapped['files'], 'sha256': swapped['sha256']}),
+                     'build: the staged tree is not exactly the bound inputs')
+
+    def test_tools_and_the_clean_verifier_are_named(self):
+        self.refused(lambda r: r.pop('tools_sha256'), 'tool hashes')
+        self.refused(lambda r: r['tools_sha256'].pop('con-leche'), 'tool hashes')
+        self.refused(lambda r: r['tools_sha256'].update(lean='abc'), 'tool hashes')
+        self.refused(lambda r: r['isolation'].pop('clean_mathlib_commit'), 'isolation: clean verifier Mathlib commit')
+        self.refused(lambda r: r['isolation'].update(clean_mathlib_commit='main'), 'isolation: clean verifier Mathlib commit')
+        value = record()
+        value['tools_sha256']['lake'] = 'b' * 64
+        self.check(value)
+
     def test_theorems(self):
         first = lambda r: r['theorems'][0]
         self.refused(lambda r: r.update(theorems=[]), 'theorem list')
@@ -362,6 +414,7 @@ class Evidence(unittest.TestCase):
         self.assertEqual((got['built_commit'], got['base_at_run'], got['pins']), (HEAD, BASE, PINS))
         self.assertEqual(got['input_binding'], gate.owner_lean_binding(tree()))
         self.assertEqual(got['theorems'], [NAME])
+        self.assertEqual((got['tools_sha256'], got['clean_mathlib_commit']), (TOOLS, MATHLIB))
         self.assertEqual(got['record_sha256'], hashlib.sha256(json.dumps(record(), sort_keys=True).encode()).hexdigest())
         # One listing of the commit's top folder per root, one per folder on the way down, one subtree each.
         self.assertEqual(len(gh.tree_reads), 10)
@@ -383,13 +436,46 @@ class Evidence(unittest.TestCase):
 
     def test_no_record_and_records_without_authority(self):
         for comments in ([], [comment('/protocol-b review', 'owner')], [posted(user='author')],
-                         [dict(posted(), updated_at='later')], [dict(posted(), _lastEditedAt='now')],
+                         [dict(posted(user='author'), updated_at='later')],
                          [dict(posted(), user={'login': 'owner', 'type': 'Bot'})], [dict(posted(), user=None)],
                          [dict(posted(), body=None)]):
             gh = OwnerGH()
             gh.comments = comments
             with self.assertRaisesRegex(ValueError, 'No repository admin has posted'):
                 self.read(gh)
+
+    def test_an_edited_admin_record_is_refused_and_no_older_one_stands_in(self):
+        for change in ({'updated_at': 'later'}, {'_lastEditedAt': 'now'}, {'_editor': {'login': 'owner'}}):
+            with self.subTest(change=change):
+                gh = OwnerGH()
+                gh.comments = [dict(posted(), **change)]
+                with self.assertRaisesRegex(ValueError, 'the newest admin record was edited'):
+                    self.read(gh)
+                # What the edited record said at first is unknown. An older pass does not apply.
+                gh.comments = [posted(), dict(posted(record(status='failed'), ident=32), **change)]
+                with self.assertRaisesRegex(ValueError, 'the newest admin record was edited'):
+                    self.read(gh)
+                gh.comments.append(posted(record(note='rebuilt'), ident=33))
+                self.assertEqual(self.read(gh)['comment'], 33)
+
+    def test_the_registered_statement_files_are_hashed_on_the_default_branch(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        self.read(gh)
+        self.assertEqual({(path, BASE) for path in TARGET_BLOBS}, {r for r in gh.blob_reads if r[0] in TARGET_BLOBS})
+        self.assertTrue(all(ref == HEAD for path, ref in gh.blob_reads if path not in TARGET_BLOBS))
+        for path in TARGET_BLOBS:
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            gh.blobs[path] = gh.blobs[path] + b'-- a later edit\n'
+            with self.subTest(path=path), self.assertRaisesRegex(
+                    ValueError, path + ' on the default branch is not the registered statement file'):
+                self.read(gh)
+            gh = OwnerGH()
+            gh.comments, gh.missing = [posted()], {path}
+            with self.subTest(missing=path), self.assertRaisesRegex(ValueError, 'is not the registered statement file'):
+                self.read(gh)
+            self.assertEqual(gh.tree_reads, [])
 
     def test_another_writer_can_neither_mask_nor_block_the_admin_record(self):
         gh = OwnerGH()
@@ -601,6 +687,8 @@ class Lane(unittest.TestCase):
             self.assertIn('owner-attested evidence', reviewer.instructions)
             self.assertIn('registered statement file', reviewer.instructions)
             self.assertIn('Do not set scope_complete to false', reviewer.instructions)
+            self.assertEqual(reviewer.input['lean_owner_evidence']['reduced_scope'],
+                             ['qualitative/proof/HeightBound.lean'])
             self.assertNotIn('EVERY changed Lean hunk', reviewer.instructions)
             self.assertNotIn('lean_kernel_evidence', reviewer.input)
             # The record is an ordinary comment, so a reviewer covers it by reading the discussion.
@@ -615,6 +703,11 @@ class Lane(unittest.TestCase):
         self.assertEqual(state['review_profile']['name'], 'full')
         self.assertEqual(app.final['conclusion'], 'success')
         summary = app.final['output']['summary']
+        self.assertNotIn('Proof modules were kernel-checked', summary)
+        for limit in gate.OWNER_LEAN_LIMITS:
+            self.assertIn(limit, summary)
+        self.assertIn('con-leche, SHA-256 ' + TOOLS['con-leche'], summary)
+        self.assertIn("the clean verifier's Mathlib commit " + MATHLIB, summary)
         for text in ('an owner-attested local build, not a hosted CI run', 'Admin owner posted the record',
                      'issuecomment-31', 'The gate cannot check that the run happened or was isolated',
                      'accepted as pinned and unreviewed', NAME, 'library ' + 'c' * 40, 'fork ' + 'f' * 40,
@@ -626,6 +719,8 @@ class Lane(unittest.TestCase):
         self.assertEqual((stored['attested_head'], stored['base_at_run'], stored['pins']), (HEAD, BASE, PINS))
         self.assertEqual(stored['input_binding'], gate.owner_lean_binding(tree()))
         self.assertNotIn('record', stored)
+        self.assertEqual(stored['limits'], list(gate.OWNER_LEAN_LIMITS))
+        self.assertEqual((stored['tools_sha256'], stored['clean_mathlib_commit']), (TOOLS, MATHLIB))
 
     def test_the_record_is_discussion_that_a_review_must_cover(self):
         gh = OwnerGH()
@@ -655,15 +750,370 @@ class Lane(unittest.TestCase):
                 if ready:
                     self.assertEqual(errors, [])
                     self.assertIn('an owner-attested local build', app.final['output']['summary'])
+                    said = [p['body'] for p in gh.posts if p['body'].startswith('Accepted by collaborator override')]
+                    self.assertEqual(len(said), 1)
+                    self.assertIn(gate.owner_lean_disclosure(state['owner_lean_evidence']), said[0])
                 else:
                     self.assertIn('awaits owner-attested build evidence', state['summary'])
 
     def test_the_instruction_names_what_stays_in_scope(self):
         text = gate.OWNER_LEAN_REVIEW_INSTRUCTION
         for phrase in ('never as a hosted CI', 'docs/research-review/lean-targets/', 'Check the axioms',
-                       'every changed file that is not a Lean module', 'accepts them as pinned and unreviewed',
-                       'blocks as usual'):
+                       'every changed file that is not listed in lean_owner_evidence.reduced_scope',
+                       'every changed file under lean/ZInQ/, ThirdParty/GreenTao/ and ZInQKernel/, Lean modules included',
+                       'proof bodies too, and inspect it for execution and environment effects',
+                       'is no evidence for the root project', 'more than that build compiles',
+                       'Other declarations in the built modules were only compiled',
+                       'changed Lean modules under qualitative/ that reduced_scope lists',
+                       'it applies to every other changed Lean file',
+                       'accepts them as pinned and unreviewed', 'blocks as usual'):
             self.assertIn(phrase, text)
+        for phrase in ('modules that the record covers', 'modules built under this evidence',
+                       'which no GitHub-hosted job builds'):
+            self.assertNotIn(phrase, text)
+
+    def test_only_changed_lean_modules_under_the_package_root_get_reduced_scope(self):
+        files = [changed('qualitative/proof/HeightBound.lean'), changed('qualitative/comparator/challenge.lean'),
+                 changed('qualitative/proof/Old.lean', status='removed'), changed('qualitative/prepare.py'),
+                 changed('qualitative/README.md'), changed('qualitative/lakefile.toml'),
+                 changed('lean/ZInQ/Basic.lean'), changed('ThirdParty/GreenTao/Submission.lean'),
+                 changed('ZInQKernel/Model/A.lean'), changed('docs/research-review/lean-targets/x/A.lean'),
+                 changed('qualitative/proof/Moved.lean', previous_filename='lean/ZInQ/Moved.lean', status='renamed')]
+        self.assertEqual(gate.owner_lean_reduced_scope(files),
+                         ['qualitative/comparator/challenge.lean', 'qualitative/proof/HeightBound.lean',
+                          'qualitative/proof/Moved.lean'])
+        gh = OwnerGH(files=[changed('qualitative/proof/HeightBound.lean'), changed('lean/ZInQ/Basic.lean')])
+        gh.comments = [posted()]
+        seen = []
+
+        def provider(reviewer):
+            seen.append(reviewer.input['lean_owner_evidence']['reduced_scope'])
+            reviewer.history_read = True
+            return report()
+
+        _, app, errors, state = run_pipeline(gh, provider=provider)
+        self.assertEqual((errors, seen), ([], [['qualitative/proof/HeightBound.lean']] * 2))
+        # A mixed pull request is not the Lean profile, so nothing shortens its ordinary review.
+        self.assertEqual(state['review_profile']['name'], 'full')
+
+    def test_no_model_is_called_until_the_other_required_checks_have_passed(self):
+        for status, conclusion in (('in_progress', None), ('queued', None)):
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            gh.check_runs[0].update(status=status, conclusion=conclusion)
+            provider = Mock(side_effect=AssertionError('No review before the checks'))
+            with self.subTest(status=status), patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+                _, app, _, state = run_pipeline(gh, provider=provider)
+                provider.assert_not_called()
+                self.assertEqual(app.final['conclusion'], 'action_required')
+                self.assertIn('waits until every other required check has passed', state['summary'])
+                self.assertIn('No model was called', state['summary'])
+                self.assertEqual((state.get('paid_rounds'), gh.merge_requests), (0, []))
+
+
+def accepted(gh, **extra):
+    """The saved decision of a review that accepted this head on the record now posted."""
+    evidence = gate.owner_lean_evidence(gh, gh.pr, gh.comments)
+    reports = {family: envelope(family) for family in gate.MODELS}
+    digest = gate.passage_digest(sorted(gate.history_coverage(gate.history(gh, gh.pr)[0])))
+    for item in reports.values():
+        item['history_digest'] = digest
+    return {'schema': 'protocol-b-decisions/v1', 'number': 1, 'head': HEAD, 'policy_ref': BASE, 'reports': reports,
+            'review_round': {'number': 1, 'started': True, 'run': '1', 'attempt': '1', 'trigger': 'command'},
+            'owner_lean_provenance': gate.owner_lean_provenance({'owner_lean_evidence': evidence}), **extra}
+
+
+def reading(reviewer):
+    reviewer.history_read = True
+    return report()
+
+
+# Each of these leaves the discussion text as it was, so only a fresh reading of the record sees it.
+def edit_in_place(gh):
+    gh.comments[0]['_lastEditedAt'] = 'now'
+
+
+def lose_the_role(gh):
+    gh.admins.clear()
+
+
+def move_the_default_branch(gh):
+    gh.main_sha = 'c' * 40
+
+
+def change_a_registered_statement(gh):
+    path = next(iter(TARGET_BLOBS))
+    gh.blobs[path] = gh.blobs[path] + b'-- edited\n'
+
+
+LATER = {'the newest admin record was edited': edit_in_place,
+         'No repository admin has posted': lose_the_role,
+         'current default-branch tip': move_the_default_branch,
+         'is not the registered statement file': change_a_registered_statement}
+
+
+class Freshness(unittest.TestCase):
+    """An acceptance is decided, published, reused and merged on only while its record still holds."""
+
+    def test_a_saved_identity_equals_a_fresh_reading_of_the_same_record(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        saved = json.loads(json.dumps(accepted(gh)))['owner_lean_provenance']
+        self.assertEqual(gate.owner_lean_recheck(gh, gh.pr, saved)['comment'], 31)
+        self.assertEqual(set(saved), set(gate.OWNER_LEAN_IDENTITY) | {'comment_url', 'limits'})
+        # A newer valid record is another record, even when it reports the same build.
+        gh.comments.append(posted(record(note='posted again'), ident=32))
+        with self.assertRaisesRegex(ValueError, 'no longer holds. The newest admin record is another one'):
+            gate.owner_lean_recheck(gh, gh.pr, saved)
+        gh.comments[-1] = posted(record(status='failed'), ident=32)
+        with self.assertRaisesRegex(ValueError, 'no longer holds. Lean evidence refused: status is not passed'):
+            gate.owner_lean_recheck(gh, gh.pr, saved)
+
+    def test_a_decision_and_its_pull_request_must_agree_on_the_lane(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        saved = accepted(gh)['owner_lean_provenance']
+        with self.assertRaisesRegex(ValueError, 'records no Lean evidence for a change under qualitative/'):
+            gate.owner_lean_recheck(gh, gh.pr, None)
+        gh.pr['changed_files'] = 2
+        with self.assertRaisesRegex(ValueError, 'GitHub omitted changed files'):
+            gate.owner_lean_recheck(gh, gh.pr, saved)
+        other = OwnerGH(files=[changed('p.tex')])
+        self.assertIsNone(gate.owner_lean_recheck(other, other.pr, None))
+        with self.assertRaisesRegex(ValueError, 'does not change qualitative/'):
+            gate.owner_lean_recheck(other, other.pr, saved)
+        self.assertEqual(other.tree_reads, [])
+
+    def test_a_change_while_the_reviewers_run_ends_the_acceptance(self):
+        for reason, change in LATER.items():
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            calls = []
+
+            def provider(reviewer):
+                calls.append(reviewer)
+                if len(calls) == 2:
+                    change(gh)
+                return reading(reviewer)
+
+            with self.subTest(reason=reason):
+                _, app, errors, state = run_pipeline(gh, provider=provider, mode='live')
+                self.assertEqual(len(calls), 2)
+                self.assertEqual(app.final['conclusion'], 'failure')
+                self.assertIn('The Lean evidence this acceptance used no longer holds', app.final['output']['summary'])
+                self.assertIn(reason, app.final['output']['summary'])
+                self.assertEqual((gh.merge_requests, gh.graphql), ([], None))
+
+    def test_a_change_between_the_decision_and_publication_ends_the_acceptance(self):
+        publish = gate.publish
+        for reason, change in LATER.items():
+            for override in (False, True):
+                gh = OwnerGH().review_check_passed()
+                app, event = FakeApp(), None
+                gh.comments = [posted()]
+                if override:
+                    gh.admins.add('collaborator')
+                    pair = {'astra': envelope(), 'fable': envelope('fable', complete=False, review=report(
+                        scope_complete=False, not_reviewed=['Interrupted before inspection']))}
+                    app.prior(pair)
+                    order = comment('/protocol-b override ' + HEAD + ' ' + gate.review_scope_item(pair['fable'])['id']
+                                    + ' accept incomplete scope', 'collaborator')
+                    gh.comments = [report_comment(v) for v in pair.values()] + [posted(), order]
+                    event = {'issue': {'number': 1}, 'comment': order, 'sender': {'login': 'collaborator'}}
+                    if change is edit_in_place:
+                        change = lambda g: g.comments[2].update(_lastEditedAt='now')
+                    if change is lose_the_role:
+                        # The override's own author keeps the role. Only the record's author loses it.
+                        change = lambda g: g.admins.discard('owner')
+
+                def later():
+                    change(gh)
+                    return publish()
+
+                with self.subTest(reason=reason, override=override), patch.object(gate, 'publish', side_effect=later):
+                    # The saved reports of the override fixture carry the test check's name.
+                    _, app, errors, state = run_pipeline(gh, app, provider=reading, event=event,
+                                                         mode='test' if override else 'live')
+                    self.assertEqual(state['conclusion'], 'failure')
+                    self.assertEqual(app.final['conclusion'], 'failure')
+                    summary = app.final['output']['summary']
+                    self.assertTrue(summary.startswith('The Lean evidence this acceptance used no longer holds. '), summary[:200])
+                    self.assertIn(reason, summary)
+                    self.assertIn('; no acceptance.', summary)
+                    self.assertIn(reason, state['owner_lean_stale'])
+                    self.assertEqual(gh.merge_requests, [])
+                    self.assertEqual(gh.dispatches, [])
+                    shown = [p['body'] for p in gh.posts if p['body'].startswith(gate.SUMMARY_MARKER)]
+                    self.assertEqual(len(shown), 1)
+                    self.assertIn('## Review requirement not met', shown[0])
+                    self.assertIn(state['owner_lean_stale'], shown[0])
+
+    def test_a_saved_decision_is_left_in_force_only_while_its_record_holds(self):
+        def saved_review(gh):
+            app = FakeApp()
+            app.checks[5] = {'id': 5, 'name': 'Protocol B / test review', 'head_sha': HEAD, 'status': 'completed',
+                             'conclusion': 'success', 'app': {'id': APP_ID},
+                             'output': {'text': json.dumps(accepted(gh))}}
+            return app
+
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        provider = Mock(side_effect=AssertionError('A saved decision calls no model'))
+        _, app, errors, state = run_pipeline(gh, saved_review(gh), provider=provider)
+        self.assertEqual((errors, state, app.created), ([], None, []))
+        for reason, change in LATER.items():
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            app = saved_review(gh)
+            change(gh)
+            with self.subTest(reason=reason):
+                _, app, errors, state = run_pipeline(gh, app, provider=provider)
+                provider.assert_not_called()
+                self.assertEqual(len(app.created), 1)
+                self.assertEqual(app.final['conclusion'], 'failure')
+                self.assertIn('The Lean evidence this acceptance used no longer holds', state['summary'])
+                self.assertIn(reason, state['summary'])
+
+    def merge(self, gh):
+        import os
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.dict(os.environ, {'GITHUB_SHA': BASE, 'APP_ID': str(APP_ID)}), \
+                patch.object(gate, 'OUT', Path(directory)), \
+                patch.object(gate, 'request') as provider:
+            try:
+                gate.outside_merge_command(gh, gh.pr, 'main', 'live')
+            finally:
+                provider.assert_not_called()
+
+    def merge_fixture(self, **extra):
+        gh = OwnerGH()
+        gh.comments = [posted(), comment('/protocol-b merge ' + HEAD, 'maintainer')]
+        gh.check_runs.append({'id': 900, 'name': gate.CHECK, 'head_sha': HEAD, 'status': 'completed',
+                              'conclusion': 'success', 'app': {'id': APP_ID},
+                              'output': {'text': json.dumps(accepted(gh, **extra))}})
+        return gh
+
+    def test_a_merge_command_reads_the_record_again(self):
+        gh = self.merge_fixture()
+        self.merge(gh)
+        self.assertEqual(gh.merge_requests, [{'sha': HEAD, 'merge_method': 'merge'}])
+        for reason, change in LATER.items():
+            gh = self.merge_fixture()
+            change(gh)
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, 'no longer holds. .*' + reason):
+                self.merge(gh)
+            self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
+        gh = self.merge_fixture(owner_lean_provenance=None)
+        with self.assertRaisesRegex(ValueError, 'records no Lean evidence'):
+            self.merge(gh)
+        self.assertEqual(gh.merge_requests, [])
+
+    def test_the_last_reading_is_at_merge_readiness(self):
+        for reason, change in LATER.items():
+            gh = self.merge_fixture()
+            original, reads = gh.call, []
+
+            def call(path, method='GET', data=None, gh=gh, change=change, original=original, reads=reads):
+                if path == '/pulls/1':
+                    reads.append(path)
+                    if len(reads) == 1:
+                        # The command passed its own reading. This is the read inside merge readiness.
+                        change(gh)
+                return original(path, method, data)
+
+            gh.call = call
+            with self.subTest(reason=reason), self.assertRaisesRegex(RuntimeError, 'no longer holds. .*; no merge'):
+                self.merge(gh)
+            self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
+
+    def test_an_acceptance_is_never_left_to_a_deferred_merge(self):
+        gh = OwnerGH().review_check_passed()
+        gh.comments = [posted()]
+
+        def provider(reviewer):
+            # A required check is run again after the review began.
+            gh.check_runs[0].update(status='in_progress', conclusion=None)
+            return reading(reviewer)
+
+        _, app, errors, state = run_pipeline(gh, provider=provider, mode='live')
+        self.assertEqual(app.final['conclusion'], 'success')
+        self.assertEqual(len(errors), 1)
+        self.assertIn('is not left to deferred auto-merge', errors[0])
+        self.assertEqual(gh.merge_requests, [])
+        self.assertIsNone(gh.graphql)
+        gh = self.merge_fixture()
+        gh.check_runs[0].update(status='in_progress', conclusion=None)
+        with self.assertRaisesRegex(RuntimeError, 'is not left to deferred auto-merge'):
+            self.merge(gh)
+        self.assertEqual(gh.merge_requests, [])
+
+    def test_an_accepted_head_merges_at_once(self):
+        gh = OwnerGH().review_check_passed()
+        gh.comments = [posted()]
+        _, app, errors, state = run_pipeline(gh, provider=reading, mode='live')
+        self.assertEqual(errors, [])
+        self.assertEqual(app.final['conclusion'], 'success')
+        self.assertEqual(gh.merge_requests, [{'sha': HEAD, 'merge_method': 'merge'}])
+        self.assertIsNone(gh.graphql)
+        # Ten tree reads make one reading of the record: at the start, at the
+        # decision, at publication and at merge readiness.
+        self.assertEqual(len(gh.tree_reads), 4 * 10)
+
+
+class Disclosure(unittest.TestCase):
+    """Every place that shows a decision made on a record says what the record is."""
+
+    def test_the_round_summary_the_check_and_the_saved_decision_all_say_it(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        _, app, errors, state = run_pipeline(gh, provider=reading)
+        self.assertEqual((errors, app.final['conclusion']), ([], 'success'))
+        said = gate.owner_lean_disclosure(state['owner_lean_evidence'])
+        self.assertIn(said, app.final['output']['summary'])
+        shown = [p['body'] for p in gh.posts if p['body'].startswith(gate.SUMMARY_MARKER)]
+        self.assertEqual(len(shown), 1)
+        self.assertIn('## Review requirement met', shown[0])
+        self.assertIn('### Lean evidence\n\n' + said, shown[0])
+        stored = json.loads(app.final['output']['text'])['owner_lean_provenance']
+        self.assertEqual(stored['limits'], list(gate.OWNER_LEAN_LIMITS))
+        self.assertEqual(gate.owner_lean_disclosure(stored), said)
+
+    def test_a_rejected_round_names_the_record_too(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+
+        def provider(reviewer):
+            reviewer.history_read = True
+            return report(decision='changes_requested', findings=[
+                {'id': 'F1', 'location': 'qualitative/prepare.py:1', 'objection': 'The pin moved without a reason.'}])
+
+        _, app, errors, state = run_pipeline(gh, provider=provider)
+        self.assertEqual(app.final['conclusion'], 'failure')
+        shown = [p['body'] for p in gh.posts if p['body'].startswith(gate.SUMMARY_MARKER)]
+        self.assertIn('### Lean evidence', shown[0])
+        self.assertIn('an owner-attested local build, not a hosted CI run', app.final['output']['summary'])
+
+    def test_what_is_said_claims_no_more_than_the_record(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        said = gate.owner_lean_disclosure(gate.owner_lean_evidence(gh, gh.pr, gh.comments))
+        for phrase in ('not a hosted CI run', 'According to the record', 'each registered theorem and the declarations it depends on',
+                       'Other declarations in the built modules were only compiled',
+                       "no evidence for the root project's own targets", 'more than the files its build compiles',
+                       "What each reviewer read is in that reviewer's report", 'cannot check that the run happened or was isolated',
+                       'accepted as pinned and unreviewed'):
+            self.assertIn(phrase, said)
+        for phrase in ('Proof modules were kernel-checked', 'not read by the reviewers', 'verified'):
+            self.assertNotIn(phrase, said)
+
+    def test_other_pull_requests_show_nothing_of_it(self):
+        gh = OwnerGH(files=[changed('p.tex')])
+        _, app, errors, state = run_pipeline(gh, provider=reading)
+        self.assertEqual(errors, [])
+        shown = [p['body'] for p in gh.posts if p['body'].startswith(gate.SUMMARY_MARKER)]
+        self.assertNotIn('Lean evidence', shown[0])
+        self.assertNotIn('Lean evidence', app.final['output']['summary'])
 
 
 if __name__ == '__main__':

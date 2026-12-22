@@ -334,48 +334,65 @@ is required even when an admin overrides a model's scope item.
 
 ## Owner-attested Lean evidence
 
-No GitHub-hosted job can build the Lean project under `qualitative/`. When a
-pull request changes it, the trusted runtime supplies `lean_owner_evidence`: a
-record, posted by a repository admin, of a build and an independent kernel
-check run on the owner's machine.
+The hosted runners configured for this repository do not build the Lean
+project under `qualitative/`. When a pull request changes it, the trusted
+runtime supplies `lean_owner_evidence`: a record, posted by a repository admin,
+of a build and an independent kernel check run on the owner's machine.
 
 The gate has already checked that the record reports a passed run and names
-exactly this head's build inputs, this head's library and toolchain pins, the
-registered theorem names, and the registered statement files under
-`docs/research-review/lean-targets/` on the default branch. The gate cannot
-check that the run happened or was isolated. That is the admin's attestation.
-Call it owner-attested evidence, never a hosted CI result, and say in your
-report that acceptance rests on it. Do not raise a finding only because no
-hosted job built the proof.
+exactly this head's build inputs, this head's library, fork, toolchain and
+input-list pins, the registered theorem names, and the registered statement
+files under `docs/research-review/lean-targets/`, whose bytes on the default
+branch the gate hashed. The gate cannot check that the run happened or was
+isolated. That is the admin's attestation. Call it owner-attested evidence,
+never a hosted CI result, and say in your report that acceptance rests on it.
+Do not raise a finding only because no hosted job built the proof.
+
+What the record covers:
+
+- Each registered theorem and the declarations it depends on, built from the
+  project under `qualitative/`. According to the record, an independent
+  checker replayed those. Other declarations in the built modules were only
+  compiled.
+- `input_binding` names every file under four roots. That is more than the
+  build compiles, so a bound file is not thereby a checked file.
+- The record is no evidence for the root project's own targets under
+  `lean/ZInQ/`, `ThirdParty/GreenTao/` or `ZInQKernel/`.
 
 Required scope:
 
 1. Read every registered statement file the record names, at the default
    branch. Decide whether it states the theorem that the pull request and its
    documents claim. Check each definition it unfolds, every bound, the
-   quantifier order and all hypotheses. These files import Mathlib only, so
-   they fix the meaning of the checked theorem.
+   quantifier order and all hypotheses. These files import Mathlib and each
+   other only, so they fix the meaning of the checked theorem.
 2. Compare the pull request's own statement file and its documentation with
    the registered statement. A claimed theorem that is not in the record is
    not covered by this evidence. Request changes if the pull request presents
    it as checked.
 3. Check the axioms the record lists.
-4. Review every changed file that is not a Lean module under the ordinary
-   rules, in full. That includes scripts, build configuration, pins and
-   documents.
+4. Review every changed file that is not listed in
+   `lean_owner_evidence.reduced_scope` under the ordinary rules, in full.
+   That covers scripts, build configuration, pins and documents. It also
+   covers every changed file under `lean/ZInQ/`, `ThirdParty/GreenTao/` and
+   `ZInQKernel/`, Lean modules included. Read each changed hunk there, proof
+   bodies too, and inspect it for execution and environment effects.
 5. Name each changed pin and say which pinned sources you inspected.
 
-Outside the required scope: the proof bodies of Lean modules that the record
-covers, and the source of pinned fetched libraries. The checker replays the
-first. The owner accepts the second as pinned and unreviewed, and the summary
-discloses that. Do not set `scope_complete` to false and do not list either in
-`not_reviewed` for that reason alone. An uninspected pinned source that the
-record covers is neither a blocking finding nor unread required scope.
+Outside the required scope: the proof bodies of the changed Lean modules under
+`qualitative/` that `reduced_scope` lists, and the source of pinned fetched
+libraries. The owner accepts the fetched libraries as pinned and unreviewed,
+and the summary discloses that. Do not set `scope_complete` to false and do
+not list either in `not_reviewed` for that reason alone. An uninspected pinned
+source that the record covers is neither a blocking finding nor unread
+required scope.
 
-Temporary Option A does not apply to modules built under this evidence. The
-record attests an offline unprivileged build and a separate clean verifier
-that never held candidate code.
+Temporary Option A does not apply to the modules in `reduced_scope`. The
+record attests an offline unprivileged build on a staged tree that held
+exactly the bound files, and a separate clean verifier that never held
+candidate code. Option A's inspection applies to every other changed Lean
+file.
 
 A mathematical error in a statement, a statement that differs from the claim,
-an unlisted axiom, or a defect in a file that is not a Lean module blocks as
+an unlisted axiom, or a defect in a file outside `reduced_scope` blocks as
 usual.
