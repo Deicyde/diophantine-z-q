@@ -30,9 +30,36 @@ This result uses fewer variables but much larger degree and coefficient bounds, 
 implies the other. The frozen target and the manuscript records are unchanged.
 The directory keeps the name under which it was first submitted.
 
+## Hilbert’s tenth problem over ℚ
+
+The project also proves that no algorithm decides whether an integer polynomial has a rational zero.
+
+```lean
+import Hilbert10.Solution
+
+example : ¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable := ZInQ.Hilbert10.rationals_undecidable
+```
+
+The theorem has no hypotheses. [Hilbert10/Challenge.lean](comparator/Hilbert10/Challenge.lean) is its reference
+statement. It imports three Mathlib modules, defines how a number of variables and a natural number encode an
+integer polynomial, defines `RatCodeSolvable` and ends with the theorem, whose proof it leaves open.
+[Hilbert10/Solution.lean](comparator/Hilbert10/Solution.lean) proves the theorem from two results and does not
+import the reference.
+
+* `ZInQ.Hilbert10.rationals_of_integers` in [solution.lean](comparator/solution.lean): a negative answer over ℤ
+  gives one over ℚ, because ℤ has a Diophantine definition in ℚ. [Hilbert10Q.lean](comparator/Hilbert10Q.lean)
+  states this with definitions only, and [H10Reduction](../ZInQKernel/Contrib/H10Reduction.lean) proves the
+  reduction from the unbounded statement `ZInQ.Headline`.
+* `ZInQ.Hilbert10.integers_undecidable` in [Corollaries/Hilbert10Z.lean](proof/Corollaries/Hilbert10Z.lean): the
+  answer over ℤ is negative. This is the theorem of Davis, Putnam, Robinson and Matiyasevich, as Cameron Freer
+  proved it in Lean in [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf).
+  The 55 modules under [proof/ZInQKernel/Contrib/Hilbert10](proof/ZInQKernel/Contrib/Hilbert10/) port that proof,
+  and the [notice](licences/Hilbert10/NOTICE.md) lists the files and every change. Hilbert10Z.lean proves that the
+  source’s encoding of polynomials and the one used here are many-one equivalent.
+
 ## The statement and how to change a bound
 
-The [comparator](comparator/) contains exactly two Lean files.
+Two Lean files of the [comparator](comparator/) hold the bounded statement and its proof.
 
 * [challenge.lean](comparator/challenge.lean) imports three Mathlib modules. It defines
   `ZInQ.BoundedHeadline v d c`, the reference functions `ZInQ.Bounds.referenceDegree` and
@@ -100,25 +127,26 @@ The proof comes from fork PRs [583](https://github.com/Deicyde/diophantine-z-q/p
 [584](https://github.com/Deicyde/diophantine-z-q/pull/584) and [585](https://github.com/Deicyde/diophantine-z-q/pull/585),
 at the [checked source snapshot](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610).
 
-[prepare.py](prepare.py) assembles exactly 1,373 Lean modules under the ignored `src/` directory.
+[prepare.py](prepare.py) assembles exactly 1,431 Lean modules under the ignored `src/` directory.
 It checks each file against [the input hashes](audit/inputs.sha256) before copying it.
 
 | Modules | Origin |
 | ---: | --- |
-| 132 | [proof/](proof/) contains 92 modules absent from the parent checkout, including the four bound modules, and 40 variants of parent modules. |
-| 705 | Unchanged files in [ZInQKernel](../ZInQKernel/), [lean/ZInQ](../lean/ZInQ/) and [ThirdParty/GreenTao](../ThirdParty/GreenTao/). |
+| 189 | [proof/](proof/) contains 149 modules absent from the parent checkout and 40 variants of parent modules. The 149 include the four bound modules, the 55 modules ported from cameronfreer/hilbert10 and the two modules under `Corollaries`. |
+| 706 | Unchanged files in [ZInQKernel](../ZInQKernel/), [lean/ZInQ](../lean/ZInQ/) and [ThirdParty/GreenTao](../ThirdParty/GreenTao/). |
 | 536 | The two Tau Ceti ports from the [pinned fork](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src), fetched by sparse Git checkout. Set `TAU_SOURCE` to an existing checkout’s absolute `src/` path to reuse a local copy. |
 
 The assembler refuses to overwrite differing generated files. To repeat from scratch, move any existing generated
 `src/` directory aside first. [check_source.py](audit/check_source.py) checks the recorded inputs, the
-three-parameter statement and the full import closure. A modified parent file fails its hash check.
-The 705 parent files are also byte-identical in upstream `main` at
+statements and the full import closure. A modified parent file fails its hash check.
+The 706 parent files are also byte-identical in upstream `main` at
 [`22f0e94f`](https://github.com/elliotglazer/diophantine-z-q/commit/22f0e94f039ccdc719d26a9144c550efac045209).
 
-The comparator, [lakefile.toml](lakefile.toml), [setup.sh](setup.sh), [ComparatorTest.lean](audit/ComparatorTest.lean),
-[Extract.lean](audit/Extract.lean) and [check_graph.py](audit/check_graph.py) are byte-identical to the fork’s files at
-the snapshot, so their comments may name the fork’s layout. Run the last two through verify.sh, or set
-`CLOSURE_DIR=.lake/recheck/closure` when running them by hand.
+[challenge.lean](comparator/challenge.lean) and [setup.sh](setup.sh) are byte-identical to the fork’s files at
+the snapshot, so their comments may name the fork’s layout. The other comparator files,
+[lakefile.toml](lakefile.toml), [verify.sh](verify.sh) and the scripts and tests under [audit/](audit/) changed when
+the Hilbert 10 theorem was added. Run [Extract.lean](audit/Extract.lean) and [check_graph.py](audit/check_graph.py)
+through verify.sh.
 
 ## Build and check on Linux
 
@@ -145,14 +173,19 @@ NEGATIVE=1 ./verify.sh
 ```
 
 [verify.sh](verify.sh) runs the tests, then [con-leche](https://github.com/leanprover/con-leche#--compare)
-twice with `--verified --olean --constant=ZInQ.DegreeBound.headline_bounded`: once on the solution alone
-and once with `--compare` against a request built from the challenge. It then extracts the dependency
-graph, checks its axioms and compares all four [graph digests](audit/graph.sha256). With `NEGATIVE=1` it
-also checks that a theorem of type `True` under the requested name is rejected. The logs and tables go
-under `.lake/recheck/`. Use `PARALLEL=1` only if the machine can run two checkers and the extractor at once.
-The graph has 500,640 reachable constants, including declarations from external libraries. Its digests
-are those of the [published graph](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/scratch%20work/closure)
-of the fork.
+three times with `--verified --olean`: on `Hilbert10.Solution` alone for all three theorems, with `--compare`
+against a request built from the two challenges, and with `--compare` against the reference statement of
+`ZInQ.Hilbert10.rationals_undecidable`. It then extracts the dependency graph of the bounded theorem, checks
+its axioms and compares all four [graph digests](audit/graph.sha256). With `NEGATIVE=1` it also checks that
+the checker rejects a theorem of type `True` under each of the two requested names, and three wrong solutions
+of the reference statement: the reference itself, whose proof is open; a theorem of type `True` under the
+theorem’s name; and a proof of the same words after `RatCodeSolvable` was redefined. The logs and tables go
+under `.lake/recheck/`. Use `PARALLEL=1` only if the machine can run three checkers and the extractor at once.
+The graph has 500,640 reachable constants, including declarations from external libraries.
+Its tables of declarations and of dependency edges have the digests of the
+[published graph](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/scratch%20work/closure)
+of the fork. The list of imported modules and the module table are longer than the published ones, because
+the solution now also imports the Hilbert 10 modules.
 
 The optional `LEAN4EXPORT` variable adds an export-based solution-only check and a comparison of
 theorem-only exports.
@@ -165,23 +198,33 @@ export LEAN4EXPORT="$PWD/.lake/lean4export/.lake/build/bin/lean4export"
 ./verify.sh
 ```
 
-The export comparison has not been run for the bounded theorem; the [Linux rerun](audit/results.txt)
-records the checks that were.
+The export comparison has not been run; the [Linux rerun](audit/results.txt) records the checks that were.
 
 ## What the comparisons establish
 
 The [challenge](comparator/challenge.lean) imports three Mathlib modules and defines only
 `ZInQ.BoundedHeadline`, the two reference functions, the three limits and `ZInQ.Bounds.target`.
 It contains no axiom, theorem or placeholder. The solution and challenge compile as separate entry modules.
-After the build, [verify.sh](verify.sh) creates a temporary file importing only `challenge`. It uses a single
-`sorry` to ask the checker for a proof of the named theorem. The checker calls that request
-“1 axioms justified” and explicitly records the theorem it matched. The script deletes the temporary file
-on exit. The proof imports neither that file nor any test.
+After the build, [verify.sh](verify.sh) creates a temporary file importing only `challenge` and `Hilbert10Q`.
+It uses one `sorry` for each of `ZInQ.DegreeBound.headline_bounded` and `ZInQ.Hilbert10.rationals_of_integers`
+to ask the checker for their proofs. The checker calls that request “2 axioms justified” and explicitly
+records each theorem it matched. The script deletes the temporary file on exit. The proof imports neither
+that file nor any test.
 
-The solution-only check accepts the proof with no request present. The negative check supplies a theorem
-with the same name and type `True` as the solution, and the checker rejects it. The extracted dependencies
-include only Lean’s standard `propext`, `Classical.choice` and `Quot.sound` as axioms. There is no `sorryAx`
-dependency, and the [graph check](audit/check_graph.py) also rejects the Cassels–Tate assumptions.
+For `ZInQ.Hilbert10.rationals_undecidable` the request is the reference statement itself. verify.sh compiles
+[Hilbert10/Challenge.lean](comparator/Hilbert10/Challenge.lean) as the module `Challenge` with only the
+dependencies on its path, so it can use nothing of the proof, and accepts no message from it other than the
+warning for its open proof. The checker then compares it with `Hilbert10.Solution`: the theorem must have the
+same type there, and each definition that the type reads must be declared alike in both.
+[check_source.py](audit/check_source.py) also checks that the reference imports only Mathlib, that its
+definitions are those of [Hilbert10Q.lean](comparator/Hilbert10Q.lean), and that no module of the proof imports it.
+
+The solution-only check accepts the proof with no request present. The negative checks are those listed under
+[Build and check on Linux](#build-and-check-on-linux), and the checker rejects each wrong solution. The
+extracted dependencies of the bounded theorem include only Lean’s standard `propext`, `Classical.choice` and
+`Quot.sound` as axioms. There is no `sorryAx` dependency, and the [graph check](audit/check_graph.py) also
+rejects the Cassels–Tate assumptions. [Extract.lean](audit/Extract.lean) checks that the two Hilbert 10 theorems
+and the negative answer over ℤ depend on the same three axioms and no other.
 
 An all-imports check is known to stop at con-leche’s 32-bit exponent limit in the private theorem
 `ZInQ.ExplicitCutoffBounds.d_def`. The [module table](https://github.com/Deicyde/diophantine-z-q/blob/abbf6066d340594257f5ceca0844a57f58a83610/scratch%20work/closure/modules.tsv)

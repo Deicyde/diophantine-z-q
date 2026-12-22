@@ -1,6 +1,6 @@
 name = "z_in_q_bridge"
 version = "0.1.0"
-defaultTargets = ["solution"]
+defaultTargets = ["solution", "Hilbert10"]
 # Use openai/math's patched dependencies in the location its lakefile requires.
 packagesDir = "openai-math/lean/.lake/packages"
 
@@ -8,7 +8,7 @@ packagesDir = "openai-math/lean/.lake/packages"
 name = "OAI"
 path = "openai-math/lean"
 
-# Exactly the project imports of ZInQBridge.RootNumber.Sign.
+# The project modules imported by the solution.
 [[lean_lib]]
 name = "ZInQBridge"
 srcDir = "src"
@@ -35,11 +35,26 @@ name = "SizeBounds"
 srcDir = "src"
 roots = ["ConstantsBound", "HeightBound", "TemplateBound", "SizeAssembly"]
 
-# The challenge imports only Mathlib. The solution imports the challenge.
+# Corollaries of the headline: Hilbert's tenth problem over ℚ.
+[[lean_lib]]
+name = "Corollaries"
+srcDir = "src"
+globs = ["Corollaries.+"]
+
+# The two challenges import only Mathlib. The solution imports them.
 [[lean_lib]]
 name = "challenge"
 srcDir = "comparator"
+roots = ["challenge", "Hilbert10Q"]
 
 [[lean_lib]]
 name = "solution"
 srcDir = "comparator"
+
+# Hilbert's tenth problem over ℚ with no hypothesis: the solution of the reference statement
+# comparator/Hilbert10/Challenge.lean. The reference ends in a `sorry` and is not a Lake target;
+# verify.sh compiles it apart from the project.
+[[lean_lib]]
+name = "Hilbert10"
+srcDir = "comparator"
+roots = ["Hilbert10.Solution"]

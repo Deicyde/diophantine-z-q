@@ -36,6 +36,17 @@ The paths below are relative to the assembled `src/` directory. The proof files 
   [3bed7e3](https://github.com/TauCetiProject/TauCeti/tree/3bed7e37f3c504a99e8c07e9f309540812a7aa90).
   The port redirects imports, preserves namespaces and adjusts the proof of `valuation_algebraMap_eq`
   in `BadPrimes.lean`. The [Apache 2.0 licence](licences/TauCeti/LICENSE) covers both groups.
+* **Hilbert’s tenth problem over ℤ.** Copyright 2026 Cameron Freer. The 55 modules under
+  [ZInQKernel/Contrib/Hilbert10](proof/ZInQKernel/Contrib/Hilbert10/) port the proof of the theorem of Davis,
+  Putnam, Robinson and Matiyasevich from
+  [cameronfreer/hilbert10 at 53313aa](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf):
+  `Hilbert10/Endpoints.lean` and the modules it imports, with imports redirected and namespaces preserved, and
+  one file restored from [c979f02](https://github.com/cameronfreer/hilbert10/tree/c979f0267fc892730f87814d87a8c851aadd72eb)
+  because the pinned Mathlib lacks two lemmas. The [notice](licences/Hilbert10/NOTICE.md) lists the files and
+  the changes, and the [licence](licences/Hilbert10/LICENSE) is Apache 2.0.
+  [Corollaries/Hilbert10Z.lean](proof/Corollaries/Hilbert10Z.lean), which relates that project’s encoding of
+  polynomials to the one of `comparator/Hilbert10Q.lean`, is original to the fork. These files were added
+  after the fork’s snapshot at abbf606.
 * **Selberg sieve.** Copyright 2023 Arend Mellendijk. The four modules under `ZInQKernel/Sieve` use
   [PrimeNumberTheoremAnd at 127b50e](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
   with imports redirected. In `ZInQKernel/Density/GaussSieve/SelbergSum.lean`, the adaptation

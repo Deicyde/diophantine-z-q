@@ -1,18 +1,27 @@
-import solution
+import Hilbert10.Solution
 
 /-!
 # Declaration closure of the bounded headline
 
-Run from the repository root with `lake env lean 'scratch work/Extract.lean'`.
-The solution is the only import. Follow types, proof terms, definition and
-opaque bodies, and the inductive links of the bridge's original ProofCheck.
-IDs are assigned in breadth-first order, starting at zero. These are direct
-declaration references, not all declarations in the imported modules.
+Run from `qualitative/` with `lake env lean audit/Extract.lean`.
+`Hilbert10.Solution`, which imports `solution`, is the only import. Follow types,
+proof terms, definition and opaque bodies, and the inductive links of the bridge's
+original ProofCheck. IDs are assigned in breadth-first order, starting at zero.
+These are direct declaration references, not all declarations in the imported modules.
+
+It first checks the type of each of the three comparator theorems, and of the
+negative answer to Hilbert's tenth problem over `ℤ`, and that each depends only
+on Lean's three standard axioms.
 -/
 
 open Lean
 
 example : ZInQ.Bounds.target := ZInQ.DegreeBound.headline_bounded
+
+-- The unconditional theorem is the conclusion of the conditional one.
+example : ZInQ.Hilbert10.Hilbert10Q := ZInQ.Hilbert10.rationals_undecidable
+
+example : ¬ ComputablePred ZInQ.Hilbert10.IntCodeSolvable := ZInQ.Hilbert10.integers_undecidable
 
 open ZInQ.Bounds in
 example : ∃ n : ℕ, n + 1 ≤ maxVariables ∧ ∃ P : MvPolynomial (Fin (n + 1)) ℤ,
@@ -73,16 +82,26 @@ private def writeClosure (env : Environment) (root : Name) (dir : System.FilePat
   mods.flush
   return i
 
-open Lean Elab Command in
-run_cmd liftCoreM do
+open Lean Elab Command Term in
+run_cmd liftTermElabM do
   let root := ``ZInQ.DegreeBound.headline_bounded
   let env ← getEnv
   let some (.thmInfo decl) := env.find? root | throwError "Missing theorem"
-  unless decl.type == mkConst ``ZInQ.Bounds.target do throwError "Unexpected type {decl.type}"
-  let axioms ← collectAxioms root
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
-  unless axioms.size == allowed.length && allowed.all (fun n => axioms.contains n) do
-    throwError "Unexpected axioms {axioms}"
-  let dir := (← IO.getEnv "CLOSURE_DIR").getD "scratch work/closure"
+  -- The reference statement, as `comparator/Hilbert10/Challenge.lean` writes it.
+  let undecidable ← instantiateMVars
+    (← elabType (← `(¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable)))
+  for (name, type) in [(root, Lean.mkConst ``ZInQ.Bounds.target),
+      (``ZInQ.Hilbert10.rationals_of_integers, Lean.mkConst ``ZInQ.Hilbert10.target),
+      (``ZInQ.Hilbert10.integers_undecidable, Lean.mkConst ``ZInQ.Hilbert10.Hilbert10Z),
+      (``ZInQ.Hilbert10.rationals_undecidable, undecidable)] do
+    let some (.thmInfo d) := env.find? name | throwError "Missing theorem {name}"
+    unless d.type == type do throwError "Unexpected type {d.type} of {name}"
+    let axioms ← collectAxioms name
+    unless axioms.size == allowed.length && allowed.all (fun n => axioms.contains n) do
+      throwError "Unexpected axioms {axioms} of {name}"
+    let shown := (← Lean.Meta.ppExpr d.type).pretty 240
+    logInfo m!"{name} : {shown} depends on {axioms.qsort Name.lt}"
+  let dir := (← IO.getEnv "CLOSURE_DIR").getD ".lake/recheck/closure"
   let size ← writeClosure env root dir
   logInfo m!"{root} : {decl.type} has {size} reachable constants"

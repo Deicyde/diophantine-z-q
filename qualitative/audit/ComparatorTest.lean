@@ -1,5 +1,7 @@
 import challenge
+import Hilbert10Q
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 open ZInQ
 
@@ -38,3 +40,62 @@ example (v d : ℕ) : ¬ BoundedHeadline v d 0 := by
     ext a
     simpa using hcoeff a
   exact half_not_integer ((heval (1 / 2)).1 ⟨0, by simp [hp]⟩)
+
+/-! ## The `Hilbert10Q` challenge -/
+
+-- A code decodes as its documentation says: `[((0, 2), []), ((1, 0), [0, 0])]` is `X₀² - 2`.
+example : ZInQ.Hilbert10.decodePolynomial 1 [((0, 2), []), ((1, 0), [0, 0])] =
+    MvPolynomial.X 0 ^ 2 - 2 := by
+  simp [ZInQ.Hilbert10.decodePolynomial, ZInQ.Hilbert10.codeVariable, pow_two]
+  ring
+
+-- Solvability over `ℤ` and `ℚ` concerns the same decoded polynomial.
+example (a : ℕ × ℕ) : ZInQ.Hilbert10.RatCodeSolvable a ↔
+    ∃ x : Fin a.1 → ℚ, MvPolynomial.eval₂ (Int.castRingHom ℚ) x
+      (ZInQ.Hilbert10.decodePolynomial a.1 (ZInQ.Hilbert10.decodeCode a.2)) = 0 :=
+  Iff.rfl
+
+-- The target and the problems it relates, written out.
+example : ZInQ.Hilbert10.target ↔ (ZInQ.Hilbert10.Hilbert10Z → ZInQ.Hilbert10.Hilbert10Q) := Iff.rfl
+
+example : ZInQ.Hilbert10.Hilbert10Z ↔ ¬ ComputablePred ZInQ.Hilbert10.IntCodeSolvable := Iff.rfl
+
+example : ZInQ.Hilbert10.Hilbert10Q ↔ ¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable := Iff.rfl
+
+example (a : ℕ × ℕ) : ZInQ.Hilbert10.IntCodeSolvable a ↔
+    ∃ z : Fin a.1 → ℤ, MvPolynomial.eval z
+      (ZInQ.Hilbert10.decodePolynomial a.1 (ZInQ.Hilbert10.decodeCode a.2)) = 0 :=
+  Iff.rfl
+
+-- Every list of terms has a number.
+example (c : ZInQ.Hilbert10.PolynomialCode) :
+    ZInQ.Hilbert10.decodeCode (Encodable.encode c) = c := by
+  simp [ZInQ.Hilbert10.decodeCode]
+
+/-! ## Sample equations
+
+`2 X₀ - 1 = 0` has the rational solution `1 / 2` and no integer solution; `1 = 0` has none. So neither
+solvability predicate is constant, and the two differ. -/
+
+private abbrev twiceMinusOne : ℕ × ℕ :=
+  (1, Encodable.encode ([((2, 0), [0]), ((0, 1), [])] : ZInQ.Hilbert10.PolynomialCode))
+
+private abbrev one : ℕ × ℕ := (0, Encodable.encode ([((1, 0), [])] : ZInQ.Hilbert10.PolynomialCode))
+
+example : ZInQ.Hilbert10.RatCodeSolvable twiceMinusOne := by
+  refine ⟨fun _ => 1 / 2, ?_⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial, ZInQ.Hilbert10.codeVariable,
+    ← MvPolynomial.coe_eval₂Hom]
+
+example : ¬ ZInQ.Hilbert10.IntCodeSolvable twiceMinusOne := by
+  rintro ⟨z, hz⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial, ZInQ.Hilbert10.codeVariable] at hz
+  omega
+
+example : ¬ ZInQ.Hilbert10.RatCodeSolvable one := by
+  rintro ⟨x, hx⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial] at hx
+
+example : ¬ ZInQ.Hilbert10.IntCodeSolvable one := by
+  rintro ⟨z, hz⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial] at hz

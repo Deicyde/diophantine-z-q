@@ -1,15 +1,20 @@
 import challenge
+import Hilbert10Q
 import ConstantsBound
 import HeightBound
 import TemplateBound
 import SizeAssembly
 import ZInQBridge.RootNumber.Sign
+import Corollaries.Hilbert10Q
 
 /-!
 # A Diophantine definition of the integers with explicit size bounds
 
 The same integer polynomial has the claimed variable count, total degree
 and coefficient bound. All tower comparisons are symbolic.
+
+The file also proves the challenge of `Hilbert10Q.lean` from the unbounded statement
+`ZInQ.Headline`: `ZInQ.Hilbert10.rationals_of_integers`.
 -/
 
 namespace ZInQ.DegreeBound
@@ -45,3 +50,10 @@ theorem headline_bounded : Bounds.target :=
 #print axioms ZInQ.DegreeBound.headline_bounded
 
 end ZInQ.DegreeBound
+
+/-- **Hilbert's tenth problem over `ℚ` has a negative answer**, given the negative answer over `ℤ`:
+the challenge of `Hilbert10Q.lean`. -/
+theorem ZInQ.Hilbert10.rationals_of_integers : ZInQ.Hilbert10.target :=
+  ZInQ.Hilbert10.target_of_headline ZInQ.Bridge.headline
+
+#print axioms ZInQ.Hilbert10.rationals_of_integers

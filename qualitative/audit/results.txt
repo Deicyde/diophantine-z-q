@@ -1,48 +1,75 @@
-Linux verification of ZInQ.DegreeBound.headline_bounded
-=======================================================
+Linux verification of ZInQ.DegreeBound.headline_bounded and ZInQ.Hilbert10.rationals_undecidable
+================================================================================================
 
-Parent checkout      c0cfcbc7ec7c1a81d63c768e5e4e99a7aef82d98
+Theorems             ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target
+                     ZInQ.Hilbert10.rationals_of_integers : ZInQ.Hilbert10.target
+                     ZInQ.Hilbert10.rationals_undecidable :
+                       ¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable
+                       (reference statement comparator/Hilbert10/Challenge.lean)
+Parent checkout      383c4c1eb88c6187d62d2674cc83bd582b1c1971
 Proof snapshot       abbf6066d340594257f5ceca0844a57f58a83610
+Hilbert 10 source    cameronfreer/hilbert10 at 53313aa90c6b75c43eb3b16b64ad32fce33042cf,
+                     one file from c979f0267fc892730f87814d87a8c851aadd72eb
 OpenAI math          25d68c071b4859f800ddbe07a3d51f37830104d2
 Mathlib              d13f23b723b8a846827a245b89c10fc7d3f11612
 Checker              con-leche from Lean 4.37.0, verified mode
                      (sha256 4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06)
 
-Fresh project build with pinned prebuilt dependencies. The 705 parent inputs
-came from the parent checkout above. They are also byte-identical in upstream
-main at 22f0e94f039ccdc719d26a9144c550efac045209. The preparer fetched the
-536 Tau Ceti inputs by sparse download from the proof snapshot.
-The project build used LEAN_NUM_THREADS=48. After review fixes to verify.sh
-and audit/check_source.py, the final scripts ran ./verify.sh again with
-JOBS=20, PARALLEL=1 and NEGATIVE=1 on the same build; that run is shown below.
-Its graph digests matched audit/graph.sha256, which holds the digests of the
-proof snapshot's published graph. The export comparison has not been run for
-this theorem. The comparator's one request is the named theorem. Only the
-three Lean axioms listed below are reachable from the proof. The negative
-check supplied a theorem with the same name and type True as the solution;
-the checker rejected it.
+Fresh project build with pinned prebuilt dependencies and no network, in a checkout of the parent
+commit above with this change applied. prepare.py assembled 1,431 modules: 189 from proof/, 706 from
+the parent checkout and the 536 Tau Ceti inputs from a local copy (TAU_SOURCE). It checked every file
+against audit/inputs.sha256. The local copy held the files of this repository's src/ and of pull
+requests 205 to 207. The project build used LEAN_NUM_THREADS=48 and finished with no error and no
+`sorry`. ./verify.sh then ran with JOBS=16, PARALLEL=1 and NEGATIVE=1 on the same build; that run is
+shown below.
+
+The solution-only check ran on Hilbert10.Solution, which imports solution, with all three theorems.
+The first comparison is against a request built from the two definition-only challenges. The second
+compares the reference statement, compiled as the module Challenge with only the dependencies on its
+path, against Hilbert10.Solution.
+
+audit/graph.sha256 was recorded from an extraction on this build before verify.sh ran, and the
+extraction in verify.sh reproduced it. The tables of declarations and of dependency edges of the
+bounded theorem have the digests recorded before this change (500,640 declarations). imports.txt and
+modules.tsv list the larger import set, 60 modules more. The export comparison has not been run.
+
+The negative checks supplied, under each of the two requested names, a theorem of type True, and
+for the reference statement three solutions: the reference itself, whose proof is open; a theorem of
+type True under its name; and a proof of the same words after RatCodeSolvable was redefined. The
+checker turned down all five.
+
+One run on one machine, by the contributors. It is not an independent check.
 
 Selected output (UTC)
 ---------------------
-Building 2026-12-21T18:51:18Z
-Build completed successfully (26464 jobs).
-Built 2026-12-21T18:59:09Z
-Verifying 2026-12-21T19:42:58Z
-Verified 1,380 recorded inputs. All 1,373 src/ modules and both comparator files are in the solution import closure.
+Building 2026-12-22T17:57:40Z
+Build completed successfully (26525 jobs).
+Built 2026-12-22T18:05:48Z
+Verifying 2026-12-22T18:09:19Z
+Verified 1,443 recorded inputs. All 1,431 src/ modules and the 4 comparator modules are in the import closure of Hilbert10.Solution; the reference statement is outside it.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Build completed successfully (26464 jobs).
-Checked the bounded proposition and all three zero-limit cases.
 'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Hilbert10.rationals_of_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Hilbert10.intCodeSolvable_manyOneEquiv_intSolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Hilbert10.integers_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Hilbert10.rationals_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (26525 jobs).
+Checked the challenge statements, all three zero-limit cases and two sample equations.
+Checked the reference statement of ZInQ.Hilbert10.rationals_undecidable.
+'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target depends on [propext, Classical.choice, Quot.sound]
+ZInQ.Hilbert10.rationals_of_integers : ZInQ.Hilbert10.target depends on [propext, Classical.choice, Quot.sound]
+ZInQ.Hilbert10.integers_undecidable : ZInQ.Hilbert10.Hilbert10Z depends on [propext, Classical.choice, Quot.sound]
+ZInQ.Hilbert10.rationals_undecidable : ¬ComputablePred ZInQ.Hilbert10.RatCodeSolvable depends on [propext,
+ Classical.choice,
+ Quot.sound]
 ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target has 500640 reachable constants
-con-leche: accepted 487083 declarations (--verified)
-con-leche: accepted 2926 declarations, 1 axioms justified by the solution solution (487084 declarations accepted) (--verified)
-con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
 Theorem: ZInQ.DegreeBound.headline_bounded
 Reachable constants: 500,640
 Distinct direct dependency edges: 22,489,892
-Modules in the solution environment: 28,786
+Modules in the solution environment: 28,846
 Modules containing reachable constants: 19,557
-Project modules in the import closure: 1,375
+Project modules in the import closure: 1,435
 Project modules containing reachable constants: 666
 Reachable constants from project sources: 18,248
 Axioms: Classical.choice, Quot.sound, propext
@@ -56,6 +83,16 @@ recursor: 1,464
 theorem: 386,728
 Every ID is reachable. The challenge, size estimates and root-number proof are present.
 No forbidden dependency, including sorryAx or the Cassels–Tate assumptions, occurs.
-con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified)
-Verified 2026-12-21T19:50:14Z
-10c7b61e5feacd78916aa6ee13ce63e4aa412014d9f4c9a5a6c71821eb6f872b  audit/inputs.sha256
+con-leche: accepted 6393 declarations, 1 axioms justified by the solution Hilbert10.Solution (485984 declarations accepted) (--verified)
+con-leche: theorem ZInQ.Hilbert10.rationals_undecidable justified by the solution
+con-leche: accepted 6596 declarations, 2 axioms justified by the solution solution (487652 declarations accepted) (--verified)
+con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
+con-leche: theorem ZInQ.Hilbert10.rationals_of_integers justified by the solution
+con-leche: accepted 490141 declarations (--verified)
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_boun
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_of_integers is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_of_integers has another type [at axiom ZInQ.Hilbert10.rationals
+con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Hilbert10.rationals_undecidable [at theorem ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_undecidable has another type [at axiom ZInQ.Hilbert10.rationals
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: its type reads ZInQ.Hilbert10.RatCodeSolvable, which the solution does not declare alike [at axiom ZInQ
+Verified 2026-12-22T18:19:14Z
+86e87afa471d2e0fe07b5370facc066dd1532f4c015333a5093784964d68bfcf  audit/inputs.sha256

@@ -64,7 +64,7 @@ def main():
         if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != digest:
             raise SystemExit(f"Missing or changed input: {src}")
         targets[rel] = src
-    if direct - targets.keys() or len(targets) != 1373:
+    if direct - targets.keys() or len(targets) != 1431:
         raise SystemExit("The local proof files and verified source list disagree")
     if output.is_symlink():
         raise SystemExit("Expected an ordinary generated source directory")
