@@ -1641,8 +1641,9 @@ sorts every file that the pull request adds or changes under `src/`:
    complete listing does not show stops the review.
 3. A file is an identical copy when all of the following hold. The pull
    request adds it as a new file with no earlier path. It is in
-   `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`, the two
-   folders that `qualitative/prepare.py` fetches from the pinned fork commit.
+   `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`. Those
+   are the two folders whose sources `qualitative/prepare.py` fetches from
+   the pinned fork commit.
    The list has an entry with the same path, spelled from `src/` on. The name
    ends in `.lean`. The listing shows a regular file, mode `100644`, of at
    most 4,000,000 bytes. The SHA-256 of the file's bytes is that entry's
@@ -1670,21 +1671,24 @@ What the gate shows itself is that a file at the head and an entry of the
 list at the head have equal bytes. That the attested build used that source
 is part of the operator's attestation.
 
-The sorting depends only on the head commit and on which files the pull
-request changes. The lane requires the base to be the default-branch tip, so
-the head and the base fix both, and both are part of the record's identity.
-The gate therefore sorts the files once, when a review or an override starts,
-and does not hash them again at the later readings listed above. A saved
+The sorting depends only on the head commit and on the pull request's list
+of changed files, with the status GitHub gives each one. The lane requires
+the base to be the default-branch tip, so the head and the base fix both, and
+both are part of the record's identity. The gate therefore sorts the files
+once in a run, after the record and the other required checks have passed and
+before a review or an override goes on. It does not hash them again at the
+later readings listed above. A saved
 decision keeps the name of the rule, `new-exact-copy/v1`, the two folders,
 the list's hash, the two counts and the SHA-256 over the copies'
 `hash  path` lines. It does not keep the paths.
 
-Each later reading requires that summary. The gate does not reuse a decision
-that lacks it, that names another rule, other folders or another list, or
-whose two counts do not add up to the number of files the pull request adds
-or changes under `src/`. It never infers a past comparison from the record's
-identity alone. A later change of the rule gets a new name, so a decision
-made under this one is not carried over.
+Each later reading requires that summary with every field. The gate does not
+reuse a decision that lacks one, that names another rule, root, list or pair
+of folders, whose digest over the copies is not a SHA-256, or whose two
+counts do not add up to the number of files the pull request adds or changes
+under `src/`. It never infers a past comparison from the record's identity
+alone. A later change of the rule gets a new name, so a decision made under
+this one is not carried over.
 
 The gate does not send the reviewers the inline patch of an identical copy.
 The file stays in the list of changed files with its metadata and hunk

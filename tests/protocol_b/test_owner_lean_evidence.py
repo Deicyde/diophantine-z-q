@@ -1284,9 +1284,18 @@ class ImportLane(unittest.TestCase):
         gh.git_blob_reads.clear()
         cases = {'no summary': None, 'a summary that is not an object': 'new-exact-copy/v1',
                  'another rule': dict(stored['exact_sources'], rule='new-exact-copy/v0'),
-                 'no rule': {k: v for k, v in stored['exact_sources'].items() if k != 'rule'},
                  'other folders': dict(stored['exact_sources'], folders=['src/']),
                  'another list': dict(stored['exact_sources'], list_sha256='e' * 64),
+                 'another root': dict(stored['exact_sources'], root='qualitative/'),
+                 'another list file': dict(stored['exact_sources'], list='qualitative/audit/other.sha256'),
+                 'a digest in upper case': dict(stored['exact_sources'], sha256=stored['exact_sources']['sha256'].upper()),
+                 'a short digest': dict(stored['exact_sources'], sha256=stored['exact_sources']['sha256'][:63]),
+                 'a digest that is not text': dict(stored['exact_sources'], sha256=None),
+                 'the digest of no copies with two copies': dict(stored['exact_sources'],
+                                                                 sha256=hashlib.sha256(b'').hexdigest()),
+                 'a digest of copies with none counted': dict(stored['exact_sources'], files=0, other_files=3),
+                 **{'no ' + key: {k: v for k, v in stored['exact_sources'].items() if k != key}
+                    for key in stored['exact_sources']},
                  'a file too few': dict(stored['exact_sources'], files=1),
                  'a file too many': dict(stored['exact_sources'], other_files=2),
                  'a negative count': dict(stored['exact_sources'], files=4, other_files=-1),
@@ -1299,6 +1308,15 @@ class ImportLane(unittest.TestCase):
                 gate.owner_lean_recheck(gh, gh.pr, dict(stored, exact_sources=summary))
         # Nothing is hashed again to make up for a missing summary.
         self.assertEqual(gh.git_blob_reads, [])
+        self.assertEqual(sorted(stored['exact_sources']), ['files', 'folders', 'list', 'list_sha256', 'other_files',
+                                                           'root', 'rule', 'sha256'])
+        # A pull request whose files under src/ are all "other" keeps the digest of no lines.
+        gh = importing(entries=[src_blob(SRC_A, mode='100755'), src_blob(SRC_B, mode='100755'),
+                                src_blob('src/README.md', README)])
+        none = accepted(gh)['owner_lean_provenance']
+        self.assertEqual((none['exact_sources']['files'], none['exact_sources']['other_files'],
+                          none['exact_sources']['sha256']), (0, 3, hashlib.sha256(b'').hexdigest()))
+        gate.owner_lean_recheck(gh, gh.pr, none)
         # A summary on a pull request that changes nothing there is not this pull request's.
         gh = gh_with_record()
         saved = accepted(gh)['owner_lean_provenance']

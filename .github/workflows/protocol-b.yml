@@ -2187,9 +2187,9 @@ jobs:
               """A decision is reused only with the summary of the sorting it was made on.
 
               The files are not hashed again, so nothing here is inferred from the
-              record's identity alone. The summary must be there, be made under the
-              current rule on the list this head pins, and count every changed file
-              under the import root.
+              record's identity alone. The summary must be there with every field, be
+              made under the current rule on the list this head pins, carry a digest
+              over its copies, and count every changed file under the import root.
               """
               changed = owner_lean_import_changed(files)
               stored = recorded.get('exact_sources')
@@ -2199,11 +2199,16 @@ jobs:
                                              'request does not change')
                   return
               if (not isinstance(stored, dict) or stored.get('rule') != OWNER_LEAN_COPY_RULE
+                      or stored.get('root') != OWNER_LEAN_IMPORT_ROOT
                       or stored.get('folders') != list(OWNER_LEAN_COPY_DIRS)
+                      or stored.get('list') != OWNER_LEAN_INPUT_LIST
                       or stored.get('list_sha256') != pins['input_list_sha256']
                       or type(stored.get('files')) is not int or type(stored.get('other_files')) is not int
                       or min(stored['files'], stored['other_files']) < 0
-                      or stored['files'] + stored['other_files'] != len(changed)):
+                      or stored['files'] + stored['other_files'] != len(changed)
+                      or not isinstance(stored.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', stored['sha256'])
+                      # The digest of no lines at all goes with no copies, and only with none.
+                      or (stored['sha256'] == hashlib.sha256(b'').hexdigest()) != (stored['files'] == 0)):
                   raise OwnerLeanChanged('This acceptance does not record a comparison of the changed files under src/ '
                                          'with the input list under the current rule')
 
