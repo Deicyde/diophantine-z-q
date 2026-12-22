@@ -90,6 +90,12 @@ class Sources(unittest.TestCase):
         p = self.tmp / rel
         p.write_text(p.read_text(encoding="utf-8") + text, encoding="utf-8")
 
+    def alter(self, rel, old, new):
+        p = self.tmp / rel
+        text = p.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        p.write_text(text.replace(old, new, 1), encoding="utf-8")
+
     def assertRejected(self):
         with self.assertRaises(SystemExit):
             self.run_check()
@@ -128,6 +134,71 @@ class Sources(unittest.TestCase):
 
     def test_unexpected_file_in_src_is_rejected(self):
         (self.tmp / "src" / "notes.txt").write_text("notes\n", encoding="utf-8")
+        self.assertRejected()
+
+    # The reference statement of the unconditional Hilbert 10 theorem, its solution and the vendored proof.
+
+    REFERENCE = "comparator/Hilbert10/Challenge.lean"
+
+    def test_second_theorem_in_the_reference_is_rejected(self):
+        self.append(self.REFERENCE, "\ntheorem extra : True := trivial\n")
+        self.assertRejected()
+
+    def test_second_sorry_in_the_reference_is_rejected(self):
+        self.alter(self.REFERENCE, "def decodeCode (k : ℕ) : PolynomialCode :=\n",
+                   "def decodeCode (k : ℕ) : PolynomialCode := sorry\ndef unused (k : ℕ) : PolynomialCode :=\n")
+        self.assertRejected()
+
+    def test_changed_theorem_in_the_reference_is_rejected(self):
+        self.alter(self.REFERENCE, "theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable := by",
+                   "theorem rationals_undecidable : ¬ ¬ ComputablePred RatCodeSolvable := by")
+        self.assertRejected()
+
+    def test_changed_definition_in_the_reference_is_rejected(self):
+        self.alter(self.REFERENCE, "(decodePolynomial a.1 (decodeCode a.2)) = 0",
+                   "(decodePolynomial a.1 (decodeCode a.2)) = 1")
+        self.assertRejected()
+
+    def test_changed_shared_definition_is_rejected(self):
+        self.alter("comparator/Hilbert10Q.lean", "  if h : k < n then X ⟨k, h⟩ else 0",
+                   "  if h : k < n then X ⟨k, h⟩ else 1")
+        self.assertRejected()
+
+    def test_extra_definition_in_the_reference_is_rejected(self):
+        self.alter(self.REFERENCE, "theorem rationals_undecidable",
+                   "def Unused : Prop := True\n\ntheorem rationals_undecidable")
+        self.assertRejected()
+
+    def test_instance_in_the_reference_is_rejected(self):
+        self.alter(self.REFERENCE, "theorem rationals_undecidable",
+                   "instance : Inhabited PolynomialCode := ⟨[]⟩\n\ntheorem rationals_undecidable")
+        self.assertRejected()
+
+    def test_non_mathlib_import_in_the_reference_is_rejected(self):
+        p = self.tmp / self.REFERENCE
+        p.write_text("import Hilbert10Q\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertRejected()
+
+    def test_solution_importing_the_reference_is_rejected(self):
+        p = self.tmp / "comparator" / "Hilbert10" / "Solution.lean"
+        p.write_text("import Hilbert10.Challenge\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
+        self.assertRejected()
+
+    def test_sorry_in_the_unconditional_solution_is_rejected(self):
+        self.append("comparator/Hilbert10/Solution.lean", "\ntheorem extra : False := sorry\n")
+        self.assertRejected()
+
+    def test_axiom_in_the_vendored_proof_is_rejected(self):
+        self.append("src/ZInQKernel/Contrib/Hilbert10/Endpoints.lean", "\naxiom extra : False\n")
+        self.assertRejected()
+
+    def test_extra_file_in_comparator_is_rejected(self):
+        (self.tmp / "comparator" / "Hilbert10" / "Extra.lean").write_text("theorem extra : True := trivial\n",
+                                                                          encoding="utf-8")
+        self.assertRejected()
+
+    def test_missing_expected_failure_is_rejected(self):
+        (self.tmp / "comparator" / "Hilbert10" / "ExpectedFailures" / "AlteredSemantics.lean").unlink()
         self.assertRejected()
 
 

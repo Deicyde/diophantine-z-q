@@ -99,3 +99,10 @@ The archive inventory does not establish permission to redistribute every source
 trureturing at commit `1441f3643dbae388fc0b90e134bb5677637045d0` through loning's
 port preserved in the Deicyde fork. The file header records the original source
 and adaptation. [Source](https://github.com/the-omega-institute/trureturing/blob/1441f3643dbae388fc0b90e134bb5677637045d0/D5/S0/Computability/Diophantine/IntegerToRational.lean) · [Archived port](https://github.com/Deicyde/diophantine-z-q/blob/717d8e1c90b1f9a271c865de6e094de68a0a1ed4/contrib-upstream/pr150/ZInQKernel/Contrib/H10Reduction.lean) · [Apache 2.0 license](src/licences/H10Reduction/LICENSE)
+
+## Hilbert's tenth problem over the integers
+
+The 55 modules under `src/ZInQKernel/Contrib/Hilbert10/` port Cameron Freer's Lean proof of the theorem of
+Davis, Putnam, Robinson and Matiyasevich, and of the undecidability of Hilbert's tenth problem over the
+integers, from cameronfreer/hilbert10 at commit `53313aa90c6b75c43eb3b16b64ad32fce33042cf`. Each file keeps its
+copyright header and names its source module. [Source](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf) · [Notice with the list of changes](src/licences/Hilbert10/NOTICE.md) · [Apache 2.0 license](src/licences/Hilbert10/LICENSE)

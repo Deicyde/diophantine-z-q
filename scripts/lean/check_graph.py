@@ -12,7 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = Path(os.environ.get('CLOSURE_DIR', ROOT / '.lake/recheck/closure'))
-COMPARATOR = {'challenge', 'Mazur', 'Hilbert10Q', 'solution'}
+COMPARATOR = {'challenge', 'Mazur', 'Hilbert10Q', 'solution', 'Hilbert10.Solution'}
+# The reference statement of the unconditional Hilbert 10 theorem and the solutions the checker must reject.
+# verify.sh compiles them apart from the project: none may be a module of the solution.
+APART = {'Hilbert10/Challenge.lean', 'Hilbert10/ExpectedFailures/WeakenedStatement.lean',
+         'Hilbert10/ExpectedFailures/AlteredSemantics.lean'}
 THEOREM = 'ZInQ.DegreeBound.headline_bounded'
 TARGET = 'ZInQ.Bounds.target'
 KINDS = {'axiom', 'theorem', 'def', 'opaque', 'inductive', 'constructor', 'recursor', 'quotient'}
@@ -68,10 +72,12 @@ def project_modules():
     cmp = ROOT / 'comparator'
     files = {'.'.join(p.relative_to(src).with_suffix('').parts) for p in src.rglob('*.lean')}
     check({p.relative_to(cmp).as_posix() for p in cmp.rglob('*.lean')} ==
-          {m + '.lean' for m in COMPARATOR}, 'Expected the three challenges and solution.lean in comparator/')
+          {m.replace('.', '/') + '.lean' for m in COMPARATOR} | APART,
+          'Expected the three challenges, solution.lean and Hilbert10/ in comparator/')
     check(not files.intersection(COMPARATOR), 'Ambiguous comparator module in src/')
     local = files | COMPARATOR
-    check(set(STEPS) | {'ZInQBridge.RootNumber.Sign'} <= local, 'Missing project source modules')
+    check(set(STEPS) | {'ZInQBridge.RootNumber.Sign', 'Corollaries.Hilbert10Z',
+                        'ZInQKernel.Contrib.Hilbert10.Endpoints'} <= local, 'Missing project source modules')
     return local
 
 
@@ -133,7 +139,10 @@ def main():
     roots = {m.split('.')[0] for m in local}
     seen = {m for m in imported if m.split('.')[0] in roots}
     check(local == seen, f'Project/import mismatch: {sorted(local ^ seen)}')
-    check(not {'Challenge', 'Requested', 'RequestedBound', 'comparator.Challenge', 'BoundedProof'} & imported,
+    check(not {'Challenge', 'Requested', 'RequestedBound', 'comparator.Challenge', 'BoundedProof',
+               'Hilbert10.Challenge', 'Admitted', 'WeakenedStatement', 'AlteredSemantics',
+               'Hilbert10.ExpectedFailures.WeakenedStatement',
+               'Hilbert10.ExpectedFailures.AlteredSemantics'} & imported,
           'Unexpected legacy or comparison-only module in the solution')
     with (D / 'modules.tsv').open('w', encoding='utf-8') as out:
         print('module\tproject_source\treachable_declarations', file=out)

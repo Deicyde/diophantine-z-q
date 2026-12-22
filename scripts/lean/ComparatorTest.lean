@@ -81,3 +81,31 @@ example (a : ℕ × ℕ) : ZInQ.Hilbert10.IntCodeSolvable a ↔
 example (c : ZInQ.Hilbert10.PolynomialCode) :
     ZInQ.Hilbert10.decodeCode (Encodable.encode c) = c := by
   simp [ZInQ.Hilbert10.decodeCode]
+
+/-! ## Sample equations
+
+`2 X₀ - 1 = 0` has the rational solution `1 / 2` and no integer solution; `1 = 0` has none. So neither
+solvability predicate is constant, and the two differ. -/
+
+private abbrev twiceMinusOne : ℕ × ℕ :=
+  (1, Encodable.encode ([((2, 0), [0]), ((0, 1), [])] : ZInQ.Hilbert10.PolynomialCode))
+
+private abbrev one : ℕ × ℕ := (0, Encodable.encode ([((1, 0), [])] : ZInQ.Hilbert10.PolynomialCode))
+
+example : ZInQ.Hilbert10.RatCodeSolvable twiceMinusOne := by
+  refine ⟨fun _ => 1 / 2, ?_⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial, ZInQ.Hilbert10.codeVariable,
+    ← MvPolynomial.coe_eval₂Hom]
+
+example : ¬ ZInQ.Hilbert10.IntCodeSolvable twiceMinusOne := by
+  rintro ⟨z, hz⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial, ZInQ.Hilbert10.codeVariable] at hz
+  omega
+
+example : ¬ ZInQ.Hilbert10.RatCodeSolvable one := by
+  rintro ⟨x, hx⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial] at hx
+
+example : ¬ ZInQ.Hilbert10.IntCodeSolvable one := by
+  rintro ⟨z, hz⟩
+  simp [ZInQ.Hilbert10.decodeCode, ZInQ.Hilbert10.decodePolynomial] at hz
