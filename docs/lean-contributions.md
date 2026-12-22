@@ -71,6 +71,19 @@ also requires inspection of every changed Lean hunk, including proofs and
 generated or vendored code, for execution and checking-environment effects.
 Missing inspection is recorded as incomplete scope. Mixed manuscript, record
 or gate changes use full review.
+A PR that changes the package under `qualitative/`, or a file under `src/`,
+follows the
+[owner-attested Lean evidence](research-review/protocol-b-setup.md#owner-attested-lean-evidence)
+lane. The configured hosted runners build no Lean project from either folder,
+so a repository
+admin first posts a record of a local build and an independent kernel check.
+Reviewers then check the registered statement, the axioms, the PR's own
+statement file and every other changed file in full. Two things are outside
+their required reading: the proof bodies of the package's own changed Lean
+modules, and new files in `src/ZInQBridge/TauCetiMW/` or
+`src/ZInQKernel/Contrib/TauCeti/` that the gate found byte-identical to a
+source in the package's input list. Any other file under `src/` has no build
+evidence and gets ordinary review.
 One paid round is followed by a maintainer decision; another review requires a
 write collaborator's `/protocol-b review`. Only a repository admin can override
 a finding or incomplete-scope item, with affected claims not outside reviewed.

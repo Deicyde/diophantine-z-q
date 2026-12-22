@@ -201,10 +201,18 @@ class Runtime(unittest.TestCase):
             stack.enter_context(patch.object(gate, 'history', return_value=([], {}, {}, None)))
             stack.enter_context(patch.object(gate, 'unaddressed_findings', return_value=False))
             pending = stack.enter_context(patch.object(gate, 'uncovered_history', return_value=False))
-            result = gate.outside_existing_attempt(Mock(), candidate(), APP_ID, gate.CHECK)
+            recheck = stack.enter_context(patch.object(gate, 'owner_lean_recheck'))
+            gh, pr = Mock(), candidate()
+            result = gate.outside_existing_attempt(gh, pr, APP_ID, gate.CHECK)
             self.assertEqual(result['stage'], 'completed_review_retained')
+            # The saved decision's Lean record, here none, is read again before the review is kept.
+            recheck.assert_called_once_with(gh, pr, None)
             pending.return_value = True
             with self.assertRaisesRegex(ValueError, 'history has changed'):
+                gate.outside_existing_attempt(Mock(), candidate(), APP_ID, gate.CHECK)
+            pending.return_value = False
+            recheck.side_effect = ValueError('The Lean evidence this acceptance used no longer holds.')
+            with self.assertRaisesRegex(ValueError, 'no longer holds'):
                 gate.outside_existing_attempt(Mock(), candidate(), APP_ID, gate.CHECK)
 
     def test_outside_editorial_change_still_uses_both_reviewers(self):
@@ -310,11 +318,11 @@ class Receipt(unittest.TestCase):
                 history = stack.enter_context(patch.object(gate, 'outside_merge_review_current'))
                 provider = stack.enter_context(patch.object(gate, 'outside_model_once'))
                 if change:
-                    with self.assertRaises(ValueError): gate.outside_merge_command(Mock(), candidate(), 'main', 'live')
+                    with self.assertRaises(ValueError): gate.outside_merge_command(Mock(), candidate(), 'main', 'live', Mock())
                     merge.assert_not_called()
                     history.assert_not_called()
                 else:
-                    gate.outside_merge_command(Mock(), candidate(), 'main', 'live')
+                    gate.outside_merge_command(Mock(), candidate(), 'main', 'live', Mock())
                     merge.assert_called_once()
                     history.assert_called_once()
                 provider.assert_not_called()
