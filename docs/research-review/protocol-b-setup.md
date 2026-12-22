@@ -1565,6 +1565,10 @@ every check above before each later use of that decision:
 5. when `/protocol-b merge` is processed;
 6. at merge readiness, immediately before the gate merges.
 
+At step 4 the gate reads again for the completed review it reuses. If a
+later successful check exists for the head, such as an admin override of an
+incomplete review, the gate reads again for that check's record too.
+
 A decision holds only while the newest admin record is the same one, by
 comment, SHA-256, commits, inputs, pins and tool hashes. A newer admin record,
 an edit, a deleted comment, a lost admin role, a moved default branch or a
@@ -1622,11 +1626,6 @@ head `9d6c4b66`, which differed by a README change and a merge of main.
   the record again. A person who merges by hand must look for a newer record
   first. So must a person who turns on GitHub's auto-merge for the pull
   request, because GitHub then merges on the published check alone.
-- **An override of an incomplete review.** On an automatic event the gate
-  reads the record again for the newest check of the head that holds two
-  complete reviews. An admin override of an incomplete review is a later
-  check without them. The gate reads its record again when a merge is asked
-  for.
 - **A write that fails.** The gate replaces or withdraws a check with one
   write. If GitHub does not accept that write, or cannot be read at all, the
   run fails and nothing merges, but the earlier check stays as it was.

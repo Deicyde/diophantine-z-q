@@ -879,6 +879,12 @@ def accepted(gh, lane=True, **extra):
     return {**saved, **extra}
 
 
+def gh_with_record():
+    gh = OwnerGH()
+    gh.comments = [posted()]
+    return gh
+
+
 def reading(reviewer):
     reviewer.history_read = True
     return report()
@@ -1041,6 +1047,49 @@ class Freshness(unittest.TestCase):
                 self.assertEqual(len(app.created), 1)
                 self.assertEqual(app.final['conclusion'], 'failure')
                 self.assertIn('The Lean evidence this acceptance used no longer holds', state['summary'])
+                self.assertIn(reason, state['summary'])
+
+    def test_a_later_override_of_an_incomplete_review_is_read_again_too(self):
+        """The saved decision is the completed review. The check in force can be a later override."""
+        name = 'Protocol B / test review'
+
+        def fixture(conclusion='success', **newer):
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            app = FakeApp()
+            later = accepted(gh)
+            for item in later['reports'].values():
+                item['complete'] = False
+            later.update(newer)
+            for ident, value, result in ((5, accepted(gh), 'success'), (6, later, conclusion)):
+                app.checks[ident] = {'id': ident, 'name': name, 'head_sha': HEAD, 'status': 'completed',
+                                     'conclusion': result, 'app': {'id': APP_ID},
+                                     'output': {'text': json.dumps(value)}}
+            with patch.dict(os.environ, {'APP_ID': str(APP_ID), 'GITHUB_SHA': BASE}):
+                spend = gate.review_spend_history(gh, app, gh.pr, name, BASE)
+            self.assertEqual((spend['completed_check']['id'], spend['newest_check']['id']), (5, 6))
+            return gh, app
+
+        provider = Mock(side_effect=AssertionError('A saved decision calls no model'))
+        other = {**accepted(gh_with_record())['owner_lean_provenance'], 'comment': 99, 'record_sha256': 'f' * 64}
+        # The override used the record that is still the newest one. Both checks stay.
+        gh, app = fixture()
+        _, app, errors, state = run_pipeline(gh, app, provider=provider)
+        self.assertEqual((errors, state, app.created), ([], None, []))
+        # A later check that is not a success is not in force, whatever it records.
+        gh, app = fixture(conclusion='failure', owner_lean_provenance=other)
+        _, app, errors, state = run_pipeline(gh, app, provider=provider)
+        self.assertEqual((errors, state, app.created), ([], None, []))
+        # The override used another record, or records none. Its success does not stay.
+        for reason, provenance in (('The newest admin record is another one', other),
+                                   ('records no Lean evidence', None)):
+            gh, app = fixture(owner_lean_provenance=provenance)
+            with self.subTest(reason=reason):
+                _, app, errors, state = run_pipeline(gh, app, provider=provider)
+                provider.assert_not_called()
+                self.assertEqual(len(app.created), 1)
+                self.assertGreater(app.created[0]['id'], 6)
+                self.assertEqual(app.final['conclusion'], 'failure')
                 self.assertIn(reason, state['summary'])
 
     def merge(self, gh):

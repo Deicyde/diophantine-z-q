@@ -4865,10 +4865,13 @@ jobs:
                       raise ValueError('Prior review check pagination incomplete; no model call')
               for ident in sorted(pointers - checks.keys()):
                   checks[ident] = app.call(f'/check-runs/{ident}')
-              rounds, paid_rounds, completed, candidates = set(), set(), [], []
+              rounds, paid_rounds, completed, candidates, shown = set(), set(), [], [], []
               for check in checks.values():
                   if (check['name'] != name or (check.get('app') or {}).get('id') != int(os.environ['APP_ID'])):
                       continue
+                  if check['head_sha'] == pr['head']['sha'] and check.get('status') == 'completed':
+                      # GitHub shows the newest of these for the head, whatever it holds.
+                      shown.append(check)
                   try:
                       value = json.loads(check.get('output', {}).get('text') or '{}')
                   except ValueError:
@@ -4906,6 +4909,7 @@ jobs:
                       completed.append(check)
               return {'automatic_rounds': len(rounds), 'paid_rounds': len(paid_rounds),
                       'completed_check': max(completed, key=lambda c: c['id']) if completed else None,
+                      'newest_check': max(shown, key=lambda c: c['id']) if shown else None,
                       'candidates': candidates}
 
 
@@ -5002,6 +5006,15 @@ jobs:
                       cached = saved['reports']
                       # A saved decision is left in force only while its Lean record still holds.
                       owner_lean_recheck(gh, pr, saved.get('owner_lean_provenance'))
+                      # The saved decision is the newest check with two complete reviews.
+                      # The check in force is the newest one. After an override of an
+                      # incomplete review that is a later success, whose record may be
+                      # another one. It is left in force by this return as well.
+                      newest = spend.get('newest_check')
+                      if (newest and newest['id'] != spend['completed_check']['id']
+                              and newest.get('conclusion') == 'success'):
+                          shown = json.loads((newest.get('output') or {}).get('text') or '{}')
+                          owner_lean_recheck(gh, pr, shown.get('owner_lean_provenance'))
                       pending = reconcile_obligations(gh, pr, cached, spend['candidates'])
                       discussion, prior, _, _ = history(gh, pr, {
                           ident: {'objection': item['reason'], **item} for ident, item in pending.items()})
