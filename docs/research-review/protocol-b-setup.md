@@ -140,7 +140,9 @@ submodules, missing entries and incomplete trees do not qualify. A refusal ident
 request review explicitly.
 
 The mechanical stage also refuses any change under `qualitative/`, on either
-side of a rename, with the reason `lean_owner_evidence`. No hosted job can
+side of a rename, with the reason `lean_owner_evidence`. A path that is already
+protected, such as `qualitative/lean-toolchain`, keeps the reason
+`protected_path`. No hosted job can
 build that project, so an unattended request has no evidence to offer. The
 refusal comes before any allowance is reserved and before the triage call. See
 [Owner-attested Lean evidence](#owner-attested-lean-evidence).
