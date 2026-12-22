@@ -318,11 +318,11 @@ class Receipt(unittest.TestCase):
                 history = stack.enter_context(patch.object(gate, 'outside_merge_review_current'))
                 provider = stack.enter_context(patch.object(gate, 'outside_model_once'))
                 if change:
-                    with self.assertRaises(ValueError): gate.outside_merge_command(Mock(), candidate(), 'main', 'live')
+                    with self.assertRaises(ValueError): gate.outside_merge_command(Mock(), candidate(), 'main', 'live', Mock())
                     merge.assert_not_called()
                     history.assert_not_called()
                 else:
-                    gate.outside_merge_command(Mock(), candidate(), 'main', 'live')
+                    gate.outside_merge_command(Mock(), candidate(), 'main', 'live', Mock())
                     merge.assert_called_once()
                     history.assert_called_once()
                 provider.assert_not_called()

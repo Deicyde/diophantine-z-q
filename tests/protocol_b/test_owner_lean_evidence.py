@@ -908,6 +908,19 @@ LATER = {'the newest admin record was edited': edit_in_place,
          'is not the registered statement file': change_a_registered_statement}
 
 
+class Withdrawals:
+    """What the App writes when a reading fails where a merge was asked for."""
+
+    def __init__(self):
+        self.writes = []
+
+    def call(self, path, method='GET', data=None):
+        if method != 'PATCH' or not path.startswith('/check-runs/'):
+            raise AssertionError(('App-token unexpected operation', path, method))
+        self.writes.append((int(path.rsplit('/', 1)[1]), copy.deepcopy(data)))
+        return {}
+
+
 class Freshness(unittest.TestCase):
     """An acceptance is decided, published, reused and merged on only while its record still holds."""
 
@@ -1037,10 +1050,23 @@ class Freshness(unittest.TestCase):
                 patch.dict(os.environ, {'GITHUB_SHA': BASE, 'APP_ID': str(APP_ID)}), \
                 patch.object(gate, 'OUT', Path(directory)), \
                 patch.object(gate, 'request') as provider:
+            self.app = Withdrawals()
             try:
-                gate.outside_merge_command(gh, gh.pr, 'main', 'live')
+                gate.outside_merge_command(gh, gh.pr, 'main', 'live', self.app)
             finally:
                 provider.assert_not_called()
+
+    def withdrawn(self, gh, reason):
+        """The one write: check 900 fails with the reason first and keeps its decisions."""
+        self.assertEqual(len(self.app.writes), 1, self.app.writes)
+        ident, data = self.app.writes[0]
+        self.assertEqual((ident, data['status'], data['conclusion']), (900, 'completed', 'failure'))
+        summary = data['output']['summary']
+        self.assertTrue(summary.startswith('Withdrawn at a merge. '), summary[:200])
+        self.assertRegex(summary, reason)
+        self.assertIn('This check no longer accepts the head', summary)
+        self.assertEqual(data['output']['text'], gh.check_runs[-1]['output']['text'])
+        self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
 
     def merge_fixture(self, **extra):
         gh = OwnerGH()
@@ -1054,16 +1080,40 @@ class Freshness(unittest.TestCase):
         gh = self.merge_fixture()
         self.merge(gh)
         self.assertEqual(gh.merge_requests, [{'sha': HEAD, 'merge_method': 'merge'}])
+        self.assertEqual(self.app.writes, [])
         for reason, change in LATER.items():
             gh = self.merge_fixture()
             change(gh)
-            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, 'no longer holds. .*' + reason):
-                self.merge(gh)
-            self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
+            with self.subTest(reason=reason):
+                with self.assertRaisesRegex(ValueError, 'no longer holds. .*' + reason):
+                    self.merge(gh)
+                # The successful check does not stay in force for a merge by hand.
+                self.withdrawn(gh, 'no longer holds. .*' + reason)
         gh = self.merge_fixture(owner_lean_provenance=None)
         with self.assertRaisesRegex(ValueError, 'records no Lean evidence'):
             self.merge(gh)
-        self.assertEqual(gh.merge_requests, [])
+        self.withdrawn(gh, 'records no Lean evidence')
+
+    def test_only_a_reading_of_the_record_withdraws_a_check_at_a_merge(self):
+        # GitHub could not be read. That decides nothing about the record.
+        gh = self.merge_fixture()
+        original = gh.pages
+
+        def pages(path):
+            if path.endswith('/files'):
+                raise gate.RequestError({'status': 502, 'path': path})
+            return original(path)
+
+        gh.pages = pages
+        with self.assertRaises(gate.RequestError):
+            self.merge(gh)
+        self.assertEqual((self.app.writes, gh.merge_requests), ([], []))
+        # Another refusal of the merge command leaves the check as it was.
+        gh = self.merge_fixture()
+        with patch.object(gate, 'combined_decision', return_value=(False, 'open')), \
+                self.assertRaisesRegex(ValueError, 'Review history has changed or is unresolved; no merge'):
+            self.merge(gh)
+        self.assertEqual((self.app.writes, gh.merge_requests), ([], []))
 
     def test_the_last_reading_is_at_merge_readiness(self):
         for reason, change in LATER.items():
@@ -1079,9 +1129,37 @@ class Freshness(unittest.TestCase):
                 return original(path, method, data)
 
             gh.call = call
-            with self.subTest(reason=reason), self.assertRaisesRegex(RuntimeError, 'no longer holds. .*; no merge'):
-                self.merge(gh)
-            self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
+            with self.subTest(reason=reason):
+                with self.assertRaisesRegex(RuntimeError, 'no longer holds. .*; no merge'):
+                    self.merge(gh)
+                self.withdrawn(gh, 'no longer holds. .*' + reason + '.*; no merge')
+
+    def test_a_check_just_published_is_withdrawn_if_the_last_reading_fails(self):
+        for reason, change in LATER.items():
+            gh = OwnerGH().review_check_passed()
+            gh.comments = [posted()]
+            original, readings = gate.owner_lean_recheck, []
+
+            def recheck(*args, gh=gh, change=change, original=original, readings=readings, **kwargs):
+                readings.append(1)
+                if len(readings) == 3:
+                    # After the decision and the publication. This is the reading at merge readiness.
+                    change(gh)
+                return original(*args, **kwargs)
+
+            with self.subTest(reason=reason), patch.object(gate, 'owner_lean_recheck', side_effect=recheck):
+                _, app, errors, state = run_pipeline(gh, provider=reading, mode='live')
+                self.assertEqual(len(readings), 3)
+                self.assertEqual(state['conclusion'], 'success')
+                self.assertEqual(len(errors), 1)
+                self.assertRegex(errors[0], 'no longer holds. .*' + reason + '.*; no merge')
+                self.assertEqual(app.final['conclusion'], 'failure')
+                summary = app.final['output']['summary']
+                self.assertTrue(summary.startswith('Withdrawn at a merge. '), summary[:200])
+                self.assertRegex(summary, 'no longer holds. .*' + reason)
+                self.assertIn(state['summary'], summary)
+                self.assertEqual(json.loads(app.final['output']['text'])['owner_lean_provenance']['comment'], 31)
+                self.assertEqual((gh.merge_requests, gh.dispatches), ([], []))
 
     def test_an_acceptance_is_never_left_to_a_deferred_merge(self):
         gh = OwnerGH().review_check_passed()
@@ -1102,7 +1180,8 @@ class Freshness(unittest.TestCase):
         gh.check_runs[0].update(status='in_progress', conclusion=None)
         with self.assertRaisesRegex(RuntimeError, 'is not left to deferred auto-merge'):
             self.merge(gh)
-        self.assertEqual(gh.merge_requests, [])
+        # The record still holds, so the check stays for the same command posted again.
+        self.assertEqual((gh.merge_requests, self.app.writes), ([], []))
 
     def test_an_accepted_head_merges_at_once(self):
         gh = OwnerGH().review_check_passed()
@@ -1275,6 +1354,14 @@ class OutsideRetention(unittest.TestCase):
         (path, method, data), _ = sent.call_args
         self.assertEqual((path, method, sent.call_count), ('/graphql', 'POST', 1))
         self.assertTrue(gate.comment_edit_lookup(data))
+
+    def test_neither_bounded_reader_can_dispatch_a_workflow(self):
+        client, budget = Mock(), [5]
+        plain = gate.OutsideReadBudget(client, budget)
+        for reader in (plain, gate.outside_record_reader(plain)):
+            with self.assertRaisesRegex(ValueError, 'Outside bounded reader cannot write'):
+                reader.dispatch_workflow('protocol-b.yml', 'main', {'pull_request': '1'})
+        self.assertEqual((client.mock_calls, budget), ([], [5]))
 
     def test_the_real_bounded_reader_reads_a_record_again_within_its_budget(self):
         gh = OwnerGH()

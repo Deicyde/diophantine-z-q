@@ -1418,8 +1418,9 @@ called. An accepted pull request can therefore merge at once.
 The comment holds that line, one fenced `json` block with one object, and
 nothing else. It is at most 48 KiB. It must come from a current repository
 admin and be unedited, by the rule for override comments above. A comment
-from anyone else is skipped whatever it holds, so it can neither supply a
-record nor mask or block an admin's.
+from anyone else is skipped whatever it holds, so nobody else's comment can
+supply a record or stand in for an admin's. What a person with write access
+can do to an admin's own comment is under "What a record cannot show".
 
 The gate reads the admins' comments from the newest back. It stops at the
 first one that is a record or may have been one:
@@ -1568,7 +1569,10 @@ A decision holds only while the newest admin record is the same one, by
 comment, SHA-256, commits, inputs, pins and tool hashes. A newer admin record,
 an edit, a deleted comment, a lost admin role, a moved default branch or a
 changed registered statement file each end the acceptance. The check then
-fails with the reason, and nothing merges.
+fails with the reason, and nothing merges. At steps 5 and 6 the successful
+check already exists, so the gate withdraws it. The check keeps its
+decisions, its conclusion becomes a failure, and its summary begins with the
+reason. A new acceptance needs a valid record and a new review command.
 
 For an outside contributor's pull request the admission step reads through a
 client that sends only reads and counts them against a limit of 240. Whether
@@ -1618,12 +1622,26 @@ head `9d6c4b66`, which differed by a README change and a merge of main.
   the record again. A person who merges by hand must look for a newer record
   first. So must a person who turns on GitHub's auto-merge for the pull
   request, because GitHub then merges on the published check alone.
+- **An override of an incomplete review.** On an automatic event the gate
+  reads the record again for the newest check of the head that holds two
+  complete reviews. An admin override of an incomplete review is a later
+  check without them. The gate reads its record again when a merge is asked
+  for.
+- **A write that fails.** The gate replaces or withdraws a check with one
+  write. If GitHub does not accept that write, or cannot be read at all, the
+  run fails and nothing merges, but the earlier check stays as it was.
 - **A deleted comment.** The gate cannot see a comment that was deleted. An
   admin comment edited so that it no longer names the command reads the same
   as one that never was a record. In both cases an older valid record for
-  the same build inputs decides again. To withdraw a record, an admin edits
-  or deletes every record on the pull request that names those inputs, or
-  posts a newer record that reports a failed run.
+  the same build inputs decides again.
+- **Other people with write access.** GitHub lets anyone with write access
+  edit or delete another person's comment. Such a person cannot supply a
+  record, because the gate refuses an edited comment. They can block a
+  record by editing it. They can also remove an admin's newer record, and
+  an older valid record for the same build inputs then decides again. To
+  withdraw a record for good, an admin edits or deletes every record on the
+  pull request for those build inputs. A newer record that reports a failed
+  run withdraws the older ones only while it stays.
 - **Fetched inputs.** The gate compares the four pins and the input list's
   hash with the head. It does not fetch the library or the fork. That the
   build used exactly those commits, and that the 536 fork sources matched the
@@ -1650,8 +1668,11 @@ what the record reports. What each reviewer read is in that reviewer's report.
 
 ### What the reviewers do
 
-Both reviewers receive the record as `lean_owner_evidence`, with a list
-`reduced_scope` of the changed Lean modules under `qualitative/`. They read
+Each reviewer that runs receives the record as `lean_owner_evidence`, with a
+list `reduced_scope` of the changed Lean modules under `qualitative/`. A
+report that the gate reuses from an earlier round was written with that
+round's record. Every record must name the same registered theorems and
+statement files, which are fixed in the gate. The reviewers read
 the registered statement files and decide whether those state what the pull
 request claims. They compare the pull request's own statement file and
 documents with the registered statement, and check the listed axioms.

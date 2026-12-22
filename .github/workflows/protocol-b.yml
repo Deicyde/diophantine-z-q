@@ -1057,6 +1057,9 @@ jobs:
                   self.spend()
                   return self.client.api(path)
 
+              def dispatch_workflow(self, workflow, ref, inputs=None):
+                  raise ValueError('Outside bounded reader cannot write')
+
 
           def outside_record_reader(gh):
               """The same bounded reader and the same budget, for reading a Lean record again.
@@ -1455,8 +1458,12 @@ jobs:
                   raise ValueError('Review history has changed or is unresolved; no merge')
 
 
-          def outside_merge_command(gh, pr, default, mode):
-              """Act on existing App acceptance, without making another model request."""
+          def outside_merge_command(gh, pr, default, mode, app):
+              """Act on existing App acceptance, without making another model request.
+
+              If the Lean record that acceptance used no longer holds, nothing merges
+              and the App withdraws the successful check before the error leaves.
+              """
               name = CHECK if mode == 'live' else 'Protocol B / test review'
               checks = [c for c in head_checks(gh, pr['head']['sha']) if c['name'] == name
                         and (c.get('app') or {}).get('id') == int(os.environ['APP_ID'])]
@@ -1475,10 +1482,16 @@ jobs:
                        'override_history_digest': value.get('override_history_digest'),
                        'owner_lean_provenance': value.get('owner_lean_provenance'),
                        'merge_command_check': check['id']}
-              outside_merge_review_current(gh, pr, state)
-              record('outside-merge-command.json', {'check': check['id'], **state, 'model_calls': 0})
-              if mode == 'live':
-                  merge_and_dispatch(gh, state)
+              try:
+                  outside_merge_review_current(gh, pr, state)
+                  record('outside-merge-command.json', {'check': check['id'], **state, 'model_calls': 0})
+                  if mode == 'live':
+                      merge_and_dispatch(gh, state)
+              except (OwnerLeanChanged, OwnerLeanNoMerge) as error:
+                  # Either reading comes before any request to merge. A check that
+                  # stayed successful could still be merged on by hand.
+                  owner_lean_withdraw(app, check, str(error))
+                  raise
 
 
           def outside_finish(gh, app, state):
@@ -2156,6 +2169,37 @@ jobs:
                       + evidence['clean_mathlib_commit'] + '. ' + ' '.join(OWNER_LEAN_LIMITS))
 
 
+          class OwnerLeanChanged(ValueError):
+              """A reading found that the record an acceptance used no longer holds."""
+
+
+          class OwnerLeanNoMerge(RuntimeError):
+              """The same finding at merge readiness, where every refusal is a RuntimeError."""
+
+
+          def owner_lean_withdraw(app, check, reason):
+              """A reading that fails where a merge was asked for leaves no successful check in force.
+
+              The check keeps its decisions and its earlier summary. Its conclusion
+              becomes a failure, and its summary begins with the reason.
+              """
+              output = check.get('output') or {}
+              if len(reason) > 2000:
+                  reason = reason[:2000]+' [shortened; the job log has the rest]'
+              notice = ('Withdrawn at a merge. '+reason.rstrip('.')+'. This check no longer accepts the head, and this '
+                        'run merged nothing. A new acceptance needs a valid record and a new review command.')
+              summary = notice+'\n'+(output.get('summary') or '')
+              if len(summary.encode()) > 60_000:
+                  # Never cut the earlier summary short; the decisions stay in the text below.
+                  summary = notice+'\nThe earlier summary did not fit beside this notice. The decisions are in the text below.'
+              replaced = {'title': output.get('title') or check.get('name') or CHECK, 'summary': summary}
+              if output.get('text'):
+                  replaced['text'] = output['text']
+              app.call(f"/check-runs/{check['id']}", 'PATCH', {'status': 'completed', 'conclusion': 'failure',
+                       'output': replaced})
+              record('owner-lean-acceptance-withdrawn.json', {'check': check['id'], 'reason': reason})
+
+
           def owner_lean_recheck(gh, pr, recorded, files=None):
               """An acceptance holds only while the record it used is still the newest valid one.
 
@@ -2164,6 +2208,8 @@ jobs:
               main, and on an outside contributor's, in outside_existing_attempt.
               A newer admin record, an edit, a deletion, a lost admin role, a moved
               default branch or a changed registered statement each end the acceptance.
+              Each raises OwnerLeanChanged. A failure to read GitHub raises something
+              else, and decides nothing about the record.
               """
               if files is None:
                   files = gh.pages(f"/pulls/{pr['number']}/files")
@@ -2171,17 +2217,17 @@ jobs:
                       raise ValueError('GitHub omitted changed files; Lean evidence cannot be read again')
               if not owner_lean_touched(files):
                   if recorded:
-                      raise ValueError('Lean evidence is recorded for a pull request that does not change '+OWNER_LEAN_ROOT)
+                      raise OwnerLeanChanged('Lean evidence is recorded for a pull request that does not change '+OWNER_LEAN_ROOT)
                   return None
               if not recorded:
-                  raise ValueError('This acceptance records no Lean evidence for a change under '+OWNER_LEAN_ROOT)
+                  raise OwnerLeanChanged('This acceptance records no Lean evidence for a change under '+OWNER_LEAN_ROOT)
               try:
                   fresh = owner_lean_evidence(gh, pr, gh.pages(f"/issues/{pr['number']}/comments"))
               except ValueError as error:
-                  raise ValueError('The Lean evidence this acceptance used no longer holds. '+str(error)) from None
+                  raise OwnerLeanChanged('The Lean evidence this acceptance used no longer holds. '+str(error)) from None
               if owner_lean_identity(fresh) != owner_lean_identity(recorded):
-                  raise ValueError('The Lean evidence this acceptance used no longer holds. '
-                                   'The newest admin record is another one')
+                  raise OwnerLeanChanged('The Lean evidence this acceptance used no longer holds. '
+                                         'The newest admin record is another one')
               return fresh
 
 
@@ -4942,7 +4988,7 @@ jobs:
               if merge_command:
                   if command != '/protocol-b merge '+pr['head']['sha']:
                       raise ValueError('Merge approval does not name the current head')
-                  outside_merge_command(gh, pr, default, mode)
+                  outside_merge_command(gh, pr, default, mode, app)
                   return
               instructions = gh.text(INSTRUCTIONS, os.environ['GITHUB_SHA'])
               name = CHECK if mode == "live" else "Protocol B / test review"
@@ -5424,6 +5470,8 @@ jobs:
               try:
                   # The last reading before a merge, or a request to merge, leaves this program.
                   owner_lean_recheck(gh, current, owner_lean_recorded(state))
+              except OwnerLeanChanged as error:
+                  raise OwnerLeanNoMerge(str(error)+'; no merge') from None
               except ValueError as error:
                   raise RuntimeError(str(error)+'; no merge') from None
               if state.get('merge_command_check'):
@@ -5876,7 +5924,12 @@ jobs:
                       merged = merge_and_dispatch(gh, state)
                   except Exception as error:
                       merged = None
-                      if collaborator_decided(state):
+                      if isinstance(error, OwnerLeanNoMerge):
+                          # The record changed after this check was published and before
+                          # the merge. The reading comes before any request to merge.
+                          owner_lean_withdraw(app, {'id': state['check'], 'output': {
+                              'title': state['name'], 'summary': state['summary'], 'text': text}}, str(error))
+                      elif collaborator_decided(state):
                           # Some failures follow a merge that was made: a post-merge dispatch, or
                           # auto-merge a person had enabled acting on the published check.
                           settle_collaborator_acceptance(gh, app, state, text, str(error))
