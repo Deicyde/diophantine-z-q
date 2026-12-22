@@ -86,7 +86,7 @@ class MergeHistory(unittest.TestCase):
                 patch.object(gate, 'OUT', Path(directory)), \
                 patch.object(gate, 'request') as provider:
             try:
-                gate.outside_merge_command(gh, gh.pr, 'main', 'live')
+                gate.outside_merge_command(gh, gh.pr, 'main', 'live', Mock())
             finally:
                 provider.assert_not_called()
 

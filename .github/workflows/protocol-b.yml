@@ -512,6 +512,11 @@ jobs:
               protected = sorted(path for path in outside_paths(files) if outside_protected(path))
               if protected:
                   return refuse('protected_path', ', '.join(protected))
+              # The configured hosted runners do not build this Lean project, so an unattended request has
+              # no evidence to offer. Stop before any reservation or triage call.
+              if owner_lean_touched(files):
+                  return refuse('lean_owner_evidence', 'A change under qualitative/ needs a repository admin\'s '
+                                '/protocol-b lean-evidence record, then a collaborator\'s /protocol-b review')
               if not outside_complete_diff(files, pr['changed_files']):
                   return refuse('incomplete_diff', 'A complete textual diff is required for unattended review')
               if len(files) > OUTSIDE_LIMITS['files'] or sum(f['additions']+f['deletions'] for f in files) > OUTSIDE_LIMITS['changed_lines']:
@@ -1009,10 +1014,25 @@ jobs:
               return {'allowed': True, 'reason': 'reviewed_unattended_category',
                       'category': category, 'reservation_check': ident}
 
+          # The one question the gate asks GitHub by GraphQL without changing anything:
+          # whether a comment was edited after it was posted.
+          COMMENT_EDIT_QUERY = ('query($id:ID!){node(id:$id){__typename ... on IssueComment{id body author{login} '
+                                'lastEditedAt editor{login}}}}')
+
+
+          def comment_edit_lookup(data):
+              """Exactly the request unedited_override_comment sends, and nothing else."""
+              return (isinstance(data, dict) and set(data) == {'query', 'variables'}
+                      and data['query'] == COMMENT_EDIT_QUERY and isinstance(data['variables'], dict)
+                      and set(data['variables']) == {'id'} and isinstance(data['variables']['id'], str))
+
+
           class OutsideReadBudget(GitHub):
               """Bound API reads, including all pagination, without changing write retries."""
-              def __init__(self, client, budget):
-                  self.client, self.budget = client, budget
+              bounded_reader = True
+
+              def __init__(self, client, budget, edit_lookup=False):
+                  self.client, self.budget, self.edit_lookup = client, budget, edit_lookup
                   self.repo, self.headers = client.repo, client.headers
 
               def spend(self):
@@ -1027,10 +1047,30 @@ jobs:
                   return self.client.call(path)
 
               def api(self, path, method='GET', data=None):
+                  if self.edit_lookup and path == '/graphql' and method == 'POST' and comment_edit_lookup(data):
+                      # The only request here that is not a GET. It is one fixed query
+                      # that reads a comment's edit state, and it counts as a read.
+                      self.spend()
+                      return self.client.api(path, method, data)
                   if method != 'GET' or data is not None:
                       raise ValueError('Outside bounded reader cannot write')
                   self.spend()
                   return self.client.api(path)
+
+              def dispatch_workflow(self, workflow, ref, inputs=None):
+                  raise ValueError('Outside bounded reader cannot write')
+
+
+          def outside_record_reader(gh):
+              """The same bounded reader and the same budget, for reading a Lean record again.
+
+              A record counts only if its comment was never edited, and GitHub says so
+              only in answer to a GraphQL query. This reader may send that one query.
+              Every other reader in the unattended path still refuses it.
+              """
+              if getattr(gh, 'bounded_reader', None) is True:
+                  return OutsideReadBudget(gh.client, gh.budget, edit_lookup=True)
+              return gh
 
 
           def outside_app_id(gh, default):
@@ -1222,8 +1262,9 @@ jobs:
           def outside_existing_attempt(gh, pr, app_id, name):
               """Do not supersede an existing attempt on a duplicate automatic event.
 
-              Completed reviews keep the existing history checks. A changed policy or
-              a new unresolved objection must still replace old acceptance with a block.
+              Completed reviews keep the existing history checks. A changed policy, a
+              Lean record that no longer holds or a new unresolved objection must still
+              replace old acceptance with a block.
               A reservation is sufficient only to prevent spending again, never to merge.
               """
               checks = head_checks(gh, pr['head']['sha'])
@@ -1240,6 +1281,10 @@ jobs:
                   reports = value['reports']
                   if not all(same_policy(gh, e['policy_ref'], os.environ['GITHUB_SHA']) for e in reports.values()):
                       raise ValueError('Prior review used another policy; a collaborator must request a new review')
+                  # This return ends the run before main and its saved-decision check, so
+                  # the Lean record a completed review used is read again here. An error
+                  # replaces the old check with a block, like every other error here.
+                  owner_lean_recheck(outside_record_reader(gh), pr, value.get('owner_lean_provenance'))
                   spend = review_spend_history(gh, gh, pr, name, os.environ['GITHUB_SHA'])
                   pending = reconcile_obligations(gh, pr, reports, spend['candidates'])
                   discussion, prior, _, _ = history(gh, pr, {
@@ -1390,6 +1435,8 @@ jobs:
                           or effective_head(envelope) != pr['head']['sha']
                           or not same_policy(gh, envelope.get('policy_ref', ''), state['policy_ref'])):
                       raise ValueError('Merge reports do not bind this head and policy')
+              # A merge command uses a saved acceptance. Its Lean record must still hold.
+              owner_lean_recheck(gh, pr, owner_lean_recorded(state))
               spend = review_spend_history(gh, gh, pr, state['name'], state['policy_ref'])
               pending = reconcile_obligations(gh, pr, reports, spend['candidates'])
               known = {ident: {'objection': item['reason'], **item} for ident, item in pending.items()}
@@ -1411,8 +1458,12 @@ jobs:
                   raise ValueError('Review history has changed or is unresolved; no merge')
 
 
-          def outside_merge_command(gh, pr, default, mode):
-              """Act on existing App acceptance, without making another model request."""
+          def outside_merge_command(gh, pr, default, mode, app):
+              """Act on existing App acceptance, without making another model request.
+
+              If the Lean record that acceptance used no longer holds, nothing merges
+              and the App withdraws the successful check before the error leaves.
+              """
               name = CHECK if mode == 'live' else 'Protocol B / test review'
               checks = [c for c in head_checks(gh, pr['head']['sha']) if c['name'] == name
                         and (c.get('app') or {}).get('id') == int(os.environ['APP_ID'])]
@@ -1429,11 +1480,18 @@ jobs:
                        'outside_admission': value.get('outside_admission'), 'name': name,
                        'reports': value.get('reports'), 'overrides': value.get('overrides'),
                        'override_history_digest': value.get('override_history_digest'),
+                       'owner_lean_provenance': value.get('owner_lean_provenance'),
                        'merge_command_check': check['id']}
-              outside_merge_review_current(gh, pr, state)
-              record('outside-merge-command.json', {'check': check['id'], **state, 'model_calls': 0})
-              if mode == 'live':
-                  merge_and_dispatch(gh, state)
+              try:
+                  outside_merge_review_current(gh, pr, state)
+                  record('outside-merge-command.json', {'check': check['id'], **state, 'model_calls': 0})
+                  if mode == 'live':
+                      merge_and_dispatch(gh, state)
+              except (OwnerLeanChanged, OwnerLeanNoMerge) as error:
+                  # Either reading comes before any request to merge. A check that
+                  # stayed successful could still be merged on by hand.
+                  owner_lean_withdraw(app, check, str(error))
+                  raise
 
 
           def outside_finish(gh, app, state):
@@ -1634,6 +1692,543 @@ jobs:
                       if not source and path not in LEAN_CONFIG:
                           return False
               return True
+
+
+          # Owner-attested Lean evidence: a second evidence source beside the kernel
+          # workflow, for the Lean project under qualitative/, which no GitHub-hosted
+          # runner can build. A repository admin posts one record of a build and an
+          # independent kernel check run outside GitHub. The gate checks what the API
+          # can establish. That the run happened and was isolated is the admin's
+          # attestation, and every summary that uses a record says so.
+          OWNER_LEAN_SCHEMA = 'lean-evidence/v1'
+          OWNER_LEAN_COMMAND = '/protocol-b lean-evidence'
+          OWNER_LEAN_PROVENANCE = 'owner_attested_local'
+          OWNER_LEAN_LIMIT = 48 * 1024
+          OWNER_LEAN_ROOT = 'qualitative/'
+          # Every folder the build reads. qualitative/prepare.py copies sources out of
+          # the other three, so a record binds them too. The binding names every staged
+          # input from these roots, which is more than the build compiles.
+          OWNER_LEAN_INPUT_ROOTS = ('qualitative/', 'lean/ZInQ/', 'ThirdParty/GreenTao/', 'ZInQKernel/')
+          # Documents under the root that the binding leaves out. A build could read
+          # them if they were there, so the attested build runs on a staged tree that
+          # holds exactly the bound files, and a record repeats that tree's own hash.
+          # These documents get ordinary review.
+          OWNER_LEAN_NOT_INPUTS = ('qualitative/README.md', 'qualitative/NOTICE',
+                                   'qualitative/THIRD_PARTY_NOTICES.md', 'qualitative/licences/')
+          OWNER_LEAN_PIN_FILES = {'library_commit': 'qualitative/openai-math.rev',
+                                  'toolchain': 'qualitative/lean-toolchain'}
+          # The package's list of every source it builds from, and the line of its
+          # preparation script that names the fork commit those sources come from.
+          OWNER_LEAN_INPUT_LIST = 'qualitative/audit/inputs.sha256'
+          OWNER_LEAN_FORK_PIN = ('qualitative/prepare.py', r'^REV = "([0-9a-f]{40})"$')
+          # Registered statements, written apart from any proof and importing Mathlib
+          # only. The clean verifier compiles these files, never a PR's own statement.
+          # tests/protocol_b/test_owner_lean_evidence.py keeps these hashes and the
+          # files on the default branch equal.
+          OWNER_LEAN_TARGET_DIR = 'docs/research-review/lean-targets/'
+          OWNER_LEAN_TARGETS = {
+              'ZInQ.DegreeBound.headline_bounded': {
+                  'directory': 'headline_bounded',
+                  'files': {'ReferenceBounds.lean': '5a3c2bd34abeed96e3272bd3b3a736c19e8195f48056a2abf38b3c8f949b5c89',
+                            'RequestedBound.lean': '26278c6c1348d7fac74cd58b14e5593b183ee6231a15700a0692ec389febbda1',
+                            'WrongBound.lean': 'e161427f1303d307f9aeeef0d43e211e47bd78ff3d84643454eb6eb6bd617348'}}}
+          OWNER_LEAN_AXIOMS = frozenset({'propext', 'Classical.choice', 'Quot.sound'})
+          # The checker, the compiler and the exporter of the clean verifier, by file hash.
+          OWNER_LEAN_TOOLS = ('con-leche', 'lean', 'lean4export')
+          # The fields that say which record a decision used. A saved decision keeps
+          # them, and an acceptance holds only while a fresh reading gives the same.
+          OWNER_LEAN_IDENTITY = ('provenance', 'head', 'base', 'attested_head', 'built_commit', 'built_tree',
+                                 'base_at_run', 'comment', 'admin', 'input_binding', 'pins', 'theorems',
+                                 'tools_sha256', 'clean_mathlib_commit', 'record_sha256')
+          # Said on every decision that used a record: the App check, the round
+          # summary, an override comment and the saved decision.
+          OWNER_LEAN_LIMITS = (
+              'The gate cannot check that the run happened or was isolated.',
+              'According to the record, an independent checker replayed each registered theorem and the '
+              'declarations it depends on. Other declarations in the built modules were only compiled.',
+              'The record is no evidence for the root project\'s own targets, and the files it binds are '
+              'more than the files its build compiles.',
+              'What each reviewer read is in that reviewer\'s report. The proof bodies of changed Lean '
+              'modules under qualitative/ and the source of pinned fetched libraries are outside the '
+              'required review scope.',
+              'Fetched inputs are accepted as pinned and unreviewed, and this record is the admin\'s '
+              'acceptance of the pins it names.')
+          OWNER_LEAN_REVIEW_INSTRUCTION = (
+              'This PR changes the Lean project under qualitative/, which the hosted runners configured '
+              'for this repository do not build. '
+              'The trusted runtime supplies lean_owner_evidence: a record, posted by a repository admin, '
+              'of a build and an independent kernel check run on the owner\'s machine. The gate has '
+              'checked that the record reports a passed run, names exactly this head\'s build inputs '
+              '(input_binding), this head\'s library, fork, toolchain and input-list pins, the registered '
+              'theorem names and the registered statement files under docs/research-review/lean-targets/, '
+              'whose bytes on the default branch the gate hashed. The gate cannot check that the run '
+              'happened or was isolated. That is the admin\'s attestation. Describe it as owner-attested '
+              'evidence, never as a hosted CI result, and say in your report that acceptance rests on it. '
+              'Do not raise a finding only because no hosted job built the proof. '
+              'The record covers each registered theorem and the declarations it depends on, built '
+              'from the project under qualitative/. Other declarations in the built modules were only '
+              'compiled. input_binding names every staged input from the four roots, which is more than that build '
+              'compiles, so a bound file is not thereby a checked file. The record is no evidence for '
+              'the root project\'s own targets under lean/ZInQ/, ThirdParty/GreenTao/ or ZInQKernel/. '
+              'Required scope in this lane: (1) Read every '
+              'registered statement file the record names, at the default branch, and decide whether '
+              'it states the theorem that the PR and its documents claim, including each definition it '
+              'unfolds, every bound, the quantifier order and all hypotheses. Those files import '
+              'Mathlib and each other only, so they fix the meaning of the checked theorem. (2) Compare '
+              'the PR\'s own statement file and its documentation with the registered statement. A '
+              'claimed theorem that is not in the record is not covered by this evidence; request '
+              'changes if the PR presents it as checked. (3) Check the axioms the record lists. '
+              '(4) Review every changed file that is not listed in lean_owner_evidence.reduced_scope '
+              'under the ordinary rules, in full. That covers scripts, build configuration, pins and '
+              'documents. It also covers every changed file under lean/ZInQ/, ThirdParty/GreenTao/ and '
+              'ZInQKernel/, Lean modules included. Read each changed hunk there, proof bodies too, and '
+              'inspect it for execution and environment effects. (5) Name each changed pin. The record '
+              'and the input list identify the fetched sources by commit and hash. The owner accepts '
+              'them as pinned and unreviewed, and the summary discloses that. Say which pinned sources '
+              'you inspected. An uninspected pinned source that the record covers is neither a blocking '
+              'finding nor unread required scope. Outside the required scope: the proof bodies of the '
+              'changed Lean modules under qualitative/ that reduced_scope lists, and the source of '
+              'pinned fetched libraries. Do not set scope_complete to false and do not list those in '
+              'not_reviewed for that reason alone. The temporary rule to inspect every changed Lean '
+              'hunk for execution and environment effects does not apply to the modules in '
+              'reduced_scope, and it applies to every other changed Lean file. The record attests an '
+              'offline unprivileged build on a staged tree that held exactly the bound files, and a '
+              'separate clean verifier that never held candidate code. A mathematical error in a '
+              'statement, a statement that differs from the claim, an unlisted axiom or a defect in a '
+              'file outside reduced_scope blocks as usual.'
+          )
+
+
+          def owner_lean_touched(files):
+              """A changed, removed or renamed file under the root needs a record for this head."""
+              return any(path.startswith(OWNER_LEAN_ROOT)
+                         for item in files
+                         for path in (item.get('filename', ''), item.get('previous_filename', '')) if path)
+
+
+          def owner_lean_reduced_scope(files):
+              """The changed Lean modules whose proof bodies a record lets reviewers leave unread.
+
+              Only modules under the package root. A changed Lean file under any other
+              input root keeps ordinary review of every hunk.
+              """
+              return sorted(item['filename'] for item in files
+                            if item.get('status') != 'removed'
+                            and item.get('filename', '').startswith(OWNER_LEAN_ROOT)
+                            and item['filename'].endswith('.lean'))
+
+
+          def parse_owner_lean_command(body):
+              """One head and one JSON object in one fenced block, with nothing around them."""
+              if not isinstance(body, str) or len(body.encode('utf-8', 'replace')) > OWNER_LEAN_LIMIT:
+                  return None
+              match = re.fullmatch(r'/protocol-b lean-evidence ([0-9a-f]{40})\r?\n```json\r?\n(.+?)\r?\n```',
+                                   body.strip(), re.S)
+              if not match or '```' in match[2]:
+                  return None
+
+              def unique(pairs):
+                  keys = [key for key, _ in pairs]
+                  if len(keys) != len(set(keys)):
+                      raise ValueError('duplicate key')
+                  return dict(pairs)
+
+              def refuse(_):
+                  raise ValueError('non-finite number')
+
+              try:
+                  value = json.loads(match[2], object_pairs_hook=unique, parse_constant=refuse)
+              except (ValueError, RecursionError):
+                  # Any reader can post a comment. A malformed one must never stop a review.
+                  return None
+              return (match[1], value) if isinstance(value, dict) else None
+
+
+          def owner_lean_binding(entries):
+              """One hash over every build input in a complete recursive Git tree listing."""
+              excluded_dirs = tuple(p for p in OWNER_LEAN_NOT_INPUTS if p.endswith('/'))
+              lines = {}
+              for item in entries:
+                  path = item.get('path', '')
+                  if not path.startswith(OWNER_LEAN_INPUT_ROOTS):
+                      continue
+                  if any(ord(ch) < 32 for ch in path):
+                      raise ValueError('A control character is in a path under a Lean input root')
+                  if item.get('type') == 'commit' or item.get('mode') == '120000':
+                      raise ValueError('A submodule or symbolic link is under a Lean input root: '+path)
+                  if item.get('type') != 'blob':
+                      continue
+                  if path in OWNER_LEAN_NOT_INPUTS or (excluded_dirs and path.startswith(excluded_dirs)):
+                      continue
+                  lines[path] = f"{item['mode']} {item['sha']}\t{path}\n"
+              if not any(path.startswith(OWNER_LEAN_ROOT) for path in lines):
+                  raise ValueError('This head has no build inputs under '+OWNER_LEAN_ROOT
+                                   +'. A gate change must name the Lean roots first.')
+              joined = ''.join(lines[path] for path in sorted(lines)).encode()
+              return {'roots': list(OWNER_LEAN_INPUT_ROOTS), 'excluded': list(OWNER_LEAN_NOT_INPUTS),
+                      'files': len(lines), 'sha256': hashlib.sha256(joined).hexdigest()}
+
+
+          def validate_owner_lean_record(value, number, binding, pins):
+              """Refuse anything but a passed run of exactly these inputs and registered statements."""
+              def need(condition, message):
+                  if not condition:
+                      raise ValueError('Lean evidence refused: '+message)
+
+              def count(item):
+                  return type(item) is int and item >= 0
+
+              def digest(item, width=64):
+                  return isinstance(item, str) and re.fullmatch('[0-9a-f]{%d}' % width, item) is not None
+
+              need(isinstance(value, dict), 'not an object')
+              need(value.get('schema') == OWNER_LEAN_SCHEMA, 'schema')
+              need(value.get('status') == 'passed', 'status is not passed')
+              need(value.get('provenance') == OWNER_LEAN_PROVENANCE, 'provenance')
+              need(type(value.get('pull_request')) is int and value['pull_request'] == number, 'another pull request')
+              for field in ('built_commit', 'built_tree', 'base_at_run'):
+                  need(digest(value.get(field), 40), field)
+              need(value.get('input_binding') == binding, 'build inputs differ from this head; a new build is needed')
+
+              recorded = value.get('pins')
+              need(isinstance(recorded, dict), 'pins')
+              for field, expected in pins.items():
+                  need(isinstance(expected, str) and expected != '' and recorded.get(field) == expected,
+                       'pin differs from this head: '+field)
+              need(digest(recorded.get('library_inventory_sha256')), 'library inventory')
+              need(count(recorded.get('input_list_records')) and recorded['input_list_records'] > 0
+                   and type(recorded.get('own_source_check_verified')) is int
+                   and recorded['own_source_check_verified'] == recorded['input_list_records'], 'input list counts')
+
+              build = value.get('build')
+              need(isinstance(build, dict), 'build')
+              for field in ('lake_exit_code', 'error_lines', 'sorry_lines', 'library_modules_rebuilt',
+                            'dependency_tree_differences'):
+                  need(type(build.get(field)) is int and build[field] == 0, 'build: '+field)
+              patched = build.get('patched_package_files')
+              need(isinstance(patched, dict) and type(patched.get('missing')) is int and patched['missing'] == 0
+                   and type(patched.get('changed')) is int and patched['changed'] == 0
+                   and count(patched.get('matched')), 'build: patched package files')
+              for field in ('jobs', 'project_modules_built', 'dependency_tree_entries_same'):
+                  need(count(build.get(field)) and build[field] > 0, 'build: '+field)
+              # The binding recomputed from a walk of every file in the folder that was
+              # built, with no path left out. Equality says that folder held the bound
+              # files and nothing else, so a document the binding leaves out was not
+              # there for the build to read.
+              need(build.get('staged_tree') == {'files': binding['files'], 'sha256': binding['sha256']},
+                   'build: the staged tree is not exactly the bound inputs')
+
+              theorems = value.get('theorems')
+              need(isinstance(theorems, list) and all(isinstance(t, dict) for t in theorems), 'theorems')
+              names = [t.get('name') for t in theorems]
+              need(all(isinstance(n, str) for n in names) and sorted(names) == sorted(OWNER_LEAN_TARGETS),
+                   'theorem list is not the registered target list')
+              for theorem in theorems:
+                  name = theorem['name']
+                  need(theorem.get('statement_files_sha256') == OWNER_LEAN_TARGETS[name]['files'],
+                       name+': statement files are not the registered ones')
+                  printed, exported = theorem.get('axioms_printed_by_build'), theorem.get('axiom_records_in_export')
+                  need(isinstance(printed, list) and isinstance(exported, list)
+                       and all(isinstance(a, str) for a in printed + exported), name+': axioms')
+                  need(set(printed) == set(exported) and set(printed) <= OWNER_LEAN_AXIOMS,
+                       name+': axioms outside the allowed set')
+                  need(digest(theorem.get('export_sha256')) and count(theorem.get('export_bytes'))
+                       and theorem['export_bytes'] > 0 and digest(theorem.get('request_sha256')), name+': export or request')
+                  declared = theorem.get('declarations')
+                  need(isinstance(declared, dict) and all(count(declared.get(k)) and declared[k] > 0
+                                                          for k in ('standalone', 'request', 'compared_solution')),
+                       name+': declaration counts')
+                  need(declared['standalone'] == declared['compared_solution'], name+': solution counts differ')
+                  # These lines are rebuilt from the record's own counts. They show the
+                  # record is complete and consistent. They do not show that it is true.
+                  need(theorem.get('standalone_verdict')
+                       == f"con-leche: accepted {declared['standalone']} declarations (--verified)",
+                       name+': standalone verdict')
+                  verdicts = theorem.get('comparison_verdicts')
+                  need(isinstance(verdicts, list) and len(verdicts) == 2 and all(isinstance(v, str) for v in verdicts),
+                       name+': comparison verdicts')
+                  need(re.fullmatch(rf"con-leche: accepted {declared['request']} declarations, 1 axioms justified by the "
+                                    rf"solution \S+ \({declared['compared_solution']} declarations accepted\) \(--verified\)",
+                                    verdicts[0]) is not None, name+': comparison verdict')
+                  need(verdicts[1] == f'con-leche: theorem {name} justified by the solution', name+': theorem verdict')
+                  control = theorem.get('control_rejected')
+                  need(isinstance(control, str)
+                       and control.startswith(f'con-leche: invalid: axiom {name} is not justified by the solution')
+                       and 'has another type' in control, name+': the wrong-type control was not rejected')
+
+              isolation = value.get('isolation')
+              need(isinstance(isolation, dict), 'isolation')
+              need(isolation.get('build_network') == 'net=unreachable', 'isolation: the build had a network')
+              need(type(isolation.get('build_uid')) is int and isolation['build_uid'] > 0, 'isolation: the build ran as root')
+              need(isolation.get('toolchain_unchanged_and_root_owned') == 'yes', 'isolation: toolchain')
+              for field in ('clean_guest_wall_check_before', 'clean_guest_wall_check_after'):
+                  wall = isolation.get(field)
+                  need(isinstance(wall, dict) and type(wall.get('fail')) is int and wall['fail'] == 0
+                       and count(wall.get('pass')) and wall['pass'] > 0, 'isolation: '+field)
+              need(digest(isolation.get('clean_mathlib_commit'), 40), 'isolation: clean verifier Mathlib commit')
+              tools = value.get('tools_sha256')
+              need(isinstance(tools, dict) and all(isinstance(k, str) and digest(v) for k, v in tools.items())
+                   and set(OWNER_LEAN_TOOLS) <= set(tools), 'tool hashes')
+              logs = value.get('log_lists_sha256')
+              need(isinstance(logs, dict) and logs and all(isinstance(k, str) and digest(v) for k, v in logs.items()),
+                   'log lists')
+
+
+          def owner_lean_tree(gh, commit):
+              try:
+                  value = gh.call('/git/commits/'+commit)
+              except RequestError as error:
+                  if error.status in {404, 409, 422}:
+                      # GitHub also serves a commit that exists only in a fork, so a reading
+                      # shows no more than this. The tree and the inputs are recomputed.
+                      raise ValueError('Lean evidence refused: commit '+commit+' cannot be read through this repository')
+                  raise
+              if value.get('sha') != commit:
+                  raise ValueError('Unexpected commit for Lean evidence')
+              tree_id = value['tree']['sha']
+              return tree_id, owner_lean_binding(owner_lean_entries(gh, tree_id))
+
+
+          def owner_lean_entries(gh, tree_id):
+              """Complete listings of every input root at one commit tree.
+
+              Each root is read as its own subtree. A recursive listing of the whole
+              repository is close to GitHub's size limit and would come back truncated.
+              """
+              def listing(ident, recursive=False):
+                  tree = gh.call('/git/trees/'+ident+('?recursive=1' if recursive else ''))
+                  if tree.get('sha') != ident or tree.get('truncated') or not isinstance(tree.get('tree'), list):
+                      raise ValueError('Incomplete source tree for Lean evidence')
+                  return tree['tree']
+
+              entries = []
+              for root in OWNER_LEAN_INPUT_ROOTS:
+                  ident = tree_id
+                  for part in root.rstrip('/').split('/'):
+                      found = [item for item in listing(ident) if item.get('path') == part]
+                      if not found:
+                          ident = None
+                          break
+                      if len(found) != 1 or found[0].get('type') != 'tree':
+                          raise ValueError('A Lean input root is not an ordinary folder: '+root)
+                      ident = found[0]['sha']
+                  if ident is not None:
+                      entries.extend({**item, 'path': root+item['path']} for item in listing(ident, True))
+              return entries
+
+
+          def owner_lean_pins(gh, head):
+              """The pins a record must repeat, read from the head itself."""
+              def read(path):
+                  try:
+                      return gh.blob(path, head)
+                  except (ValueError, RequestError) as error:
+                      if isinstance(error, RequestError) and error.status != 404:
+                          raise
+                      raise ValueError('Lean evidence refused: this head has no readable '+path) from None
+
+              pins = {field: read(path).decode('utf-8', 'replace').strip() for field, path in OWNER_LEAN_PIN_FILES.items()}
+              pins['input_list_sha256'] = hashlib.sha256(read(OWNER_LEAN_INPUT_LIST)).hexdigest()
+              path, pattern = OWNER_LEAN_FORK_PIN
+              found = re.findall(pattern, read(path).decode('utf-8', 'replace').replace('\r\n', '\n'), re.M)
+              if len(found) != 1:
+                  raise ValueError('Lean evidence refused: '+path+' at this head names no single fork commit')
+              pins['fork_commit'] = found[0]
+              return pins
+
+
+          def owner_lean_targets_current(gh, base):
+              """The statement files reviewers read on the default branch are the registered ones."""
+              for target in OWNER_LEAN_TARGETS.values():
+                  for file, digest in target['files'].items():
+                      path = OWNER_LEAN_TARGET_DIR + target['directory'] + '/' + file
+                      try:
+                          found = hashlib.sha256(gh.blob(path, base)).hexdigest()
+                      except (ValueError, RequestError) as error:
+                          if isinstance(error, RequestError) and error.status != 404:
+                              raise
+                          found = None
+                      if found != digest:
+                          raise ValueError('Lean evidence refused: '+path+' on the default branch is not the '
+                                           'registered statement file')
+
+
+          def owner_lean_evidence(gh, pr, comments):
+              """The newest admin record decides, and it must be unedited. A ValueError explains a refusal.
+
+              An admin comment that starts with the command without being a record, or
+              that names the command and was edited, is refused too. Either may have
+              been the newest record, so no older record stands in for it.
+
+              A record stays valid across pushes that leave every build input unchanged,
+              so merging the default branch into the PR needs no new build unless that
+              merge changed a file under an input root.
+              """
+              head, base = pr['head']['sha'], pr['base']['sha']
+              default = gh.call('')['default_branch']
+              if (pr['base'].get('ref') != default or
+                      pr['base'].get('repo', {}).get('full_name', '').lower() != gh.repo.lower() or
+                      gh.call('/commits/'+urllib.parse.quote(default, safe=''))['sha'] != base):
+                  raise ValueError('Lean evidence applies only on the current default-branch tip. Update the PR branch.')
+              comparison = gh.call(f'/compare/{base}...{head}')
+              if comparison.get('behind_by') != 0 or comparison.get('merge_base_commit', {}).get('sha') != base:
+                  raise ValueError('Update the PR branch before Lean evidence can apply.')
+              owner_lean_targets_current(gh, base)
+              head_tree, binding = owner_lean_tree(gh, head)
+              pins = owner_lean_pins(gh, head)
+              asked = {}
+
+              def admin(user):
+                  # One permission lookup per account within this reading. Nothing is
+                  # kept for the next reading, so a lost role is seen there.
+                  key = (user.get('type'), user.get('login'))
+                  if key not in asked:
+                      asked[key] = administrator(gh, user)
+                  return asked[key]
+
+              for comment in reversed(comments):
+                  body = comment.get('body')
+                  parsed = parse_owner_lean_command(body)
+                  if not parsed and not (isinstance(body, str) and OWNER_LEAN_COMMAND in body):
+                      continue
+                  # Others' comments are skipped, so they can neither supply a record
+                  # nor mask or block an admin's.
+                  if not admin(comment.get('user') or {}):
+                      continue
+                  if not parsed:
+                      # An admin comment that names the command and is not a record. One
+                      # that starts with the command is a record that does not parse. An
+                      # edited one may have been a record when it was posted. An
+                      # unedited mention inside other text never was one.
+                      if body.strip().startswith(OWNER_LEAN_COMMAND):
+                          raise ValueError('Lean evidence refused: the newest admin comment that starts with the '
+                                           'command is not a well-formed record. Post a corrected record.')
+                      if not unedited_override_comment(gh, comment):
+                          raise ValueError('Lean evidence refused: an admin comment that names the command was edited '
+                                           'after it was posted. Post a new record.')
+                      continue
+                  if not unedited_override_comment(gh, comment):
+                      # What an edited record said when it was posted is unknown, so an
+                      # older record cannot stand in for it.
+                      raise ValueError('Lean evidence refused: the newest admin record was edited after it was '
+                                       'posted. Post a new record.')
+                  attested_head, value = parsed
+                  validate_owner_lean_record(value, pr['number'], binding, pins)
+                  if value['built_commit'] == head:
+                      built_tree = head_tree
+                  else:
+                      built_tree, built_binding = owner_lean_tree(gh, value['built_commit'])
+                      if built_binding != binding:
+                          raise ValueError('Lean evidence refused: the built commit has other build inputs than this head')
+                  if value['built_tree'] != built_tree:
+                      raise ValueError('Lean evidence refused: the built commit has another tree than the record states')
+                  return {'provenance': OWNER_LEAN_PROVENANCE, 'head': head, 'base': base,
+                          'attested_head': attested_head, 'built_commit': value['built_commit'],
+                          'built_tree': built_tree, 'base_at_run': value['base_at_run'],
+                          'comment': comment['id'], 'comment_url': comment.get('html_url'),
+                          'admin': comment['user']['login'], 'input_binding': binding, 'pins': pins,
+                          'theorems': sorted(t['name'] for t in value['theorems']),
+                          'tools_sha256': {name: value['tools_sha256'][name] for name in OWNER_LEAN_TOOLS},
+                          'clean_mathlib_commit': value['isolation']['clean_mathlib_commit'],
+                          'record_sha256': hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest(),
+                          'record': value}
+              raise ValueError('No repository admin has posted a /protocol-b lean-evidence record on this pull request.')
+
+
+          def owner_lean_recorded(state):
+              """The record a decision used: whole in a running review, its identity in a saved one."""
+              return state.get('owner_lean_evidence') or state.get('owner_lean_provenance')
+
+
+          def owner_lean_identity(evidence):
+              return json.loads(json.dumps({k: evidence.get(k) for k in OWNER_LEAN_IDENTITY}))
+
+
+          def owner_lean_provenance(state):
+              """What a saved decision keeps: the record's identity, where to read it and its limits."""
+              evidence = owner_lean_recorded(state)
+              if not evidence:
+                  return None
+              return {**owner_lean_identity(evidence), 'comment_url': evidence.get('comment_url'),
+                      'limits': list(OWNER_LEAN_LIMITS)}
+
+
+          def owner_lean_disclosure(evidence):
+              """The one qualified statement shown wherever a decision used a record."""
+              return ('Lean evidence: an owner-attested local build, not a hosted CI run. Admin ' + evidence['admin']
+                      + ' posted the record in ' + str(evidence['comment_url']) + ' (record SHA-256 '
+                      + evidence['record_sha256'] + '). The command names head ' + evidence['attested_head']
+                      + '. The record says it built commit ' + evidence['built_commit'] + ' when the default branch '
+                      'was at ' + evidence['base_at_run'] + '. The gate checked that the record names this head\'s '
+                      + str(evidence['input_binding']['files']) + ' build inputs (' + evidence['input_binding']['sha256']
+                      + '), its pins (library ' + evidence['pins']['library_commit'] + ', fork '
+                      + evidence['pins']['fork_commit'] + ', toolchain ' + evidence['pins']['toolchain']
+                      + ', input list ' + evidence['pins']['input_list_sha256'] + ') and the registered statements of '
+                      + ', '.join(evidence['theorems']) + '. The record names its checker (con-leche, SHA-256 '
+                      + evidence['tools_sha256']['con-leche'] + ') and the clean verifier\'s Mathlib commit '
+                      + evidence['clean_mathlib_commit'] + '. ' + ' '.join(OWNER_LEAN_LIMITS))
+
+
+          class OwnerLeanChanged(ValueError):
+              """A reading found that the record an acceptance used no longer holds."""
+
+
+          class OwnerLeanNoMerge(RuntimeError):
+              """The same finding at merge readiness, where every refusal is a RuntimeError."""
+
+
+          def owner_lean_withdraw(app, check, reason):
+              """A reading that fails where a merge was asked for leaves no successful check in force.
+
+              The check keeps its decisions and its earlier summary. Its conclusion
+              becomes a failure, and its summary begins with the reason.
+              """
+              output = check.get('output') or {}
+              if len(reason) > 2000:
+                  reason = reason[:2000]+' [shortened; the job log has the rest]'
+              notice = ('Withdrawn at a merge. '+reason.rstrip('.')+'. This check no longer accepts the head, and this '
+                        'run merged nothing. A new acceptance needs a valid record and a new review command.')
+              summary = notice+'\n'+(output.get('summary') or '')
+              if len(summary.encode()) > 60_000:
+                  # Never cut the earlier summary short; the decisions stay in the text below.
+                  summary = notice+'\nThe earlier summary did not fit beside this notice. The decisions are in the text below.'
+              replaced = {'title': output.get('title') or check.get('name') or CHECK, 'summary': summary}
+              if output.get('text'):
+                  replaced['text'] = output['text']
+              app.call(f"/check-runs/{check['id']}", 'PATCH', {'status': 'completed', 'conclusion': 'failure',
+                       'output': replaced})
+              record('owner-lean-acceptance-withdrawn.json', {'check': check['id'], 'reason': reason})
+
+
+          def owner_lean_recheck(gh, pr, recorded, files=None):
+              """An acceptance holds only while the record it used is still the newest valid one.
+
+              Read again before an acceptance is decided, published, reused or merged
+              on. Reuse covers an automatic event on a collaborator's pull request, in
+              main, and on an outside contributor's, in outside_existing_attempt.
+              A newer admin record, an edit, a deletion, a lost admin role, a moved
+              default branch or a changed registered statement each end the acceptance.
+              Each raises OwnerLeanChanged. A failure to read GitHub raises something
+              else, and decides nothing about the record.
+              """
+              if files is None:
+                  files = gh.pages(f"/pulls/{pr['number']}/files")
+                  if len(files) != pr.get('changed_files'):
+                      raise ValueError('GitHub omitted changed files; Lean evidence cannot be read again')
+              if not owner_lean_touched(files):
+                  if recorded:
+                      raise OwnerLeanChanged('Lean evidence is recorded for a pull request that does not change '+OWNER_LEAN_ROOT)
+                  return None
+              if not recorded:
+                  raise OwnerLeanChanged('This acceptance records no Lean evidence for a change under '+OWNER_LEAN_ROOT)
+              try:
+                  fresh = owner_lean_evidence(gh, pr, gh.pages(f"/issues/{pr['number']}/comments"))
+              except ValueError as error:
+                  raise OwnerLeanChanged('The Lean evidence this acceptance used no longer holds. '+str(error)) from None
+              if owner_lean_identity(fresh) != owner_lean_identity(recorded):
+                  raise OwnerLeanChanged('The Lean evidence this acceptance used no longer holds. '
+                                         'The newest admin record is another one')
+              return fresh
 
 
           def action_pages(gh, path, key):
@@ -3659,9 +4254,7 @@ jobs:
               if (not comment.get('node_id') or not comment.get('created_at')
                       or comment.get('updated_at') != comment['created_at']):
                   return False
-              result = gh.api('/graphql', 'POST', {
-                  'query': 'query($id:ID!){node(id:$id){__typename ... on IssueComment{id body author{login} lastEditedAt editor{login}}}}',
-                  'variables': {'id': comment['node_id']}})
+              result = gh.api('/graphql', 'POST', {'query': COMMENT_EDIT_QUERY, 'variables': {'id': comment['node_id']}})
               if result.get('errors'):
                   return False
               node = (result.get('data') or {}).get('node') or {}
@@ -4143,6 +4736,7 @@ jobs:
                                  'review_round': state.get('review_round'),
                                  'review_profile': state.get('review_profile'),
                                  'lean_kernel_provenance': lean_provenance(state),
+                                 'owner_lean_provenance': owner_lean_provenance(state),
                                  'paid_rounds': state.get('paid_rounds', 0),
                                  'source_access_limitations': limits,
                                  'scope_overrides': state.get('scope_overrides', []),
@@ -4271,10 +4865,13 @@ jobs:
                       raise ValueError('Prior review check pagination incomplete; no model call')
               for ident in sorted(pointers - checks.keys()):
                   checks[ident] = app.call(f'/check-runs/{ident}')
-              rounds, paid_rounds, completed, candidates = set(), set(), [], []
+              rounds, paid_rounds, completed, candidates, shown = set(), set(), [], [], []
               for check in checks.values():
                   if (check['name'] != name or (check.get('app') or {}).get('id') != int(os.environ['APP_ID'])):
                       continue
+                  if check['head_sha'] == pr['head']['sha'] and check.get('status') == 'completed':
+                      # GitHub shows the newest of these for the head, whatever it holds.
+                      shown.append(check)
                   try:
                       value = json.loads(check.get('output', {}).get('text') or '{}')
                   except ValueError:
@@ -4312,6 +4909,7 @@ jobs:
                       completed.append(check)
               return {'automatic_rounds': len(rounds), 'paid_rounds': len(paid_rounds),
                       'completed_check': max(completed, key=lambda c: c['id']) if completed else None,
+                      'newest_check': max(shown, key=lambda c: c['id']) if shown else None,
                       'candidates': candidates}
 
 
@@ -4394,7 +4992,7 @@ jobs:
               if merge_command:
                   if command != '/protocol-b merge '+pr['head']['sha']:
                       raise ValueError('Merge approval does not name the current head')
-                  outside_merge_command(gh, pr, default, mode)
+                  outside_merge_command(gh, pr, default, mode, app)
                   return
               instructions = gh.text(INSTRUCTIONS, os.environ['GITHUB_SHA'])
               name = CHECK if mode == "live" else "Protocol B / test review"
@@ -4404,7 +5002,19 @@ jobs:
               stale_completed, cached_history_error = None, None
               if automatic and spend['completed_check']:
                   try:
-                      cached = json.loads(spend['completed_check']['output']['text'])['reports']
+                      saved = json.loads(spend['completed_check']['output']['text'])
+                      cached = saved['reports']
+                      # A saved decision is left in force only while its Lean record still holds.
+                      owner_lean_recheck(gh, pr, saved.get('owner_lean_provenance'))
+                      # The saved decision is the newest check with two complete reviews.
+                      # The check in force is the newest one. After an override of an
+                      # incomplete review that is a later success, whose record may be
+                      # another one. It is left in force by this return as well.
+                      newest = spend.get('newest_check')
+                      if (newest and newest['id'] != spend['completed_check']['id']
+                              and newest.get('conclusion') == 'success'):
+                          shown = json.loads((newest.get('output') or {}).get('text') or '{}')
+                          owner_lean_recheck(gh, pr, shown.get('owner_lean_provenance'))
                       pending = reconcile_obligations(gh, pr, cached, spend['candidates'])
                       discussion, prior, _, _ = history(gh, pr, {
                           ident: {'objection': item['reason'], **item} for ident, item in pending.items()})
@@ -4485,6 +5095,26 @@ jobs:
                           record('decision.json', state)
                           return
                       state['lean_evidence'] = evidence['evidence']
+                  if owner_lean_touched(files):
+                      # No model is called and no override is applied without a record
+                      # for this head's build inputs. An admin's override of reviewer
+                      # findings cannot stand in for the build attestation.
+                      try:
+                          state['owner_lean_evidence'] = owner_lean_evidence(
+                              gh, pr, gh.pages(f'/issues/{number}/comments'))
+                      except ValueError as error:
+                          state.update(conclusion='action_required', summary=
+                              'Lean review awaits owner-attested build evidence for this head. No model was called. '+str(error))
+                          record('decision.json', state)
+                          return
+                      # GitHub's deferred merge would not read the record again, so an
+                      # acceptance here must be able to merge at once.
+                      if not other_required_checks_passed(gh, pr['head']['sha'], default):
+                          state.update(conclusion='action_required', summary=
+                              'Lean review waits until every other required check has passed on this head, so '
+                              'that an accepted pull request merges at once. No model was called.')
+                          record('decision.json', state)
+                          return
 
                   # Even missing patches remain listed so both reviewers must fetch sources.
                   declaration = "No mathematical content changed." in (pr.get("body") or "")
@@ -4557,6 +5187,9 @@ jobs:
                                          'request can merge at once. Post a new decision when the checks have passed, or ask an admin.')
                               gh.call(f'/issues/{number}/comments', 'POST', {'body': message})
                               raise ValueError(message)
+                      if state.get('owner_lean_evidence'):
+                          # An override decides reviewer findings. It never stands in for the record.
+                          owner_lean_recheck(gh, pr, state['owner_lean_evidence'], files)
                       conclusion = 'success'
                       summary = 'Accepted by collaborator override, not by unanimous model acceptance. Affected claims are NOT outside reviewed.\n' + json.dumps(applied, indent=2)
                       if limits:
@@ -4571,7 +5204,9 @@ jobs:
                           if items:
                               summary += ('\nAccepted by '+who+' with incomplete reviewer scope. This is not completed model review:\n'
                                           + json.dumps(items, indent=2))
-                      gh.call(f'/issues/{number}/comments', 'POST', {'body': summary + findings_summary(envelopes)})
+                      qualified = ('\n' + owner_lean_disclosure(state['owner_lean_evidence'])
+                                   if state.get('owner_lean_evidence') else '')
+                      gh.call(f'/issues/{number}/comments', 'POST', {'body': summary + qualified + findings_summary(envelopes)})
                   elif change_class == "editorial" and not prior and not state.get('outside_admission'):
                       conclusion, summary = "success", "Editorial change under the path/diff rule; author declared no mathematical change. No model review."
                   else:
@@ -4631,6 +5266,11 @@ jobs:
                                   reviewer.input['lean_kernel_evidence'] = state['lean_evidence']
                                   reviewer.input['review_profile'] = state['review_profile']
                                   reviewer.instructions += '\n\n' + LEAN_REVIEW_INSTRUCTION
+                          if state.get('owner_lean_evidence'):
+                              for reviewer in reviewers.values():
+                                  reviewer.input['lean_owner_evidence'] = {
+                                      **state['owner_lean_evidence'], 'reduced_scope': owner_lean_reduced_scope(files)}
+                                  reviewer.instructions += '\n\n' + OWNER_LEAN_REVIEW_INSTRUCTION
                           for family, previous in supplements.items():
                               reviewers[family].input['retained_acceptance'] = previous
                               reviewers[family].input['review_task'] = ('The unchanged proof retains its earlier review. Assess only the new discussion, outstanding App-recorded findings and interrupted observations not covered by the retained reports, and any source passages needed to decide them. Preserve and disposition all findings. Do not repeat the unchanged proof audit.')
@@ -4737,6 +5377,9 @@ jobs:
                   if not scope_decision_tip_current(state, decision_tip(gh, state, default, latest_ref)):
                       raise ValueError('The default branch moved after a collaborator\'s scope decision was measured; '
                                        'the decision no longer applies. Update the branch and decide again, or ask an admin.')
+                  if conclusion == 'success':
+                      # The record was chosen before the reviewers ran. Read it again now.
+                      owner_lean_recheck(gh, current, state.get('owner_lean_evidence'), files)
               except Exception as error:
                   conclusion, summary = "failure", str(error)
                   record("failure.json", {"message": str(error)})
@@ -4746,6 +5389,8 @@ jobs:
                   summary += ('\nLean kernel evidence: ' + evidence['run_url'] + ', attempt ' + str(evidence['attempt'])
                               + ', audited commit ' + evidence['audited_head'] + ', artifact ' + str(evidence['artifact'])
                               + ' (' + evidence['artifact_digest'] + '). Temporary Option A requires inspection of all changed Lean hunks for execution/environment effects; it does not re-prove their mathematical reasoning.')
+              if state.get('owner_lean_evidence'):
+                  summary += '\n' + owner_lean_disclosure(state['owner_lean_evidence'])
               summary += findings_summary(envelopes)
               state.update(conclusion=conclusion, summary=summary, reports=envelopes)
               record('decision.json', state)
@@ -4835,6 +5480,13 @@ jobs:
                   raise RuntimeError('Review policy changed before requesting merge')
               if not scope_decision_tip_current(state, decision_tip(gh, state, state['default'], latest_ref)):
                   raise RuntimeError('The default branch moved after a collaborator\'s scope decision was measured; no merge')
+              try:
+                  # The last reading before a merge, or a request to merge, leaves this program.
+                  owner_lean_recheck(gh, current, owner_lean_recorded(state))
+              except OwnerLeanChanged as error:
+                  raise OwnerLeanNoMerge(str(error)+'; no merge') from None
+              except ValueError as error:
+                  raise RuntimeError(str(error)+'; no merge') from None
               if state.get('merge_command_check'):
                   outside_merge_review_current(gh, current, state)
               permission = outside_merge_permission(gh, state, current, int(os.environ['APP_ID']))
@@ -4960,6 +5612,11 @@ jobs:
                   # Never leave a tip-bound decision to a deferred merge of unknown duration.
                   raise RuntimeError('Merge withheld: required checks are not ready, and a collaborator\'s scope '
                                      'decision is not left to deferred auto-merge. Decide again when the checks have passed.')
+              elif owner_lean_recorded(state):
+                  # GitHub's deferred merge would act later without reading the record again.
+                  raise RuntimeError('Merge withheld: required checks are not ready, and an acceptance that rests on '
+                                     'owner-attested Lean evidence is not left to deferred auto-merge. Post the same '
+                                     'command again when the checks have passed.')
               elif not current.get('auto_merge'):
                   # Only an explicit refusal permits the one readiness recheck. Transport
                   # failures and ambiguous partial GraphQL success are never replayed.
@@ -5086,6 +5743,11 @@ jobs:
                   if len(items) > 10:
                       rows.append('- '+str(len(items)-10)+' more entries are retained in the linked App check and original reports.')
                   rows.append('')
+              lean = owner_lean_recorded(state)
+              if lean:
+                  rows += ['### Lean evidence', '', owner_lean_disclosure(lean).replace('@', '@\u200b'), '']
+                  if state.get('owner_lean_stale'):
+                      rows += [state['owner_lean_stale']+'.', '']
               section('Blocking findings', blocking)
               section('Nonblocking observations', nonblocking)
               rows.extend(['### Next step', ''])
@@ -5223,6 +5885,14 @@ jobs:
               elif not scope_decision_tip_current(state, decision_tip(gh, state, state['default'], latest_ref)):
                   state.update(conclusion='failure', summary='The default branch moved after a collaborator\'s scope '
                                'decision was measured; no acceptance.')
+              if state['conclusion'] == 'success':
+                  # Minutes can pass between the decision and this step. An acceptance is
+                  # published only while its Lean record is still the newest valid one.
+                  try:
+                      owner_lean_recheck(gh, current, state.get('owner_lean_evidence'))
+                  except ValueError as error:
+                      state['owner_lean_stale'] = str(error)
+                      state.update(conclusion='failure', summary=str(error)+'; no acceptance.\n'+state['summary'])
               outside_finish(gh, app, state)
               # Keep authoritative, compact decisions on the App check. GitHub Actions
               # comments can be forged by another workflow and cannot authorize overrides.
@@ -5267,7 +5937,12 @@ jobs:
                       merged = merge_and_dispatch(gh, state)
                   except Exception as error:
                       merged = None
-                      if collaborator_decided(state):
+                      if isinstance(error, OwnerLeanNoMerge):
+                          # The record changed after this check was published and before
+                          # the merge. The reading comes before any request to merge.
+                          owner_lean_withdraw(app, {'id': state['check'], 'output': {
+                              'title': state['name'], 'summary': state['summary'], 'text': text}}, str(error))
+                      elif collaborator_decided(state):
                           # Some failures follow a merge that was made: a post-merge dispatch, or
                           # auto-merge a person had enabled acting on the published check.
                           settle_collaborator_acceptance(gh, app, state, text, str(error))

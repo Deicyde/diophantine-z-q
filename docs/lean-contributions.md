@@ -90,6 +90,12 @@ also requires inspection of every changed Lean hunk, including proofs and
 generated or vendored code, for execution and checking-environment effects.
 Missing inspection is recorded as incomplete scope. Mixed manuscript, record
 or gate changes use full review.
+A PR that changes the package under `qualitative/` follows the
+[owner-attested Lean evidence](research-review/protocol-b-setup.md#owner-attested-lean-evidence)
+lane. The configured hosted runners do not build that package, so a repository
+admin first posts a record of a local build and an independent kernel check.
+Reviewers then check the registered statement, the axioms and every file
+outside the package's own Lean modules.
 One paid round is followed by a maintainer decision; another review requires a
 write collaborator's `/protocol-b review`. Only a repository admin can override
 a finding or incomplete-scope item, with affected claims not outside reviewed.
