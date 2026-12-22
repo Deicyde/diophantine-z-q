@@ -1,0 +1,36 @@
+{
+  "schema": "version23-construction-inputs/v1",
+  "note_head": "22803bb963c4a97e3b8d4b946b49d9ff781d44f8",
+  "note_merge": "c0cfcbc7ec7c1a81d63c768e5e4e99a7aef82d98",
+  "source": "https://github.com/elliotglazer/diophantine-z-q/pull/182",
+  "provenance": "Jose Brox with ChatGPT, Gemini 4 Carbon and the Diophantine variable-bounds chat. See THIRD_PARTY_NOTICES.md and the contribution source pins.",
+  "files": [
+    {
+      "path": "research/version23/construction/inputs/quadrics.json",
+      "from_path": "research/contributions/brox_explicit138_20261207/computation/three_label_specified138_linear_20261207/system.json",
+      "sha256": "63e1a9705add3f4eebfe211acfe67a5e11657f438d32a346883ca84a790675ce",
+      "bytes": 50997
+    },
+    {
+      "path": "research/version23/construction/inputs/expanded138.txt",
+      "from_path": "research/contributions/brox_explicit138_20261207/computation/three_label_specified138_linear_20261207/expanded-specified.txt",
+      "sha256": "45de8d89a265b7a35f764b4333e5e0c8fb874e421077f648d5191cbf7a8b9192",
+      "bytes": 53652
+    },
+    {
+      "path": "research/version23/construction/inputs/polynomial.json",
+      "from_path": "research/contributions/brox_explicit138_20261207/polynomial.json",
+      "sha256": "ad7c0b8464d7f0aaf3c209b5761270fc258219f7404eeb2e05a41656f6c75614",
+      "bytes": 120964
+    }
+  ],
+  "upstream": {
+    "source_pins": "research/contributions/brox_explicit138_20261207/SOURCE-PINS.json",
+    "licence": "CC BY 4.0 for original upstream contributions, subject to third-party notices",
+    "licence_url": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/LICENSE",
+    "licence_git_blob": "7c3ac04de172e4a6a2b1251754f6258a7124cfef",
+    "notices": "https://github.com/JoseBrox/diophantine-z-q_improvements/blob/83a8676a39d7155cc4e209b925307a6215743ea4/THIRD_PARTY.md",
+    "notices_git_blob": "e253deeef16934e398940da0312e696ec30595a2",
+    "changes": "The three input files are byte copies. Filenames and the surrounding proof and checkers differ."
+  }
+}
