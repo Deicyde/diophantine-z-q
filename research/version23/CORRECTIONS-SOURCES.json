@@ -1,0 +1,79 @@
+{
+  "schema": "version23-corrections/v1",
+  "issue": "https://github.com/elliotglazer/diophantine-z-q/issues/129",
+  "observed_utc": "2026-12-21T11:23:09Z",
+  "comments_scanned": 63,
+  "scope": "Version 22 manuscript and release navigation, plus integration notes on the contribution adopted in Version 23. The URLs give the original bodies. Note IDs appear in original order.",
+  "additional_sources": [
+    "research/version22/CORRECTIONS.md",
+    "research/version22/reviews/fable-v22-builder-review.json"
+  ],
+  "comments": [
+    {
+      "pull_request": 178,
+      "head": "fe0cf6725214556eb0ac88663ec303d2a2203a1b",
+      "id": 7237564276,
+      "comment": "https://github.com/elliotglazer/diophantine-z-q/issues/129#issuecomment-7237564276",
+      "updated_at": "2026-11-28T09:56:23Z",
+      "check": "https://github.com/elliotglazer/diophantine-z-q/runs/140934480288",
+      "note_ids": [
+        "46130459046-1-astra-V22-N1-order-bound",
+        "46130459046-1-fable-N1-completeness-E2star-cutoff",
+        "46130459046-1-fable-N2-real-return-target",
+        "46130459046-1-fable-N3-no-hosted-check",
+        "46130459046-1-fable-N4-chart-recipe-wording",
+        "46130459046-1-fable-N5-lemma-domain-zero",
+        "46130459046-1-fable-N6-backlog-list-not-verifiable",
+        "46130459046-1-fable-N7-readme-preprint-and-draft-wording"
+      ]
+    },
+    {
+      "pull_request": 181,
+      "head": "fd75f3bf284751388620b15abfafb2ed0436f89f",
+      "id": 7238219669,
+      "comment": "https://github.com/elliotglazer/diophantine-z-q/issues/129#issuecomment-7238219669",
+      "updated_at": "2026-11-28T10:56:21Z",
+      "check": "https://github.com/elliotglazer/diophantine-z-q/runs/140955416577",
+      "note_ids": [
+        "46137257011-1-fable-N1",
+        "46137257011-1-fable-N2",
+        "46137257011-1-fable-N3"
+      ]
+    },
+    {
+      "pull_request": 182,
+      "head": "22803bb963c4a97e3b8d4b946b49d9ff781d44f8",
+      "id": 7496418871,
+      "comment": "https://github.com/elliotglazer/diophantine-z-q/issues/129#issuecomment-7496418871",
+      "updated_at": "2026-12-07T21:17:49Z",
+      "check": "https://github.com/elliotglazer/diophantine-z-q/runs/146964976868",
+      "note_ids": [
+        "47900620056-1-astra-N1",
+        "47900620056-1-fable-note-inline-n24-deferrals",
+        "47900620056-1-fable-note-state-conditions",
+        "47900620056-1-fable-note-endpoint-margin",
+        "47900620056-1-fable-note-builder-silent-match",
+        "47900620056-1-fable-note-stale-links-and-status",
+        "47900620056-1-fable-note-p4-comparison-derivation",
+        "47900620056-1-fable-note-workflow-redundant",
+        "47900620056-1-fable-note-second-conic-degree"
+      ]
+    },
+    {
+      "pull_request": 182,
+      "head": "22803bb963c4a97e3b8d4b946b49d9ff781d44f8",
+      "id": 7497604647,
+      "comment": "https://github.com/elliotglazer/diophantine-z-q/issues/129#issuecomment-7497604647",
+      "updated_at": "2026-12-07T22:05:54Z",
+      "check": "https://github.com/elliotglazer/diophantine-z-q/runs/146999497109",
+      "note_ids": [
+        "47924984270-1-fable-N1",
+        "47924984270-1-fable-N2",
+        "47924984270-1-fable-N3",
+        "47924984270-1-fable-N4",
+        "47924984270-1-fable-N5",
+        "47924984270-1-fable-N6"
+      ]
+    }
+  ]
+}

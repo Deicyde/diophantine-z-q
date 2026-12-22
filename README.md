@@ -1,6 +1,16 @@
 # Z is Diophantine in Q
 
-New here? [Start here: status and how to contribute](https://github.com/elliotglazer/diophantine-z-q/issues/140).
+**[Read Version 23](manuscripts/quartic_v23.pdf)** · [TeX](manuscripts/quartic_v23.tex) · [Expanded polynomial](research/version23/construction/inputs/expanded138.txt) · [Latest published release](https://github.com/elliotglazer/diophantine-z-q/releases/latest) · [How to contribute](https://github.com/elliotglazer/diophantine-z-q/issues/140)
+
+## Version 23
+
+A rational number is an integer exactly when it is the first coordinate of a rational zero of the explicit quartic in Theorem V23.10.1, p. 40. Its **138 variables** comprise the input and 137 witnesses. The sum of squares of 116 quadratic residuals expands to 2,252 nonzero monomials. The largest absolute coefficient has 413 bits, and the decimal expression occupies 53,652 bytes.
+
+Jose Brox with ChatGPT led the construction. Gemini 4 Carbon contributed the direct 141-variable compilation and reciprocal reduction. The Diophantine variable-bounds chat supplied the linear reduction to 138 and the depth tags. This edition uses the [merged construction](https://github.com/elliotglazer/diophantine-z-q/pull/182) with `C = 193^10`.
+
+The manuscript proves the split-contact height estimate in V23.6. It also proves the simultaneous-point assertion used to construct witnesses, following Bhargava and Burungale. V23.2 derives it from the published point and torsion results of Tian, Yuan and Zhang and the Rédei matrix formula in Stevenhagen. The argument uses the retained arithmetic inputs and the Châtelet theorem of Colliot-Thélène, Sansuc and Swinnerton-Dyer. The earlier 195-variable theorem remains a separate construction with an ineffective constant.
+
+See the [proof map](research/version23/DEPENDENCIES.md), [source readings](research/version23/ARITHMETIC-AUDIT.md), [finite checks](research/version23/README.md#construction-and-checks) and [corrections](research/version23/CORRECTIONS.md). The [manuscript index](manuscripts/README.md) lists editions. The [release pages](https://github.com/elliotglazer/diophantine-z-q/releases) identify published versions and the scope of each review.
 
 ## Contributors and citation
 
@@ -10,14 +20,14 @@ See also [Jose Brox's repository](https://github.com/JoseBrox/diophantine-z-q_im
 
 Cite this work as "ℤℚ Diophantine Project contributors. ℤ _is Diophantine in_ ℚ. 2026. https://github.com/elliotglazer/diophantine-z-q"  
 
-## Version 22
+## Version 22 history
 
-[Read the manuscript](manuscripts/quartic_v22.pdf) or [open the TeX source](manuscripts/quartic_v22.tex). Version 22 is the published release ([release page](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22), 28 November 2026). It adopts Jose Brox's explicit 175-variable quartic: 3,196 monomials, coefficients below `2^802`, and [73,080 bytes of decimal text](research/version22/construction/inputs/expanded175.txt). The new pole and contact arithmetic is included in the manuscript. For this polynomial, the implication from an integer input to a rational zero uses Theorem 2.3 of the unrefereed Bhargava–Burungale preprint arXiv:2611.16130v2; the reverse implication does not. The release page states what each review covered and did not cover. [Review scope and reproduction](research/version22/README.md) is the preparation record written before publication, and distinguishes author checks from independent acceptance.
+The [28 November 2026 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) presents Jose Brox's 175-variable quartic with 3,196 monomials, coefficients of magnitude below `2^802` and [73,080 bytes of decimal text](research/version22/construction/inputs/expanded175.txt). The original [PDF](manuscripts/quartic_v22.pdf) and [TeX](manuscripts/quartic_v22.tex) use Theorem 2.3 of the unrefereed [Bhargava–Burungale preprint](https://arxiv.org/abs/2611.16130v2) for the integer-to-zero direction only. Version 23 supplies the required point proof for this retained argument too. See the [Version 22 preparation record](research/version22/README.md) and its [release page](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) for review scope.
 
-## Version 21
+## Version 21 history
 
 [Read the manuscript](manuscripts/quartic_v21.pdf) or [open the TeX source](manuscripts/quartic_v21.tex).
-Version 21 adopts José Brox's explicit 229-variable quartic, built on
+Version 21 adopts Jose Brox's explicit 229-variable quartic, built on
 Gemini 4 Carbon's three-detector construction: 3,312 nonzero
 monomials, largest absolute coefficient `149^30 < 2^217`, and
 [74,007 bytes in plain decimal notation](research/version21/construction/inputs/brox229/quartic229-N15.txt).
@@ -35,7 +45,7 @@ See the [preparation and reproduction guide](research/version21/README.md),
 
 [Read the manuscript](manuscripts/quartic_v20.pdf) or [open the TeX source](manuscripts/quartic_v20.tex).
 Version 20 gives Gemini 4 Carbon's explicit 247-variable quartic, built on
-José Brox's construction. It retains the 195-variable quartic with Busy Beaver
+Jose Brox's construction. It retains the 195-variable quartic with Busy Beaver
 coefficients. Both counts include the rational input.
 
 The explicit polynomial has 3,385 nonzero monomials and coefficients below
@@ -89,8 +99,11 @@ The [222-variable package](research/version15/quartics/quartic-222/README.md) in
 This repository also preserves *Z is Diophantine in Q*, Version 14, dated November 9, 2026. It gives quartics in **299 total variables** with exact symbolic coefficients and **314 total variables** with every coefficient written out in decimal. The original large construction, earlier quartic proofs and Version 11 Kato index-set and limiting-class repair remain in the manuscript. The Version 9 starting reductions were contributed by Gabriel Conant with ChatGPT.
 
 
+## Reading and reproducing the results
+
 | To | Open |
 | --- | --- |
+| Reproduce the 138-variable quartic | [Guide](research/version23/README.md), [all 116 equations](research/version23/construction/inputs/quadrics.json), [expanded terms](research/version23/construction/inputs/polynomial.json), [artifact inventory](research/version23/ARTIFACTS.json) |
 | Read Version 14 | [Manuscript PDF](manuscripts/quartic_v14.pdf), [TeX source](manuscripts/quartic_v14.tex) |
 | Reproduce the 299/314-variable quartics | [Tables, proof inventory and review scopes](docs/manuscript-revisions/version14/GUIDE.md) |
 | Reproduce the 394/411-variable quartics | [Tables, proof inventory and review scopes](docs/manuscript-revisions/version13/GUIDE.md) |
@@ -100,9 +113,9 @@ This repository also preserves *Z is Diophantine in Q*, Version 14, dated Novemb
 | Review requirements for pull requests | [Contributor guide](docs/research-review/README.md) |
 | Inspect the Version 11 repair and repository audit integration | [Version 11 source audit](docs/manuscript-revisions/version11/README.md), [audit integration protocol](docs/audit-history/PROTOCOL.md) |
 | Inspect the nine earlier review corrections | [Version 10 response and inventory](docs/manuscript-revisions/version10/README.md) |
-| Inspect theorem applications and conventions | [Version 21 candidate source map](research/version21/DEPENDENCIES.md), [Version 20 published index](research/version20/ARTIFACT-INDEX.md), [Version 18 source and review index](research/version18/ARTIFACT-INDEX.md), [Version 16 source-use inventory](research/version16/protocol/DOSSIER.json), [Version 16 corrections](research/version16/APPLICATIONS.json), [Version 9 extension](docs/quartic-523-540/README.md), [inherited proof inventory](docs/quartic-962/README.md) |
+| Inspect theorem applications and conventions | [Version 23 source map](research/version23/DEPENDENCIES.md), [Version 22 source map](research/version22/DEPENDENCIES.md), [Version 21 source map](research/version21/DEPENDENCIES.md), [Version 20 published index](research/version20/ARTIFACT-INDEX.md), [Version 18 source and review index](research/version18/ARTIFACT-INDEX.md), [Version 16 source-use inventory](research/version16/protocol/DOSSIER.json), [Version 16 corrections](research/version16/APPLICATIONS.json), [Version 9 extension](docs/quartic-523-540/README.md), [inherited proof inventory](docs/quartic-962/README.md) |
 | Build the manuscript or run the checks | [Current manuscript build](docs/current-manuscript-build.md), [historical construction checks](docs/building.md) |
-| Download the current research handoff | [Version 21 candidate handoff](research/version21/CUMULATIVE-HANDOFF.md), [Version 20 published handoff](research/version20/CUMULATIVE-HANDOFF.md), [Version 19 cumulative handoff](research/version19/CUMULATIVE-HANDOFF.md), [Version 18 cumulative handoff and reconstruction](research/version18/CUMULATIVE-HANDOFF.md), [Version 17 historical handoff](research/version17/CUMULATIVE-HANDOFF.md), [Version 16 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-16/z-in-q-version16-cumulative.zip), [reconstruction and checksum](research/version16/CUMULATIVE-HANDOFF.md), [Version 15 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-15/z-in-q-version15-cumulative.zip), [contents and verification](research/version15/CUMULATIVE-HANDOFF.md), [Version 14 archive](research/version14/CUMULATIVE-HANDOFF.md) |
+| Find research handoffs | [Version 23 handoff](research/version23/HANDOFF.md), [Version 22 handoff](research/version22/HANDOFF.md), [Version 21 handoff](research/version21/CUMULATIVE-HANDOFF.md), [Version 20 published handoff](research/version20/CUMULATIVE-HANDOFF.md), [Version 19 cumulative handoff](research/version19/CUMULATIVE-HANDOFF.md), [Version 18 cumulative handoff and reconstruction](research/version18/CUMULATIVE-HANDOFF.md), [Version 17 historical handoff](research/version17/CUMULATIVE-HANDOFF.md), [Version 16 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-16/z-in-q-version16-cumulative.zip), [reconstruction and checksum](research/version16/CUMULATIVE-HANDOFF.md), [Version 15 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-15/z-in-q-version15-cumulative.zip), [contents and verification](research/version15/CUMULATIVE-HANDOFF.md), [Version 14 archive](research/version14/CUMULATIVE-HANDOFF.md) |
 | Download the Version 7 research handoffs | [Full handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-full-handoff.zip), [current-only handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-current-handoff.zip), [contents and verification](handoff/README.md) |
 | Read collaborator notes and the height replacement | [Research update](research/2026-11-06-collaborator-notes/README.md) |
 | Read the October 11 manuscript | [Manuscript and provenance](October%2011%20Manuscript/README.md) |
@@ -127,7 +140,8 @@ $$
 
 | Construction | Total variables, including input | Degree | Nonzero monomials | Coefficient magnitude |
 | --- | ---: | ---: | ---: | --- |
-| Version 22, explicit decimal polynomial | 175 | 4 | 3,196 | Less than `2^802` |
+| [Version 23](CURRENT_VERSION23.md), explicit decimal polynomial | 138 | 4 | 2,252 | Less than `2^413` |
+| [Version 22](CURRENT_VERSION22.md), explicit decimal polynomial. The original integer-to-zero direction uses [Bhargava–Burungale, Theorem 2.3](https://arxiv.org/abs/2611.16130v2) | 175 | 4 | 3,196 | Less than `2^802` |
 | Version 21, explicit decimal polynomial | 229 | 4 | 3,312 | `149^30 < 2^217` |
 | Version 20, explicit decimal polynomial | 247 | 4 | 3,385 | Less than `2^73780` |
 | Version 19, fixed Busy Beaver specification | 195 | 4 | 2,956 | `149^(2*BB(2^1000)+2) < BB(2^2000)` |
@@ -167,15 +181,15 @@ For the conditional Lean formalization, contribution targets and CI checks, see
 the [Lean contribution guide](docs/lean-contributions.md). The root kernel project
 and the manuscript's explicit quartic have distinct proof status.
 
-The finite checks verify the source program, algebraic coordinate changes, projection-preserving eliminations, complete sum-of-squares expansion and coefficient statistics. Independent checks and rejection tests accompany the package. These checks do not prove the source system's arithmetic characterization of the integers.
+The [Version 23 checker](research/version23/construction/check.py) parses the displayed residuals, reconstructs their field equations, expands their squares and verifies the decimal expression and endpoint inequalities. [Its report](research/version23/FINITE-CHECKS.json) covers finite identities and regression cases. The arithmetic characterization requires the proof in the manuscript.
 
-The manuscript supplies that arithmetic argument. The [Version 21 candidate index](research/version21/README.md) records the new preparation and its review limits. The [Version 20 index](research/version20/README.md) records the published release; the [Version 18 index](research/version18/README.md) retains that edition. The [Version 17 research index](research/version17/README.md) retains that earlier edition. The [Version 15 research index](research/version15/README.md) preserves that earlier selection. The [Version 14 guide](docs/manuscript-revisions/version14/GUIDE.md) records that edition's constructions and separates the finite checks from their mathematical review. The [Version 13 guide](docs/manuscript-revisions/version13/GUIDE.md) separates the new component and composition reviews, the finite table checks, and the 39-application inventory. These internal reviews retain the inherited arithmetic inputs and source qualifications. The [Version 12 application inventory and reviews](docs/manuscript-revisions/version12/README.md) cover that edition's reductions while retaining the prior arithmetic inputs and their source qualifications. The [Version 9 extension](docs/quartic-523-540/README.md) connects the new arithmetic arguments to the inherited proofs. The [Version 7 inventory](docs/quartic-962/README.md) records exact theorem applications, source versions, hypotheses, conventions and translations. Version 6 proves the needed Gaussian ray-field estimate within the manuscript, following the method of Frei–Tinková without assuming their theorem. The replacement uses Mitsui's published prime-ideal estimate, Green–Tao's one-parameter results, and ordinary-prime transference.
+The [Version 23 application inventory](docs/theorem-application-audit/version23.md) traces the new arguments. The [Version 22](research/version22/README.md), [Version 21](research/version21/README.md) and [Version 20](research/version20/README.md) indexes describe their respective editions. The [Version 18 index](research/version18/README.md) retains that edition. The [Version 17 research index](research/version17/README.md) retains that earlier edition. The [Version 15 research index](research/version15/README.md) preserves that earlier selection. The [Version 14 guide](docs/manuscript-revisions/version14/GUIDE.md) records that edition's constructions and separates the finite checks from their mathematical review. The [Version 13 guide](docs/manuscript-revisions/version13/GUIDE.md) separates the new component and composition reviews, the finite table checks, and the 39-application inventory. These internal reviews retain the inherited arithmetic inputs and source qualifications. The [Version 12 application inventory and reviews](docs/manuscript-revisions/version12/README.md) cover that edition's reductions while retaining the prior arithmetic inputs and their source qualifications. The [Version 9 extension](docs/quartic-523-540/README.md) connects the new arithmetic arguments to the inherited proofs. The [Version 7 inventory](docs/quartic-962/README.md) records exact theorem applications, source versions, hypotheses, conventions and translations. Version 6 proves the needed Gaussian ray-field estimate within the manuscript, following the method of Frei–Tinková without assuming their theorem. The replacement uses Mitsui's published prime-ideal estimate, Green–Tao's one-parameter results, and ordinary-prime transference.
 
-Historical inventories retain their original source-version qualifications, including the earlier Dodos–Kanellopoulos and Kollár applications. Those citations are absent from the Version 14 manuscript. Consult the [Version 21 candidate source map](research/version21/DEPENDENCIES.md) for the new selection and the [Version 20 records](research/version20/ARTIFACT-INDEX.md) for the published release; a historical acceptance is limited to its recorded source and argument.
+Historical inventories retain their original source-version qualifications, including the earlier Dodos–Kanellopoulos and Kollár applications. Those citations are absent from the Version 14 manuscript. See the [Version 23 source map](research/version23/DEPENDENCIES.md) for the current applications and the [Version 20 records](research/version20/ARTIFACT-INDEX.md) for that earlier release. Each acceptance covers its recorded source and argument.
 
 The [Version 4 inventory](docs/quartic-4973/README.md) and the [earlier 82-record inventory](docs/theorem-application-audit/README.md) retain their own frozen scopes. Structural inventory checks detect stale or mismatched records; they are not proofs of mathematical theorems.
 
-The Lean formalization is incomplete. The accepted snapshot contains 48 helper modules; the main bounded-polynomial declaration still contains `sorry`. AI review and successful finite checks do not constitute independent human peer review or a completed formal proof.
+The [root Lean project](docs/lean-contributions.md) and [earlier helper library](lean/README.md) have separate targets. Neither certifies this 138-variable polynomial. The manuscript and its AI-assisted reviews remain distinct from independent human peer review.
 
 ## Earlier work and provenance
 
