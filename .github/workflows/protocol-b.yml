@@ -1655,8 +1655,8 @@ jobs:
           OWNER_LEAN_LIMIT = 48 * 1024
           OWNER_LEAN_ROOT = 'qualitative/'
           # Every folder the build reads. qualitative/prepare.py copies sources out of
-          # the other three, so a record binds them too. The binding names every file
-          # under these roots, which is more than the build compiles.
+          # the other three, so a record binds them too. The binding names every staged
+          # input from these roots, which is more than the build compiles.
           OWNER_LEAN_INPUT_ROOTS = ('qualitative/', 'lean/ZInQ/', 'ThirdParty/GreenTao/', 'ZInQKernel/')
           # Documents under the root that the binding leaves out. A build could read
           # them if they were there, so the attested build runs on a staged tree that
@@ -1716,7 +1716,7 @@ jobs:
               'Do not raise a finding only because no hosted job built the proof. '
               'The record covers each registered theorem and the declarations it depends on, built '
               'from the project under qualitative/. Other declarations in the built modules were only '
-              'compiled. input_binding names every file under four roots, which is more than that build '
+              'compiled. input_binding names every staged input from the four roots, which is more than that build '
               'compiles, so a bound file is not thereby a checked file. The record is no evidence for '
               'the root project\'s own targets under lean/ZInQ/, ThirdParty/GreenTao/ or ZInQKernel/. '
               'Required scope in this lane: (1) Read every '
@@ -1860,9 +1860,10 @@ jobs:
                    and count(patched.get('matched')), 'build: patched package files')
               for field in ('jobs', 'project_modules_built', 'dependency_tree_entries_same'):
                   need(count(build.get(field)) and build[field] > 0, 'build: '+field)
-              # The binding recomputed over the folder that was built. Equality says that
-              # folder held the bound files and nothing else, so a document the binding
-              # leaves out was not there for the build to read.
+              # The binding recomputed from a walk of every file in the folder that was
+              # built, with no path left out. Equality says that folder held the bound
+              # files and nothing else, so a document the binding leaves out was not
+              # there for the build to read.
               need(build.get('staged_tree') == {'files': binding['files'], 'sha256': binding['sha256']},
                    'build: the staged tree is not exactly the bound inputs')
 

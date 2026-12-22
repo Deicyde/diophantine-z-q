@@ -1437,18 +1437,21 @@ run therefore blocks.
    same roots, exclusions, file count and SHA-256. The roots are
    `qualitative/`, `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`.
    `qualitative/prepare.py` copies 705 sources out of the last three, which is
-   why they count. The binding names every file under the roots, which is
-   more than the build compiles. Each root is read as its own Git subtree. A
-   symbolic link, a submodule or a control character in a path under a root
-   is refused.
-3. **Staged tree.** Four documents under `qualitative/` are left out of the
-   hash: `README.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `licences/`. A
-   build could read them if they were present. The attested build therefore
-   runs on a staged tree that holds exactly the bound files. The record
-   repeats the binding recomputed over that folder as `build.staged_tree`,
-   and the gate refuses a record whose staged tree is not the binding. A
-   module that depends on one of the four documents cannot build there, so
-   no passed record exists for it. The four documents get ordinary review.
+   why they count. Apart from the paths that item 3 leaves out, the binding
+   names every file under the roots, which is more than the build compiles.
+   Each root is read as its own Git subtree. A symbolic link, a submodule or
+   a control character in a path under a root is refused.
+3. **Staged tree.** Four paths under `qualitative/` are left out of the hash:
+   `README.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `licences/`. On
+   22 December 2026 they held 11 of the 1,114 files under the roots, which
+   left 1,103 bound files. A build could read those documents if they were
+   present. The attested build therefore runs on a staged tree that holds
+   exactly the bound files, each with its Git mode. The record repeats the
+   binding as `build.staged_tree`, recomputed from a walk of every file in
+   that folder with no path left out, so one extra file changes it. The gate
+   refuses a record whose staged tree is not the binding. A module that
+   depends on one of the left-out documents cannot build there, so no passed
+   record exists for it. Those documents get ordinary review.
 4. **Built commit.** The commit the record says it built must be in this
    repository, have the tree the record states, and have the same build inputs
    as the head.
@@ -1579,9 +1582,10 @@ candidate code.
 
 1. Fetch the head by commit ID. Check the pins and the input list before
    running anything from the pull request.
-2. Stage a tree that holds exactly the files the binding names: the four
-   input roots without the four documents left out. Compute the binding over
-   the staged folder itself and record it as `build.staged_tree`.
+2. Stage a tree that holds exactly the files the binding names, each with
+   its Git mode: the four input roots without the four paths left out. Walk
+   every file in the staged folder, leave no path out, compute the binding
+   from that walk and record it as `build.staged_tree`.
 3. Build offline, as an unprivileged user, against a disposable copy of the
    frozen library. Require zero rebuilt library modules and an identical
    library tree afterwards.

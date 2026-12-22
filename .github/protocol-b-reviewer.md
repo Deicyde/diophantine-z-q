@@ -354,8 +354,8 @@ What the record covers:
   project under `qualitative/`. According to the record, an independent
   checker replayed those. Other declarations in the built modules were only
   compiled.
-- `input_binding` names every file under four roots. That is more than the
-  build compiles, so a bound file is not thereby a checked file.
+- `input_binding` names every staged input from the four roots. That is more
+  than the build compiles, so a bound file is not thereby a checked file.
 - The record is no evidence for the root project's own targets under
   `lean/ZInQ/`, `ThirdParty/GreenTao/` or `ZInQKernel/`.
 
