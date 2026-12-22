@@ -1021,24 +1021,77 @@ class ExactSources(unittest.TestCase):
         self.assertNotIn(git_id(README), gh.git_blob_reads)
 
     def test_removed_files_and_other_folders_are_not_sorted(self):
-        gh = importing()
+        # The base has both files and the head has neither: one is removed, one moves out.
+        gh = importing(entries=[], base_entries=[src_blob(SRC_A), src_blob(SRC_B)])
         files = [changed(SRC_A, status='removed'), changed('docs/src/x.lean'), changed('lean/src/x.lean'),
                  changed('qualitative/proof/HeightBound.lean'),
                  changed('docs/Moved.lean', status='renamed', previous_filename=SRC_B)]
         self.assertIsNone(self.sort(gh, files))
+        # Both commits were listed to compare the removals. Nothing was hashed and the list was not read.
+        self.assertEqual((gh.git_blob_reads, gh.blob_reads), ([], []))
+        self.assertEqual(gh.tree_reads, ['/git/trees/' + TREE_HEAD, '/git/trees/' + TREE_BASE,
+                                         '/git/trees/' + gh.folder_id(TREE_BASE, 'src') + '?recursive=1'])
+        # A list that names no path under the root is not compared at all.
+        gh = importing()
+        self.assertIsNone(self.sort(gh, [changed('docs/src/x.lean'), changed('qualitative/proof/HeightBound.lean')]))
         self.assertEqual((gh.git_blob_reads, gh.tree_reads, gh.blob_reads), ([], [], []))
+
+    def test_the_removed_files_must_be_the_ones_the_base_has_and_the_head_lacks(self):
+        refusal = 'the files listed under src/ are not the difference between the base and this head'
+        prior = 'src/prior.lean'
+        moved = importing(base_entries=[src_blob(prior, SRC_BYTES[SRC_A])])
+        rest = [changed(SRC_B, status='added'), changed('src/README.md', status='added')]
+        # The list Git gives: one renamed row. The file is not new, so a reviewer sees the move.
+        result = self.sort(moved, [changed(SRC_A, status='renamed', previous_filename=prior), *rest])
+        self.assertEqual((result['paths'], result['other']), ([SRC_B], ['src/README.md', SRC_A]))
+        # The same destinations with the old path left out. The removal would go unseen.
+        moved = importing(base_entries=[src_blob(prior, SRC_BYTES[SRC_A])])
+        with self.assertRaisesRegex(ValueError, refusal):
+            self.sort(moved)
+        self.assertEqual(moved.git_blob_reads, [])
+        # A removed row says the same as the renamed one about what left the folder.
+        result = self.sort(moved, [*moved.files, changed(prior, status='removed')])
+        self.assertEqual((result['paths'], result['other']), ([SRC_A, SRC_B], ['src/README.md']))
+        # A removal the trees do not show: the path was never there, or the head still has it.
+        gh = importing()
+        with self.assertRaisesRegex(ValueError, refusal):
+            self.sort(gh, [*gh.files, changed('src/Never.lean', status='removed')])
+        gh = importing()
+        with self.assertRaisesRegex(ValueError, refusal):
+            self.sort(gh, [changed(SRC_A, status='removed'), changed(SRC_B, status='added'),
+                           changed('src/README.md', status='added')])
+        # Only a removed row, while the head in fact adds files.
+        gh = importing()
+        with self.assertRaisesRegex(ValueError, refusal):
+            self.sort(gh, [changed('src/Never.lean', status='removed')])
+        # A removal listed twice.
+        gh = importing(entries=[], base_entries=[src_blob(SRC_A)])
+        with self.assertRaisesRegex(ValueError, refusal):
+            self.sort(gh, [changed(SRC_A, status='removed'), changed(SRC_A, status='removed')])
+        self.assertIsNone(self.sort(gh, [changed(SRC_A, status='removed')]))
+        # A copy keeps its source, so its earlier name is no removal. A copy out of the folder changes nothing there.
+        gh = importing(entries=[src_blob(SRC_A), src_blob(SRC_B), src_blob('src/README.md', README)],
+                       base_entries=[src_blob(SRC_B)])
+        result = self.sort(gh, [changed(SRC_A, status='copied', previous_filename=SRC_B),
+                                changed('src/README.md', status='added')])
+        self.assertEqual((result['paths'], result['other']), ([], ['src/README.md', SRC_A]))
+        gh = importing(entries=[src_blob(SRC_B)], base_entries=[src_blob(SRC_B)])
+        self.assertIsNone(self.sort(gh, [changed('docs/Copy.lean', status='copied', previous_filename=SRC_B)]))
+        self.assertEqual(gh.blob_reads, [])
 
     def test_only_a_newly_added_file_is_a_copy(self):
         # The bytes are those of the listed source every time. An old path, or an
         # earlier version, is something a reviewer has to see.
+        old = SRC_A[:-6] + 'Old.lean'
         cases = {'renamed into the folder': changed(SRC_A, status='renamed', previous_filename='qualitative/proof/B.lean'),
-                 'renamed inside the folder': changed(SRC_A, status='renamed', previous_filename=SRC_A[:-6] + 'Old.lean'),
+                 'renamed inside the folder': changed(SRC_A, status='renamed', previous_filename=old),
                  'copied': changed(SRC_A, status='copied', previous_filename=SRC_B),
                  'modified': changed(SRC_A, status='modified'), 'changed': changed(SRC_A, status='changed'),
                  'no status': {k: v for k, v in changed(SRC_A).items() if k != 'status'},
                  'added with an earlier path': changed(SRC_A, status='added', previous_filename=SRC_B)}
         for name, item in cases.items():
-            gh = importing()
+            # A rename inside the folder leaves the base's old path behind.
+            gh = importing(base_entries=[src_blob(old, SRC_BYTES[SRC_A])] if name == 'renamed inside the folder' else ())
             with self.subTest(name):
                 result = self.sort(gh, [item, changed(SRC_B, status='added'), changed('src/README.md', status='added')])
                 self.assertEqual((result['paths'], result['other'], result['files'], result['other_files']),

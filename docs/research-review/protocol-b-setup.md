@@ -1641,9 +1641,14 @@ sorts every file that the pull request adds or changes under `src/`:
    record's input-list pin.
 2. It reads `src/` at the head and at the base, each as its own Git subtree.
    The files that differ between the two listings must be exactly the files
-   that GitHub lists as added or changed under `src/`, each of them once. Any
-   other list stops the review. That refuses a list that GitHub produced
-   while the pull request showed another head.
+   that GitHub lists as added or changed under `src/`, each of them once. The
+   files that the base has and the head lacks must be exactly the files that
+   GitHub lists as removed there, or as the earlier name of a renamed file.
+   Any other list stops the review. That refuses a list whose paths under
+   `src/` are not this head's, such as one that GitHub produced while the
+   pull request showed another head. The comparison does not cover an
+   earlier name outside `src/`, or the status GitHub gives a file beyond
+   this.
 3. A file is an identical copy when all of the following hold. The base has
    no file at its path, and GitHub lists it as added with no earlier path.
    It is in `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`.
@@ -1663,7 +1668,9 @@ sorts every file that the pull request adds or changes under `src/`:
    other bytes.
 
 A file that the pull request removes from `src/` is in neither group. It gets
-ordinary review like any removed file.
+ordinary review like any removed file. Step 2 runs for it too. The gate
+compares the two listings whenever GitHub's list names a path under `src/`,
+as a file's name or as its earlier name, also when no file is left to sort.
 
 According to the record, the attested build checked every source it used
 against the list. The record states that as `own_source_check_verified`
@@ -1897,4 +1904,6 @@ is not in the repository yet. Until it is, the fields mean what
   ordinary review. Widening the rule is a gate change with its own review.
 - The comparison of GitHub's list of changed files with the two commits
   covers `src/` only. For every other folder the gate uses the list as
-  GitHub returned it.
+  GitHub returned it. The comparison is of paths, not of every status, and
+  it does not run when the list names no path under `src/`. Such a list
+  moves no file out of the reviewers' scope.

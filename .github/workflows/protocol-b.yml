@@ -2127,31 +2127,41 @@ jobs:
           def owner_lean_exact_sources(gh, head, base, files, list_sha256):
               """Which files a pull request adds under the import root are byte for byte a listed source.
 
-              The paths GitHub lists as added or changed there must be exactly the
-              paths that differ between the base tree and the head tree, so a list
-              read while the pull request showed another head is refused. With that,
-              the result depends on head and base alone. Both are part of a record's
-              identity and neither can change, so a later reading of the record does
-              not hash again. It requires the stored summary instead. None when the
-              list names no file there that still exists.
+              When the list of changed files names a path under the root, as a file's
+              name or as its earlier name, the root is read at the base and at the
+              head. The files that differ must be exactly the ones the list gives as
+              added or changed there. The files that the base has and the head lacks
+              must be exactly the ones it gives as removed, or as the earlier name of
+              a renamed file. A list whose paths under the root are not this head's is
+              refused that way. An earlier name outside the root is not checked, and
+              neither is the status of a file beyond this. A list that names no path
+              under the root is not compared and reduces no scope.
+
+              With the comparison, the result depends on head and base alone. Both are
+              part of a record's identity and neither can change, so a later reading
+              of the record does not hash again. It requires the stored summary
+              instead. None when the list names no file there that still exists.
               """
+              root = OWNER_LEAN_IMPORT_ROOT
+              if not any(isinstance(path, str) and path.startswith(root)
+                         for item in files for path in (item.get('filename'), item.get('previous_filename'))):
+                  return None
               changed = owner_lean_import_changed(files)
               paths = sorted(changed)
-              if not paths:
-                  return None
               if len(paths) != sum(1 for item in files if item.get('status') != 'removed'
-                                   and item.get('filename', '').startswith(OWNER_LEAN_IMPORT_ROOT)):
-                  raise ValueError('Incomplete changed files for Lean evidence: a path under '
-                                   +OWNER_LEAN_IMPORT_ROOT+' is listed twice')
-              try:
-                  data = gh.blob(OWNER_LEAN_INPUT_LIST, head)
-              except (ValueError, RequestError) as error:
-                  if isinstance(error, RequestError) and error.status != 404:
-                      raise
-                  raise ValueError('Lean evidence refused: this head has no readable '+OWNER_LEAN_INPUT_LIST) from None
-              if hashlib.sha256(data).hexdigest() != list_sha256:
-                  raise ValueError('Lean evidence refused: the input list at this head is not the one the record pins')
-              listed = owner_lean_list_records(data)
+                                   and item.get('filename', '').startswith(root)):
+                  raise ValueError('Incomplete changed files for Lean evidence: a path under '+root+' is listed twice')
+              listed = {}
+              if paths:
+                  try:
+                      data = gh.blob(OWNER_LEAN_INPUT_LIST, head)
+                  except (ValueError, RequestError) as error:
+                      if isinstance(error, RequestError) and error.status != 404:
+                          raise
+                      raise ValueError('Lean evidence refused: this head has no readable '+OWNER_LEAN_INPUT_LIST) from None
+                  if hashlib.sha256(data).hexdigest() != list_sha256:
+                      raise ValueError('Lean evidence refused: the input list at this head is not the one the record pins')
+                  listed = owner_lean_list_records(data)
 
               def files_at(commit_id):
                   commit = gh.call('/git/commits/'+commit_id)
@@ -2167,9 +2177,20 @@ jobs:
               at_head, at_base = files_at(head), files_at(base)
               # The lane requires the base to be the default-branch tip with nothing
               # behind, so the pull request's diff is the difference of these two trees.
+              refusal = ('Incomplete changed files for Lean evidence: the files listed under '+root
+                         +' are not the difference between the base and this head')
               if paths != sorted(path for path in at_head if identity(at_head[path]) != identity(at_base.get(path))):
-                  raise ValueError('Incomplete changed files for Lean evidence: the files listed under '
-                                   +OWNER_LEAN_IMPORT_ROOT+' are not the difference between the base and this head')
+                  raise ValueError(refusal)
+              # What left the folder: a removed file, and the earlier name of a renamed
+              # one unless the head has a file there again. A copy keeps its source.
+              gone = [item.get('filename') for item in files if item.get('status') == 'removed']
+              gone += [item.get('previous_filename') for item in files
+                       if item.get('status') == 'renamed' and item.get('previous_filename') not in at_head]
+              if sorted(path for path in gone if isinstance(path, str) and path.startswith(root)) != sorted(
+                      path for path in at_base if path not in at_head):
+                  raise ValueError(refusal)
+              if not paths:
+                  return None
               exact, other = [], []
               for path in paths:
                   entry = at_head[path]
