@@ -1417,10 +1417,24 @@ called. An accepted pull request can therefore merge at once.
 
 The comment holds that line, one fenced `json` block with one object, and
 nothing else. It is at most 48 KiB. It must come from a current repository
-admin and be unedited, by the rule for override comments above. A comment in
-this form from anyone else is skipped, so it can neither supply a record nor
-mask or block an admin's. An admin's record that was edited is refused, and
-no older record stands in for it. Post a new one.
+admin and be unedited, by the rule for override comments above. A comment
+from anyone else is skipped whatever it holds, so it can neither supply a
+record nor mask or block an admin's.
+
+The gate reads the admins' comments from the newest back. It stops at the
+first one that is a record or may have been one:
+
+- a record that was edited is refused;
+- a comment that starts with the command and is not a well-formed record is
+  refused, whether it was edited or not;
+- a comment that names the command elsewhere in its text and was edited is
+  refused, because what it said when it was posted is unknown.
+
+In each case no older record stands in. Post a new record. An unedited admin
+comment that only mentions the command inside other text never was a record,
+and the gate passes over it. The gate asks GitHub once per account in each
+reading whether that account is an admin, and it asks again in the next
+reading.
 
 The comment starts no review. GitHub lists a run of this workflow for it with
 every job skipped. It is an ordinary discussion comment, so the next review
@@ -1452,9 +1466,12 @@ run therefore blocks.
    refuses a record whose staged tree is not the binding. A module that
    depends on one of the left-out documents cannot build there, so no passed
    record exists for it. Those documents get ordinary review.
-4. **Built commit.** The commit the record says it built must be in this
-   repository, have the tree the record states, and have the same build inputs
-   as the head.
+4. **Built commit.** The commit the record says it built must be readable
+   through this repository, have the tree the record states, and have the
+   same build inputs as the head. GitHub also serves a commit that exists
+   only in a fork, so the reading does not show that the commit is on a
+   branch here. Nothing depends on that, because the gate recomputes the
+   commit's tree and build inputs itself.
 5. **Pins.** The gate reads four pins from the head and the record must
    repeat each one. The library commit is `qualitative/openai-math.rev`. The
    toolchain is `qualitative/lean-toolchain`. The input list is the SHA-256 of
@@ -1478,6 +1495,60 @@ run therefore blocks.
    from the checker's export mode, where the count without a request equals
    the count of the compared solution. The olean-mode figures in
    `qualitative/audit/results.txt` differ by one and would be refused.
+
+### What the record's fields mean
+
+The gate checks the form of every field below. Their truth is the operator's
+attestation.
+
+- `base_at_run`. The default-branch tip when the run fetched the head.
+- `pins.library_inventory_sha256`. The SHA-256 of the operator's list of the
+  frozen library build, one line per file with its size and hash.
+- `pins.input_list_records` and `pins.own_source_check_verified`. The number
+  of lines in `qualitative/audit/inputs.sha256`, and the number of assembled
+  sources that the head's own `qualitative/audit/check_source.py` reported as
+  matching that list. They must be equal.
+- `build.library_modules_rebuilt`. Library modules that Lake compiled during
+  the run. Zero means the frozen build was reused whole.
+- `build.dependency_tree_entries_same` and `build.dependency_tree_differences`.
+  After the build the operator lists every file of the build's library copy
+  again and compares the list with the frozen library's. The first field
+  counts equal entries. The second counts entries that differ, are missing or
+  are new.
+- `build.patched_package_files`. The frozen library build holds package
+  files that were patched when the library was prepared, 761 for the commit
+  pinned on 22 December 2026. The operator's list has each one's hash after
+  patching. After the build each is hashed again, and `matched`, `missing`
+  and `changed` count the results.
+- `isolation.build_network` and `isolation.build_uid`. The build runs in a
+  new network namespace that has no interface. Before the build, a request
+  to GitHub from inside that namespace must fail, which the record states as
+  `net=unreachable`. The second field is the numeric user of the build, which
+  is not root.
+- `isolation.toolchain_unchanged_and_root_owned`. `yes` when, after the build
+  and after the export, every file of the pinned toolchain and of the
+  exporter had the hash in a list that root made before the run, and root
+  owned it. The build user could not have replaced one.
+- `isolation.clean_guest_wall_check_before` and `..._after`. The counts of
+  passed and failed checks of one script, run in the clean verifier before
+  the registered statement is compiled and again after the comparison. It
+  checks that the verifier's user is not root and has no privileged group or
+  passwordless `sudo`, that no host drive is mounted or can be mounted, that
+  no host program can be started and none is on the `PATH`, that the
+  environment holds no token, key or secret, and that the home holds no Git
+  credentials, no SSH keys and no candidate code.
+- `isolation.clean_mathlib_commit`. The Mathlib commit of the clean verifier.
+- `theorems[].request_sha256`. The SHA-256 of the request, which is the
+  checker input the clean verifier exported from the registered
+  `RequestedBound.lean` before the proof export entered it.
+- `theorems[].export_sha256` and `export_bytes`. The proof export that the
+  build produced and the clean verifier checked.
+- `theorems[].declarations`. The checker's own counts for the export alone,
+  for the request, and for the export when compared with the request.
+- `tools_sha256` and `log_lists_sha256`. The file hashes of the checker, the
+  compiler and the exporter in the clean verifier, and for each stage the
+  SHA-256 of a list of that stage's log files with their hashes. The logs
+  stay on the operator's machine.
 
 ### When the gate reads the record again
 
@@ -1545,7 +1616,14 @@ head `9d6c4b66`, which differed by a README change and a merge of main.
   when an event on the pull request starts one of the steps listed above. The
   hourly run does not return to a finished review. Its own merge paths read
   the record again. A person who merges by hand must look for a newer record
-  first.
+  first. So must a person who turns on GitHub's auto-merge for the pull
+  request, because GitHub then merges on the published check alone.
+- **A deleted comment.** The gate cannot see a comment that was deleted. An
+  admin comment edited so that it no longer names the command reads the same
+  as one that never was a record. In both cases an older valid record for
+  the same build inputs decides again. To withdraw a record, an admin edits
+  or deletes every record on the pull request that names those inputs, or
+  posts a newer record that reports a failed run.
 - **Fetched inputs.** The gate compares the four pins and the input list's
   hash with the head. It does not fetch the library or the fork. That the
   build used exactly those commits, and that the 536 fork sources matched the
@@ -1615,8 +1693,8 @@ candidate code.
 The build for PR 185 ran on a full checkout and did not record its base, so
 its record would be refused here. Steps 2 and 5 are requirements from the
 first record made under this lane onward. The program that produces a record
-is not in the repository yet. Until it is, the fields mean what this section
-and the gate's validator say.
+is not in the repository yet. Until it is, the fields mean what
+"What the record's fields mean" above and the gate's validator say.
 
 ### Limits
 

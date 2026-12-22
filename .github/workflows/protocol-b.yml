@@ -1688,6 +1688,7 @@ jobs:
           # can establish. That the run happened and was isolated is the admin's
           # attestation, and every summary that uses a record says so.
           OWNER_LEAN_SCHEMA = 'lean-evidence/v1'
+          OWNER_LEAN_COMMAND = '/protocol-b lean-evidence'
           OWNER_LEAN_PROVENANCE = 'owner_attested_local'
           OWNER_LEAN_LIMIT = 48 * 1024
           OWNER_LEAN_ROOT = 'qualitative/'
@@ -1965,7 +1966,9 @@ jobs:
                   value = gh.call('/git/commits/'+commit)
               except RequestError as error:
                   if error.status in {404, 409, 422}:
-                      raise ValueError('Lean evidence refused: commit '+commit+' is not in this repository')
+                      # GitHub also serves a commit that exists only in a fork, so a reading
+                      # shows no more than this. The tree and the inputs are recomputed.
+                      raise ValueError('Lean evidence refused: commit '+commit+' cannot be read through this repository')
                   raise
               if value.get('sha') != commit:
                   raise ValueError('Unexpected commit for Lean evidence')
@@ -2040,6 +2043,10 @@ jobs:
           def owner_lean_evidence(gh, pr, comments):
               """The newest admin record decides, and it must be unedited. A ValueError explains a refusal.
 
+              An admin comment that starts with the command without being a record, or
+              that names the command and was edited, is refused too. Either may have
+              been the newest record, so no older record stands in for it.
+
               A record stays valid across pushes that leave every build input unchanged,
               so merging the default branch into the PR needs no new build unless that
               merge changed a file under an input root.
@@ -2056,13 +2063,36 @@ jobs:
               owner_lean_targets_current(gh, base)
               head_tree, binding = owner_lean_tree(gh, head)
               pins = owner_lean_pins(gh, head)
+              asked = {}
+
+              def admin(user):
+                  # One permission lookup per account within this reading. Nothing is
+                  # kept for the next reading, so a lost role is seen there.
+                  key = (user.get('type'), user.get('login'))
+                  if key not in asked:
+                      asked[key] = administrator(gh, user)
+                  return asked[key]
+
               for comment in reversed(comments):
-                  parsed = parse_owner_lean_command(comment.get('body'))
-                  if not parsed:
+                  body = comment.get('body')
+                  parsed = parse_owner_lean_command(body)
+                  if not parsed and not (isinstance(body, str) and OWNER_LEAN_COMMAND in body):
                       continue
                   # Others' comments are skipped, so they can neither supply a record
                   # nor mask or block an admin's.
-                  if not administrator(gh, comment.get('user') or {}):
+                  if not admin(comment.get('user') or {}):
+                      continue
+                  if not parsed:
+                      # An admin comment that names the command and is not a record. One
+                      # that starts with the command is a record that does not parse. An
+                      # edited one may have been a record when it was posted. An
+                      # unedited mention inside other text never was one.
+                      if body.strip().startswith(OWNER_LEAN_COMMAND):
+                          raise ValueError('Lean evidence refused: the newest admin comment that starts with the '
+                                           'command is not a well-formed record. Post a corrected record.')
+                      if not unedited_override_comment(gh, comment):
+                          raise ValueError('Lean evidence refused: an admin comment that names the command was edited '
+                                           'after it was posted. Post a new record.')
                       continue
                   if not unedited_override_comment(gh, comment):
                       # What an edited record said when it was posted is unknown, so an

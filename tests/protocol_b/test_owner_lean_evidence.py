@@ -117,7 +117,7 @@ class OwnerGH(FakeGH):
         self.pr['changed_files'] = len(self.files)
         self.trees = {HEAD: (TREE_HEAD, tree())}
         self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
-        self.outside = set()
+        self.outside, self.permission_reads = set(), []
         self.blobs, self.blob_reads = {**PIN_BLOBS, **TARGET_BLOBS}, []
         # Every required check but the review check itself has passed on this head.
         self.check_runs = [{'id': i, 'name': name, 'head_sha': HEAD, 'status': 'completed',
@@ -174,6 +174,7 @@ class OwnerGH(FakeGH):
             return {'sha': ident, 'truncated': ident in self.truncated, 'tree': self.listing(ident, query == 'recursive=1')}
         if path.endswith('/permission'):
             login = path.split('/')[2]
+            self.permission_reads.append(login)
             return {'permission': 'admin' if login in self.admins else 'read' if login in self.outside else 'write'}
         return super().call(path, method, data)
 
@@ -489,6 +490,53 @@ class Evidence(unittest.TestCase):
                        comment(f'/protocol-b lean-evidence {HEAD}\n```json\n' + '[' * 20000 + '\n```', 'author')]
         self.assertEqual(self.read(gh)['comment'], 31)
 
+    def test_an_admin_comment_that_may_have_been_a_record_lets_no_older_one_decide(self):
+        def appended(item):
+            item.update(body=item['body'] + '\nThis run was withdrawn.', _lastEditedAt='now')
+
+        def never_parsed(item):
+            item.update(body=item['body'][:-3])
+
+        def too_long(item):
+            item.update(body=item['body'] + ' ' * gate.OWNER_LEAN_LIMIT)
+
+        def put_after_other_text(item):
+            item.update(body='Withdrawn.\n' + item['body'], _lastEditedAt='now')
+
+        cases = {'a sentence appended to a record': (appended, 'is not a well-formed record'),
+                 'a record that never parsed': (never_parsed, 'is not a well-formed record'),
+                 'a record over the size limit': (too_long, 'is not a well-formed record'),
+                 'a record edited to follow other text': (put_after_other_text, 'names the command was edited')}
+        for name, (change, message) in cases.items():
+            gh = OwnerGH()
+            newer = posted(record(status='failed'), ident=32)
+            change(newer)
+            self.assertIsNone(gate.parse_owner_lean_command(newer['body']))
+            gh.comments = [posted(), newer]
+            with self.subTest(name), self.assertRaisesRegex(ValueError, message):
+                self.read(gh)
+            # A newer well-formed record decides again.
+            gh.comments.append(posted(record(note='rebuilt'), ident=33))
+            self.assertEqual(self.read(gh)['comment'], 33)
+        # An unedited mention inside other text never was a record. Another writer's comment is
+        # skipped whatever it holds, edited or not.
+        gh = OwnerGH()
+        gh.comments = [posted(), comment('The /protocol-b lean-evidence record above stands.', 'owner'),
+                       dict(comment('/protocol-b lean-evidence oops', 'author'), _lastEditedAt='now'),
+                       dict(comment('Not /protocol-b lean-evidence at all.', 'author'), _lastEditedAt='now')]
+        self.assertEqual(self.read(gh)['comment'], 31)
+
+    def test_one_permission_lookup_per_account_within_a_reading(self):
+        gh = OwnerGH()
+        gh.comments = [posted()] + [posted(record(note=str(i)), user='author', ident=40 + i) for i in range(5)]
+        self.assertEqual(self.read(gh)['comment'], 31)
+        self.assertEqual(sorted(gh.permission_reads), ['author', 'owner'])
+        # Nothing is kept between readings, so the next one sees a lost role.
+        gh.admins.clear()
+        with self.assertRaisesRegex(ValueError, 'No repository admin has posted'):
+            self.read(gh)
+        self.assertEqual(sorted(gh.permission_reads), ['author', 'author', 'owner', 'owner'])
+
     def test_the_newest_admin_record_decides(self):
         gh = OwnerGH()
         gh.comments = [posted(), posted(record(status='failed'), ident=32)]
@@ -535,7 +583,7 @@ class Evidence(unittest.TestCase):
     def test_the_built_commit_is_checked_against_the_repository(self):
         gh = OwnerGH()
         gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT))]
-        with self.assertRaisesRegex(ValueError, 'is not in this repository'):
+        with self.assertRaisesRegex(ValueError, 'cannot be read through this repository'):
             self.read(gh)
         gh.trees[BUILT] = (TREE_BUILT, edited('lean/ZInQ/Basic.lean', sha='0' * 40))
         with self.assertRaisesRegex(ValueError, 'other build inputs than this head'):
