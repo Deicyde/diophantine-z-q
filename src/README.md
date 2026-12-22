@@ -74,12 +74,20 @@ of `ZInQKernel/Contrib/Hilbert10`, ported from
 [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10/tree/53313aa90c6b75c43eb3b16b64ad32fce33042cf)
 with imports redirected (see the [notice](licences/Hilbert10/NOTICE.md)). Of the fork's
 1,373 modules, 705 were in this repository's former `ZInQKernel/`, `lean/ZInQ/` and `ThirdParty/GreenTao/`
-unchanged, 40 are the fork's versions of files there, 92 are new, and 536 are the two Tau Ceti ports. Of the 40,
+unchanged, 40 are the fork's versions of files there, 92 are new, and 536 are Tau Ceti modules. Of the 40,
 35 differ only in module syntax or in a few lines. The other five change the proof:
 [Main](ZInQKernel/Main.lean), [MainGreenTao](ZInQKernel/MainGreenTao.lean) and
 [Hypotheses/Pole](ZInQKernel/Hypotheses/Pole.lean) drop the Route K and certified-rank hypotheses,
 [Multiplication/Certificate/Parity](ZInQKernel/Multiplication/Certificate/Parity.lean) proves its parity lemma for
 the curves $y^2=x(x-\ell)(x+3\ell)$, and [Target](ZInQKernel/Target.lean) adds `ZInQ.Headline`.
+
+The Tau Ceti modules come from two sources. The 530 under `ZInQKernel/Contrib/TauCeti/` belong to the port of
+the [Tau Ceti project](https://github.com/TauCetiProject/TauCeti) that [licences/TauCeti/NOTICE](licences/TauCeti/NOTICE)
+describes, with its source commits and every locally modified file. The six under `ZInQBridge/TauCetiMW/` come
+from Tau Ceti commit [`3bed7e3`](https://github.com/TauCetiProject/TauCeti/tree/3bed7e37f3c504a99e8c07e9f309540812a7aa90),
+with imports redirected and the proof of `valuation_algebraMap_eq` in `BadPrimes.lean` adjusted, as
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) says. Each is byte-identical to the fork's adapted file, not to
+upstream Tau Ceti.
 
 Comments in the modules are kept as they were checked, so some name paths and records of the fork. The header
 of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, now

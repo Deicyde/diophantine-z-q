@@ -29,6 +29,11 @@ theorems. A model review is not formal verification or a guarantee of correctnes
    necessary context with `read_file`. A patch absent from GitHub likewise does
    not mean the file is unchanged. The review scope and acceptance requirements
    do not shrink when a patch is deferred.
+   "Owner-attested Lean evidence" below states the one exception. The gate
+   sends no patch for a file that `reduced_scope` lists as an identical copy
+   under `src/`, whatever the packet's size. That file is outside the required
+   scope, so you need not fetch it. Its unsent patch is still not read
+   evidence.
    Hunk old-side ranges refer to the PR's merge base, while `read_file(base)`
    serves the pinned current base tip; new-side ranges refer to head. The tool
    accepts only head/base revisions. A deferred packet identifies the pinned
@@ -330,3 +335,102 @@ cannot justify acceptance.
 This profile never applies to mixed manuscript, record or gate changes. There
 is no automatic proof-only declaration shortcut. Exact-head kernel provenance
 is required even when an admin overrides a model's scope item.
+
+
+## Owner-attested Lean evidence
+
+The hosted runners configured for this repository build no Lean project from
+`qualitative/` or from `src/`. When a pull request changes a file under either
+folder, the trusted
+runtime supplies `lean_owner_evidence`: a record, posted by a repository admin,
+of a build and an independent kernel check run on the owner's machine.
+
+The gate has already checked that the record reports a passed run and names
+exactly this head's build inputs, this head's library, fork, toolchain and
+input-list pins, the registered theorem names, and the registered statement
+files under `docs/research-review/lean-targets/`, whose bytes on the default
+branch the gate hashed. The gate cannot check that the run happened or was
+isolated. That is the admin's attestation. Call it owner-attested evidence,
+never a hosted CI result, and say in your report that acceptance rests on it.
+Do not raise a finding only because no hosted job built the proof.
+
+What the record covers:
+
+- Each registered theorem and the declarations it depends on, built from the
+  project under `qualitative/`. According to the record, an independent
+  checker replayed those. Other declarations in the built modules were only
+  compiled.
+- `input_binding` names every staged input from the four roots. That is more
+  than the build compiles, so a bound file is not thereby a checked file.
+- The record is no evidence for the root project's own targets under
+  `lean/ZInQ/`, `ThirdParty/GreenTao/` or `ZInQKernel/`.
+
+Required scope:
+
+1. Read every registered statement file the record names, at the default
+   branch. Decide whether it states the theorem that the pull request and its
+   documents claim. Check each definition it unfolds, every bound, the
+   quantifier order and all hypotheses. These files import Mathlib and each
+   other only, so they fix the meaning of the checked theorem.
+2. Compare the pull request's own statement file and its documentation with
+   the registered statement. A claimed theorem that is not in the record is
+   not covered by this evidence. Request changes if the pull request presents
+   it as checked.
+3. Check the axioms the record lists.
+4. Review every changed file that is not listed in
+   `lean_owner_evidence.reduced_scope` under the ordinary rules, in full.
+   That covers scripts, build configuration, pins and documents. It also
+   covers every changed file under `lean/ZInQ/`, `ThirdParty/GreenTao/` and
+   `ZInQKernel/`, Lean modules included. Read each changed hunk there, proof
+   bodies too, and inspect it for execution and environment effects.
+5. Name each changed pin and say which pinned sources you inspected.
+
+Outside the required scope: the proof bodies of the changed Lean modules under
+`qualitative/` that `reduced_scope` lists, the content of the files under
+`src/` that `reduced_scope` lists, and the source of pinned fetched
+libraries. The owner accepts the fetched libraries as pinned and unreviewed,
+and the summary discloses that. Do not set `scope_complete` to false and do
+not list any of these in `not_reviewed` for that reason alone. An uninspected pinned
+source that the record covers is neither a blocking finding nor unread
+required scope.
+
+Temporary Option A does not apply to the files in `reduced_scope`. The
+record attests an offline unprivileged build on a staged tree that held
+exactly the bound files, and a separate clean verifier that never held
+candidate code. Option A's inspection applies to every other changed Lean
+file.
+
+Files under `src/`. The bound files are not under `src/`, so the attested
+build read nothing from that folder. `lean_owner_evidence.exact_sources` says
+how the gate sorted the changed files there.
+
+- Each path under `src/` in `reduced_scope` is a file this pull request adds
+  under `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`, at a
+  path where the base has no file. The
+  gate read the file at this head as a regular Git blob, checked the blob ID
+  of the bytes it received, and found their SHA-256 equal to the entry for
+  the same path in
+  `qualitative/audit/inputs.sha256` at this head. The hash of that list is the
+  record's input-list pin. The record states that the attested build checked
+  every source it used against the list, and the gate compared the record's
+  count with the number of records in the list. So each such file has the
+  bytes of a source of the attested build, and its content is outside the
+  required scope.
+- `exact_sources.other` lists every other file this pull request adds or
+  changes under `src/`: a renamed, copied or modified file, a file in another
+  folder, and a file with other bytes. No evidence covers those, Lean or not.
+  A file this pull request removes from `src/` is in neither list. Review
+  each of these in full under the ordinary rules, proof bodies and execution
+  effects included, and say in your report that no build covers them.
+
+Request changes if the pull request or its documents present a file under
+`src/` as built from that folder, or as read by a reviewer when it was not.
+The inline patch of each identical copy is not sent, and an unsent patch is
+not read evidence.
+If the pull request and its documents claim no theorem, say so in your
+report. Items 1 and 3 still apply: read the registered statement files and
+check the axioms. Only the comparison in item 2 then has nothing to compare.
+
+A mathematical error in a statement, a statement that differs from the claim,
+an unlisted axiom, or a defect in a file outside `reduced_scope` blocks as
+usual.
