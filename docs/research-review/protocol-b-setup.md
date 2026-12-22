@@ -139,6 +139,15 @@ merge decision. Git entry modes are read at the pinned revision; links,
 submodules, missing entries and incomplete trees do not qualify. A refusal identifies its reason and allows a collaborator to
 request review explicitly.
 
+The mechanical stage also refuses any change under `qualitative/` or `src/`,
+on either side of a rename, with the reason `lean_owner_evidence`. A path that
+is already protected, such as `qualitative/lean-toolchain`, keeps the reason
+`protected_path`. The hosted runners configured for this repository do not
+build the project under `qualitative/`, and a change under `src/` needs the
+same record, so an unattended request has no evidence to offer. The
+refusal comes before any allowance is reserved and before the triage call. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
+
 For Lean, at most three changed modules qualify. The whole changed source is
 read, not only added lines. Kernel/elaboration options beyond `autoImplicit
 false`, unsafe or external code, macros, elaborators, initialization, instances,
@@ -370,6 +379,12 @@ review scope. Metadata that still exceeds the budget fails the existing hard
 guard. No earlier conversation or source read is removed. The durable report's
 `initial_packet` field records whether patches were deferred, their count and
 the total changed-file count, even if the optional reuse binding is omitted.
+In the owner-attested Lean lane the gate also defers, whatever the packet's
+size, the inline patch of each new file under `src/` that it found to be an
+identical copy of a listed source. The file stays listed with its metadata and
+hunk ranges, and its unsent text is not read evidence. That lane's rule, not
+the deferral, is what puts the content of those files outside the required
+scope.
 The run artifact `<family>-initial-packet.json` also lists the deferred paths
 and before/after estimates. Historical reports without this field do not make
 a deferral assertion.
@@ -496,6 +511,11 @@ without another model call. A stale head, wrong model or uncovered item still
 blocks. The summary records the admin and reason and states that affected
 claims are **not outside reviewed**. An incomplete review stays recorded as
 incomplete after the override.
+
+A repository admin supplies build evidence for the Lean project under
+`qualitative/` with a third command, `/protocol-b lean-evidence`, followed by
+one record. It starts no run and calls no model. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
 
 ## Testing before activation
 
@@ -1348,3 +1368,542 @@ consumes the automatic allowance; later model calls need a write collaborator's
 `/protocol-b review`. Admin decisions remain explicit, exact-head overrides.
 The existing required computation checks still apply. No model review is
 treated as formal verification.
+
+
+## Owner-attested Lean evidence
+
+The Lean project under `qualitative/` builds on the `openai/math` library.
+Measured on the owner's machine on 21 December 2026, the library has 16,146
+modules and takes about 30 core-hours and 49 GB to build, and the independent
+check of the headline theorem peaks at 38 GiB of memory. GitHub's standard
+runners have 4 cores, 16 GB of memory and a six-hour limit, so the hosted
+runners configured for this repository do not build this project, and the
+kernel workflow above does not cover it.
+
+For this project the gate accepts a second evidence source: a record of a
+build and an independent kernel check that a repository admin ran outside
+GitHub and posted on the pull request. The gate checks the record against
+what it reads from the repository itself, and "What the gate checks" below
+lists those checks. That the run happened, and that it was isolated, is the
+admin's attestation. Every summary that uses a record says so.
+
+### When it applies
+
+The lane applies to any pull request that changes, removes or renames a file
+under `qualitative/` or under `src/`. No build reads `src/` yet, and
+"Files under `src/`" below says how the gate treats a change there. The
+review profile is chosen as before, and every other
+file in the pull request gets that profile's ordinary review. That includes
+changed files under `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`,
+Lean modules too. The Lean profile and its kernel workflow are unchanged.
+
+Without a valid record for the head's build inputs the gate calls no model.
+There are two places where it stops:
+
+1. **Unattended admission.** The mechanical screen refuses an outside
+   contributor's pull request in this lane with the reason
+   `lean_owner_evidence`. It reserves no allowance and makes no triage call.
+   Such a pull request gets no unattended review at all. The route is an
+   admin's record first, then a collaborator's `/protocol-b review`.
+2. **The review itself.** The check reads "Lean review awaits owner-attested
+   build evidence for this head" and gives the reason. No reviewer is called.
+
+An admin's override of reviewer findings needs the record too. It cannot stand
+in for the build attestation.
+
+A review or an override in this lane also waits until every other required
+check has passed on the head. The check then reads "Lean review waits until
+every other required check has passed on this head", and no reviewer is
+called. An accepted pull request can therefore merge at once.
+
+### The command
+
+````text
+/protocol-b lean-evidence <full-head-SHA>
+```json
+{ one lean-evidence/v1 record }
+```
+````
+
+The comment holds that line, one fenced `json` block with one object, and
+nothing else. It is at most 48 KiB. It must come from a current repository
+admin and be unedited, by the rule for override comments above. A comment
+from anyone else is skipped whatever it holds, so nobody else's comment can
+supply a record or stand in for an admin's. What a person with write access
+can do to an admin's own comment is under "What a record cannot show".
+
+The gate reads the admins' comments from the newest back. It stops at the
+first one that is a record or may have been one:
+
+- a record that was edited is refused;
+- a comment that starts with the command and is not a well-formed record is
+  refused, whether it was edited or not;
+- a comment that names the command elsewhere in its text and was edited is
+  refused, because what it said when it was posted is unknown.
+
+In each case no older record stands in. Post a new record. An unedited admin
+comment that only mentions the command inside other text never was a record,
+and the gate passes over it. The gate asks GitHub once per account in each
+reading whether that account is an admin, and it asks again in the next
+reading.
+
+The comment starts no review. GitHub lists a run of this workflow for it with
+every job skipped. It is an ordinary discussion comment, so the next review
+reads it and must cover it. Post it before requesting the review. The newest
+admin record on the pull request decides. A later record that reports a failed
+run therefore blocks, for as long as its comment stays as it was posted.
+"What a record cannot show" says who can change that, and how an admin
+withdraws a record for good.
+
+### What the gate checks
+
+1. **Base.** The pull request targets the default branch, its base is the
+   current tip, and the head contains it. This is the kernel lane's rule.
+2. **Build inputs.** The gate hashes one line `mode blob<TAB>path` for every
+   file under four roots, sorted by path, and requires the record to carry the
+   same roots, exclusions, file count and SHA-256. The roots are
+   `qualitative/`, `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`.
+   `qualitative/prepare.py` copies 705 sources out of the last three, which is
+   why they count. Apart from the paths that item 3 leaves out, the binding
+   names every file under the roots, which is more than the build compiles.
+   Each root is read as its own Git subtree. A symbolic link, a submodule or
+   a control character in a path under a root is refused.
+3. **Staged tree.** Four paths under `qualitative/` are left out of the hash:
+   `README.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and `licences/`. On
+   22 December 2026 they held 11 of the 1,114 files under the roots, which
+   left 1,103 bound files. A build could read those documents if they were
+   present. The attested build therefore runs on a staged tree that holds
+   exactly the bound files, each with its Git mode. The record repeats the
+   binding as `build.staged_tree`, recomputed from a walk of every file in
+   that folder with no path left out, so one extra file changes it. The gate
+   refuses a record whose staged tree is not the binding. A module that
+   depends on one of the left-out documents cannot build there, so no passed
+   record exists for it. Those documents get ordinary review.
+4. **Built commit.** The commit the record says it built must be readable
+   through this repository, have the tree the record states, and have the
+   same build inputs as the head. GitHub also serves a commit that exists
+   only in a fork, so the reading does not show that the commit is on a
+   branch here. Nothing depends on that, because the gate recomputes the
+   commit's tree and build inputs itself.
+5. **Pins.** The gate reads four pins from the head and the record must
+   repeat each one. The library commit is `qualitative/openai-math.rev`. The
+   toolchain is `qualitative/lean-toolchain`. The input list is the SHA-256 of
+   `qualitative/audit/inputs.sha256`. The fork commit is the one `REV = "..."`
+   line of `qualitative/prepare.py`. A head with no such line, or with two,
+   is refused. The gate also counts the records of the input list at the
+   head, and the record's `pins.input_list_records` must be that number. The
+   list must be in the plain text format of `sha256sum`: one line for each
+   source with a lower-case SHA-256, two spaces and a path, no path twice,
+   and a final newline. Any other list is refused.
+6. **Targets.** The record's theorems must be exactly the
+   [registered targets](lean-targets/README.md), with the registered statement
+   files' hashes. The gate also hashes those files on the default branch and
+   refuses the record if one differs from its pin.
+7. **Run facts.** Status `passed`. Lake exit code 0. Zero error lines, `sorry`
+   lines, rebuilt library modules, differences in the library tree, and missing
+   or changed patched files. The axioms printed by the build and the axiom
+   records in the export are equal and within `propext`, `Classical.choice` and
+   `Quot.sound`. The checker's three verdict lines agree with the record's
+   counts, and the wrong-type control was rejected. The build had no network
+   and did not run as root, the toolchain was unchanged, and the clean
+   verifier's wall checks passed before and after. The record names the
+   SHA-256 of each log list, the SHA-256 of the checker, the compiler and the
+   exporter, and the clean verifier's Mathlib commit. The counts must come
+   from the checker's export mode, where the count without a request equals
+   the count of the compared solution. The olean-mode figures in
+   `qualitative/audit/results.txt` differ by one and would be refused.
+
+### What the record's fields mean
+
+The gate checks the form of every field below. It checks the value of one,
+`pins.input_list_records`, against the head. The truth of the others is the
+operator's attestation.
+
+- `base_at_run`. The default-branch tip when the run fetched the head.
+- `pins.library_inventory_sha256`. The SHA-256 of the operator's list of the
+  frozen library build, one line per file with its size and hash.
+- `pins.input_list_records` and `pins.own_source_check_verified`. The number
+  of records in `qualitative/audit/inputs.sha256`, which the gate counts at
+  the head itself, and the number of assembled
+  sources that the head's own `qualitative/audit/check_source.py` reported as
+  matching that list. They must be equal.
+- `build.library_modules_rebuilt`. Library modules that Lake compiled during
+  the run. Zero means the frozen build was reused whole.
+- `build.dependency_tree_entries_same` and `build.dependency_tree_differences`.
+  After the build the operator lists every file of the build's library copy
+  again and compares the list with the frozen library's. The first field
+  counts equal entries. The second counts entries that differ, are missing or
+  are new.
+- `build.patched_package_files`. The frozen library build holds package
+  files that were patched when the library was prepared, 761 for the commit
+  pinned on 22 December 2026. The operator's list has each one's hash after
+  patching. After the build each is hashed again, and `matched`, `missing`
+  and `changed` count the results.
+- `isolation.build_network` and `isolation.build_uid`. The build runs in a
+  new network namespace that has no interface. Before the build, a request
+  to GitHub from inside that namespace must fail, which the record states as
+  `net=unreachable`. The second field is the numeric user of the build, which
+  is not root.
+- `isolation.toolchain_unchanged_and_root_owned`. `yes` when, after the build
+  and after the export, every file of the pinned toolchain and of the
+  exporter had the hash in a list that root made before the run, and root
+  owned it. The build user could not have replaced one.
+- `isolation.clean_guest_wall_check_before` and `..._after`. The counts of
+  passed and failed checks of one script, run in the clean verifier before
+  the registered statement is compiled and again after the comparison. It
+  checks that the verifier's user is not root and has no privileged group or
+  passwordless `sudo`, that no host drive is mounted or can be mounted, that
+  no host program can be started and none is on the `PATH`, that the
+  environment holds no token, key or secret, and that the home holds no Git
+  credentials, no SSH keys and no candidate code.
+- `isolation.clean_mathlib_commit`. The Mathlib commit of the clean verifier.
+- `theorems[].request_sha256`. The SHA-256 of the request, which is the
+  checker input the clean verifier exported from the registered
+  `RequestedBound.lean` before the proof export entered it.
+- `theorems[].export_sha256` and `export_bytes`. The proof export that the
+  build produced and the clean verifier checked.
+- `theorems[].declarations`. The checker's own counts for the export alone,
+  for the request, and for the export when compared with the request.
+- `tools_sha256` and `log_lists_sha256`. The file hashes of the checker, the
+  compiler and the exporter in the clean verifier, and for each stage the
+  SHA-256 of a list of that stage's log files with their hashes. The logs
+  stay on the operator's machine.
+
+### When the gate reads the record again
+
+The gate reads the record when a review or an override starts. It repeats
+every check above before each later use of that decision:
+
+1. after the reviewers finish, before the decision;
+2. before an override is applied and its comment is posted;
+3. before the App check is published;
+4. before a completed review of the same head is left in force on an
+   automatic event, both for a collaborator's pull request and, in the
+   admission step that ends the run early, for an outside contributor's;
+5. when `/protocol-b merge` is processed;
+6. at merge readiness, immediately before the gate merges.
+
+At step 4 the gate reads again for the completed review it reuses. If a
+later successful check exists for the head, such as an admin override of an
+incomplete review, the gate reads again for that check's record too.
+
+A decision holds only while the newest admin record is the same one, by
+comment, SHA-256, commits, inputs, pins and tool hashes. A newer admin record,
+an edit, a deleted comment, a lost admin role, a moved default branch or a
+changed registered statement file each end the acceptance. The check then
+fails with the reason, and nothing merges. At steps 5 and 6 the successful
+check already exists, so the gate withdraws it. The check keeps its
+decisions, its conclusion becomes a failure, and its summary begins with the
+reason. A new acceptance needs a valid record and a new review command.
+
+A request that GitHub refuses fails the run and decides nothing about the
+record. A reading that comes back incomplete is treated differently. After a
+truncated listing, a page limit, an incomplete list of changed files or a
+spent read budget the gate cannot show that the record still holds, so it
+counts the record as one that no longer holds. A new review command recovers
+from that.
+
+For an outside contributor's pull request the admission step reads through a
+client that sends only reads and counts them against a limit of 240. Whether
+a comment was edited is known only from a GraphQL query, so that client sends
+one fixed query for this reading and counts it too. It still refuses every
+other request that is not a read. A failed reading there replaces the
+completed review's check with a blocked one, and a collaborator must request
+a new review.
+
+The gate never asks GitHub for a deferred merge in this lane, because GitHub
+would merge later without reading the record. If the required checks are not
+ready at the merge, the gate stops, and the same command is posted again once
+they have passed.
+
+### Files under `src/`
+
+No build reads `src/`. The package assembles its sources into the folder
+`qualitative/src/`, and `qualitative/audit/inputs.sha256` names each one by a
+path that starts with `src/`, relative to the package folder. Both
+`qualitative/prepare.py` and `qualitative/audit/check_source.py` compare every
+assembled source with its entry. A pull request can therefore add a file under
+the repository's own `src/` that has the bytes of a source the attested build
+used, before any build reads that folder.
+
+A pull request that changes a file under `src/` needs a record like any other
+pull request in the lane. The record is for the head's build inputs. A change
+under `src/` alone leaves those as they are on the default branch. The rule
+is as wide as the folder on purpose. A pull request that changes only
+`src/README.md` waits for a record too, although nothing in it needs a build.
+The cost is one record, which the operator can write from an existing run, as
+"Reuse across pushes" describes.
+
+When the record is valid and the other required checks have passed, the gate
+sorts every file that the pull request adds or changes under `src/`:
+
+1. It reads the input list at the head and requires its SHA-256 to be the
+   record's input-list pin.
+2. It reads `src/` at the head and at the base, each as its own Git subtree.
+   The files that differ between the two listings must be exactly the files
+   that GitHub lists as added or changed under `src/`, each of them once. The
+   files that the base has and the head lacks must be exactly the files that
+   GitHub lists as removed there, or as the earlier name of a renamed file.
+   Any other list stops the review. That refuses a list whose paths under
+   `src/` are not this head's, such as one that GitHub produced while the
+   pull request showed another head. The comparison does not cover an
+   earlier name outside `src/`, or the status GitHub gives a file beyond
+   this.
+3. A file is an identical copy when all of the following hold. The base has
+   no file at its path, and GitHub lists it as added with no earlier path.
+   It is in `src/ZInQBridge/TauCetiMW/` or `src/ZInQKernel/Contrib/TauCeti/`.
+   Those are the two folders that the `TAU` line of `qualitative/prepare.py`
+   names. The recipe takes a listed source there from the pinned fork commit,
+   unless `qualitative/proof/` has a file at the same relative path.
+   The list has an entry with the same path, spelled from `src/` on. The name
+   ends in `.lean`. The listing shows a regular file, mode `100644`, of at
+   most 4,000,000 bytes. The SHA-256 of the file's bytes is that entry's
+   hash. The gate fetches the blob by its ID and checks that the bytes it
+   received have that ID before it hashes them.
+4. Every other file counts as other. That covers a renamed, copied or
+   modified file, a file at a path that the base already has, a file in any
+   other folder under `src/` even when the list
+   names it, a path the list does not name, a file that is not Lean, a link,
+   a submodule, an executable file, a larger file and a listed path with
+   other bytes.
+
+A file that the pull request removes from `src/` is in neither group. It gets
+ordinary review like any removed file. Step 2 runs for it too. The gate
+compares the two listings whenever GitHub's list names a path under `src/`,
+as a file's name or as its earlier name, also when no file is left to sort.
+
+According to the record, the attested build checked every source it used
+against the list. The record states that as `own_source_check_verified`
+equal to `input_list_records`, and the gate counted the list's records
+itself. An identical copy therefore
+has the bytes of a source of the attested build. Its content is outside the
+reviewers' required scope, and Temporary Option A does not apply to it. The
+other files have no evidence at all. They get ordinary review in full, Lean
+modules too, and the reviewers say that no build covers them.
+
+What the gate shows itself is that a file at the head and an entry of the
+list at the head have equal bytes. That the attested build used that source
+is part of the operator's attestation.
+
+The sorting depends on the head commit, on the base commit and on the status
+GitHub gives each listed file. Step 2 ties the listed paths to the two
+commits. A status can only move a file from the identical copies to the other
+files, because the gate takes "new" from the base's listing. The lane
+requires the base to be the default-branch tip with nothing behind, so the
+difference between the two listings is the pull request's own change. Head
+and base are both part of the record's identity. The gate therefore sorts the
+files once in a run, after the record and the other required checks have
+passed and before a review or an override goes on. It does not hash them
+again at the later readings listed above. A saved
+decision keeps the name of the rule, `new-exact-copy/v1`, the two folders,
+the list's hash, the two counts and the SHA-256 over the copies'
+`hash  path` lines. It does not keep the paths.
+
+Each later reading requires that summary with every field. The gate does not
+reuse a decision that lacks one, that names another rule, root, list or pair
+of folders, whose digest over the copies is not a SHA-256, or whose two
+counts do not add up to the number of files the pull request adds or changes
+under `src/`. It never infers a past comparison from the record's identity
+alone. A later change of the rule gets a new name, so a decision made under
+this one is not carried over.
+
+The gate does not send the reviewers the inline patch of an identical copy.
+The file stays in the list of changed files with its metadata and hunk
+ranges, and a reviewer can still read it. Every other changed file keeps its
+patch, unless the whole packet is too large and all patches are deferred.
+
+The gate does not reuse a report from such a round at another head. Which
+files are identical copies depends on the head's input list and on file
+modes. The diff that binds a reused report holds neither, and an unsent copy
+leaves no passage to compare. After a push to a pull request with identical
+copies, both reviewers run again. Reuse at the same head is unchanged.
+
+If the files cannot be sorted, the check reads "Lean review could not compare
+the changed files under src/ with the input list", and no reviewer is called.
+
+The fixed statement then also gives the number of identical copies with that
+SHA-256, and the number of other files that the pull request adds or changes
+under `src/`. It says that the bound build inputs are not under `src/`, so
+the attested build read nothing from that folder. It says nothing about a
+theorem.
+
+This rule makes no file under `src/` a build input. Before a build reads
+`src/`, a gate change must add it to the input roots, with its own review.
+
+### Reuse across pushes
+
+A record names the head it was posted for, but the gate accepts it by build
+inputs. A push that changes only a document, or a merge of the default branch
+that changes no file under an input root, needs no new build and no new
+comment. Any change to a build input voids the record. For
+[PR 185](https://github.com/elliotglazer/diophantine-z-q/pull/185) the 1,103
+build inputs were identical at the built commit `e9e454f5` and at the merged
+head `9d6c4b66`, which differed by a README change and a merge of main.
+
+A record carries the number of its pull request, so a comment copied from
+another pull request is refused. One run can still back a record on each of
+several pull requests. The condition is that the pull request's build inputs
+and pins equal those of the commit the run built. The operator writes one
+record for each pull request from the same logs, each with its own number,
+and the gate checks each like any other record. A pull request that changes
+only a document the binding leaves out, or only files under `src/`, has the
+default branch's build inputs. A run that built the default branch's commit
+therefore backs its record, and no new build is needed.
+
+### What a record cannot show
+
+- **That the run happened.** The verdict lines are rebuilt from the record's
+  own counts. They show that a record is complete and consistent. They do not
+  show that it is true. The logs stay on the owner's machine, and the record
+  carries the hashes of their lists.
+- **Isolation.** The network, user and wall-check facts are reported by the
+  operator. So is `build.staged_tree`: the operator's program computes it from
+  the folder it built, and the gate cannot see that folder.
+- **More than the registered theorem.** According to the record, the checker
+  replayed each registered theorem and the declarations it depends on. Other
+  declarations in the built modules were only compiled.
+  `qualitative/audit/results.txt` reports that 666 of the 1,375 project
+  modules hold a constant the headline theorem reaches.
+- **The root project.** The record is no evidence for the targets that the
+  kernel workflow builds from `lean/ZInQ/`, `ThirdParty/GreenTao/` and
+  `ZInQKernel/`. Their files are bound because the package copies from them.
+- **The mathematics of library proofs.** No person or model reviews them.
+- **A change after publication.** The gate does not withdraw a check it has
+  already published when a record changes later. It reads the record only
+  when an event on the pull request starts one of the steps listed above. The
+  hourly run does not return to a finished review. Its own merge paths read
+  the record again. A person who merges by hand must look for a newer record
+  first. So must a person who turns on GitHub's auto-merge for the pull
+  request, because GitHub then merges on the published check alone.
+- **A write that fails.** The gate replaces or withdraws a check with one
+  write. If GitHub does not accept that write, or cannot be read at all, the
+  run fails and nothing merges, but the earlier check stays as it was.
+- **A deleted comment.** The gate cannot see a comment that was deleted. An
+  admin comment edited so that it no longer names the command reads the same
+  as one that never was a record. In both cases an older valid record for
+  the same build inputs decides again.
+- **Other people with write access.** GitHub lets anyone with write access
+  edit or delete another person's comment. Such a person cannot supply a
+  record, because the gate refuses an edited comment. They can block a
+  record by editing it. They can also remove an admin's newer record, and
+  an older valid record for the same build inputs then decides again. To
+  withdraw a record for good, an admin edits or deletes every record on the
+  pull request for those build inputs. A newer record that reports a failed
+  run withdraws the older ones only while it stays.
+- **Fetched inputs.** The gate compares the four pins and the input list's
+  hash with the head. It does not fetch the library or the fork. That the
+  build used exactly those commits, and that the 536 fork sources matched the
+  input list, is the operator's attestation.
+
+- **Files under `src/`.** An identical copy shows equal bytes between a file
+  at the head and an entry of the input list at the head. It does not show
+  that a build has read the file from `src/`, and none has.
+
+The record comment is the admin's acceptance of the pins it names, as pinned
+and unreviewed sources. No other comment or file carries that acceptance. A
+changed pin changes a build input, so the old record stops applying, and the
+new record is the acceptance of the new pin.
+
+Three commits can differ, and the summary names each one: the head named on
+the command line, the commit the record says it built, and the default
+branch's commit when the run started. The gate accepts a record at a later
+head only through equal build inputs. It never treats the command's head or
+the recorded base as the reviewed head or base.
+
+One fixed statement carries these limits, the admin's name, the comment, the
+record's SHA-256, the three commits, the four pins, the input hash, the
+checker's hash and the clean verifier's Mathlib commit. It appears in the App
+check summary, in the round summary comment and in an override's acceptance
+comment, whether or not the decision accepts. The App record keeps the same
+provenance and the same limits without the record body. The statement says
+what the record reports. What each reviewer read is in that reviewer's report.
+
+### What the reviewers do
+
+Each reviewer that runs receives the record as `lean_owner_evidence`, with a
+list `reduced_scope` of the changed Lean modules under `qualitative/` and of
+the identical copies under `src/`. `exact_sources` holds the rule, the two
+counts, the SHA-256 over the copies and the paths of the other files that the
+pull request adds or changes under `src/`. A
+report that the gate reuses from an earlier round was written with that
+round's record, and a report from a round with identical copies is reused
+only at the same head. Every record must name the same registered theorems and
+statement files, which are fixed in the gate. The reviewers read
+the registered statement files and decide whether those state what the pull
+request claims. They compare the pull request's own statement file and
+documents with the registered statement, and check the listed axioms. When
+the pull request and its documents claim no theorem, as an import of sources
+under `src/` may not, the reviewers say so. They still read the registered
+statement files and check the listed axioms, and only the comparison has
+nothing to compare. A pull request that changes nothing but identical copies
+has no patch to display, so those files are the source read that a final
+report needs.
+
+They review every changed file outside `reduced_scope` in full. That includes
+changed files under `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`,
+Lean modules too, with the inspection of each changed hunk for execution and
+environment effects. The record is no evidence for the root project's targets.
+
+The proof bodies of the modules under `qualitative/` in `reduced_scope`, the
+content of the identical copies under `src/` in `reduced_scope`, and the
+source of pinned fetched libraries are outside the required scope. Temporary
+Option A does not
+apply to the files in `reduced_scope`, because the record attests an offline
+unprivileged build on a staged tree and a clean verifier that never held
+candidate code. The other changed files under `src/` are in full review, and
+the reviewers say that no build covers them. They request changes if the pull
+request presents a file under `src/` as built from that folder.
+
+### Producing a record
+
+1. Fetch the head by commit ID. Check the pins and the input list before
+   running anything from the pull request.
+2. Stage a tree that holds exactly the files the binding names, each with
+   its Git mode: the four input roots without the four paths left out. Walk
+   every file in the staged folder, leave no path out, compute the binding
+   from that walk and record it as `build.staged_tree`.
+3. Build offline, as an unprivileged user, against a disposable copy of the
+   frozen library. Require zero rebuilt library modules and an identical
+   library tree afterwards.
+4. Export the theorem. In a separate clean verifier that never holds candidate
+   code, compile the registered statement files from the default branch, then
+   run the checker in export mode alone, in comparison, and on the wrong-type
+   control.
+5. Write the record. It names the checker, the compiler and the exporter by
+   SHA-256 and the clean verifier's Mathlib commit. It names no machine,
+   personal path or account.
+6. Have a second reader check the logs against the record before it is posted.
+   By the owner's decision of 21 December 2026, the agent that ran the build
+   may post the record from the owner's account once the run has passed and
+   the other agent has read the logs.
+
+The build for PR 185 ran on a full checkout and did not record its base, so
+its record would be refused here. Steps 2 and 5 are requirements from the
+first record made under this lane onward. The program that produces a record
+is not in the repository yet. Until it is, the fields mean what
+"What the record's fields mean" above and the gate's validator say.
+
+### Limits
+
+- One machine and one operator produce the records. A larger hosted runner
+  that writes the same record format can replace the attestation. The gate
+  would then verify a workflow run in place of an admin's comment.
+- A pull request that changes `lean/ZInQ/`, `ThirdParty/GreenTao/` or
+  `ZInQKernel/` without touching `qualitative/` is outside this lane. It can
+  leave the package unable to build until its input list is updated.
+- The roots, the pin locations and the targets are constants in the gate. A
+  change of layout or a new theorem needs a gate change first, with its own
+  review. A pull request that moves or removes `qualitative/` therefore needs
+  a reviewed update of the roots and targets on the default branch before it
+  can be reviewed, and this lane stays until the replacement is tested.
+- `src/` is in the lane without being an input root. The gate compares files
+  there with the input list and binds none of them. A pull request that makes
+  a build read `src/` needs the same reviewed update of the roots first.
+- The rule for identical copies covers new files in two folders. The list
+  names 837 other paths under `src/`, and a copy of one of those keeps
+  ordinary review. Widening the rule is a gate change with its own review.
+- The comparison of GitHub's list of changed files with the two commits
+  covers `src/` only. For every other folder the gate uses the list as
+  GitHub returned it. The comparison is of paths, not of every status, and
+  it does not run when the list names no path under `src/`. Such a list
+  moves no file out of the reviewers' scope.
