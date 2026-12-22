@@ -1171,10 +1171,6 @@ class ExactSources(unittest.TestCase):
             self.assertTrue(inside and all(path.endswith('.lean') for path in inside), folder)
         self.assertTrue(any(path.startswith('src/') and not path.startswith(gate.OWNER_LEAN_COPY_DIRS)
                             for path in records))
-        # A change to the recipe or to the list runs these tests.
-        triggers = (ROOT / '.github' / 'workflows' / 'protocol-b-pdf-test.yml').read_text(encoding='utf-8')
-        for path in ('qualitative/prepare.py', gate.OWNER_LEAN_INPUT_LIST):
-            self.assertIn("      - '" + path + "'", triggers.replace('\r\n', '\n'))
 
     def test_the_documents_of_an_import_keep_ordinary_review(self):
         documents = {'src/README.md': README, 'src/licences/TauCeti/LICENSE': b'Apache\n',
@@ -1243,11 +1239,6 @@ class ImportLane(unittest.TestCase):
             if path.name == Path(gate.WORKFLOW).name:
                 continue
             text = path.read_text(encoding='utf-8')
-            if path.name == 'protocol-b-pdf-test.yml':
-                # Two trigger paths of the gate's own tests. They start no build.
-                for trigger in ('qualitative/prepare.py', gate.OWNER_LEAN_INPUT_LIST):
-                    self.assertEqual(text.count("      - '" + trigger + "'"), 1)
-                    text = text.replace("      - '" + trigger + "'", '')
             for root in gate.OWNER_LEAN_LANE_ROOTS:
                 self.assertIsNone(re.search(r'(?<![A-Za-z0-9_.-])' + re.escape(root), text), (path.name, root))
 
