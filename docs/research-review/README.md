@@ -28,6 +28,13 @@ review in progress or unresolved attempt. The command can spend review
 credits. The live workflow can merge a collaborator's PR, including a Lean
 PR, after acceptance and all required checks, without another merge command.
 
+**PRs that change `qualitative/`.** No hosted job can build that Lean project.
+Before a review can start, a repository admin posts a record of a local build
+and an independent kernel check with `/protocol-b lean-evidence`. The gate
+calls no model without a valid record for the head's build inputs. See
+[Owner-attested Lean evidence](protocol-b-setup.md#owner-attested-lean-evidence)
+and the [registered targets](lean-targets/README.md).
+
 **PRs by outside contributors.** The following admission and separate merge
 rules apply when the author lacks write access.
 

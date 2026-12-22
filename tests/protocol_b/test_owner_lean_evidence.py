@@ -1,0 +1,569 @@
+"""Owner-attested Lean evidence: the admin command, the input binding and the lane.
+
+Offline. Every identity here is a fixture. The record factory follows the shape of
+the record made from the build of pull request 185 on 21 December 2026.
+"""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import Mock, patch
+
+from test_gate import gate, FakeGH, FakeApp, HEAD, BASE, changed, comment, envelope, report, report_comment, run_pipeline, workflow
+
+ROOT = Path(__file__).resolve().parents[2]
+TREE_HEAD, TREE_BUILT, BUILT = '1' * 40, '2' * 40, 'e' * 40
+NAME = 'ZInQ.DegreeBound.headline_bounded'
+
+
+def blob(path, sha='9' * 40, mode='100644'):
+    return {'path': path, 'mode': mode, 'type': 'blob', 'sha': sha}
+
+
+def tree():
+    """One file in every input root, the excluded documents and unrelated paths."""
+    return [blob('qualitative/README.md'), blob('qualitative/NOTICE'),
+            blob('qualitative/THIRD_PARTY_NOTICES.md'), blob('qualitative/licences/Mathlib/LICENSE'),
+            blob('qualitative/lakefile.toml'), blob('qualitative/lean-toolchain'),
+            blob('qualitative/openai-math.rev'), blob('qualitative/prepare.py'),
+            blob('qualitative/setup.sh', mode='100755'), blob('qualitative/audit/inputs.sha256'),
+            blob('qualitative/comparator/challenge.lean'), blob('qualitative/proof/HeightBound.lean'),
+            blob('lean/ZInQ/Basic.lean'), blob('ThirdParty/GreenTao/Submission.lean'),
+            blob('ZInQKernel/Model/A.lean'),
+            blob('ZInQKernel.lean'), blob('lean/Frozen/Target.lean'), blob('README.md'), blob('docs/x.md')]
+
+
+def edited(path, **changes):
+    entries = tree()
+    next(e for e in entries if e['path'] == path).update(changes)
+    return entries
+
+
+def record(binding=None, **changes):
+    value = {
+        'schema': 'lean-evidence/v1', 'status': 'passed', 'provenance': 'owner_attested_local',
+        'pull_request': 1, 'built_commit': HEAD, 'built_tree': TREE_HEAD, 'base_at_run': BASE,
+        'input_binding': binding or gate.owner_lean_binding(tree()),
+        'pins': {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1', 'fork_commit': 'f' * 40,
+                 'input_list_sha256': '1' * 64, 'library_inventory_sha256': '2' * 64,
+                 'input_list_records': 1380, 'own_source_check_verified': 1380},
+        'build': {'lake_exit_code': 0, 'error_lines': 0, 'sorry_lines': 0, 'library_modules_rebuilt': 0,
+                  'dependency_tree_differences': 0, 'dependency_tree_entries_same': 667208,
+                  'patched_package_files': {'matched': 761, 'missing': 0, 'changed': 0},
+                  'jobs': 26464, 'project_modules_built': 1375},
+        'theorems': [{
+            'name': NAME, 'statement_files_sha256': dict(gate.OWNER_LEAN_TARGETS[NAME]['files']),
+            'axioms_printed_by_build': ['propext', 'Classical.choice', 'Quot.sound'],
+            'axiom_records_in_export': ['Classical.choice', 'Quot.sound', 'propext'],
+            'export_sha256': '3' * 64, 'export_bytes': 9901609315, 'request_sha256': '4' * 64,
+            'declarations': {'standalone': 487083, 'request': 2926, 'compared_solution': 487083},
+            'standalone_verdict': 'con-leche: accepted 487083 declarations (--verified)',
+            'comparison_verdicts': [
+                'con-leche: accepted 2926 declarations, 1 axioms justified by the solution solution.ndjson '
+                '(487083 declarations accepted) (--verified)',
+                'con-leche: theorem ' + NAME + ' justified by the solution'],
+            'control_rejected': 'con-leche: invalid: axiom ' + NAME + ' is not justified by the solution: the '
+                                "solution's " + NAME + ' has another type [at axiom ' + NAME
+                                + ', fold position 2926] (--verified)'}],
+        'isolation': {'build_network': 'net=unreachable', 'build_uid': 1001,
+                      'toolchain_unchanged_and_root_owned': 'yes',
+                      'clean_guest_wall_check_before': {'pass': 12, 'fail': 0},
+                      'clean_guest_wall_check_after': {'pass': 12, 'fail': 0}},
+        'log_lists_sha256': {'build.sha256': '5' * 64, 'verify.sha256': '6' * 64}}
+    value.update(changes)
+    return value
+
+
+def command(value, head=HEAD):
+    return f'/protocol-b lean-evidence {head}\n```json\n{json.dumps(value, indent=1, sort_keys=True)}\n```'
+
+
+def posted(value=None, user='owner', head=HEAD, ident=31):
+    item = comment(command(value or record(), head), user)
+    item.update(id=ident, html_url=f'https://github.com/x/y/pull/1#issuecomment-{ident}')
+    return item
+
+
+class OwnerGH(FakeGH):
+    """A pull request by a write-access author that changes one proof module."""
+
+    def __init__(self, files=None):
+        super().__init__()
+        self.pr['base']['repo'] = {'full_name': self.repo}
+        self.files = files or [changed('qualitative/proof/HeightBound.lean')]
+        self.pr['changed_files'] = len(self.files)
+        self.trees = {HEAD: (TREE_HEAD, tree())}
+        self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
+
+    @staticmethod
+    def folder_id(tree_id, folder):
+        return hashlib.sha1(f'{tree_id}:{folder}'.encode()).hexdigest() if folder else tree_id
+
+    def listing(self, ident, recursive):
+        """Serve one folder of a flat fixture tree the way the Git trees API does."""
+        for tree_id, entries in self.trees.values():
+            folders = {''} | {'/'.join(e['path'].split('/')[:n]) for e in entries for n in range(1, e['path'].count('/') + 1)}
+            for folder in folders:
+                if self.folder_id(tree_id, folder) != ident:
+                    continue
+                prefix = folder + '/' if folder else ''
+                rows = [{**e, 'path': e['path'][len(prefix):]} for e in entries if e['path'].startswith(prefix)]
+                below = {'/'.join(row['path'].split('/')[:n]) for row in rows for n in range(1, row['path'].count('/') + 1)}
+                rows += [{'path': name, 'mode': '040000', 'type': 'tree', 'sha': self.folder_id(tree_id, prefix + name)}
+                         for name in below]
+                return rows if recursive else [row for row in rows if '/' not in row['path']]
+        raise AssertionError(('unknown tree', ident))
+
+    def pages(self, path):
+        return self.files if path.endswith('/files') else super().pages(path)
+
+    def text(self, path, ref):
+        if path in self.missing:
+            raise gate.RequestError({'status': 404, 'path': path})
+        if path == 'qualitative/openai-math.rev':
+            return 'c' * 40 + '\n'
+        if path == 'qualitative/lean-toolchain':
+            return 'leanprover/lean4:v4.34.1\n'
+        return super().text(path, ref)
+
+    def call(self, path, method='GET', data=None):
+        if path.startswith('/git/commits/'):
+            commit = path.rsplit('/', 1)[1]
+            if commit not in self.trees:
+                raise gate.RequestError({'status': 404, 'path': path})
+            return {'sha': commit, 'tree': {'sha': self.trees[commit][0]}}
+        if path.startswith('/git/trees/'):
+            ident, _, query = path.split('/')[3].partition('?')
+            self.tree_reads.append(path)
+            return {'sha': ident, 'truncated': ident in self.truncated, 'tree': self.listing(ident, query == 'recursive=1')}
+        if path.endswith('/permission'):
+            return {'permission': 'admin' if path.split('/')[2] in self.admins else 'write'}
+        return super().call(path, method, data)
+
+
+class RegisteredTargets(unittest.TestCase):
+    def test_pinned_hashes_equal_the_statement_files(self):
+        for name, target in gate.OWNER_LEAN_TARGETS.items():
+            folder = ROOT / gate.OWNER_LEAN_TARGET_DIR / target['directory']
+            self.assertEqual({p.name for p in folder.glob('*.lean')}, set(target['files']), name)
+            for file, digest in target['files'].items():
+                self.assertEqual(hashlib.sha256((folder / file).read_bytes()).hexdigest(), digest, file)
+
+    def test_statement_files_import_mathlib_or_each_other_only(self):
+        for target in gate.OWNER_LEAN_TARGETS.values():
+            folder = ROOT / gate.OWNER_LEAN_TARGET_DIR / target['directory']
+            local = {Path(file).stem for file in target['files']}
+            for file in target['files']:
+                imports = [line.split()[1] for line in (folder / file).read_text(encoding='utf-8').splitlines()
+                           if line.startswith('import ')]
+                self.assertTrue(imports, file)
+                for module in imports:
+                    self.assertTrue(module.startswith('Mathlib.') or module in local, (file, module))
+
+    def test_input_roots_cover_every_path_the_package_copies(self):
+        # qualitative/prepare.py maps a listed module to one of these places.
+        roots = gate.OWNER_LEAN_INPUT_ROOTS
+        self.assertTrue(gate.OWNER_LEAN_ROOT in roots and all(root.endswith('/') for root in roots))
+        listing = ROOT / 'qualitative/audit/inputs.sha256'
+        if not listing.is_file():
+            self.skipTest('The package moved; a gate change must name the new roots')
+        proof = {p.relative_to(ROOT / 'qualitative/proof').as_posix() for p in (ROOT / 'qualitative/proof').rglob('*.lean')}
+        fetched = ('ZInQKernel/Contrib/TauCeti/', 'ZInQBridge/TauCetiMW/')
+        copied = 0
+        for line in listing.read_text(encoding='utf-8').splitlines():
+            name = line.split('  ', 1)[1]
+            if not name.startswith('src/') or name[4:] in proof or name[4:].startswith(fetched):
+                continue
+            rel = name[4:]
+            path = ('lean/' + rel if rel.startswith('ZInQ/') else
+                    'ThirdParty/GreenTao/' + rel if rel.startswith(('Submission/', 'Submission.lean', 'ChallengeDeps.lean'))
+                    else rel)
+            self.assertTrue(path.startswith(roots), path)
+            self.assertTrue((ROOT / path).is_file(), path)
+            copied += 1
+        self.assertGreater(copied, 0)
+
+
+class Command(unittest.TestCase):
+    def test_round_trip(self):
+        value = record()
+        self.assertEqual(gate.parse_owner_lean_command(command(value)), (HEAD, value))
+        self.assertEqual(gate.parse_owner_lean_command('\n' + command(value).replace('\n', '\r\n') + '\n'), (HEAD, value))
+        self.assertLess(len(command(value).encode()), gate.OWNER_LEAN_LIMIT // 4)
+
+    def test_refusals(self):
+        good = command(record())
+        fence = f'/protocol-b lean-evidence {HEAD}\n```json\n%s\n```'
+        for body in [good + '\nPlease accept.', 'A note first.\n' + good, good.replace(HEAD, HEAD.upper()),
+                     good.replace(HEAD, HEAD[:39]), good.replace('```json', '```'), good + '\n```json\n{}\n```',
+                     good.replace('/protocol-b lean-evidence', '/protocol-b  lean-evidence'),
+                     fence % '[1]', fence % '{"a": 1, "a": 2}', fence % '{"a": NaN}', fence % '{"a": 1',
+                     fence % ('[' * 100000 + ']' * 100000)[:gate.OWNER_LEAN_LIMIT // 2],
+                     command({'pad': 'x' * gate.OWNER_LEAN_LIMIT}), fence % '{"a": "\ud800"}' + '\ud800',
+                     None, '', '/protocol-b review']:
+            self.assertIsNone(gate.parse_owner_lean_command(body), str(body)[:80])
+
+    def test_the_command_starts_no_run_and_is_no_other_command(self):
+        # The workflow condition names the three commands that start a run.
+        self.assertNotIn('lean-evidence', workflow.split('PROTOCOL_B_PYTHON', 1)[0])
+        self.assertIsNone(gate.parse_override_command(command(record())))
+        gh = OwnerGH()
+        item = posted()
+        gh.comments = [item]
+        provider = Mock(side_effect=AssertionError('An evidence comment starts no review'))
+        _, app, errors, state = run_pipeline(gh, provider=provider, finalize=False,
+                                             event={'issue': {'number': 1}, 'comment': item, 'sender': {'login': 'owner'}})
+        provider.assert_not_called()
+        self.assertEqual((errors, state, app.created), ([], None, []))
+
+
+class Binding(unittest.TestCase):
+    def test_counts_every_input_root_and_nothing_else(self):
+        binding = gate.owner_lean_binding(tree())
+        self.assertEqual(binding['files'], 11)
+        self.assertEqual(binding['roots'], list(gate.OWNER_LEAN_INPUT_ROOTS))
+        self.assertEqual(binding['excluded'], list(gate.OWNER_LEAN_NOT_INPUTS))
+        for path in ['qualitative/proof/HeightBound.lean', 'qualitative/audit/inputs.sha256', 'qualitative/prepare.py',
+                     'lean/ZInQ/Basic.lean', 'ThirdParty/GreenTao/Submission.lean', 'ZInQKernel/Model/A.lean']:
+            self.assertNotEqual(gate.owner_lean_binding(edited(path, sha='0' * 40)), binding, path)
+        for path in ['qualitative/README.md', 'qualitative/NOTICE', 'qualitative/THIRD_PARTY_NOTICES.md',
+                     'qualitative/licences/Mathlib/LICENSE', 'ZInQKernel.lean', 'lean/Frozen/Target.lean',
+                     'README.md', 'docs/x.md']:
+            self.assertEqual(gate.owner_lean_binding(edited(path, sha='0' * 40)), binding, path)
+
+    def test_added_removed_and_mode_changes_count(self):
+        binding = gate.owner_lean_binding(tree())
+        self.assertEqual(gate.owner_lean_binding(tree() + [blob('qualitative/proof/Extra.lean')])['files'], 12)
+        self.assertNotEqual(gate.owner_lean_binding(edited('qualitative/setup.sh', mode='100644')), binding)
+        self.assertEqual(gate.owner_lean_binding([e for e in tree() if e['path'] != 'ZInQKernel/Model/A.lean'])['files'], 10)
+        self.assertEqual(gate.owner_lean_binding(list(reversed(tree()))), binding)
+
+    def test_only_the_named_documents_are_left_out(self):
+        binding = gate.owner_lean_binding(tree())
+        for path, counted in [('qualitative/proof/README.md', True), ('qualitative/README.md.lean', True),
+                              ('qualitative/licences/New/LICENSE', False), ('qualitative/licences.lean', True),
+                              ('qualitative2/x.lean', False), ('lean/ZInQ.lean', False), ('ZInQKernelX/a.lean', False)]:
+            self.assertEqual(gate.owner_lean_binding(tree() + [blob(path)]) != binding, counted, path)
+
+    def test_links_submodules_and_control_characters_are_refused(self):
+        for extra in [blob('qualitative/proof/Link.lean', mode='120000'), blob('ZInQKernel/Link.lean', mode='120000'),
+                      {'path': 'qualitative/vendor', 'mode': '160000', 'type': 'commit', 'sha': '4' * 40},
+                      blob('qualitative/proof/a\n100644 ' + '0' * 40 + '\tqualitative/proof/b.lean')]:
+            with self.assertRaises(ValueError):
+                gate.owner_lean_binding(tree() + [extra])
+
+    def test_a_head_without_the_package_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'no build inputs under qualitative/'):
+            gate.owner_lean_binding([e for e in tree() if not e['path'].startswith('qualitative')])
+
+
+class Record(unittest.TestCase):
+    PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1'}
+
+    def check(self, value, number=1, entries=None, pins=None):
+        gate.validate_owner_lean_record(value, number, gate.owner_lean_binding(entries or tree()), pins or self.PINS)
+
+    def refused(self, edit, reason, **kwargs):
+        value = record()
+        edit(value)
+        with self.assertRaisesRegex(ValueError, 'Lean evidence refused: ' + reason):
+            self.check(value, **kwargs)
+
+    def test_a_passed_record_of_these_inputs_is_accepted(self):
+        self.check(record())
+        self.check(record(note='extra fields are allowed'))
+
+    def test_identity(self):
+        self.refused(lambda r: None, 'another pull request', number=2)
+        self.refused(lambda r: r.update(schema='lean-evidence/v2'), 'schema')
+        self.refused(lambda r: r.update(status='failed'), 'status')
+        self.refused(lambda r: r.update(provenance='ci'), 'provenance')
+        self.refused(lambda r: r.update(pull_request='1'), 'another pull request')
+        self.refused(lambda r: r.update(pull_request=True), 'another pull request')
+        self.refused(lambda r: r.update(built_commit='e9e454f5'), 'built_commit')
+        self.refused(lambda r: r.pop('built_tree'), 'built_tree')
+        self.refused(lambda r: r.update(base_at_run=None), 'base_at_run')
+
+    def test_binding_and_pins(self):
+        self.refused(lambda r: None, 'build inputs differ', entries=edited('ZInQKernel/Model/A.lean', sha='0' * 40))
+        self.refused(lambda r: r['input_binding'].update(excluded=['qualitative/README.md']), 'build inputs differ')
+        self.refused(lambda r: r['input_binding'].update(roots=['qualitative/']), 'build inputs differ')
+        self.refused(lambda r: None, 'pin differs from this head: library_commit', pins=dict(self.PINS, library_commit='d' * 40))
+        self.refused(lambda r: None, 'pin differs from this head: toolchain', pins=dict(self.PINS, toolchain='leanprover/lean4:v4.35.0'))
+        self.refused(lambda r: None, 'pin differs', pins=dict(self.PINS, library_commit=''))
+        self.refused(lambda r: r['pins'].update(own_source_check_verified=1379), 'input list counts')
+        self.refused(lambda r: r['pins'].update(fork_commit='main'), 'fork commit')
+        self.refused(lambda r: r['pins'].pop('library_inventory_sha256'), 'input list or library inventory')
+
+    def test_build(self):
+        for field in ('lake_exit_code', 'error_lines', 'sorry_lines', 'library_modules_rebuilt', 'dependency_tree_differences'):
+            self.refused(lambda r, f=field: r['build'].update({f: 1}), 'build: ' + field)
+            self.refused(lambda r, f=field: r['build'].update({f: False}), 'build: ' + field)
+            self.refused(lambda r, f=field: r['build'].pop(f), 'build: ' + field)
+        self.refused(lambda r: r['build']['patched_package_files'].update(changed=1), 'build: patched package files')
+        self.refused(lambda r: r['build']['patched_package_files'].update(missing=False), 'build: patched package files')
+        self.refused(lambda r: r['build'].update(project_modules_built=0), 'build: project_modules_built')
+
+    def test_theorems(self):
+        first = lambda r: r['theorems'][0]
+        self.refused(lambda r: r.update(theorems=[]), 'theorem list')
+        self.refused(lambda r: first(r).update(name='ZInQ.Bridge.headline'), 'theorem list')
+        self.refused(lambda r: r['theorems'].append(copy.deepcopy(first(r))), 'theorem list')
+        self.refused(lambda r: first(r)['statement_files_sha256'].update({'ReferenceBounds.lean': '0' * 64}), NAME + ': statement files')
+        self.refused(lambda r: first(r)['statement_files_sha256'].pop('WrongBound.lean'), NAME + ': statement files')
+        self.refused(lambda r: first(r)['axioms_printed_by_build'].append('sorryAx'), NAME + ': axioms outside')
+        self.refused(lambda r: first(r).update(axiom_records_in_export=['propext']), NAME + ': axioms outside')
+        self.refused(lambda r: first(r).update(axioms_printed_by_build=['propext', 'Lean.ofReduceBool'],
+                                               axiom_records_in_export=['propext', 'Lean.ofReduceBool']), NAME + ': axioms outside')
+        self.refused(lambda r: first(r).update(standalone_verdict='con-leche: accepted 487083 declarations'), NAME + ': standalone verdict')
+        self.refused(lambda r: first(r)['declarations'].update(standalone=487084), NAME + ': solution counts differ')
+        self.refused(lambda r: first(r)['declarations'].update(request=2927), NAME + ': comparison verdict')
+        self.refused(lambda r: first(r).update(comparison_verdicts=first(r)['comparison_verdicts'][:1]), NAME + ': comparison verdicts')
+        self.refused(lambda r: first(r)['comparison_verdicts'].__setitem__(
+            1, 'con-leche: theorem ZInQ.Bridge.headline justified by the solution'), NAME + ': theorem verdict')
+        self.refused(lambda r: first(r).update(control_rejected=None), NAME + ': the wrong-type control')
+        self.refused(lambda r: first(r).update(
+            control_rejected='con-leche: accepted 2926 declarations, 1 axioms justified by the solution'), NAME + ': the wrong-type control')
+        self.refused(lambda r: first(r).update(export_sha256='a2515e4a'), NAME + ': export or request')
+
+    def test_isolation_and_logs(self):
+        self.refused(lambda r: r['isolation'].update(build_network='net=up'), 'isolation: the build had a network')
+        self.refused(lambda r: r['isolation'].update(build_uid=0), 'isolation: the build ran as root')
+        self.refused(lambda r: r['isolation'].update(build_uid=True), 'isolation: the build ran as root')
+        self.refused(lambda r: r['isolation'].update(toolchain_unchanged_and_root_owned='no'), 'isolation: toolchain')
+        self.refused(lambda r: r['isolation']['clean_guest_wall_check_after'].update(fail=1), 'isolation: clean_guest_wall_check_after')
+        self.refused(lambda r: r['isolation'].update(clean_guest_wall_check_before={'pass': 0, 'fail': 0}), 'isolation: clean_guest_wall_check_before')
+        self.refused(lambda r: r.pop('isolation'), 'isolation')
+        self.refused(lambda r: r.update(log_lists_sha256={}), 'log lists')
+        self.refused(lambda r: r['log_lists_sha256'].update({'build.sha256': 'abc'}), 'log lists')
+
+
+class Evidence(unittest.TestCase):
+    def read(self, gh):
+        return gate.owner_lean_evidence(gh, gh.pr, gh.comments)
+
+    def test_an_unedited_admin_record_is_accepted(self):
+        gh = OwnerGH()
+        gh.comments = [comment('Looks good.', 'author'), posted()]
+        got = self.read(gh)
+        self.assertEqual((got['comment'], got['admin'], got['provenance']), (31, 'owner', 'owner_attested_local'))
+        self.assertEqual((got['head'], got['base'], got['attested_head'], got['built_tree']), (HEAD, BASE, HEAD, TREE_HEAD))
+        self.assertEqual(got['input_binding'], gate.owner_lean_binding(tree()))
+        self.assertEqual(got['theorems'], [NAME])
+        self.assertEqual(got['record_sha256'], hashlib.sha256(json.dumps(record(), sort_keys=True).encode()).hexdigest())
+        # One listing of the commit's top folder per root, one per folder on the way down, one subtree each.
+        self.assertEqual(len(gh.tree_reads), 10)
+        self.assertEqual(sum(read.endswith('?recursive=1') for read in gh.tree_reads), 4)
+        self.assertNotIn(TREE_HEAD + '?recursive=1', ' '.join(gh.tree_reads))
+
+    def test_roots_are_read_as_subtrees_and_must_be_complete(self):
+        gh = OwnerGH()
+        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD)), gate.owner_lean_binding(tree()))
+        gh.truncated = {gh.folder_id(TREE_HEAD, 'ZInQKernel')}
+        with self.assertRaisesRegex(ValueError, 'Incomplete source tree'):
+            gate.owner_lean_entries(gh, TREE_HEAD)
+        gh = OwnerGH()
+        gh.trees[HEAD] = (TREE_HEAD, [e for e in tree() if not e['path'].startswith('ThirdParty/')])
+        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'], 10)
+        gh.trees[HEAD] = (TREE_HEAD, [e for e in tree() if not e['path'].startswith('lean/')] + [blob('lean/ZInQ')])
+        with self.assertRaisesRegex(ValueError, 'not an ordinary folder: lean/ZInQ/'):
+            gate.owner_lean_entries(gh, TREE_HEAD)
+
+    def test_no_record_and_records_without_authority(self):
+        for comments in ([], [comment('/protocol-b review', 'owner')], [posted(user='author')],
+                         [dict(posted(), updated_at='later')], [dict(posted(), _lastEditedAt='now')],
+                         [dict(posted(), user={'login': 'owner', 'type': 'Bot'})], [dict(posted(), user=None)],
+                         [dict(posted(), body=None)]):
+            gh = OwnerGH()
+            gh.comments = comments
+            with self.assertRaisesRegex(ValueError, 'No repository admin has posted'):
+                self.read(gh)
+
+    def test_another_writer_can_neither_mask_nor_block_the_admin_record(self):
+        gh = OwnerGH()
+        gh.comments = [posted(), posted(record(status='failed'), user='author', ident=32),
+                       comment(f'/protocol-b lean-evidence {HEAD}\n```json\n' + '[' * 20000 + '\n```', 'author')]
+        self.assertEqual(self.read(gh)['comment'], 31)
+
+    def test_the_newest_admin_record_decides(self):
+        gh = OwnerGH()
+        gh.comments = [posted(), posted(record(status='failed'), ident=32)]
+        with self.assertRaisesRegex(ValueError, 'status is not passed'):
+            self.read(gh)
+        gh.comments.append(posted(record(note='rebuilt'), ident=33))
+        self.assertEqual(self.read(gh)['comment'], 33)
+
+    def test_the_branch_must_hold_the_current_default_tip(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.main_sha = 'c' * 40
+        with self.assertRaisesRegex(ValueError, 'current default-branch tip'):
+            self.read(gh)
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.comparison = {'behind_by': 1, 'merge_base_commit': {'sha': BASE}}
+        with self.assertRaisesRegex(ValueError, 'Update the PR branch'):
+            self.read(gh)
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        gh.pr['base']['ref'] = 'release'
+        with self.assertRaisesRegex(ValueError, 'current default-branch tip'):
+            self.read(gh)
+        self.assertEqual(gh.tree_reads, [])
+
+    def test_a_record_survives_a_push_that_changes_no_build_input(self):
+        # The record was built at BUILT. The head later gained a README change and a merge of main.
+        gh = OwnerGH()
+        gh.trees = {HEAD: (TREE_HEAD, edited('qualitative/README.md', sha='0' * 40)), BUILT: (TREE_BUILT, tree())}
+        gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT), head=BUILT)]
+        got = self.read(gh)
+        self.assertEqual((got['attested_head'], got['built_commit'], got['built_tree'], got['head']),
+                         (BUILT, BUILT, TREE_BUILT, HEAD))
+
+    def test_a_push_that_changes_a_build_input_voids_the_record(self):
+        for path in ('qualitative/proof/HeightBound.lean', 'ZInQKernel/Model/A.lean', 'qualitative/openai-math.rev'):
+            gh = OwnerGH()
+            gh.trees = {HEAD: (TREE_HEAD, edited(path, sha='0' * 40)), BUILT: (TREE_BUILT, tree())}
+            gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT), head=BUILT)]
+            with self.assertRaisesRegex(ValueError, 'build inputs differ from this head'):
+                self.read(gh)
+
+    def test_the_built_commit_is_checked_against_the_repository(self):
+        gh = OwnerGH()
+        gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT))]
+        with self.assertRaisesRegex(ValueError, 'is not in this repository'):
+            self.read(gh)
+        gh.trees[BUILT] = (TREE_BUILT, edited('lean/ZInQ/Basic.lean', sha='0' * 40))
+        with self.assertRaisesRegex(ValueError, 'other build inputs than this head'):
+            self.read(gh)
+        gh.trees[BUILT] = (TREE_BUILT, tree())
+        gh.comments = [posted(record(built_commit=BUILT, built_tree='3' * 40))]
+        with self.assertRaisesRegex(ValueError, 'another tree than the record states'):
+            self.read(gh)
+        gh.comments = [posted(record(built_tree='3' * 40))]
+        with self.assertRaisesRegex(ValueError, 'another tree than the record states'):
+            self.read(gh)
+
+    def test_a_pin_file_at_the_head_must_match(self):
+        gh = OwnerGH()
+        gh.comments = [posted(record(pins=dict(record()['pins'], library_commit='d' * 40)))]
+        with self.assertRaisesRegex(ValueError, 'pin differs from this head: library_commit'):
+            self.read(gh)
+        gh = OwnerGH()
+        gh.comments, gh.missing = [posted()], {'qualitative/lean-toolchain'}
+        with self.assertRaisesRegex(ValueError, 'this head has no qualitative/lean-toolchain'):
+            self.read(gh)
+
+
+class Lane(unittest.TestCase):
+    def test_touching_the_root_is_what_selects_the_lane(self):
+        self.assertTrue(gate.owner_lean_touched([changed('README.md'), changed('qualitative/proof/A.lean')]))
+        self.assertTrue(gate.owner_lean_touched([changed('src/A.lean', previous_filename='qualitative/proof/A.lean')]))
+        self.assertTrue(gate.owner_lean_touched([changed('qualitative/README.md', status='removed')]))
+        for path in ('qualitative.md', 'ZInQKernel/A.lean', 'lean/ZInQ/A.lean', 'docs/qualitative/x.md'):
+            self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
+        self.assertFalse(gate.owner_lean_touched([]))
+
+    def test_other_pull_requests_are_untouched(self):
+        gh = OwnerGH(files=[changed('p.tex')])
+        seen = []
+        _, app, errors, state = run_pipeline(gh, provider=lambda reviewer: seen.append(reviewer.input) or report())
+        self.assertEqual((errors, len(seen), gh.tree_reads), ([], 2, []))
+        self.assertTrue(all('lean_owner_evidence' not in item for item in seen))
+        self.assertNotIn('owner_lean_evidence', state)
+        self.assertNotIn('owner-attested', app.final['output']['summary'])
+        self.assertIsNone(json.loads(gate.decision_text(state, state['reports'], []))['owner_lean_provenance'])
+
+    def test_no_model_is_called_without_a_valid_record(self):
+        cases = [([], 'No repository admin has posted'),
+                 ([posted(user='author')], 'No repository admin has posted'),
+                 ([posted(record(status='failed'))], 'status is not passed'),
+                 ([posted(record(gate.owner_lean_binding(edited('qualitative/prepare.py', sha='0' * 40))))], 'build inputs differ')]
+        for comments, reason in cases:
+            gh = OwnerGH()
+            gh.comments = comments
+            provider = Mock(side_effect=AssertionError('No review before evidence'))
+            with self.subTest(reason=reason), patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+                _, app, _, state = run_pipeline(gh, provider=provider)
+                provider.assert_not_called()
+                self.assertEqual(app.final['conclusion'], 'action_required')
+                self.assertIn('awaits owner-attested build evidence', state['summary'])
+                self.assertIn('No model was called', state['summary'])
+                self.assertIn(reason, state['summary'])
+                self.assertEqual(gh.merge_requests, [])
+
+    def test_a_valid_record_reaches_both_reviewers_and_the_summary(self):
+        gh = OwnerGH(files=[changed('qualitative/proof/HeightBound.lean'), changed('qualitative/README.md')])
+        gh.comments = [posted()]
+        seen = []
+
+        def provider(reviewer):
+            seen.append(reviewer.input['lean_owner_evidence'])
+            self.assertIn('owner-attested evidence', reviewer.instructions)
+            self.assertIn('registered statement file', reviewer.instructions)
+            self.assertIn('Do not set scope_complete to false', reviewer.instructions)
+            self.assertNotIn('EVERY changed Lean hunk', reviewer.instructions)
+            self.assertNotIn('lean_kernel_evidence', reviewer.input)
+            # The record is an ordinary comment, so a reviewer covers it by reading the discussion.
+            reviewer.history_read = True
+            return report()
+
+        _, app, errors, state = run_pipeline(gh, provider=provider)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(seen), 2)
+        self.assertEqual(seen[0], seen[1])
+        self.assertEqual(seen[0]['record'], record())
+        self.assertEqual(state['review_profile']['name'], 'full')
+        self.assertEqual(app.final['conclusion'], 'success')
+        summary = app.final['output']['summary']
+        for text in ('an owner-attested local build, not a hosted CI run', 'Admin owner posted the record',
+                     'issuecomment-31', 'The gate cannot check that the run happened or was isolated',
+                     'accepted as pinned and unreviewed', NAME, 'c' * 40):
+            self.assertIn(text, summary)
+        stored = json.loads(gate.decision_text(state, state['reports'], []))['owner_lean_provenance']
+        self.assertEqual((stored['admin'], stored['comment'], stored['built_commit']), ('owner', 31, HEAD))
+        self.assertEqual(stored['input_binding'], gate.owner_lean_binding(tree()))
+        self.assertNotIn('record', stored)
+
+    def test_the_record_is_discussion_that_a_review_must_cover(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        self.assertEqual(len(gate.history_coverage(gate.history(gh, gh.pr)[0])), 1)
+        _, app, errors, state = run_pipeline(gh, provider=lambda reviewer: report())
+        self.assertEqual(app.final['conclusion'], 'failure')
+        self.assertEqual(gh.merge_requests, [])
+
+    def test_an_admin_override_still_needs_the_record(self):
+        for ready in (False, True):
+            gh = OwnerGH()
+            gh.admins.add('collaborator')
+            app = FakeApp()
+            pair = {'astra': envelope(), 'fable': envelope('fable', complete=False, review=report(
+                scope_complete=False, not_reviewed=['Interrupted before inspection']))}
+            app.prior(pair)
+            item = gate.review_scope_item(pair['fable'])['id']
+            order = comment('/protocol-b override ' + HEAD + ' ' + item + ' accept incomplete scope', 'collaborator')
+            gh.comments = [report_comment(v) for v in pair.values()] + ([posted()] if ready else []) + [order]
+            provider = Mock(side_effect=AssertionError('No model during override'))
+            with self.subTest(ready=ready):
+                _, app, errors, state = run_pipeline(gh, app, provider=provider, event={
+                    'issue': {'number': 1}, 'comment': order, 'sender': {'login': 'collaborator'}})
+                provider.assert_not_called()
+                self.assertEqual(app.final['conclusion'], 'success' if ready else 'action_required')
+                if ready:
+                    self.assertEqual(errors, [])
+                    self.assertIn('an owner-attested local build', app.final['output']['summary'])
+                else:
+                    self.assertIn('awaits owner-attested build evidence', state['summary'])
+
+    def test_the_instruction_names_what_stays_in_scope(self):
+        text = gate.OWNER_LEAN_REVIEW_INSTRUCTION
+        for phrase in ('never as a hosted CI', 'docs/research-review/lean-targets/', 'Check the axioms',
+                       'every changed file that is not a Lean module', 'accepts them as pinned and unreviewed',
+                       'blocks as usual'):
+            self.assertIn(phrase, text)
+
+
+if __name__ == '__main__':
+    unittest.main()

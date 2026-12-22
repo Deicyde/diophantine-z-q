@@ -1636,6 +1636,341 @@ jobs:
               return True
 
 
+          # Owner-attested Lean evidence: a second evidence source beside the kernel
+          # workflow, for the Lean project under qualitative/, which no GitHub-hosted
+          # runner can build. A repository admin posts one record of a build and an
+          # independent kernel check run outside GitHub. The gate checks what the API
+          # can establish. That the run happened and was isolated is the admin's
+          # attestation, and every summary that uses a record says so.
+          OWNER_LEAN_SCHEMA = 'lean-evidence/v1'
+          OWNER_LEAN_PROVENANCE = 'owner_attested_local'
+          OWNER_LEAN_LIMIT = 48 * 1024
+          OWNER_LEAN_ROOT = 'qualitative/'
+          # Every folder the build reads. qualitative/prepare.py copies sources out of
+          # the other three, so a record binds them too. The attested build must run on
+          # a tree that holds nothing else.
+          OWNER_LEAN_INPUT_ROOTS = ('qualitative/', 'lean/ZInQ/', 'ThirdParty/GreenTao/', 'ZInQKernel/')
+          # Documents under the root that no build step reads. They get ordinary review.
+          OWNER_LEAN_NOT_INPUTS = ('qualitative/README.md', 'qualitative/NOTICE',
+                                   'qualitative/THIRD_PARTY_NOTICES.md', 'qualitative/licences/')
+          OWNER_LEAN_PIN_FILES = {'library_commit': 'qualitative/openai-math.rev',
+                                  'toolchain': 'qualitative/lean-toolchain'}
+          # Registered statements, written apart from any proof and importing Mathlib
+          # only. The clean verifier compiles these files, never a PR's own statement.
+          # tests/protocol_b/test_owner_lean_evidence.py keeps these hashes and the
+          # files on the default branch equal.
+          OWNER_LEAN_TARGET_DIR = 'docs/research-review/lean-targets/'
+          OWNER_LEAN_TARGETS = {
+              'ZInQ.DegreeBound.headline_bounded': {
+                  'directory': 'headline_bounded',
+                  'files': {'ReferenceBounds.lean': '5a3c2bd34abeed96e3272bd3b3a736c19e8195f48056a2abf38b3c8f949b5c89',
+                            'RequestedBound.lean': '26278c6c1348d7fac74cd58b14e5593b183ee6231a15700a0692ec389febbda1',
+                            'WrongBound.lean': 'e161427f1303d307f9aeeef0d43e211e47bd78ff3d84643454eb6eb6bd617348'}}}
+          OWNER_LEAN_AXIOMS = frozenset({'propext', 'Classical.choice', 'Quot.sound'})
+          OWNER_LEAN_REVIEW_INSTRUCTION = (
+              'This PR changes the Lean project under qualitative/, which no GitHub-hosted job builds. '
+              'The trusted runtime supplies lean_owner_evidence: a record, posted by a repository admin, '
+              'of a build and an independent kernel check run on the owner\'s machine. The gate has '
+              'checked that the record reports a passed run, names exactly this head\'s build inputs '
+              '(input_binding), this head\'s library and toolchain pins, the registered theorem names '
+              'and the registered statement files under docs/research-review/lean-targets/ on the '
+              'default branch. The gate cannot check that the run happened or was isolated. That is '
+              'the admin\'s attestation. Describe it as owner-attested evidence, never as a hosted CI '
+              'result, and say in your report that acceptance rests on it. Do not raise a finding only '
+              'because no hosted job built the proof. Required scope in this lane: (1) Read every '
+              'registered statement file the record names, at the default branch, and decide whether '
+              'it states the theorem that the PR and its documents claim, including each definition it '
+              'unfolds, every bound, the quantifier order and all hypotheses. Those files import '
+              'Mathlib only, so they fix the meaning of the checked theorem. (2) Compare the PR\'s own '
+              'statement file and its documentation with the registered statement. A claimed theorem '
+              'that is not in the record is not covered by this evidence; request changes if the PR '
+              'presents it as checked. (3) Check the axioms the record lists. (4) Review every changed '
+              'file that is not a Lean module under the ordinary rules, in full, including scripts, '
+              'build configuration, pins and documents. (5) Name each changed pin. The record and the '
+              'input list identify the fetched sources by commit and hash. The owner accepts them as '
+              'pinned and unreviewed, and the summary discloses that. Say which pinned sources you '
+              'inspected. An uninspected pinned source that the record covers is neither a blocking '
+              'finding nor unread required scope. Outside the required scope: the proof bodies of Lean '
+              'modules that the record covers, and the source of pinned fetched libraries. Do not set '
+              'scope_complete to false and do not list those in not_reviewed for that reason alone. '
+              'The temporary rule to inspect every changed Lean hunk for execution and environment '
+              'effects does not apply to modules built under this evidence. The record attests an '
+              'offline unprivileged build and a separate clean verifier that never held candidate '
+              'code. A mathematical error in a statement, a statement that differs from the claim, an '
+              'unlisted axiom or a defect in a non-Lean file blocks as usual.'
+          )
+
+
+          def owner_lean_touched(files):
+              """A changed, removed or renamed file under the root needs a record for this head."""
+              return any(path.startswith(OWNER_LEAN_ROOT)
+                         for item in files
+                         for path in (item.get('filename', ''), item.get('previous_filename', '')) if path)
+
+
+          def parse_owner_lean_command(body):
+              """One head and one JSON object in one fenced block, with nothing around them."""
+              if not isinstance(body, str) or len(body.encode('utf-8', 'replace')) > OWNER_LEAN_LIMIT:
+                  return None
+              match = re.fullmatch(r'/protocol-b lean-evidence ([0-9a-f]{40})\r?\n```json\r?\n(.+?)\r?\n```',
+                                   body.strip(), re.S)
+              if not match or '```' in match[2]:
+                  return None
+
+              def unique(pairs):
+                  keys = [key for key, _ in pairs]
+                  if len(keys) != len(set(keys)):
+                      raise ValueError('duplicate key')
+                  return dict(pairs)
+
+              def refuse(_):
+                  raise ValueError('non-finite number')
+
+              try:
+                  value = json.loads(match[2], object_pairs_hook=unique, parse_constant=refuse)
+              except (ValueError, RecursionError):
+                  # Any reader can post a comment. A malformed one must never stop a review.
+                  return None
+              return (match[1], value) if isinstance(value, dict) else None
+
+
+          def owner_lean_binding(entries):
+              """One hash over every build input in a complete recursive Git tree listing."""
+              excluded_dirs = tuple(p for p in OWNER_LEAN_NOT_INPUTS if p.endswith('/'))
+              lines = {}
+              for item in entries:
+                  path = item.get('path', '')
+                  if not path.startswith(OWNER_LEAN_INPUT_ROOTS):
+                      continue
+                  if any(ord(ch) < 32 for ch in path):
+                      raise ValueError('A control character is in a path under a Lean input root')
+                  if item.get('type') == 'commit' or item.get('mode') == '120000':
+                      raise ValueError('A submodule or symbolic link is under a Lean input root: '+path)
+                  if item.get('type') != 'blob':
+                      continue
+                  if path in OWNER_LEAN_NOT_INPUTS or (excluded_dirs and path.startswith(excluded_dirs)):
+                      continue
+                  lines[path] = f"{item['mode']} {item['sha']}\t{path}\n"
+              if not any(path.startswith(OWNER_LEAN_ROOT) for path in lines):
+                  raise ValueError('This head has no build inputs under '+OWNER_LEAN_ROOT
+                                   +'. A gate change must name the Lean roots first.')
+              joined = ''.join(lines[path] for path in sorted(lines)).encode()
+              return {'roots': list(OWNER_LEAN_INPUT_ROOTS), 'excluded': list(OWNER_LEAN_NOT_INPUTS),
+                      'files': len(lines), 'sha256': hashlib.sha256(joined).hexdigest()}
+
+
+          def validate_owner_lean_record(value, number, binding, pins):
+              """Refuse anything but a passed run of exactly these inputs and registered statements."""
+              def need(condition, message):
+                  if not condition:
+                      raise ValueError('Lean evidence refused: '+message)
+
+              def count(item):
+                  return type(item) is int and item >= 0
+
+              def digest(item, width=64):
+                  return isinstance(item, str) and re.fullmatch('[0-9a-f]{%d}' % width, item) is not None
+
+              need(isinstance(value, dict), 'not an object')
+              need(value.get('schema') == OWNER_LEAN_SCHEMA, 'schema')
+              need(value.get('status') == 'passed', 'status is not passed')
+              need(value.get('provenance') == OWNER_LEAN_PROVENANCE, 'provenance')
+              need(type(value.get('pull_request')) is int and value['pull_request'] == number, 'another pull request')
+              for field in ('built_commit', 'built_tree', 'base_at_run'):
+                  need(digest(value.get(field), 40), field)
+              need(value.get('input_binding') == binding, 'build inputs differ from this head; a new build is needed')
+
+              recorded = value.get('pins')
+              need(isinstance(recorded, dict), 'pins')
+              for field, expected in pins.items():
+                  need(isinstance(expected, str) and expected != '' and recorded.get(field) == expected,
+                       'pin differs from this head: '+field)
+              need(digest(recorded.get('fork_commit'), 40), 'fork commit')
+              need(digest(recorded.get('input_list_sha256')) and digest(recorded.get('library_inventory_sha256')),
+                   'input list or library inventory')
+              need(count(recorded.get('input_list_records')) and recorded['input_list_records'] > 0
+                   and type(recorded.get('own_source_check_verified')) is int
+                   and recorded['own_source_check_verified'] == recorded['input_list_records'], 'input list counts')
+
+              build = value.get('build')
+              need(isinstance(build, dict), 'build')
+              for field in ('lake_exit_code', 'error_lines', 'sorry_lines', 'library_modules_rebuilt',
+                            'dependency_tree_differences'):
+                  need(type(build.get(field)) is int and build[field] == 0, 'build: '+field)
+              patched = build.get('patched_package_files')
+              need(isinstance(patched, dict) and type(patched.get('missing')) is int and patched['missing'] == 0
+                   and type(patched.get('changed')) is int and patched['changed'] == 0
+                   and count(patched.get('matched')), 'build: patched package files')
+              for field in ('jobs', 'project_modules_built', 'dependency_tree_entries_same'):
+                  need(count(build.get(field)) and build[field] > 0, 'build: '+field)
+
+              theorems = value.get('theorems')
+              need(isinstance(theorems, list) and all(isinstance(t, dict) for t in theorems), 'theorems')
+              names = [t.get('name') for t in theorems]
+              need(all(isinstance(n, str) for n in names) and sorted(names) == sorted(OWNER_LEAN_TARGETS),
+                   'theorem list is not the registered target list')
+              for theorem in theorems:
+                  name = theorem['name']
+                  need(theorem.get('statement_files_sha256') == OWNER_LEAN_TARGETS[name]['files'],
+                       name+': statement files are not the registered ones')
+                  printed, exported = theorem.get('axioms_printed_by_build'), theorem.get('axiom_records_in_export')
+                  need(isinstance(printed, list) and isinstance(exported, list)
+                       and all(isinstance(a, str) for a in printed + exported), name+': axioms')
+                  need(set(printed) == set(exported) and set(printed) <= OWNER_LEAN_AXIOMS,
+                       name+': axioms outside the allowed set')
+                  need(digest(theorem.get('export_sha256')) and count(theorem.get('export_bytes'))
+                       and theorem['export_bytes'] > 0 and digest(theorem.get('request_sha256')), name+': export or request')
+                  declared = theorem.get('declarations')
+                  need(isinstance(declared, dict) and all(count(declared.get(k)) and declared[k] > 0
+                                                          for k in ('standalone', 'request', 'compared_solution')),
+                       name+': declaration counts')
+                  need(declared['standalone'] == declared['compared_solution'], name+': solution counts differ')
+                  # These lines are rebuilt from the record's own counts. They show the
+                  # record is complete and consistent. They do not show that it is true.
+                  need(theorem.get('standalone_verdict')
+                       == f"con-leche: accepted {declared['standalone']} declarations (--verified)",
+                       name+': standalone verdict')
+                  verdicts = theorem.get('comparison_verdicts')
+                  need(isinstance(verdicts, list) and len(verdicts) == 2 and all(isinstance(v, str) for v in verdicts),
+                       name+': comparison verdicts')
+                  need(re.fullmatch(rf"con-leche: accepted {declared['request']} declarations, 1 axioms justified by the "
+                                    rf"solution \S+ \({declared['compared_solution']} declarations accepted\) \(--verified\)",
+                                    verdicts[0]) is not None, name+': comparison verdict')
+                  need(verdicts[1] == f'con-leche: theorem {name} justified by the solution', name+': theorem verdict')
+                  control = theorem.get('control_rejected')
+                  need(isinstance(control, str)
+                       and control.startswith(f'con-leche: invalid: axiom {name} is not justified by the solution')
+                       and 'has another type' in control, name+': the wrong-type control was not rejected')
+
+              isolation = value.get('isolation')
+              need(isinstance(isolation, dict), 'isolation')
+              need(isolation.get('build_network') == 'net=unreachable', 'isolation: the build had a network')
+              need(type(isolation.get('build_uid')) is int and isolation['build_uid'] > 0, 'isolation: the build ran as root')
+              need(isolation.get('toolchain_unchanged_and_root_owned') == 'yes', 'isolation: toolchain')
+              for field in ('clean_guest_wall_check_before', 'clean_guest_wall_check_after'):
+                  wall = isolation.get(field)
+                  need(isinstance(wall, dict) and type(wall.get('fail')) is int and wall['fail'] == 0
+                       and count(wall.get('pass')) and wall['pass'] > 0, 'isolation: '+field)
+              logs = value.get('log_lists_sha256')
+              need(isinstance(logs, dict) and logs and all(isinstance(k, str) and digest(v) for k, v in logs.items()),
+                   'log lists')
+
+
+          def owner_lean_tree(gh, commit):
+              try:
+                  value = gh.call('/git/commits/'+commit)
+              except RequestError as error:
+                  if error.status in {404, 409, 422}:
+                      raise ValueError('Lean evidence refused: commit '+commit+' is not in this repository')
+                  raise
+              if value.get('sha') != commit:
+                  raise ValueError('Unexpected commit for Lean evidence')
+              tree_id = value['tree']['sha']
+              return tree_id, owner_lean_binding(owner_lean_entries(gh, tree_id))
+
+
+          def owner_lean_entries(gh, tree_id):
+              """Complete listings of every input root at one commit tree.
+
+              Each root is read as its own subtree. A recursive listing of the whole
+              repository is close to GitHub's size limit and would come back truncated.
+              """
+              def listing(ident, recursive=False):
+                  tree = gh.call('/git/trees/'+ident+('?recursive=1' if recursive else ''))
+                  if tree.get('sha') != ident or tree.get('truncated') or not isinstance(tree.get('tree'), list):
+                      raise ValueError('Incomplete source tree for Lean evidence')
+                  return tree['tree']
+
+              entries = []
+              for root in OWNER_LEAN_INPUT_ROOTS:
+                  ident = tree_id
+                  for part in root.rstrip('/').split('/'):
+                      found = [item for item in listing(ident) if item.get('path') == part]
+                      if not found:
+                          ident = None
+                          break
+                      if len(found) != 1 or found[0].get('type') != 'tree':
+                          raise ValueError('A Lean input root is not an ordinary folder: '+root)
+                      ident = found[0]['sha']
+                  if ident is not None:
+                      entries.extend({**item, 'path': root+item['path']} for item in listing(ident, True))
+              return entries
+
+
+          def owner_lean_evidence(gh, pr, comments):
+              """The newest unedited admin record decides. A ValueError explains a refusal.
+
+              A record stays valid across pushes that leave every build input unchanged,
+              so merging the default branch into the PR needs no new build unless that
+              merge changed a file under an input root.
+              """
+              head, base = pr['head']['sha'], pr['base']['sha']
+              default = gh.call('')['default_branch']
+              if (pr['base'].get('ref') != default or
+                      pr['base'].get('repo', {}).get('full_name', '').lower() != gh.repo.lower() or
+                      gh.call('/commits/'+urllib.parse.quote(default, safe=''))['sha'] != base):
+                  raise ValueError('Lean evidence applies only on the current default-branch tip. Update the PR branch.')
+              comparison = gh.call(f'/compare/{base}...{head}')
+              if comparison.get('behind_by') != 0 or comparison.get('merge_base_commit', {}).get('sha') != base:
+                  raise ValueError('Update the PR branch before Lean evidence can apply.')
+              head_tree, binding = owner_lean_tree(gh, head)
+              pins = {}
+              for field, path in OWNER_LEAN_PIN_FILES.items():
+                  try:
+                      pins[field] = gh.text(path, head).strip()
+                  except RequestError as error:
+                      if error.status != 404:
+                          raise
+                      raise ValueError('Lean evidence refused: this head has no '+path)
+              for comment in reversed(comments):
+                  parsed = parse_owner_lean_command(comment.get('body'))
+                  if not parsed:
+                      continue
+                  # Others' comments are skipped, so they can neither supply a record
+                  # nor mask or block an admin's.
+                  if not administrator(gh, comment.get('user') or {}) or not unedited_override_comment(gh, comment):
+                      continue
+                  attested_head, value = parsed
+                  validate_owner_lean_record(value, pr['number'], binding, pins)
+                  if value['built_commit'] == head:
+                      built_tree = head_tree
+                  else:
+                      built_tree, built_binding = owner_lean_tree(gh, value['built_commit'])
+                      if built_binding != binding:
+                          raise ValueError('Lean evidence refused: the built commit has other build inputs than this head')
+                  if value['built_tree'] != built_tree:
+                      raise ValueError('Lean evidence refused: the built commit has another tree than the record states')
+                  return {'provenance': OWNER_LEAN_PROVENANCE, 'head': head, 'base': base,
+                          'attested_head': attested_head, 'built_commit': value['built_commit'],
+                          'built_tree': built_tree, 'comment': comment['id'], 'comment_url': comment.get('html_url'),
+                          'admin': comment['user']['login'], 'input_binding': binding, 'pins': pins,
+                          'theorems': sorted(t['name'] for t in value['theorems']),
+                          'record_sha256': hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest(),
+                          'record': value}
+              raise ValueError('No repository admin has posted a /protocol-b lean-evidence record on this pull request.')
+
+
+          def owner_lean_provenance(state):
+              evidence = state.get('owner_lean_evidence')
+              if not evidence:
+                  return None
+              return {k: evidence[k] for k in ('provenance', 'head', 'base', 'attested_head', 'built_commit',
+                      'built_tree', 'comment', 'comment_url', 'admin', 'input_binding', 'pins', 'theorems',
+                      'record_sha256')}
+
+
+          def owner_lean_disclosure(evidence):
+              return ('Lean evidence: an owner-attested local build, not a hosted CI run. Admin ' + evidence['admin']
+                      + ' posted the record in ' + str(evidence['comment_url']) + ' (record SHA-256 '
+                      + evidence['record_sha256'] + ', built commit ' + evidence['built_commit'] + '). The gate checked '
+                      'that the record names this head\'s ' + str(evidence['input_binding']['files'])
+                      + ' build inputs (' + evidence['input_binding']['sha256'] + '), its library pin '
+                      + evidence['pins']['library_commit'] + ' and the registered statements of '
+                      + ', '.join(evidence['theorems']) + '. The gate cannot check that the run happened or was '
+                      'isolated. Proof modules were kernel-checked and not read by the reviewers. Fetched inputs '
+                      'are accepted as pinned and unreviewed.')
+
+
           def action_pages(gh, path, key):
               rows = []
               for page in range(1, 101):
@@ -4143,6 +4478,7 @@ jobs:
                                  'review_round': state.get('review_round'),
                                  'review_profile': state.get('review_profile'),
                                  'lean_kernel_provenance': lean_provenance(state),
+                                 'owner_lean_provenance': owner_lean_provenance(state),
                                  'paid_rounds': state.get('paid_rounds', 0),
                                  'source_access_limitations': limits,
                                  'scope_overrides': state.get('scope_overrides', []),
@@ -4485,6 +4821,18 @@ jobs:
                           record('decision.json', state)
                           return
                       state['lean_evidence'] = evidence['evidence']
+                  if owner_lean_touched(files):
+                      # No model is called and no override is applied without a record
+                      # for this head's build inputs. An admin's override of reviewer
+                      # findings cannot stand in for the build attestation.
+                      try:
+                          state['owner_lean_evidence'] = owner_lean_evidence(
+                              gh, pr, gh.pages(f'/issues/{number}/comments'))
+                      except ValueError as error:
+                          state.update(conclusion='action_required', summary=
+                              'Lean review awaits owner-attested build evidence for this head. No model was called. '+str(error))
+                          record('decision.json', state)
+                          return
 
                   # Even missing patches remain listed so both reviewers must fetch sources.
                   declaration = "No mathematical content changed." in (pr.get("body") or "")
@@ -4631,6 +4979,10 @@ jobs:
                                   reviewer.input['lean_kernel_evidence'] = state['lean_evidence']
                                   reviewer.input['review_profile'] = state['review_profile']
                                   reviewer.instructions += '\n\n' + LEAN_REVIEW_INSTRUCTION
+                          if state.get('owner_lean_evidence'):
+                              for reviewer in reviewers.values():
+                                  reviewer.input['lean_owner_evidence'] = state['owner_lean_evidence']
+                                  reviewer.instructions += '\n\n' + OWNER_LEAN_REVIEW_INSTRUCTION
                           for family, previous in supplements.items():
                               reviewers[family].input['retained_acceptance'] = previous
                               reviewers[family].input['review_task'] = ('The unchanged proof retains its earlier review. Assess only the new discussion, outstanding App-recorded findings and interrupted observations not covered by the retained reports, and any source passages needed to decide them. Preserve and disposition all findings. Do not repeat the unchanged proof audit.')
@@ -4746,6 +5098,8 @@ jobs:
                   summary += ('\nLean kernel evidence: ' + evidence['run_url'] + ', attempt ' + str(evidence['attempt'])
                               + ', audited commit ' + evidence['audited_head'] + ', artifact ' + str(evidence['artifact'])
                               + ' (' + evidence['artifact_digest'] + '). Temporary Option A requires inspection of all changed Lean hunks for execution/environment effects; it does not re-prove their mathematical reasoning.')
+              if state.get('owner_lean_evidence'):
+                  summary += '\n' + owner_lean_disclosure(state['owner_lean_evidence'])
               summary += findings_summary(envelopes)
               state.update(conclusion=conclusion, summary=summary, reports=envelopes)
               record('decision.json', state)

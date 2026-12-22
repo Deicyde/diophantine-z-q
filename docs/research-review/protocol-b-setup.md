@@ -497,6 +497,11 @@ blocks. The summary records the admin and reason and states that affected
 claims are **not outside reviewed**. An incomplete review stays recorded as
 incomplete after the override.
 
+A repository admin supplies build evidence for the Lean project under
+`qualitative/` with a third command, `/protocol-b lean-evidence`, followed by
+one record. It starts no run and calls no model. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
+
 ## Testing before activation
 
 1. Obtain non-author-family review of the implementation and its repairs.
@@ -1348,3 +1353,155 @@ consumes the automatic allowance; later model calls need a write collaborator's
 `/protocol-b review`. Admin decisions remain explicit, exact-head overrides.
 The existing required computation checks still apply. No model review is
 treated as formal verification.
+
+
+## Owner-attested Lean evidence
+
+The Lean project under `qualitative/` builds on the `openai/math` library.
+Measured on the owner's machine on 21 December 2026, the library has 16,146
+modules and takes about 30 core-hours and 49 GB to build, and the independent
+check of the headline theorem peaks at 38 GiB of memory. GitHub's standard
+runners have 4 cores, 16 GB of memory and a six-hour limit, so no hosted job
+builds this project, and the kernel workflow above does not cover it.
+
+For this project the gate accepts a second evidence source: a record of a
+build and an independent kernel check that a repository admin ran outside
+GitHub and posted on the pull request. The gate checks everything the GitHub
+API can establish. That the run happened, and that it was isolated, is the
+admin's attestation. Every summary that uses a record says so.
+
+### When it applies
+
+The lane applies to any pull request that changes, removes or renames a file
+under `qualitative/`. The review profile is chosen as before, and every other
+file in the pull request gets that profile's ordinary review. The Lean profile
+and its kernel workflow are unchanged.
+
+Without a valid record for the head's build inputs the gate calls no model.
+The check reads "Lean review awaits owner-attested build evidence for this
+head" and gives the reason. An admin's override of reviewer findings needs the
+record too. It cannot stand in for the build attestation.
+
+### The command
+
+````text
+/protocol-b lean-evidence <full-head-SHA>
+```json
+{ one lean-evidence/v1 record }
+```
+````
+
+The comment holds that line, one fenced `json` block with one object, and
+nothing else. It is at most 48 KiB. It must come from a current repository
+admin and be unedited, by the rule for override comments above. A comment in
+this form from anyone else is skipped, so it can neither supply a record nor
+mask or block an admin's.
+
+The comment starts no workflow run. It is an ordinary discussion comment, so
+the next review reads it and must cover it. Post it before requesting the
+review. The newest admin record on the pull request decides. A later record
+that reports a failed run therefore blocks.
+
+### What the gate checks
+
+1. **Base.** The pull request targets the default branch, its base is the
+   current tip, and the head contains it. This is the kernel lane's rule.
+2. **Build inputs.** The gate hashes one line `mode blob<TAB>path` for every
+   file under four roots, sorted by path, and requires the record to carry the
+   same roots, exclusions, file count and SHA-256. The roots are
+   `qualitative/`, `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`.
+   `qualitative/prepare.py` copies 705 sources out of the last three, which is
+   why they count. Four documents under `qualitative/` are left out because no
+   build step reads them: `README.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md` and
+   `licences/`. They get ordinary review. Each root is read as its own Git
+   subtree. A symbolic link, a submodule or a control character in a path
+   under a root is refused.
+3. **Built commit.** The commit the record says it built must be in this
+   repository, have the tree the record states, and have the same build inputs
+   as the head.
+4. **Pins.** The record's library commit and toolchain must equal
+   `qualitative/openai-math.rev` and `qualitative/lean-toolchain` at the head.
+5. **Targets.** The record's theorems must be exactly the
+   [registered targets](lean-targets/README.md), with the registered statement
+   files' hashes.
+6. **Run facts.** Status `passed`. Lake exit code 0. Zero error lines, `sorry`
+   lines, rebuilt library modules, differences in the library tree, and missing
+   or changed patched files. The axioms printed by the build and the axiom
+   records in the export are equal and within `propext`, `Classical.choice` and
+   `Quot.sound`. The checker's three verdict lines agree with the record's
+   counts, and the wrong-type control was rejected. The build had no network
+   and did not run as root, the toolchain was unchanged, and the clean
+   verifier's wall checks passed before and after. The record names the
+   SHA-256 of each log list.
+
+### Reuse across pushes
+
+A record names the head it was posted for, but the gate accepts it by build
+inputs. A push that changes only a document, or a merge of the default branch
+that changes no file under an input root, needs no new build and no new
+comment. Any change to a build input voids the record. For
+[PR 185](https://github.com/elliotglazer/diophantine-z-q/pull/185) the 1,103
+build inputs were identical at the built commit `e9e454f5` and at the merged
+head `9d6c4b66`, which differed by a README change and a merge of main.
+
+### What a record cannot show
+
+- **That the run happened.** The verdict lines are rebuilt from the record's
+  own counts. They show that a record is complete and consistent. They do not
+  show that it is true. The logs stay on the owner's machine, and the record
+  carries the hashes of their lists.
+- **Isolation.** The network, user and wall-check facts are reported by the
+  operator.
+- **The mathematics of library proofs.** The checker replays them. No person
+  or model reviews them.
+- **Fetched inputs.** The library and the fork are identified by commit and by
+  the hashes in the input list. By posting a record the admin accepts them as
+  pinned and unreviewed. A changed pin changes the build inputs, so it needs a
+  new record and with it a new acceptance.
+
+The summary of every decision that uses a record carries one fixed sentence
+with these limits, the admin's name, the comment, the record's SHA-256 and the
+input hash. The App record keeps the same provenance without the record body.
+
+### What the reviewers do
+
+Both reviewers receive the record as `lean_owner_evidence`. They read the
+registered statement files and decide whether those state what the pull
+request claims. They compare the pull request's own statement file and
+documents with the registered statement, check the listed axioms, and review
+every file that is not a Lean module in full. Proof bodies of modules that the
+record covers, and the source of pinned fetched libraries, are outside the
+required scope. Temporary Option A does not apply to those modules, because
+the record attests an offline unprivileged build and a clean verifier that
+never held candidate code.
+
+### Producing a record
+
+1. Fetch the head by commit ID. Check the pins and the input list before
+   running anything from the pull request.
+2. Build on a tree that holds the four input roots and nothing else.
+3. Build offline, as an unprivileged user, against a disposable copy of the
+   frozen library. Require zero rebuilt library modules and an identical
+   library tree afterwards.
+4. Export the theorem. In a separate clean verifier that never holds candidate
+   code, compile the registered statement files from the default branch, then
+   run the checker alone, in comparison, and on the wrong-type control.
+5. Write the record. It names no machine, personal path or account.
+6. Have a second reader check the logs against the record before it is posted.
+   By the owner's decision of 21 December 2026, the agent that ran the build
+   may post the record from the owner's account once the run has passed and
+   the other agent has read the logs.
+
+The build for PR 185 ran on a full checkout and did not record its base. Steps
+2 and 5 are requirements from the first record made under this lane onward.
+
+### Limits
+
+- One machine and one operator produce the records. A larger hosted runner
+  that writes the same record format can replace the attestation. The gate
+  would then verify a workflow run in place of an admin's comment.
+- A pull request that changes `lean/ZInQ/`, `ThirdParty/GreenTao/` or
+  `ZInQKernel/` without touching `qualitative/` is outside this lane. It can
+  leave the package unable to build until its input list is updated.
+- The roots and the targets are constants in the gate. A change of layout or a
+  new theorem needs a gate change first, with its own review.
