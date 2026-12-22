@@ -57,6 +57,6 @@ These files are preserved byte for byte. Historical inventories retain their ori
 | 3 | [PDF](archive/quartic_9625.pdf) | [TeX](archive/quartic_9625.tex) |
 | 2 | [PDF](archive/quartic_12504.pdf) | [TeX](archive/quartic_12504.tex) |
 
-The separately attributed [October 11 manuscript](../October%2011%20Manuscript/README.md) remains in its original folder. Version 6 is preserved in the [Version 6 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-962-version-6).
+The separately attributed [October 11 manuscript](october-11-manuscript/README.md) remains in its original folder. Version 6 is preserved in the [Version 6 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-962-version-6).
 
 Version 10 addresses [Issue 2](../docs/manuscript-revisions/version10/README.md). Its polynomial tables and bounds are unchanged from Version 9.

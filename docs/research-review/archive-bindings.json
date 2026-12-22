@@ -4,7 +4,7 @@
   "documents": [
     "PROJECT.md",
     "docs/building.md",
-    "docs/degree8-original/README.md",
+    "research/docs/degree8-original/README.md",
     "docs/manuscript-revisions/version10/README.md",
     "docs/manuscript-revisions/version11/README.md",
     "docs/manuscript-revisions/version12/README.md",
@@ -40,7 +40,7 @@
       "sha256": "92ecbcfdce3fa6cdcfee10301a7e63d6706e196c0e7450aef6830286cd0afbba"
     },
     {
-      "document": "docs/degree8-original/README.md",
+      "document": "research/docs/degree8-original/README.md",
       "kind": "blob",
       "target": "docs/degree8-original/research/accepted-h5/review/H5_FINAL_ACCEPTANCE.md",
       "git_oid": "75f90405cd621796ec6037a0f4defa9244e5d7ab",

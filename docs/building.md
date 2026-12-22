@@ -1,6 +1,6 @@
 # Building and checking the research package
 
-Run these commands from the repository root. Python scripts use the standard library. The current quartic and the original large construction have separate checks. The Version 7 handoffs contain their own build instructions under `current/`; Version 9 adds the [odd-product constructions](quartic-523-540/README.md). See the [handoff guide](../handoff/README.md) for the archive layout and verification procedure.
+Run these commands from the repository root. Python scripts use the standard library. The current quartic and the original large construction have separate checks. The Version 7 handoffs contain their own build instructions under `current/`; Version 9 adds the [odd-product constructions](quartic-523-540/README.md). See the [handoff guide](../research/handoff/README.md) for the archive layout and verification procedure.
 
 ## Version 16 manuscript and correction checks
 
@@ -126,7 +126,7 @@ This check uses Python 3.11 or later and Node.js 22 or later. CI pins Python 3.1
 python scripts/check_construction.py --report build/construction-checks.json
 ```
 
-It regenerates the original rational expression from its pinned natural-polynomial input, checks hashes and wiring, recalculates syntactic bounds, and runs the supplied finite arithmetic checks. See the [original construction README](../construction/README.md) for each check's scope. This is separate from the quartic reproduction above.
+It regenerates the original rational expression from its pinned natural-polynomial input, checks hashes and wiring, recalculates syntactic bounds, and runs the supplied finite arithmetic checks. See the [original construction README](../research/construction/README.md) for each check's scope. This is separate from the quartic reproduction above.
 
 ## Lean proof
 
