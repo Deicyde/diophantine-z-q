@@ -7,6 +7,7 @@ on:
       - '.github/workflows/protocol-b-admission-test.yml'
       - '.github/scripts/test_protocol_b_admission.py'
       - 'tests/protocol_b/**'
+      - 'docs/research-review/lean-targets/**'
   workflow_dispatch:
   schedule:
     - cron: '29 6 * * 1'
