@@ -107,7 +107,7 @@ It checks each file against [the input hashes](audit/inputs.sha256) before copyi
 | ---: | --- |
 | 132 | [proof/](proof/) contains 92 modules absent from the parent checkout, including the four bound modules, and 40 variants of parent modules. |
 | 705 | Unchanged files in [ZInQKernel](../ZInQKernel/), [lean/ZInQ](../lean/ZInQ/) and [ThirdParty/GreenTao](../ThirdParty/GreenTao/). |
-| 536 | The two Tau Ceti ports from the [pinned fork](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src), fetched by sparse Git checkout. Set `TAU_SOURCE` to an existing checkout’s absolute `src/` path to reuse a local copy. |
+| 536 | The two Tau Ceti ports, checked in under [src/](../src/) at the repository root. They were imported from the [pinned fork](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src), whose commit `prepare.py` records as `REV`. Nothing is fetched from the fork. |
 
 The assembler refuses to overwrite differing generated files. To repeat from scratch, move any existing generated
 `src/` directory aside first. [check_source.py](audit/check_source.py) checks the recorded inputs, the

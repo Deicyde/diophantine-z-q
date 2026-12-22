@@ -1,42 +1,43 @@
 Linux verification of ZInQ.DegreeBound.headline_bounded
 =======================================================
 
-Parent checkout      c0cfcbc7ec7c1a81d63c768e5e4e99a7aef82d98
+Parent checkout      1c6aa16c2607986fa37a178be14d64c63b64100f
 Proof snapshot       abbf6066d340594257f5ceca0844a57f58a83610
 OpenAI math          25d68c071b4859f800ddbe07a3d51f37830104d2
 Mathlib              d13f23b723b8a846827a245b89c10fc7d3f11612
 Checker              con-leche from Lean 4.37.0, verified mode
                      (sha256 4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06)
 
-Fresh project build with pinned prebuilt dependencies. The 705 parent inputs
-came from the parent checkout above. They are also byte-identical in upstream
-main at 22f0e94f039ccdc719d26a9144c550efac045209. The preparer fetched the
-536 Tau Ceti inputs by sparse download from the proof snapshot.
-The project build used LEAN_NUM_THREADS=48. After review fixes to verify.sh
-and audit/check_source.py, the final scripts ran ./verify.sh again with
-JOBS=20, PARALLEL=1 and NEGATIVE=1 on the same build; that run is shown below.
-Its graph digests matched audit/graph.sha256, which holds the digests of the
-proof snapshot's published graph. The export comparison has not been run for
-this theorem. The comparator's one request is the named theorem. Only the
-three Lean axioms listed below are reachable from the proof. The negative
-check supplied a theorem with the same name and type True as the solution;
-the checker rejected it.
+Fresh project build with pinned prebuilt dependencies and no network, in a
+checkout of the parent commit above with this change applied. prepare.py
+assembled 1,373 modules: 132 from proof/, 705 from the parent checkout's
+ZInQKernel/, lean/ZInQ/ and ThirdParty/GreenTao/, and the 536 Tau Ceti modules
+from the parent checkout's src/. It fetched nothing and checked every file
+against audit/inputs.sha256. The proof snapshot is the commit of the fork that
+those 536 modules were imported from. The project build used
+LEAN_NUM_THREADS=48 and finished with no error and no `sorry`. ./verify.sh then
+ran with JOBS=16, PARALLEL=1 and NEGATIVE=1 on the same build; that run is
+shown below. Its graph digests matched audit/graph.sha256, which holds the
+digests of the proof snapshot's published graph. The export comparison has not
+been run for this theorem. The comparator's one request is the named theorem.
+Only the three Lean axioms listed below are reachable from the proof. The
+negative check supplied a theorem with the same name and type True as the
+solution; the checker rejected it.
+
+One run on one machine, by the contributors. It is not an independent check.
 
 Selected output (UTC)
 ---------------------
-Building 2026-12-21T18:51:18Z
+Building 2026-12-22T20:43:31Z
 Build completed successfully (26464 jobs).
-Built 2026-12-21T18:59:09Z
-Verifying 2026-12-21T19:42:58Z
+Built 2026-12-22T20:51:24Z
+Verifying 2026-12-22T20:51:24Z
 Verified 1,380 recorded inputs. All 1,373 src/ modules and both comparator files are in the solution import closure.
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Build completed successfully (26464 jobs).
 Checked the bounded proposition and all three zero-limit cases.
 'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target has 500640 reachable constants
-con-leche: accepted 487083 declarations (--verified)
-con-leche: accepted 2926 declarations, 1 axioms justified by the solution solution (487084 declarations accepted) (--verified)
-con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
 Theorem: ZInQ.DegreeBound.headline_bounded
 Reachable constants: 500,640
 Distinct direct dependency edges: 22,489,892
@@ -56,6 +57,9 @@ recursor: 1,464
 theorem: 386,728
 Every ID is reachable. The challenge, size estimates and root-number proof are present.
 No forbidden dependency, including sorryAx or the Cassels–Tate assumptions, occurs.
-con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified)
-Verified 2026-12-21T19:50:14Z
+con-leche: accepted 2926 declarations, 1 axioms justified by the solution solution (487084 declarations accepted) (--verified)
+con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
+con-leche: accepted 487083 declarations (--verified)
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_boun
+Verified 2026-12-22T20:59:42Z
 10c7b61e5feacd78916aa6ee13ce63e4aa412014d9f4c9a5a6c71821eb6f872b  audit/inputs.sha256

@@ -1,12 +1,14 @@
 # Proof sources
 
 This folder is to hold the sources of the Lean proof of `ZInQ.DegreeBound.headline_bounded`, so that the
-proof builds from this repository alone. It now holds Tau Ceti modules that
-[qualitative/prepare.py](../qualitative/prepare.py) fetches from the Deicyde fork at
+proof builds without fetching the Deicyde fork. It now holds the 536 Tau Ceti modules of the proof, imported
+from the fork at
 [`abbf606`](https://github.com/Deicyde/diophantine-z-q/tree/abbf6066d340594257f5ceca0844a57f58a83610/src).
-Each file is byte-identical to the fork's adapted file at the same path, not to upstream Tau Ceti, and its
-SHA-256 is the one recorded in [qualitative/audit/inputs.sha256](../qualitative/audit/inputs.sha256). Nothing
-builds from this folder until all 536 of those modules are here and `prepare.py` reads them from it.
+[qualitative/prepare.py](../qualitative/prepare.py) reads them from here and records that commit as `REV`.
+Each file is byte-identical to the fork's adapted file at the same path, not to upstream Tau Ceti, and
+`prepare.py` checks its SHA-256 against [qualitative/audit/inputs.sha256](../qualitative/audit/inputs.sha256)
+before it copies the file. The build still fetches its other dependencies, Mathlib and the `openai/math`
+library, at their pinned commits.
 
 The modules come from two sources, both distributed under the Apache License 2.0 (see
 [licences/TauCeti/](licences/TauCeti/), copied from `qualitative/licences/TauCeti/`):
