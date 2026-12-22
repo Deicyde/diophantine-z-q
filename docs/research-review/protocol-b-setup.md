@@ -1488,7 +1488,8 @@ every check above before each later use of that decision:
 2. before an override is applied and its comment is posted;
 3. before the App check is published;
 4. before a completed review of the same head is left in force on an
-   automatic event;
+   automatic event, both for a collaborator's pull request and, in the
+   admission step that ends the run early, for an outside contributor's;
 5. when `/protocol-b merge` is processed;
 6. at merge readiness, immediately before the gate merges.
 
@@ -1497,6 +1498,14 @@ comment, SHA-256, commits, inputs, pins and tool hashes. A newer admin record,
 an edit, a deleted comment, a lost admin role, a moved default branch or a
 changed registered statement file each end the acceptance. The check then
 fails with the reason, and nothing merges.
+
+For an outside contributor's pull request the admission step reads through a
+client that sends only reads and counts them against a limit of 240. Whether
+a comment was edited is known only from a GraphQL query, so that client sends
+one fixed query for this reading and counts it too. It still refuses every
+other request that is not a read. A failed reading there replaces the
+completed review's check with a blocked one, and a collaborator must request
+a new review.
 
 The gate never asks GitHub for a deferred merge in this lane, because GitHub
 would merge later without reading the record. If the required checks are not
@@ -1532,8 +1541,10 @@ head `9d6c4b66`, which differed by a README change and a merge of main.
   `ZInQKernel/`. Their files are bound because the package copies from them.
 - **The mathematics of library proofs.** No person or model reviews them.
 - **A change after publication.** The gate does not withdraw a check it has
-  already published when a record changes later. Its own merge paths read the
-  record again. A person who merges by hand must look for a newer record
+  already published when a record changes later. It reads the record only
+  when an event on the pull request starts one of the steps listed above. The
+  hourly run does not return to a finished review. Its own merge paths read
+  the record again. A person who merges by hand must look for a newer record
   first.
 - **Fetched inputs.** The gate compares the four pins and the input list's
   hash with the head. It does not fetch the library or the fork. That the

@@ -3,10 +3,14 @@
 Offline. Every identity here is a fixture. The record factory follows the shape of
 the record made from the build of pull request 185 on 21 December 2026.
 """
+import base64
+from contextlib import ExitStack
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -113,6 +117,7 @@ class OwnerGH(FakeGH):
         self.pr['changed_files'] = len(self.files)
         self.trees = {HEAD: (TREE_HEAD, tree())}
         self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
+        self.outside = set()
         self.blobs, self.blob_reads = {**PIN_BLOBS, **TARGET_BLOBS}, []
         # Every required check but the review check itself has passed on this head.
         self.check_runs = [{'id': i, 'name': name, 'head_sha': HEAD, 'status': 'completed',
@@ -168,7 +173,8 @@ class OwnerGH(FakeGH):
             self.tree_reads.append(path)
             return {'sha': ident, 'truncated': ident in self.truncated, 'tree': self.listing(ident, query == 'recursive=1')}
         if path.endswith('/permission'):
-            return {'permission': 'admin' if path.split('/')[2] in self.admins else 'write'}
+            login = path.split('/')[2]
+            return {'permission': 'admin' if login in self.admins else 'read' if login in self.outside else 'write'}
         return super().call(path, method, data)
 
 
@@ -811,16 +817,18 @@ class Lane(unittest.TestCase):
                 self.assertEqual((state.get('paid_rounds'), gh.merge_requests), (0, []))
 
 
-def accepted(gh, **extra):
-    """The saved decision of a review that accepted this head on the record now posted."""
-    evidence = gate.owner_lean_evidence(gh, gh.pr, gh.comments)
+def accepted(gh, lane=True, **extra):
+    """The saved decision of a review that accepted this head, on the record now posted if it is in the lane."""
     reports = {family: envelope(family) for family in gate.MODELS}
     digest = gate.passage_digest(sorted(gate.history_coverage(gate.history(gh, gh.pr)[0])))
     for item in reports.values():
         item['history_digest'] = digest
-    return {'schema': 'protocol-b-decisions/v1', 'number': 1, 'head': HEAD, 'policy_ref': BASE, 'reports': reports,
-            'review_round': {'number': 1, 'started': True, 'run': '1', 'attempt': '1', 'trigger': 'command'},
-            'owner_lean_provenance': gate.owner_lean_provenance({'owner_lean_evidence': evidence}), **extra}
+    saved = {'schema': 'protocol-b-decisions/v1', 'number': 1, 'head': HEAD, 'policy_ref': BASE, 'reports': reports,
+             'review_round': {'number': 1, 'started': True, 'run': '1', 'attempt': '1', 'trigger': 'command'}}
+    if lane:
+        evidence = gate.owner_lean_evidence(gh, gh.pr, gh.comments)
+        saved['owner_lean_provenance'] = gate.owner_lean_provenance({'owner_lean_evidence': evidence})
+    return {**saved, **extra}
 
 
 def reading(reviewer):
@@ -1059,6 +1067,187 @@ class Freshness(unittest.TestCase):
         # Ten tree reads make one reading of the record: at the start, at the
         # decision, at publication and at merge readiness.
         self.assertEqual(len(gh.tree_reads), 4 * 10)
+
+
+class Wire:
+    """Answers the fixture's data to whole requests, as the real client sends them."""
+
+    def __init__(self, gh):
+        self.gh, self.repo, self.headers, self.sent = gh, gh.repo, {}, []
+
+    def call(self, path, method='GET', data=None):
+        assert method == 'GET' and data is None, (path, method)
+        self.sent.append(path)
+        base, _, query = path.partition('?')
+        if base.startswith('/contents/'):
+            raw = self.gh.blob(base[len('/contents/'):], query[len('ref='):])
+            return {'type': 'file', 'size': len(raw), 'encoding': 'base64', 'sha': 'b' * 40,
+                    'content': base64.b64encode(raw).decode()}
+        if query.startswith('per_page=100&page=') and '/check-runs' not in base:
+            page = int(query.rsplit('=', 1)[1])
+            return self.gh.pages(base)[(page - 1) * 100:page * 100]
+        return self.gh.call(path)
+
+    def api(self, path, method='GET', data=None):
+        if path == '/graphql':
+            self.sent.append(path)
+            return self.gh.api(path, method, data)
+        prefix = '/repos/' + self.repo
+        assert path.startswith(prefix), path
+        return self.call(path[len(prefix):], method, data)
+
+
+class OutsideRetention(unittest.TestCase):
+    """An automatic event on an outside contributor's pull request ends before main runs.
+
+    The completed review it keeps is therefore read against its record in the
+    admission step itself. The first tests enter at admit_outside, as the job does.
+    """
+
+    @staticmethod
+    def reviewed(files=None):
+        gh = OwnerGH(files)
+        gh.outside = {'author'}
+        lane = gate.owner_lean_touched(gh.files)
+        gh.comments = [posted()] if lane else []
+        gh.check_runs.append({'id': 900, 'name': gate.CHECK, 'head_sha': HEAD, 'status': 'completed',
+                              'conclusion': 'success', 'app': {'id': APP_ID},
+                              'output': {'text': json.dumps(accepted(gh, lane=lane))}})
+        return gh
+
+    def event(self, gh):
+        with tempfile.TemporaryDirectory() as directory, ExitStack() as stack:
+            stack.enter_context(patch.dict(os.environ, {**outside_runtime.runtime_env(directory), 'ROUTED_PR': '1'}))
+            stack.enter_context(patch.object(gate, 'OUT', Path(directory)))
+            stack.enter_context(patch.object(gate, 'start_clients', return_value=(gh, Mock(repo=gh.repo))))
+            # The fixture client answers no paged request, so the real reader has its own tests below.
+            stack.enter_context(patch.object(gate, 'OutsideReadBudget', side_effect=lambda client, budget: client))
+            stack.enter_context(patch.object(gate, 'outside_context', return_value='main'))
+            spending = [stack.enter_context(patch.object(gate, name, side_effect=AssertionError(name)))
+                        for name in ('outside_reservations', 'outside_reserve', 'outside_model_once', 'request')]
+            write = stack.enter_context(patch.object(gate, 'outside_api_once',
+                                                     return_value={'id': 200, 'app': {'id': APP_ID}}))
+            gate.admit_outside()
+            for callback in spending:
+                callback.assert_not_called()
+            return json.loads((Path(directory) / 'outside-admission.json').read_text()), write.call_args_list
+
+    def test_an_unchanged_record_keeps_the_completed_review(self):
+        gh = self.reviewed()
+        outcome, writes = self.event(gh)
+        self.assertEqual((outcome['stage'], outcome['existing_check'], outcome['full_review']),
+                         ('completed_review_retained', 900, False))
+        self.assertEqual(writes, [])
+        self.assertTrue(gh.tree_reads)
+
+    def test_a_record_that_no_longer_holds_replaces_the_acceptance_with_a_block(self):
+        for reason, change in LATER.items():
+            gh = self.reviewed()
+            change(gh)
+            with self.subTest(reason=reason):
+                outcome, writes = self.event(gh)
+                self.assertEqual((outcome['stage'], outcome['full_review']), ('needs_maintainer', False))
+                self.assertIn('The Lean evidence this acceptance used no longer holds', outcome['error'])
+                self.assertIn(reason, outcome['error'])
+                # A new check of the review's own name is written first, so the old acceptance is not the newest.
+                _, path, method, created = writes[0].args
+                self.assertEqual((path, method), ('/check-runs', 'POST'))
+                self.assertEqual((created['name'], created['head_sha'], created['conclusion']),
+                                 (gate.CHECK, HEAD, 'action_required'))
+                _, path, method, final = writes[-1].args
+                self.assertEqual((path, method), ('/check-runs/200', 'PATCH'))
+                self.assertIn('Unattended review not admitted', final['output']['summary'])
+                self.assertIn(reason, json.loads(final['output']['text'])['error'])
+
+    def test_a_newer_admin_record_ends_the_acceptance_too(self):
+        gh = self.reviewed()
+        gh.comments.append(posted(record(note='posted again'), ident=32))
+        outcome, writes = self.event(gh)
+        self.assertEqual(outcome['stage'], 'needs_maintainer')
+        self.assertIn('The newest admin record is another one', outcome['error'])
+        self.assertEqual(writes[0].args[3]['conclusion'], 'action_required')
+
+    def test_a_completed_review_must_agree_with_its_pull_request_on_the_lane(self):
+        gh = self.reviewed()
+        saved = json.loads(gh.check_runs[-1]['output']['text'])
+        del saved['owner_lean_provenance']
+        gh.check_runs[-1]['output']['text'] = json.dumps(saved)
+        outcome, _ = self.event(gh)
+        self.assertEqual(outcome['stage'], 'needs_maintainer')
+        self.assertIn('records no Lean evidence for a change under qualitative/', outcome['error'])
+        # Control: a change outside the root has no record, and none is looked for.
+        other = self.reviewed([changed('p.tex')])
+        outcome, writes = self.event(other)
+        self.assertEqual((outcome['stage'], writes, other.tree_reads), ('completed_review_retained', [], []))
+
+    def test_the_bounded_reader_sends_one_fixed_query_and_only_for_a_record(self):
+        lookup = {'query': gate.COMMENT_EDIT_QUERY, 'variables': {'id': 'IC_1'}}
+        client, budget = Mock(repo='x/y', headers={}), [3]
+        plain = gate.OutsideReadBudget(client, budget)
+        with self.assertRaisesRegex(ValueError, 'cannot write'):
+            plain.api('/graphql', 'POST', lookup)
+        reader = gate.outside_record_reader(plain)
+        self.assertIsInstance(reader, gate.OutsideReadBudget)
+        self.assertIs(reader.budget, budget)
+        self.assertIs(reader.client, client)
+        self.assertEqual(reader.api('/graphql', 'POST', lookup), client.api.return_value)
+        client.api.assert_called_once_with('/graphql', 'POST', lookup)
+        self.assertEqual(budget, [2])
+        refused = {
+            'a mutation': {**lookup, 'query': 'mutation($id:ID!){deleteIssueComment(input:{id:$id}){clientMutationId}}'},
+            'a longer document': {**lookup, 'query': gate.COMMENT_EDIT_QUERY + ' mutation{x}'},
+            'a named operation': {**lookup, 'operationName': 'x'},
+            'another variable': {'query': gate.COMMENT_EDIT_QUERY, 'variables': {'id': 'IC_1', 'body': 'x'}},
+            'an identifier that is not text': {'query': gate.COMMENT_EDIT_QUERY, 'variables': {'id': ['IC_1']}},
+            'no variables': {'query': gate.COMMENT_EDIT_QUERY, 'variables': None},
+            'no data': None}
+        for name, data in refused.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError, 'cannot write'):
+                reader.api('/graphql', 'POST', data)
+        for path, method in (('/graphql/x', 'POST'), ('/graphql', 'PATCH'), ('/graphql', 'GET'), ('/repos/x/y', 'POST')):
+            with self.subTest(path=path, method=method), self.assertRaisesRegex(ValueError, 'cannot write'):
+                reader.api(path, method, lookup)
+        with self.assertRaisesRegex(ValueError, 'cannot write'):
+            reader.call('/issues/1/comments', 'POST', {'body': 'x'})
+        self.assertEqual((budget, client.api.call_count, client.call.call_count), ([2], 1, 0))
+        budget[0] = 0
+        with self.assertRaisesRegex(ValueError, 'budget exhausted'):
+            reader.api('/graphql', 'POST', lookup)
+        # A client that is not the bounded reader is used as it is.
+        other = object()
+        self.assertIs(gate.outside_record_reader(other), other)
+
+    def test_the_edit_lookup_is_exactly_the_request_the_reader_lets_through(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        wire = Wire(gh)
+        reader = gate.outside_record_reader(gate.OutsideReadBudget(wire, [5]))
+        with patch.object(wire, 'api', wraps=wire.api) as sent:
+            self.assertTrue(gate.unedited_override_comment(reader, gh.comments[0]))
+        (path, method, data), _ = sent.call_args
+        self.assertEqual((path, method, sent.call_count), ('/graphql', 'POST', 1))
+        self.assertTrue(gate.comment_edit_lookup(data))
+
+    def test_the_real_bounded_reader_reads_a_record_again_within_its_budget(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        saved = accepted(gh)['owner_lean_provenance']
+        budget, wire = [240], Wire(gh)
+        plain = gate.OutsideReadBudget(wire, budget)
+        fresh = gate.owner_lean_recheck(gate.outside_record_reader(plain), gh.pr, saved)
+        self.assertEqual(fresh['comment'], 31)
+        used = 240 - budget[0]
+        self.assertEqual(used, len(wire.sent))
+        self.assertIn('/graphql', wire.sent)
+        # The whole reading fits several times into what an admission may read.
+        self.assertLess(used, 60)
+        # Without the one query the record cannot be confirmed, so nothing is kept.
+        with self.assertRaisesRegex(ValueError, 'no longer holds. Outside bounded reader cannot write'):
+            gate.owner_lean_recheck(plain, gh.pr, saved)
+        # An edit is seen through the real reader as well.
+        edit_in_place(gh)
+        with self.assertRaisesRegex(ValueError, 'no longer holds. Lean evidence refused: the newest admin record was edited'):
+            gate.owner_lean_recheck(gate.outside_record_reader(gate.OutsideReadBudget(Wire(gh), [240])), gh.pr, saved)
 
 
 class Disclosure(unittest.TestCase):

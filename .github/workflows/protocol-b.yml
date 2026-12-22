@@ -1014,10 +1014,25 @@ jobs:
               return {'allowed': True, 'reason': 'reviewed_unattended_category',
                       'category': category, 'reservation_check': ident}
 
+          # The one question the gate asks GitHub by GraphQL without changing anything:
+          # whether a comment was edited after it was posted.
+          COMMENT_EDIT_QUERY = ('query($id:ID!){node(id:$id){__typename ... on IssueComment{id body author{login} '
+                                'lastEditedAt editor{login}}}}')
+
+
+          def comment_edit_lookup(data):
+              """Exactly the request unedited_override_comment sends, and nothing else."""
+              return (isinstance(data, dict) and set(data) == {'query', 'variables'}
+                      and data['query'] == COMMENT_EDIT_QUERY and isinstance(data['variables'], dict)
+                      and set(data['variables']) == {'id'} and isinstance(data['variables']['id'], str))
+
+
           class OutsideReadBudget(GitHub):
               """Bound API reads, including all pagination, without changing write retries."""
-              def __init__(self, client, budget):
-                  self.client, self.budget = client, budget
+              bounded_reader = True
+
+              def __init__(self, client, budget, edit_lookup=False):
+                  self.client, self.budget, self.edit_lookup = client, budget, edit_lookup
                   self.repo, self.headers = client.repo, client.headers
 
               def spend(self):
@@ -1032,10 +1047,27 @@ jobs:
                   return self.client.call(path)
 
               def api(self, path, method='GET', data=None):
+                  if self.edit_lookup and path == '/graphql' and method == 'POST' and comment_edit_lookup(data):
+                      # The only request here that is not a GET. It is one fixed query
+                      # that reads a comment's edit state, and it counts as a read.
+                      self.spend()
+                      return self.client.api(path, method, data)
                   if method != 'GET' or data is not None:
                       raise ValueError('Outside bounded reader cannot write')
                   self.spend()
                   return self.client.api(path)
+
+
+          def outside_record_reader(gh):
+              """The same bounded reader and the same budget, for reading a Lean record again.
+
+              A record counts only if its comment was never edited, and GitHub says so
+              only in answer to a GraphQL query. This reader may send that one query.
+              Every other reader in the unattended path still refuses it.
+              """
+              if getattr(gh, 'bounded_reader', None) is True:
+                  return OutsideReadBudget(gh.client, gh.budget, edit_lookup=True)
+              return gh
 
 
           def outside_app_id(gh, default):
@@ -1227,8 +1259,9 @@ jobs:
           def outside_existing_attempt(gh, pr, app_id, name):
               """Do not supersede an existing attempt on a duplicate automatic event.
 
-              Completed reviews keep the existing history checks. A changed policy or
-              a new unresolved objection must still replace old acceptance with a block.
+              Completed reviews keep the existing history checks. A changed policy, a
+              Lean record that no longer holds or a new unresolved objection must still
+              replace old acceptance with a block.
               A reservation is sufficient only to prevent spending again, never to merge.
               """
               checks = head_checks(gh, pr['head']['sha'])
@@ -1245,6 +1278,10 @@ jobs:
                   reports = value['reports']
                   if not all(same_policy(gh, e['policy_ref'], os.environ['GITHUB_SHA']) for e in reports.values()):
                       raise ValueError('Prior review used another policy; a collaborator must request a new review')
+                  # This return ends the run before main and its saved-decision check, so
+                  # the Lean record a completed review used is read again here. An error
+                  # replaces the old check with a block, like every other error here.
+                  owner_lean_recheck(outside_record_reader(gh), pr, value.get('owner_lean_provenance'))
                   spend = review_spend_history(gh, gh, pr, name, os.environ['GITHUB_SHA'])
                   pending = reconcile_obligations(gh, pr, reports, spend['candidates'])
                   discussion, prior, _, _ = history(gh, pr, {
@@ -2093,7 +2130,9 @@ jobs:
               """An acceptance holds only while the record it used is still the newest valid one.
 
               Read again before an acceptance is decided, published, reused or merged
-              on. A newer admin record, an edit, a deletion, a lost admin role, a moved
+              on. Reuse covers an automatic event on a collaborator's pull request, in
+              main, and on an outside contributor's, in outside_existing_attempt.
+              A newer admin record, an edit, a deletion, a lost admin role, a moved
               default branch or a changed registered statement each end the acceptance.
               """
               if files is None:
@@ -4139,9 +4178,7 @@ jobs:
               if (not comment.get('node_id') or not comment.get('created_at')
                       or comment.get('updated_at') != comment['created_at']):
                   return False
-              result = gh.api('/graphql', 'POST', {
-                  'query': 'query($id:ID!){node(id:$id){__typename ... on IssueComment{id body author{login} lastEditedAt editor{login}}}}',
-                  'variables': {'id': comment['node_id']}})
+              result = gh.api('/graphql', 'POST', {'query': COMMENT_EDIT_QUERY, 'variables': {'id': comment['node_id']}})
               if result.get('errors'):
                   return False
               node = (result.get('data') or {}).get('node') or {}
