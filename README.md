@@ -20,6 +20,21 @@ See also [Jose Brox's repository](https://github.com/JoseBrox/diophantine-z-q_im
 
 Cite this work as "ℤℚ Diophantine Project contributors. ℤ _is Diophantine in_ ℚ. 2026. https://github.com/elliotglazer/diophantine-z-q"  
 
+## Formal proof in Lean
+
+The Lean project at the root of this repository proves, with no hypotheses, that one polynomial with integer coefficients defines ℤ in ℚ: for every rational number $q$, the equation $P(q,\mathbf w)=0$ has a rational solution $\mathbf w$ exactly when $q$ is an integer. With $T=2^{2^{3\cdot 2^{41\,600\,000}}}$ and $D=T^{65\,536}$, the same polynomial has at most 292,890,231,498 variables, including $q$, total degree at most $D$, and coefficients of absolute value at most $2^D$. These bounds are far larger than those of the explicit quartics and are not a record. The [frozen target](docs/frozen-target/BoundedIntegerPolynomial.lean), with 292,890,231,905 variables, degree below $2\uparrow\uparrow7$ and coefficients below $2\uparrow\uparrow8$, remains unproved.
+
+- [comparator/](comparator/) holds the statements, each importing only Mathlib, and their solution files:
+  - [challenge.lean](comparator/challenge.lean): the bounded statement `ZInQ.Bounds.target`, whose three limits are editable definitions;
+  - [Mazur.lean](comparator/Mazur.lean): Mazur's conjecture on the topology of rational points is false;
+  - [Hilbert10Q.lean](comparator/Hilbert10Q.lean): Hilbert's tenth problem over ℚ has a negative answer, assuming its negative answer over ℤ, the theorem of Davis, Putnam, Robinson and Matiyasevich;
+  - [solution.lean](comparator/solution.lean) proves all three;
+  - [Hilbert10/Challenge.lean](comparator/Hilbert10/Challenge.lean): Hilbert's tenth problem over ℚ has a negative answer, with no hypothesis. This reference statement repeats the definitions it needs and ends with the theorem `ZInQ.Hilbert10.rationals_undecidable`, whose proof it leaves open; [Hilbert10/Solution.lean](comparator/Hilbert10/Solution.lean) proves it without importing that file.
+- [src/](src/README.md) holds the proof: Lean 4.34.1 modules on Mathlib and the [OpenAI math library](https://github.com/openai/math) at the revision in `openai-math.rev`, whose proofs of the effective abc theorem and of rank and modularity results for elliptic curves it uses. [src/ZInQKernel/Contrib/Hilbert10](src/ZInQKernel/Contrib/Hilbert10/) ports the Lean proof of the theorem over ℤ from Cameron Freer's [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10), and [Corollaries/Hilbert10Z.lean](src/Corollaries/Hilbert10Z.lean) proves that its encoding of polynomials and the one used here are many-one equivalent.
+- [scripts/lean/](scripts/lean/README.md) builds the project and checks the four theorems with [con-leche](https://github.com/leanprover/con-leche). A full build needs a large Linux machine with about 100 GB of disk; [results.txt](scripts/lean/results.txt) records the last run. CI checks the sources, the statements and the import closure without building.
+
+The proof comes from the [Deicyde/diophantine-z-q](https://github.com/Deicyde/diophantine-z-q) fork; [src/README.md](src/README.md) describes its sources, credits and licence.
+
 ## Version 22 history
 
 The [28 November 2026 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) presents Jose Brox's 175-variable quartic with 3,196 monomials, coefficients of magnitude below `2^802` and [73,080 bytes of decimal text](research/version22/construction/inputs/expanded175.txt). The original [PDF](manuscripts/quartic_v22.pdf) and [TeX](manuscripts/quartic_v22.tex) use Theorem 2.3 of the unrefereed [Bhargava–Burungale preprint](https://arxiv.org/abs/2611.16130v2) for the integer-to-zero direction only. Version 23 supplies the required point proof for this retained argument too. See the [Version 22 preparation record](research/version22/README.md) and its [release page](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-175-version-22) for review scope.
@@ -109,18 +124,18 @@ This repository also preserves *Z is Diophantine in Q*, Version 14, dated Novemb
 | Reproduce the 394/411-variable quartics | [Tables, proof inventory and review scopes](docs/manuscript-revisions/version13/GUIDE.md) |
 | Reproduce the 498/514-variable quartics | [Tables, proof inventory and independent reviews](docs/manuscript-revisions/version12/README.md) |
 | Reproduce the 523/540-variable quartics | [Tables, source, dependency chain and checks](docs/quartic-523-540/README.md) |
-| Read the fully expanded Version 4 quartic | [4,973-variable package](quartics/quartic-4973/README.md), [integer monomial table](quartics/quartic-4973/polynomial.expanded.txt) |
+| Read the fully expanded Version 4 quartic | [4,973-variable package](research/quartics/quartic-4973/README.md), [integer monomial table](research/quartics/quartic-4973/polynomial.expanded.txt) |
 | Review requirements for pull requests | [Contributor guide](docs/research-review/README.md) |
 | Inspect the Version 11 repair and repository audit integration | [Version 11 source audit](docs/manuscript-revisions/version11/README.md), [audit integration protocol](docs/audit-history/PROTOCOL.md) |
 | Inspect the nine earlier review corrections | [Version 10 response and inventory](docs/manuscript-revisions/version10/README.md) |
 | Inspect theorem applications and conventions | [Version 23 source map](research/version23/DEPENDENCIES.md), [Version 22 source map](research/version22/DEPENDENCIES.md), [Version 21 source map](research/version21/DEPENDENCIES.md), [Version 20 published index](research/version20/ARTIFACT-INDEX.md), [Version 18 source and review index](research/version18/ARTIFACT-INDEX.md), [Version 16 source-use inventory](research/version16/protocol/DOSSIER.json), [Version 16 corrections](research/version16/APPLICATIONS.json), [Version 9 extension](docs/quartic-523-540/README.md), [inherited proof inventory](docs/quartic-962/README.md) |
 | Build the manuscript or run the checks | [Current manuscript build](docs/current-manuscript-build.md), [historical construction checks](docs/building.md) |
 | Find research handoffs | [Version 23 handoff](research/version23/HANDOFF.md), [Version 22 handoff](research/version22/HANDOFF.md), [Version 21 handoff](research/version21/CUMULATIVE-HANDOFF.md), [Version 20 published handoff](research/version20/CUMULATIVE-HANDOFF.md), [Version 19 cumulative handoff](research/version19/CUMULATIVE-HANDOFF.md), [Version 18 cumulative handoff and reconstruction](research/version18/CUMULATIVE-HANDOFF.md), [Version 17 historical handoff](research/version17/CUMULATIVE-HANDOFF.md), [Version 16 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-16/z-in-q-version16-cumulative.zip), [reconstruction and checksum](research/version16/CUMULATIVE-HANDOFF.md), [Version 15 cumulative ZIP](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-222-version-15/z-in-q-version15-cumulative.zip), [contents and verification](research/version15/CUMULATIVE-HANDOFF.md), [Version 14 archive](research/version14/CUMULATIVE-HANDOFF.md) |
-| Download the Version 7 research handoffs | [Full handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-full-handoff.zip), [current-only handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-current-handoff.zip), [contents and verification](handoff/README.md) |
+| Download the Version 7 research handoffs | [Full handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-full-handoff.zip), [current-only handoff](https://github.com/elliotglazer/diophantine-z-q/releases/download/quartic-962-version-7/z-in-q-version7-current-handoff.zip), [contents and verification](research/handoff/README.md) |
 | Read collaborator notes and the height replacement | [Research update](research/2026-11-06-collaborator-notes/README.md) |
-| Read the October 11 manuscript | [Manuscript and provenance](October%2011%20Manuscript/README.md) |
+| Read the October 11 manuscript | [Manuscript and provenance](manuscripts/october-11-manuscript/README.md) |
 | Find earlier manuscripts and research history | [Manuscript archive](manuscripts/README.md), [research guide](docs/research-guide.md) |
-| Inspect the partial formalization | [Accepted Lean helpers](lean/README.md) |
+| Read the formal proof in Lean | [Statements](comparator/), [proof](src/README.md), [build and check](scripts/lean/README.md) |
 | Cite the manuscript or report an issue | [BibTeX](CITATION.bib), [contribution guide](CONTRIBUTING.md) |
 
 Version 9 integrates the odd-product argument, smaller anchor, direct targets and asymmetric formal-depth refinement. The new inventory binds every addition and preserves the existing literature-version qualifications. Version 8 remains in the [manuscript archive](manuscripts/README.md).
@@ -161,24 +176,24 @@ $$
 | Version 4 quartic, retained | 4,973 | 4 | 72,925 | Maximum 685,783,949,153,203,534,233,890, less than $2^{80}$ |
 | Version 6 quartic | 962 | 4 | 55,409 | Maximum $64\cdot3^{2^{28}}$ |
 
-The [314-variable decimal table](quartics/quartic-314-fully-expanded.txt) contains every coefficient in decimal and occupies 264,430 bytes. The [299-variable table](quartics/quartic-299-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$. See the [Version 14 guide](docs/manuscript-revisions/version14/GUIDE.md) for the construction, inventory and review scopes.
+The [314-variable decimal table](research/quartics/quartic-314-fully-expanded.txt) contains every coefficient in decimal and occupies 264,430 bytes. The [299-variable table](research/quartics/quartic-299-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$. See the [Version 14 guide](docs/manuscript-revisions/version14/GUIDE.md) for the construction, inventory and review scopes.
 
-The [411-variable decimal table](quartics/quartic-411-fully-expanded.txt) contains every coefficient in decimal and occupies 214,957 bytes. The [394-variable table](quartics/quartic-394-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$, not an extra variable. Both have content one. The ordinary companion adds sixteen constant-chain coordinates and one multiplication coordinate to keep its residuals quadratic. [Version 13 checks and reviews](docs/manuscript-revisions/version13/GUIDE.md) explain the construction and their separate scopes.
+The [411-variable decimal table](research/quartics/quartic-411-fully-expanded.txt) contains every coefficient in decimal and occupies 214,957 bytes. The [394-variable table](research/quartics/quartic-394-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$, not an extra variable. Both have content one. The ordinary companion adds sixteen constant-chain coordinates and one multiplication coordinate to keep its residuals quadratic. [Version 13 checks and reviews](docs/manuscript-revisions/version13/GUIDE.md) explain the construction and their separate scopes.
 
-The [514-variable table](quartics/quartic-514-fully-expanded.txt) contains every coefficient in decimal and occupies 690,922 bytes. The [498-variable table](quartics/quartic-498-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$, not an extra variable. [Version 12 checks and reviews](docs/manuscript-revisions/version12/README.md) cover the exact coefficient data and new mathematical transformations separately.
+The [514-variable table](research/quartics/quartic-514-fully-expanded.txt) contains every coefficient in decimal and occupies 690,922 bytes. The [498-variable table](research/quartics/quartic-498-symbolic-coefficients.json) uses the fixed integer $C=3^{2^{25}}$, not an extra variable. [Version 12 checks and reviews](docs/manuscript-revisions/version12/README.md) cover the exact coefficient data and new mathematical transformations separately.
 
-The [540-variable table](quartics/quartic-540-fully-expanded.txt) contains all coefficients in decimal and occupies 708,848 bytes. The [523-variable table](quartics/quartic-523-symbolic-coefficients.json) uses the fixed integer $S=3^{2^{26}}$, not an extra variable. [Reproduction and convention checks](docs/quartic-523-540/README.md) cover both.
+The [540-variable table](research/quartics/quartic-540-fully-expanded.txt) contains all coefficients in decimal and occupies 708,848 bytes. The [523-variable table](research/quartics/quartic-523-symbolic-coefficients.json) uses the fixed integer $S=3^{2^{26}}$, not an extra variable. [Reproduction and convention checks](docs/quartic-523-540/README.md) cover both.
 
-The [original construction](construction/README.md) is specified by an expression tree. The [Version 4 monomial table](quartics/quartic-4973/polynomial.expanded.txt) writes every coefficient as an ordinary integer. Its SHA-256 is `094f6a7ed17e7cc8d5d17a2f809127bbaffd0fe343cb2a32d18ac97e61279876`.
+The [original construction](research/construction/README.md) is specified by an expression tree. The [Version 4 monomial table](research/quartics/quartic-4973/polynomial.expanded.txt) writes every coefficient as an ordinary integer. Its SHA-256 is `094f6a7ed17e7cc8d5d17a2f809127bbaffd0fe343cb2a32d18ac97e61279876`.
 
-The [Version 6 table](quartics/quartic-962/polynomial.json) lists every monomial and specifies its integer coefficient using the fixed constant $S=3^{2^{27}}$. It has 55,401 coefficients independent of $S$, seven linear in $S$, and one equal to $64S^2$. Its SHA-256 is `6b798de7d00ac3c7d725ca0a69d39f1eac1ddb02fee2756cb6323770b952af32`. The large coefficients are not written out digit by digit. Version 9 provides a smaller complete decimal table, while retaining this older proof baseline.
+The [Version 6 table](research/quartics/quartic-962/polynomial.json) lists every monomial and specifies its integer coefficient using the fixed constant $S=3^{2^{27}}$. It has 55,401 coefficients independent of $S$, seven linear in $S$, and one equal to $64S^2$. Its SHA-256 is `6b798de7d00ac3c7d725ca0a69d39f1eac1ddb02fee2756cb6323770b952af32`. The large coefficients are not written out digit by digit. Version 9 provides a smaller complete decimal table, while retaining this older proof baseline.
 
 The earlier 962-variable polynomial builds on an independent reconstruction of the public [agentic improvements notes](https://github.com/JoseBrox/diophantine-z-q_improvements), followed by changes of coordinates, smaller arithmetic circuits, and 32 certified eliminations. It is not identified with the unavailable original 1,315-variable table. Its 919 quadratic residuals and their complete sum of squares are included. The manuscript also gives the notes' degree-four lower-bound argument over the rationals. Thus degree four is necessary for a single defining polynomial; the variable and monomial counts are not claimed minimal.
 
 ## Verification scope
 
-For the conditional Lean formalization, contribution targets and CI checks, see
-the [Lean contribution guide](docs/lean-contributions.md). The root kernel project
+For the Lean proof, its scope and its checks, see [Formal proof in Lean](#formal-proof-in-lean)
+and the [Lean contribution guide](docs/lean-contributions.md). The Lean proof
 and the manuscript's explicit quartic have distinct proof status.
 
 The [Version 23 checker](research/version23/construction/check.py) parses the displayed residuals, reconstructs their field equations, expands their squares and verifies the decimal expression and endpoint inequalities. [Its report](research/version23/FINITE-CHECKS.json) covers finite identities and regression cases. The arithmetic characterization requires the proof in the manuscript.
@@ -189,7 +204,7 @@ Historical inventories retain their original source-version qualifications, incl
 
 The [Version 4 inventory](docs/quartic-4973/README.md) and the [earlier 82-record inventory](docs/theorem-application-audit/README.md) retain their own frozen scopes. Structural inventory checks detect stale or mismatched records; they are not proofs of mathematical theorems.
 
-The [root Lean project](docs/lean-contributions.md) and [earlier helper library](lean/README.md) have separate targets. Neither certifies this 138-variable polynomial. The manuscript and its AI-assisted reviews remain distinct from independent human peer review.
+The [Lean proof](#formal-proof-in-lean) does not formalize the explicit quartics: it does not certify this 138-variable polynomial, and the frozen target remains unproved. The manuscript and its AI-assisted reviews remain distinct from independent human peer review.
 
 ## Earlier work and provenance
 

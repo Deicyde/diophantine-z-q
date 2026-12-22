@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, json, os, shutil, subprocess, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / 'quartics/quartic-523-540'
+PACKAGE = ROOT / 'research/quartics/quartic-523-540'
 
 def snapshot():
     return {p.relative_to(PACKAGE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -45,7 +45,7 @@ def main():
         raw=json.loads((PACKAGE/'final523_540'/rel/'polynomial/polynomial.json').read_bytes())
         terms=raw['terms']
         actual={}
-        for line in (ROOT/f'quartics/quartic-{count}-{kind}.txt').read_text().splitlines():
+        for line in (ROOT/f'research/quartics/quartic-{count}-{kind}.txt').read_text().splitlines():
             if not line or line.startswith('#'): continue
             tokens=line.split(); c=tokens[0]; sp=0
             if '*S' in c:
@@ -55,7 +55,7 @@ def main():
             actual[key]=int(c)
         expected={(t.get('sPower',0),tuple(t['monomial'])):int(t['coefficient']) for t in terms}
         if actual!=expected: raise ValueError('Text coefficient download does not match '+str(count))
-    if (ROOT/'quartics/quartic-523-symbolic-coefficients.json').read_bytes() != (
+    if (ROOT/'research/quartics/quartic-523-symbolic-coefficients.json').read_bytes() != (
         PACKAGE/'final523_540/symbolic523/polynomial/polynomial.json').read_bytes():
         raise ValueError('Symbolic JSON download differs')
     report={'status':'PASS','source_rebuilt':True,'final_verifier_runs_per_package':2,

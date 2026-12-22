@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--historical-polynomial", type=Path,
                         help="Optional original ordinary-integer-definition.json from the handoff")
     args = parser.parse_args()
-    source = Path(__file__).resolve().parents[1] / "construction"
+    source = Path(__file__).resolve().parents[1] / "research" / "construction"
     manifest = json.loads((source / "SOURCE_MANIFEST.json").read_text(encoding="utf-8"))
     for row in manifest["files"]:
         path = source / row["file"]
@@ -87,7 +87,7 @@ def main():
         "historical_provenance_normalization_checked": historical_checked,
         "polynomial_sha256": manifest["polynomial_sha256"],
         "arithmetic_theorem_proved": False,
-        "scope": "Exact regeneration, structural audit, syntactic bounds, and finite arithmetic cases. See construction/README.md for exclusions.",
+        "scope": "Exact regeneration, structural audit, syntactic bounds, and finite arithmetic cases. See research/construction/README.md for exclusions.",
         "checks": records,
     }
     if args.report:

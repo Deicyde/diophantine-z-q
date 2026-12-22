@@ -1,7 +1,8 @@
 """Use the original integrity checker with a cross-platform path bootstrap.
 
 The original wrapper and all frozen packet bytes remain unchanged. Only its
-single expected child-process command is adapted; no verification is skipped.
+single expected child-process command is adapted, and its packet and download
+paths follow quartics/ to research/quartics/; no verification is skipped.
 """
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,8 +12,21 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKET = ROOT / 'quartics/quartic-394-411'
+PACKET = ROOT / 'research/quartics/quartic-394-411'
 ORIGINAL_SHA256 = 'faa43aab6431a9cb7ae14f92a47f649c494825ea5f3d56e798d73ad41e59ebd0'
+
+
+class RelocatedRoot(type(ROOT)):
+    """The repository root as the original checker addresses it.
+
+    The original reads the downloads under quartics/, which now lies under
+    research/; every other path below the root is unchanged.
+    """
+
+    def __truediv__(self, key):
+        if key == 'quartics':
+            return Path(self) / 'research' / 'quartics'
+        return Path(self) / key
 
 
 def portable_run(command, **kwargs):
@@ -34,6 +48,7 @@ def main():
     spec.loader.exec_module(original)
     old_process_module = original.subprocess
     original.subprocess = SimpleNamespace(run=portable_run)
+    original.ROOT, original.PACKET = RelocatedRoot(ROOT), PACKET
     try:
         original.main()
     finally:

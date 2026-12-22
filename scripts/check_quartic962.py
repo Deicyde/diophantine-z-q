@@ -1,7 +1,7 @@
 """Validate and reproduce the frozen 962-variable quartic without modifying it.
 
 Use Python 3.10+ and Node.js 18+, with only their standard libraries.
-After integration in scripts/, the package defaults to quartics/quartic-962/.
+After integration in scripts/, the package defaults to research/quartics/quartic-962/.
 """
 from pathlib import Path, PurePosixPath
 import argparse
@@ -209,7 +209,7 @@ def reproduce(package, output, node):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--package',type=Path,default=HERE.parent/'quartics/quartic-962')
+    parser.add_argument('--package',type=Path,default=HERE.parent/'research/quartics/quartic-962')
     parser.add_argument('--out',type=Path)
     parser.add_argument('--node',default=shutil.which('node'))
     args=parser.parse_args()
