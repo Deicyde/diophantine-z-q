@@ -139,6 +139,12 @@ merge decision. Git entry modes are read at the pinned revision; links,
 submodules, missing entries and incomplete trees do not qualify. A refusal identifies its reason and allows a collaborator to
 request review explicitly.
 
+The mechanical stage also refuses any change under `qualitative/`, on either
+side of a rename, with the reason `lean_owner_evidence`. No hosted job can
+build that project, so an unattended request has no evidence to offer. The
+refusal comes before any allowance is reserved and before the triage call. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
+
 For Lean, at most three changed modules qualify. The whole changed source is
 read, not only added lines. Kernel/elaboration options beyond `autoImplicit
 false`, unsafe or external code, macros, elaborators, initialization, instances,
@@ -1378,9 +1384,18 @@ file in the pull request gets that profile's ordinary review. The Lean profile
 and its kernel workflow are unchanged.
 
 Without a valid record for the head's build inputs the gate calls no model.
-The check reads "Lean review awaits owner-attested build evidence for this
-head" and gives the reason. An admin's override of reviewer findings needs the
-record too. It cannot stand in for the build attestation.
+There are two places where it stops:
+
+1. **Unattended admission.** The mechanical screen refuses an outside
+   contributor's pull request in this lane with the reason
+   `lean_owner_evidence`. It reserves no allowance and makes no triage call.
+   Such a pull request gets no unattended review at all. The route is an
+   admin's record first, then a collaborator's `/protocol-b review`.
+2. **The review itself.** The check reads "Lean review awaits owner-attested
+   build evidence for this head" and gives the reason. No reviewer is called.
+
+An admin's override of reviewer findings needs the record too. It cannot stand
+in for the build attestation.
 
 ### The command
 

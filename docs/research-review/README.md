@@ -31,7 +31,9 @@ PR, after acceptance and all required checks, without another merge command.
 **PRs that change `qualitative/`.** No hosted job can build that Lean project.
 Before a review can start, a repository admin posts a record of a local build
 and an independent kernel check with `/protocol-b lean-evidence`. The gate
-calls no model without a valid record for the head's build inputs. See
+calls no model without a valid record for the head's build inputs. An outside
+contributor's pull request there gets no unattended review. After the record,
+a collaborator requests the review with `/protocol-b review`. See
 [Owner-attested Lean evidence](protocol-b-setup.md#owner-attested-lean-evidence)
 and the [registered targets](lean-targets/README.md).
 

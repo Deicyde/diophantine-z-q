@@ -11,6 +11,9 @@ import unittest
 from unittest.mock import Mock, patch
 
 from test_gate import gate, FakeGH, FakeApp, HEAD, BASE, changed, comment, envelope, report, report_comment, run_pipeline, workflow
+import test_outside_runtime as outside_runtime
+from test_outside_admission import candidate, response
+from test_outside_screen import NOW, file as outside_file, pr as outside_pr
 
 ROOT = Path(__file__).resolve().parents[2]
 TREE_HEAD, TREE_BUILT, BUILT = '1' * 40, '2' * 40, 'e' * 40
@@ -492,6 +495,63 @@ class Evidence(unittest.TestCase):
         self.assertTrue((ROOT / gate.OWNER_LEAN_INPUT_LIST).is_file())
         for path in gate.OWNER_LEAN_PIN_FILES.values():
             self.assertTrue((ROOT / path).is_file())
+
+
+class OutsideAdmission(unittest.TestCase):
+    """An unattended request has no evidence to offer, so it stops before a reservation or a triage call."""
+
+    @staticmethod
+    def touching():
+        moved = outside_file('docs/notes/Old.lean')
+        moved.update(status='renamed', previous_filename='qualitative/proof/Old.lean')
+        return {'a document that the binding leaves out': outside_file('qualitative/README.md'),
+                'a proof module': outside_file('qualitative/proof/HeightBound.lean', 'theorem t : True := trivial',
+                                               'theorem t : True := by trivial'),
+                'a rename out of the root': moved}
+
+    def test_the_mechanical_screen_stops_the_lane(self):
+        for name, item in self.touching().items():
+            with self.subTest(name):
+                result = gate.outside_screen(outside_pr(), [item], True, [], NOW)
+                self.assertEqual((result['allowed'], result['reason']), (False, 'lean_owner_evidence'))
+                self.assertIn('/protocol-b lean-evidence', result['detail'])
+                self.assertIn("a collaborator's /protocol-b review", result['detail'])
+        self.assertTrue(gate.outside_screen(outside_pr(), [outside_file()], True, [], NOW)['allowed'])
+        # A protected file under the root keeps the reason it already had.
+        result = gate.outside_screen(outside_pr(), [outside_file('qualitative/lean-toolchain')], True, [], NOW)
+        self.assertEqual(result['reason'], 'protected_path')
+
+    def test_no_slot_is_reserved_and_no_triage_model_is_called(self):
+        for name, item in self.touching().items():
+            with self.subTest(name):
+                reserve, update, provider, refresh = Mock(), Mock(), Mock(), Mock()
+                result = gate.outside_admit(candidate(), [item], True, [], NOW, [], reserve=reserve, update=update,
+                                            provider=provider, refresh=refresh)
+                self.assertEqual((result['stage'], result['full_review'], result['screen']['reason']),
+                                 ('mechanical', False, 'lean_owner_evidence'))
+                for callback in (reserve, update, provider, refresh):
+                    callback.assert_not_called()
+        # Control: an unrelated small documentation change still reserves one slot and makes one triage call.
+        pr = candidate()
+        reserve, update = Mock(return_value={'check': 201}), Mock()
+        provider, refresh = Mock(return_value=response()), Mock(return_value=(copy.deepcopy(pr), True, True))
+        result = gate.outside_admit(pr, [outside_file()], True, [], NOW, [], reserve=reserve, update=update,
+                                    provider=provider, refresh=refresh)
+        self.assertTrue(result['full_review'])
+        self.assertEqual((reserve.call_count, provider.call_count), (1, 1))
+
+    def test_the_real_entry_point_spends_nothing_and_says_why(self):
+        harness = outside_runtime.Runtime('test_actual_admission_entry_point_spends_only_after_all_screens')
+        for name, item in self.touching().items():
+            with self.subTest(name), patch.object(gate, 'outside_reservations') as history:
+                result, provider_calls, _ = harness.admission(files=[item])
+                self.assertEqual((provider_calls, result['full_review'], result['screen']['reason']),
+                                 (0, False, 'lean_owner_evidence'))
+                final = harness.write_calls[-1].args[3]['output']
+                self.assertIn('Unattended review not admitted', final['summary'])
+                self.assertIn('/protocol-b lean-evidence', json.loads(final['text'])['screen']['detail'])
+        result, provider_calls, _ = harness.admission()
+        self.assertEqual((provider_calls, result['full_review']), (1, True))
 
 
 class Lane(unittest.TestCase):

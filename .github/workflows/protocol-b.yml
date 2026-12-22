@@ -512,6 +512,11 @@ jobs:
               protected = sorted(path for path in outside_paths(files) if outside_protected(path))
               if protected:
                   return refuse('protected_path', ', '.join(protected))
+              # No hosted job can build this Lean project, so an unattended request has
+              # no evidence to offer. Stop before any reservation or triage call.
+              if owner_lean_touched(files):
+                  return refuse('lean_owner_evidence', 'A change under qualitative/ needs a repository admin\'s '
+                                '/protocol-b lean-evidence record, then a collaborator\'s /protocol-b review')
               if not outside_complete_diff(files, pr['changed_files']):
                   return refuse('incomplete_diff', 'A complete textual diff is required for unattended review')
               if len(files) > OUTSIDE_LIMITS['files'] or sum(f['additions']+f['deletions'] for f in files) > OUTSIDE_LIMITS['changed_lines']:
