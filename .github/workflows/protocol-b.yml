@@ -1784,7 +1784,7 @@ jobs:
               'identifies the fetched '
               'library by its commit and by the hash of an inventory of its files. The owner accepts '
               'it as pinned and unreviewed, and the summary discloses that. Say which pinned sources '
-              'you inspected. An uninspected pinned source that the record covers is neither a blocking '
+              'you inspected. An uninspected source of the pinned fetched library is neither a blocking '
               'finding nor unread required scope. Outside the required scope: the source of pinned '
               'fetched libraries, and nothing else. The record attests an '
               'offline unprivileged build on a staged tree that held exactly the bound files, and a '

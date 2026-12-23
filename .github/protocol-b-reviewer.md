@@ -393,8 +393,8 @@ nothing else. The record identifies that library by its commit and by the
 hash of an inventory of its files. The owner accepts it as pinned and
 unreviewed, and the summary discloses that. Do not set `scope_complete` to
 false and do not list it in `not_reviewed` for that reason alone. An
-uninspected pinned source that the record covers is neither a blocking finding
-nor unread required scope.
+uninspected source of that library is neither a blocking finding nor unread
+required scope.
 
 `lean_owner_evidence` has no `reduced_scope` and no `exact_sources`. An
 earlier version of this lane left the proof bodies of some modules and some
