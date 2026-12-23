@@ -1,25 +1,27 @@
-import Hilbert10.Solution
+import solution
 
 /-!
 # Declaration closure of the bounded headline
 
 Run from the repository root with `lake env lean scripts/lean/Extract.lean`.
-`Hilbert10.Solution`, which imports `solution`, is the only import. Follow types,
+`solution` is the only import. Follow types,
 proof terms, definition and opaque bodies, and the inductive links of the bridge's
 original ProofCheck. IDs are assigned in breadth-first order, starting at zero.
 These are direct declaration references, not all declarations in the imported modules.
 
-It first checks the type of each of the four comparator theorems, and of the
-negative answer to Hilbert's tenth problem over `ℤ`, and that each depends only
-on Lean's three standard axioms.
+It first checks the type of each of the three comparator theorems, of the reduction
+of Hilbert's tenth problem from `ℤ` to `ℚ` and of its negative answer over `ℤ`,
+and that each depends only on Lean's three standard axioms.
 -/
 
 open Lean
 
 example : ZInQ.Bounds.target := ZInQ.DegreeBound.headline_bounded
 
--- The unconditional theorem is the conclusion of the conditional one.
+-- The theorem over `ℚ` is the conclusion of the reduction from `ℤ`.
 example : ZInQ.Hilbert10.Hilbert10Q := ZInQ.Hilbert10.rationals_undecidable
+
+example : ZInQ.Mazur.target := ZInQ.Mazur.conjecture_false
 
 example : ¬ ComputablePred ZInQ.Hilbert10.IntCodeSolvable := ZInQ.Hilbert10.integers_undecidable
 
@@ -88,11 +90,12 @@ run_cmd liftTermElabM do
   let env ← getEnv
   let some (.thmInfo decl) := env.find? root | throwError "Missing theorem"
   let allowed := [``propext, ``Classical.choice, ``Quot.sound]
-  -- The reference statement, as `comparator/Hilbert10/Challenge.lean` writes it.
+  -- The statements as `comparator/Mazur.lean` and `comparator/Hilbert10Q.lean` write them.
+  let mazur ← instantiateMVars (← elabType (← `(¬ ZInQ.Mazur.MazurConjecture)))
   let undecidable ← instantiateMVars
     (← elabType (← `(¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable)))
   for (name, type) in [(root, Lean.mkConst ``ZInQ.Bounds.target),
-      (``ZInQ.Mazur.conjecture_false, Lean.mkConst ``ZInQ.Mazur.target),
+      (``ZInQ.Mazur.conjecture_false, mazur),
       (``ZInQ.Hilbert10.rationals_of_integers, Lean.mkConst ``ZInQ.Hilbert10.target),
       (``ZInQ.Hilbert10.integers_undecidable, Lean.mkConst ``ZInQ.Hilbert10.Hilbert10Z),
       (``ZInQ.Hilbert10.rationals_undecidable, undecidable)] do

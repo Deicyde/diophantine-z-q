@@ -1,4 +1,4 @@
-import Mazur
+import SolutionDefinitions.Mazur
 import ZInQKernel.Target
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Connected.TotallyDisconnected

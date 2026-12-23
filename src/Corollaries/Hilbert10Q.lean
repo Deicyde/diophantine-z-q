@@ -1,4 +1,4 @@
-import Hilbert10Q
+import SolutionDefinitions.Hilbert10Q
 import ZInQKernel.Target
 import ZInQKernel.Contrib.H10Reduction
 

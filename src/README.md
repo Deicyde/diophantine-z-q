@@ -1,15 +1,18 @@
 # The Lean proof
 
-This folder holds the proof of the four statements in [comparator/](../comparator/). Each statement file
-imports only Mathlib; [solution.lean](../comparator/solution.lean) proves the first three from the modules here,
-and [Hilbert10/Solution.lean](../comparator/Hilbert10/Solution.lean) the fourth.
+This folder holds the proof of the three theorems that the challenge files of
+[comparator/](../comparator/README.md) leave open. Each challenge imports only Mathlib and ends in a `sorry`;
+[solution.lean](../comparator/solution.lean) proves the three theorems from the modules here, without importing
+the challenges.
 
-| Statement | Challenge | Solution |
+| Statement | Challenge | Theorem, in the challenge and in the solution |
 | --- | --- | --- |
-| One integer polynomial defines ℤ in ℚ, with explicit bounds on its variables, degree and coefficients | `ZInQ.Bounds.target` | `ZInQ.DegreeBound.headline_bounded` |
-| Mazur's conjecture on the topology of rational points is false | `ZInQ.Mazur.target` | `ZInQ.Mazur.conjecture_false` |
-| Hilbert's tenth problem over ℚ has a negative answer if it has one over ℤ | `ZInQ.Hilbert10.target` | `ZInQ.Hilbert10.rationals_of_integers` |
-| Hilbert's tenth problem over ℚ has a negative answer | `ZInQ.Hilbert10.rationals_undecidable` in the [reference statement](../comparator/Hilbert10/Challenge.lean) | `ZInQ.Hilbert10.rationals_undecidable` |
+| One integer polynomial defines ℤ in ℚ, with explicit bounds on its variables, degree and coefficients | [challenge.lean](../comparator/challenge.lean) | `ZInQ.DegreeBound.headline_bounded` |
+| Mazur's conjecture on the topology of rational points is false | [Mazur.lean](../comparator/Mazur.lean) | `ZInQ.Mazur.conjecture_false` |
+| Hilbert's tenth problem over ℚ has a negative answer | [Hilbert10Q.lean](../comparator/Hilbert10Q.lean) | `ZInQ.Hilbert10.rationals_undecidable` |
+
+The solution also proves `ZInQ.Hilbert10.rationals_of_integers`, that a negative answer over ℤ gives one over
+ℚ, and uses `ZInQ.Hilbert10.integers_undecidable`, the negative answer over ℤ.
 
 Each depends only on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`. The
 [Linux run](../scripts/lean/results.txt) records the build and the checks.
@@ -97,8 +100,8 @@ header of `ZInQKernel/Contrib/H10Reduction.lean` names `ThirdParty/H10Reduction.
 [licences/H10Reduction/LICENSE](licences/H10Reduction/LICENSE).
 
 [scripts/lean/check_source.py](../scripts/lean/check_source.py) checks that every module here is in the import
-closure of `Hilbert10.Solution`, which imports `solution`, and that the challenge files and the reference
-statement import only Mathlib; with `--recorded` it compares every source with
+closure of `solution`, that the challenge files import only Mathlib, and that no module of the solution
+imports a challenge; with `--recorded` it compares every source with
 [inputs.sha256](../scripts/lean/inputs.sha256).
 
 ## Licences and credits

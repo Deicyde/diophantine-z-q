@@ -8,25 +8,25 @@ incidentally to a proof.
 
 ## Current mathematical scope
 
-| Statement | Challenge | Solution |
+| Statement | Challenge | Theorem, in the challenge and in the solution |
 |---|---|---|
-| One integer polynomial defines `ℤ` in `ℚ` with at most 292,890,231,498 variables, degree at most `D` and coefficients at most `2^D` | `ZInQ.Bounds.target` in `comparator/challenge.lean` | `ZInQ.DegreeBound.headline_bounded` |
-| Mazur's conjecture on the topology of rational points is false | `ZInQ.Mazur.target` in `comparator/Mazur.lean` | `ZInQ.Mazur.conjecture_false` |
-| Hilbert's tenth problem over `ℚ` has a negative answer if it has one over `ℤ` | `ZInQ.Hilbert10.target` in `comparator/Hilbert10Q.lean` | `ZInQ.Hilbert10.rationals_of_integers` |
-| Hilbert's tenth problem over `ℚ` has a negative answer | `ZInQ.Hilbert10.rationals_undecidable` in `comparator/Hilbert10/Challenge.lean` | `ZInQ.Hilbert10.rationals_undecidable` |
+| One integer polynomial defines `ℤ` in `ℚ` with at most 292,890,231,498 variables, degree at most `D` and coefficients at most `2^D` | `comparator/challenge.lean` | `ZInQ.DegreeBound.headline_bounded`, of type `ZInQ.Bounds.target` |
+| Mazur's conjecture on the topology of rational points is false | `comparator/Mazur.lean` | `ZInQ.Mazur.conjecture_false` |
+| Hilbert's tenth problem over `ℚ` has a negative answer | `comparator/Hilbert10Q.lean` | `ZInQ.Hilbert10.rationals_undecidable` |
 
-Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. The first three challenge files import only Mathlib and
-contain definitions only; `comparator/solution.lean` proves all three. The negative answer over `ℤ`, the
-theorem of Davis, Putnam, Robinson and Matiyasevich, is a hypothesis of the third statement.
+Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. Each challenge file imports only Mathlib, states the
+definitions that its statement needs and ends with its theorem, proved by `sorry`: the layout of Lean's
+Comparator. `comparator/solution.lean` proves the three theorems under the same names and does not import the
+challenges. It takes its definitions from `comparator/SolutionDefinitions/`, which repeats the definitions of
+each challenge word for word. The two files under `comparator/ExpectedFailures/` are solutions that the checker
+must reject.
 
-The fourth statement has no hypothesis. `comparator/Hilbert10/Challenge.lean` is its reference statement: it
-imports only Mathlib, repeats the definitions of `comparator/Hilbert10Q.lean` that the statement needs, and
-ends with the theorem, proved by `sorry`. `comparator/Hilbert10/Solution.lean` proves the theorem and does not
-import the reference. Its proof combines the third theorem with `ZInQ.Hilbert10.integers_undecidable`
-(`src/Corollaries/Hilbert10Z.lean`), which rests on `Hilbert10.not_computablePred_intSolvable` of
+No statement has a hypothesis. The solution proves the third theorem from
+`ZInQ.Hilbert10.rationals_of_integers`, that a negative answer over `ℤ` gives one over `ℚ`, and from
+`ZInQ.Hilbert10.integers_undecidable` (`src/Corollaries/Hilbert10Z.lean`), the theorem of Davis, Putnam,
+Robinson and Matiyasevich, which rests on `Hilbert10.not_computablePred_intSolvable` of
 [cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10), ported in
-`src/ZInQKernel/Contrib/Hilbert10/`. The two files under `comparator/Hilbert10/ExpectedFailures/` are solutions
-that the checker must reject.
+`src/ZInQKernel/Contrib/Hilbert10/`.
 
 This does not formalize the manuscript's explicit quartics. The frozen target,
 `docs/frozen-target/BoundedIntegerPolynomial.lean` (292,890,231,905 variables, degree below `2↑↑7`,
@@ -37,11 +37,11 @@ premises and the accepted helper snapshot `lean/` were removed from the tree and
 ## Submit a focused proof
 
 Put new modules in `src/` with imports of the specific declarations they use, and import them from
-`comparator/solution.lean`, from `comparator/Hilbert10/Solution.lean` or from a module one of them imports:
-`scripts/lean/check_source.py` rejects modules outside the import closure of `Hilbert10.Solution`, which
-imports `solution`. A change to a challenge file or to the reference statement in `comparator/` changes a
-statement. Keep it separate and explain why it is needed. The reference statement must keep its definitions
-identical to those of `comparator/Hilbert10Q.lean`; the same script checks this.
+`comparator/solution.lean` or from a module it imports: `scripts/lean/check_source.py` rejects modules outside
+the import closure of `solution`, and any module of the solution that imports a challenge. A change to a
+challenge file in `comparator/` changes a statement. Keep it separate and explain why it is needed. A challenge
+and its copy in `comparator/SolutionDefinitions/` must keep the same imports and the same text for each
+definition; the same script checks this.
 
 ## Build and check
 
@@ -56,8 +56,8 @@ export CON_LECHE="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.0 elan which con-leche
 NEGATIVE=1 scripts/lean/verify.sh
 ```
 
-`verify.sh` runs the statement tests, then checks the four theorems with con-leche in verified mode, alone,
-against requests built from the challenges and against the reference statement, and compares the dependency
+`verify.sh` compiles the three challenges and runs the statement tests, then checks the solution with con-leche
+in verified mode, alone and with `--compare` against each challenge, and compares the dependency
 graph of the bounded theorem with `scripts/lean/graph.sha256`. A pull request that changes Lean sources records its run in
 `scripts/lean/results.txt` and updates `scripts/lean/inputs.sha256` (and `scripts/lean/scripts.sha256` when
 a script changes).

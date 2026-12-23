@@ -1,6 +1,6 @@
 name = "z_in_q_bridge"
 version = "0.1.0"
-defaultTargets = ["solution", "Hilbert10"]
+defaultTargets = ["solution"]
 # Use openai/math's patched dependencies in the location its lakefile requires.
 packagesDir = "openai-math/lean/.lake/packages"
 
@@ -41,20 +41,17 @@ name = "Corollaries"
 srcDir = "src"
 globs = ["Corollaries.+"]
 
-# The three challenges import only Mathlib. The solution imports them.
-[[lean_lib]]
-name = "challenge"
-srcDir = "comparator"
-roots = ["challenge", "Mazur", "Hilbert10Q"]
+# The three challenge files of comparator/ (challenge.lean, Mazur.lean, Hilbert10Q.lean) import only Mathlib
+# and each ends in a theorem whose proof is a `sorry`. They are not Lake targets, and neither are the
+# expected failures: scripts/lean/verify.sh compiles them apart from the project.
 
+# The definitions of the three challenges, repeated for the solution.
+[[lean_lib]]
+name = "SolutionDefinitions"
+srcDir = "comparator"
+globs = ["SolutionDefinitions.+"]
+
+# The proofs of the three theorems that the challenges leave open.
 [[lean_lib]]
 name = "solution"
 srcDir = "comparator"
-
-# Hilbert's tenth problem over ℚ with no hypothesis: the solution of the reference statement
-# comparator/Hilbert10/Challenge.lean. The reference ends in a `sorry` and is not a Lake target;
-# scripts/lean/verify.sh compiles it apart from the project.
-[[lean_lib]]
-name = "Hilbert10"
-srcDir = "comparator"
-roots = ["Hilbert10.Solution"]

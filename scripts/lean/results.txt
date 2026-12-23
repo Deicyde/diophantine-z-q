@@ -2,11 +2,12 @@ Linux verification of the Lean proof in comparator/ and src/
 ============================================================
 
 Theorems             ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target
-                     ZInQ.Mazur.conjecture_false : ZInQ.Mazur.target
-                     ZInQ.Hilbert10.rationals_of_integers : ZInQ.Hilbert10.target
+                       (challenge comparator/challenge.lean)
+                     ZInQ.Mazur.conjecture_false : ¬ ZInQ.Mazur.MazurConjecture
+                       (challenge comparator/Mazur.lean)
                      ZInQ.Hilbert10.rationals_undecidable :
                        ¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable
-                       (reference statement comparator/Hilbert10/Challenge.lean)
+                       (challenge comparator/Hilbert10Q.lean)
 Sources              the 1,373 modules of Deicyde/diophantine-z-q at
                      abbf6066d340594257f5ceca0844a57f58a83610, byte for byte,
                      plus src/ZInQKernel/Contrib/H10Reduction.lean, src/Corollaries/
@@ -18,67 +19,66 @@ Mathlib              d13f23b723b8a846827a245b89c10fc7d3f11612
 Checker              con-leche from Lean 4.37.0, verified mode
                      (sha256 4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06)
 
-The 1,437 project modules were built in a fresh clone with prebuilt
-openai/math and Mathlib dependencies (LEAN_NUM_THREADS=48), in two runs of
-`lake build`: the first was stopped early, the second completed with no error
-and no `sorry`. ./scripts/lean/verify.sh (JOBS=16, PARALLEL=1, NEGATIVE=1) then
-ran `lake build` again, which compiled nothing, and the checks below.
+The 1,436 project modules were built in a fresh tree with prebuilt openai/math
+and Mathlib dependencies and no network (LEAN_NUM_THREADS=48). `lake build`
+completed with no error and no `sorry`. ./scripts/lean/verify.sh (JOBS=16,
+PARALLEL=1, NEGATIVE=1) then ran `lake build` again, which compiled nothing,
+and the checks below.
 
-The solution-only check ran on Hilbert10.Solution, which imports solution,
-with all four theorems. The first comparison is the one of the earlier runs:
-the three definition-only challenges against solution. The second compares
-the reference statement, compiled as the module Challenge with only the
-dependencies on its path, against Hilbert10.Solution. Its only message on
-compilation was the warning for the proof it leaves open.
+Each challenge file states one theorem and leaves its proof open. verify.sh
+compiled each as a module of its own name with only the dependencies on its
+path; the only message of each was the warning for the open proof. The checker
+then ran four times: on solution alone, with the three theorems, and once with
+--compare for each challenge against solution, reading the challenge and its
+imports from the trusted search path (the compiled challenges, the
+dependencies and Lean's own library). Each comparison reports the one open
+theorem of its challenge as justified by the solution.
 
-scripts/lean/graph.sha256 was recorded from an extraction of the same proof,
-and the extraction in this run matched it. The tables of declarations and
-dependency edges of the bounded theorem are byte for byte those recorded
-before the fourth theorem was added (500,640 declarations); imports.txt and
-modules.tsv list the larger import set, 57 modules more. The export comparison
-has not been run.
+scripts/lean/graph.sha256 was recorded from an extraction of the same build,
+and the extraction in this run matched it. The bounded theorem has the 500,640
+reachable declarations and the dependency edges of the earlier runs
+(dependencies.tsv is byte for byte the same). declarations.tsv, imports.txt and
+modules.tsv changed with the module names: the definitions of the statements
+are now in SolutionDefinitions/, and the solution is one module. The export
+comparison has not been run.
 
-The negative checks supplied, under each of the first three names, a theorem
-of type True, and for the reference statement three solutions: the reference
-itself, whose proof is open; a theorem of type True under its name; and a
-proof of the same words after RatCodeSolvable was redefined. The checker
-turned down all six.
+The negative checks gave the checker three wrong solutions of each challenge:
+the challenge itself, whose proof is open; a theorem of type True under the
+theorem's name; and a proof of the same words after one definition of the
+statement was changed. The checker turned down all nine.
 
 Selected output (UTC)
 ---------------------
-Build completed successfully (26527 jobs).
+Building 2026-12-23T02:49:27Z
+Build completed successfully (26525 jobs).
 'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Mazur.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.rationals_of_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.intCodeSolvable_manyOneEquiv_intSolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.integers_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.rationals_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verifying 2026-12-22T01:18:57Z
-All 1,432 src/ modules and the 5 comparator modules are in the import closure of Hilbert10.Solution; the reference statement is outside it.
-Checked the challenge statements, all three zero-limit cases and two sample equations.
-comparator/Hilbert10/Challenge.lean:55:8: warning: declaration uses `sorry`
-Checked the reference statement of ZInQ.Hilbert10.rationals_undecidable.
+Built 2026-12-23T02:57:14Z
+Verifying 2026-12-23T03:00:48Z
+All 1,432 src/ modules and the 4 comparator modules are in the import closure of solution; the three challenge files are outside it.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+comparator/challenge.lean:55:8: warning: declaration uses `sorry`
+comparator/Mazur.lean:50:8: warning: declaration uses `sorry`
+comparator/Hilbert10Q.lean:55:8: warning: declaration uses `sorry`
+Checked the three challenge statements, all three zero-limit cases and the sample equations.
 ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target depends on [propext, Classical.choice, Quot.sound]
-ZInQ.Mazur.conjecture_false : ZInQ.Mazur.target depends on [propext, Classical.choice, Quot.sound]
+ZInQ.Mazur.conjecture_false : ¬ZInQ.Mazur.MazurConjecture depends on [propext, Classical.choice, Quot.sound]
 ZInQ.Hilbert10.rationals_of_integers : ZInQ.Hilbert10.target depends on [propext, Classical.choice, Quot.sound]
 ZInQ.Hilbert10.integers_undecidable : ZInQ.Hilbert10.Hilbert10Z depends on [propext, Classical.choice, Quot.sound]
 ZInQ.Hilbert10.rationals_undecidable : ¬ComputablePred ZInQ.Hilbert10.RatCodeSolvable depends on [propext,
  Classical.choice,
  Quot.sound]
 ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target has 500640 reachable constants
-con-leche: accepted 490155 declarations (--verified)
-con-leche: accepted 10111 declarations, 3 axioms justified by the solution solution (487666 declarations accepted) (--verified)
-con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
-con-leche: theorem ZInQ.Mazur.conjecture_false justified by the solution
-con-leche: theorem ZInQ.Hilbert10.rationals_of_integers justified by the solution
-con-leche: accepted 6393 declarations, 1 axioms justified by the solution Hilbert10.Solution (485984 declarations accepted) (--verified)
-con-leche: theorem ZInQ.Hilbert10.rationals_undecidable justified by the solution
 Theorem: ZInQ.DegreeBound.headline_bounded
 Reachable constants: 500,640
 Distinct direct dependency edges: 22,489,892
-Modules in the solution environment: 28,848
+Modules in the solution environment: 28,847
 Modules containing reachable constants: 19,557
-Project modules in the import closure: 1,437
+Project modules in the import closure: 1,436
 Project modules containing reachable constants: 666
 Reachable constants from project sources: 18,248
 Axioms: Classical.choice, Quot.sound, propext
@@ -90,13 +90,23 @@ opaque: 118
 quotient: 4
 recursor: 1,464
 theorem: 386,728
-Every ID is reachable. The challenge, size estimates and root-number proof are present.
+Every ID is reachable. The statement, size estimates and root-number proof are present.
 No forbidden dependency, including sorryAx or the Cassels–Tate assumptions, occurs.
-con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified)
-con-leche: invalid: axiom ZInQ.Mazur.conjecture_false is not justified by the solution: the solution's ZInQ.Mazur.conjecture_false has another type [at axiom ZInQ.Mazur.conjecture_false, fold position 9683] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_of_integers is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_of_integers has another type [at axiom ZInQ.Hilbert10.rationals_of_integers, fold position 6533] (--verified)
-con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Hilbert10.rationals_undecidable [at theorem ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_undecidable has another type [at axiom ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: its type reads ZInQ.Hilbert10.RatCodeSolvable, which the solution does not declare alike [at axiom ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-Verified 2026-12-22T01:28:53Z
-082bc8d279e2c3486841df653a14b059336cbc15e79268ee9a5ebda6ebbc1df4  scripts/lean/inputs.sha256
+con-leche: accepted 6393 declarations, 1 axioms justified by the solution solution (485984 declarations accepted) (--verified)
+con-leche: theorem ZInQ.Hilbert10.rationals_undecidable justified by the solution
+con-leche: accepted 9682 declarations, 1 axioms justified by the solution solution (483195 declarations accepted) (--verified)
+con-leche: theorem ZInQ.Mazur.conjecture_false justified by the solution
+con-leche: accepted 490155 declarations (--verified)
+con-leche: accepted 2926 declarations, 1 axioms justified by the solution solution (487084 declarations accepted) (--verified)
+con-leche: theorem ZInQ.DegreeBound.headline_bounded justified by the solution
+con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.DegreeBound.headline_bounded [at theorem ZInQ.DegreeBound.headline_bounded, fold position 2926] (--veri
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_boun
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: its type reads ZInQ.BoundedHeadline, which the solution does not declare alike [at axiom ZInQ.DegreeBound.
+con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Mazur.conjecture_false [at theorem ZInQ.Mazur.conjecture_false, fold position 9682] (--verified)
+con-leche: invalid: axiom ZInQ.Mazur.conjecture_false is not justified by the solution: the solution's ZInQ.Mazur.conjecture_false has another type [at axiom ZInQ.Mazur.conjecture_false, fold position
+con-leche: invalid: axiom ZInQ.Mazur.conjecture_false is not justified by the solution: its type reads ZInQ.Mazur.MazurConjecture, which the solution does not declare alike [at axiom ZInQ.Mazur.conjec
+con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Hilbert10.rationals_undecidable [at theorem ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_undecidable has another type [at axiom ZInQ.Hilbert10.rationals
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: its type reads ZInQ.Hilbert10.RatCodeSolvable, which the solution does not declare alike [at axiom ZInQ
+Verified 2026-12-23T03:12:43Z
+ac2d3b5d1bca67f136e27d3081f027c8af055f52322889e10ab92797eb847f3f  scripts/lean/inputs.sha256
