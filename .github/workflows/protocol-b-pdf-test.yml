@@ -7,6 +7,13 @@ on:
       - '.github/workflows/protocol-b-admission-test.yml'
       - '.github/scripts/test_protocol_b_admission.py'
       - 'tests/protocol_b/**'
+      - 'docs/research-review/lean-targets/**'
+      # The gate's tests read these to check that the bound paths cover the Lean project.
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'openai-math.rev'
+      - 'scripts/lean/**'
   workflow_dispatch:
   schedule:
     - cron: '29 6 * * 1'

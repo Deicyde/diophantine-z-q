@@ -1,0 +1,15 @@
+Z is Diophantine in Q: the Lean proof in comparator/, src/ and scripts/lean/
+Copyright 2026 the contributors to Deicyde/diophantine-z-q
+
+The original material of the Deicyde/diophantine-z-q fork in comparator/, src/ and scripts/lean/ is
+licensed under the Apache License, Version 2.0 (see LICENSE in this folder). This includes the files
+added with this layout: comparator/Mazur.lean, comparator/Hilbert10Q.lean, comparator/Hilbert10/,
+src/Corollaries/, and the scripts and records in scripts/lean/.
+
+That licence does not cover:
+
+* material whose history begins in elliotglazer/diophantine-z-q, which states no licence: among it the
+  modules under src/ZInQ/ that began in its accepted helper snapshot lean/ZInQ/, the statement of
+  ZInQ.FrozenTarget, and every file outside comparator/, src/ and scripts/lean/;
+* vendored code, which keeps the licence and notices of its own source (see THIRD_PARTY_NOTICES.md and
+  licences/ in this folder).

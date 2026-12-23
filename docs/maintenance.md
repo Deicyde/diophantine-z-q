@@ -1,6 +1,6 @@
 # Maintaining the repository: a guide for collaborators and their agents
 
-This file describes how the repository is run day to day. It summarizes other documents and does not replace them: where it disagrees with the [research review guide](research-review/README.md), the [Protocol B setup guide](research-review/protocol-b-setup.md), the [release policy](release-policy.md), the [kernel scope rule](kernel-ci-scope.md) or `AGENTS.md`, those documents win. The gate changes often; check anything here against them before relying on it.
+This file describes how the repository is run day to day. It summarizes other documents and does not replace them: where it disagrees with the [research review guide](research-review/README.md), the [Protocol B setup guide](research-review/protocol-b-setup.md), the [release policy](release-policy.md), the [kernel scope rule](../research/docs/kernel-ci-scope.md) or `AGENTS.md`, those documents win. The gate changes often; check anything here against them before relying on it.
 
 ## 1. Who may do what
 
@@ -40,10 +40,10 @@ Budgets: reviews of manuscripts, `research/` and `data/` paths get the larger co
 ## 4. Kinds of change
 
 - **Manuscript versions.** Follow the [manuscript agent guide](manuscript-agent-guide.md) and the [release policy](release-policy.md). Released versions are frozen; every change is a new version. Start from current `main`, and do not carry `README.md`, `CREDITS.md` or other root files over from an older tree.
-- **Research notes, data and standalone verifiers** go under `research/`. A pull request confined to `research/` that contains only notes, tables, data, licences and standalone Python verifiers skips the Lean build ([scope rule](kernel-ci-scope.md)). A note does not change what the manuscript claims; adopting it as a record takes a version.
+- **Research notes, data and standalone verifiers** go under `research/`. A note does not change what the manuscript claims; adopting it as a record takes a version.
 - **Give a contribution package a `check_all.py`.** For a package under `research/contributions/<name>/`, the gate tries to run `check_all.py` from the package folder on the exact head before review, in a sandbox: the committed bytes exactly, the runner's system programs (Python 3 and Node among them), no network, read-only files, writes only under `/tmp`, 60 minutes. This is what lets reviewers cite an execution of your checker; without qualifying execution evidence they cannot cite one. The branch must contain current `main`.
 - **Make a research package self-contained.** Reviewers read the files at the pull request's base and head and published sources on the web. Commit, in readable form, every supplier of yours that is not published (a note that lives only in your own repository is absent as far as review goes), the input tables and certificates your checkers consume, and the licence of anything redistributed. Published papers are cited, not copied.
-- **Lean.** See [Lean contributions](lean-contributions.md). A pull request that touches Lean sources, Lake files, workflows, `scripts/`, tests outside the gate's own, or the kernel contract needs the complete kernel build and audit: roughly an hour on a hosted runner, and hosted runners are sometimes lost mid-run for reasons not yet understood. Expect to re-run a lost build. Resource samples are uploaded during the build, so a lost run leaves evidence.
+- **Lean.** See [Lean contributions](lean-contributions.md). The proof in `comparator/` and `src/` is too large for a hosted runner. CI checks its sources, statements and import closure against the recorded hashes; the full build and proof check run offline with `scripts/lean/verify.sh`, and a pull request that changes Lean sources records a new run in `scripts/lean/results.txt`.
 - **Gate, workflow and script changes** get their own pull request, with tests, separate from mathematics.
 - **Credits.** Additions to or removals from `README.md`, `CREDITS.md` or an AI usage statement are confirmed by the person named or by the owner, with the confirmation linked in the pull request.
 

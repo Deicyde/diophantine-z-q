@@ -1,97 +1,96 @@
 # Contributing to the Lean formalization
 
-The root Lake project contains `ZInQKernel` and the vendored Green–Tao development.
-The earlier accepted helper library remains in `lean/`. Both use the committed
-Lean 4.35.0 and Mathlib revisions. Do not update these pins incidentally to a proof.
+The root Lake project proves, with no hypotheses, that `ℤ` is Diophantine in `ℚ` with explicit bounds,
+together with its corollaries on Mazur's conjecture and on Hilbert's tenth problem over `ℚ`. The statements are in `comparator/`, the proof is in `src/`, and the build and
+check tools are in `scripts/lean/`. The project uses Lean 4.34.1, the Mathlib and dependency revisions in
+`lake-manifest.json`, and OpenAI math at the revision in `openai-math.rev`. Do not update these pins
+incidentally to a proof.
 
 ## Current mathematical scope
 
-The root headline proves the original existential statement about an integer
-polynomial in 292,890,231,905 variables from five premises:
-
-| Premise | Existing declaration | Exact proof provider recognized by CI |
+| Statement | Challenge | Solution |
 |---|---|---|
-| Six-contact height estimate | `ZInQ.SixContactMin` | `ZInQ.Contrib.sixContactMin` |
-| Tian–Yuan–Zhang input | `ZInQ.Literature.TYZThm35ReadingA` | `ZInQ.Contrib.tyzThm35ReadingA` |
-| Analytic continuation | `ZInQ.Literature.HeckeContinuation` | `ZInQ.Contrib.heckeContinuation` |
-| Functional equation | `ZInQ.Literature.FunctionalEquation5` | `ZInQ.Contrib.functionalEquation5` |
-| Gross–Zagier input | `ZInQ.Literature.GrossZagier` | `ZInQ.Contrib.grossZagier` |
+| One integer polynomial defines `ℤ` in `ℚ` with at most 292,890,231,498 variables, degree at most `D` and coefficients at most `2^D` | `ZInQ.Bounds.target` in `comparator/challenge.lean` | `ZInQ.DegreeBound.headline_bounded` |
+| Mazur's conjecture on the topology of rational points is false | `ZInQ.Mazur.target` in `comparator/Mazur.lean` | `ZInQ.Mazur.conjecture_false` |
+| Hilbert's tenth problem over `ℚ` has a negative answer if it has one over `ℤ` | `ZInQ.Hilbert10.target` in `comparator/Hilbert10Q.lean` | `ZInQ.Hilbert10.rationals_of_integers` |
+| Hilbert's tenth problem over `ℚ` has a negative answer | `ZInQ.Hilbert10.rationals_undecidable` in `comparator/Hilbert10/Challenge.lean` | `ZInQ.Hilbert10.rationals_undecidable` |
 
-This does not formalize the current explicit quartic. A reduction to a published
-theorem does not prove that theorem in Lean. The height decomposition is a work
-plan; its named propositions are not automatically proved or independent leaves.
-The scratch leaf file described in `docs/research/h-decomposition.md` is not in
-this checkout. This registry does not claim to expose its contents.
+Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. The first three challenge files import only Mathlib and
+contain definitions only; `comparator/solution.lean` proves all three. The negative answer over `ℤ`, the
+theorem of Davis, Putnam, Robinson and Matiyasevich, is a hypothesis of the third statement.
+
+The fourth statement has no hypothesis. `comparator/Hilbert10/Challenge.lean` is its reference statement: it
+imports only Mathlib, repeats the definitions of `comparator/Hilbert10Q.lean` that the statement needs, and
+ends with the theorem, proved by `sorry`. `comparator/Hilbert10/Solution.lean` proves the theorem and does not
+import the reference. Its proof combines the third theorem with `ZInQ.Hilbert10.integers_undecidable`
+(`src/Corollaries/Hilbert10Z.lean`), which rests on `Hilbert10.not_computablePred_intSolvable` of
+[cameronfreer/hilbert10](https://github.com/cameronfreer/hilbert10), ported in
+`src/ZInQKernel/Contrib/Hilbert10/`. The two files under `comparator/Hilbert10/ExpectedFailures/` are solutions
+that the checker must reject.
+
+This does not formalize the manuscript's explicit quartics. The frozen target,
+`docs/frozen-target/BoundedIntegerPolynomial.lean` (292,890,231,905 variables, degree below `2↑↑7`,
+coefficients below `2↑↑8`), remains unproved. `scripts/check_target.py` checks that `ZInQ.FrozenTarget` in
+`src/ZInQKernel/Target.lean` states it token for token. The earlier root kernel project, its five registered
+premises and the accepted helper snapshot `lean/` were removed from the tree and remain in its history.
 
 ## Submit a focused proof
 
-Put new proof modules under `ZInQKernel/Contrib/`, with imports of the specific
-definitions and lemmas they use. CI builds every tracked contribution module,
-even if no root file imports it. Ordinary helper lemmas are welcome; they do not
-need a registered provider name. Coordinate with the relevant tracker before
-duplicating another contributor's proof.
+Put new modules in `src/` with imports of the specific declarations they use, and import them from
+`comparator/solution.lean`, from `comparator/Hilbert10/Solution.lean` or from a module one of them imports:
+`scripts/lean/check_source.py` rejects modules outside the import closure of `Hilbert10.Solution`, which
+imports `solution`. A change to a challenge file or to the reference statement in `comparator/` changes a
+statement. Keep it separate and explain why it is needed. The reference statement must keep its definitions
+identical to those of `comparator/Hilbert10Q.lean`; the same script checks this.
 
-To close a registered premise, provide a closed theorem with the corresponding
-provider name and exactly the listed proposition as its type. No additional
-explicit, implicit, typeclass or section hypotheses are allowed. A theorem of
-type `P → P`, or one requiring `[Fact P]`, does not close `P`. CI checks the full
-elaborated type, not the spelling of the theorem or the absence of `sorry` text.
-The status table marks a premise proved only when this test and the kernel/axiom
-checks pass. Removing it from the headline requires a checked discharge theorem.
+## Build and check
 
-Keep statement changes separate and explain why they are needed. The baseline
-lock includes definitions used by the target, the existing source tree, compiler
-pins and audit code. Changing a lock routes the PR to statement or infrastructure
-review. It does not automatically reject a legitimate improvement. The protected
-reviewer compares with the trusted base; updating your own manifest cannot give
-your change approval.
-
-## Build and audit
-
-From the repository root:
+On Linux, from the repository root, with about 100 GB of free disk:
 
 ```sh
-lake exe cache get
-python -B scripts/test_kernel_audit.py
-python -B scripts/check_kernel.py
+scripts/lean/setup.sh
+(cd openai-math/lean && lake update && lake exe cache get)
+lake build
+elan toolchain install leanprover/lean4:v4.37.0
+export CON_LECHE="$(ELAN_TOOLCHAIN=leanprover/lean4:v4.37.0 elan which con-leche)"
+NEGATIVE=1 scripts/lean/verify.sh
 ```
 
-`Kernel Lean build and audit` builds both root libraries and every tracked module,
-checks the original frozen target, and replays project declarations through Lean's
-kernel. It checks the actual dependency bodies for axioms outside `propext`,
-`Classical.choice` and `Quot.sound`. The original quarantined frozen file is a
-statement reference and is not imported as a proof. Runtime `unsafe` and `partial`
-declarations are reported separately, as Lean's replay does not certify their
-executable bodies. They cannot supply a recognized proof provider.
+`verify.sh` runs the statement tests, then checks the four theorems with con-leche in verified mode, alone,
+against requests built from the challenges and against the reference statement, and compares the dependency
+graph of the bounded theorem with `scripts/lean/graph.sha256`. A pull request that changes Lean sources records its run in
+`scripts/lean/results.txt` and updates `scripts/lean/inputs.sha256` (and `scripts/lean/scripts.sha256` when
+a script changes).
 
-CI uploads the exact headline type, premise status, source-contract identity and
-timings. When available, it compares against an authenticated successful main-push
-report for the base commit. Missing base evidence is shown as **not measured**.
-It is never treated as a count of zero proofs or as progress.
-
-Project build reuse uses authenticated artifacts from successful exact-main
-pushes or dispatches, covering owned outputs under both `.lake/build` and
-`lean/.lake/build`. The pinned Mathlib cache is fetched separately; toolchains
-and dependency trees are not archived in the project bundle. Every run still
-performs the complete kernel audit. See [verified main build reuse](kernel-verified-reuse.md)
-for selection checks, cold fallbacks and deployment-validation limits. New large
-dependencies need a measured cold build and warm rebuild before integration.
-Prefer the narrow module that supplies a theorem to a project's umbrella import.
+The `Headline` workflow cannot build the project on a hosted runner. It checks the scripts against
+`scripts.sha256`, every Lean source and Lake file against `inputs.sha256`, the statements and the solution's
+import closure, and the frozen target, and tests these checks on altered copies. The digests come with each
+pull request, so CI shows consistency, not approval: no CI job builds the Lean proof or checks it with
+con-leche, and reviewers compare the sources and the recorded run with the base. See
+[scripts/lean/README.md](../scripts/lean/README.md).
 
 ## Acceptance
 
 Lean PRs follow the active [Protocol B contributor guide](research-review/README.md):
-both approved models review the exact revision. Qualifying Lean-only changes use
-the [Lean profile](research-review/protocol-b-setup.md#lean-profile): models check
-statements, definitions, hypotheses, axioms, published-leaf assumptions, pins
-and contract changes, using the actual kernel audit output. They do not re-prove
-theorem proof bodies. Until the kernel audit is isolated, temporary Option A
-also requires inspection of every changed Lean hunk, including proofs and
-generated or vendored code, for execution and checking-environment effects.
-Missing inspection is recorded as incomplete scope. Mixed manuscript, record
-or gate changes use full review.
-One paid round is followed by a maintainer decision; another review requires a
-write collaborator's `/protocol-b review`. Only a repository admin can override
+both approved models review the exact revision. A PR that changes the Lean
+project (a file under `src/`, `comparator/` or `scripts/lean/`, or
+`lakefile.toml`, `lake-manifest.json`, `lean-toolchain` or `openai-math.rev`)
+follows the
+[owner-attested Lean evidence](research-review/protocol-b-setup.md#owner-attested-lean-evidence)
+lane. No configured hosted runner builds the project, so a repository admin
+first posts a record of a local build and an independent kernel check of the
+exact build inputs. Any later change to one of those files needs a new build
+and a new record. Reviewers then check the registered statement, the axioms,
+the PR's own statement file and every changed file in full. That includes
+every changed Lean hunk, proofs and generated or vendored code too, which they
+also inspect for execution and checking-environment effects. Missing
+inspection is recorded as incomplete scope. Only the source of the pinned
+fetched library is outside their required reading. The earlier
+[Lean profile](research-review/protocol-b-setup.md#lean-profile), which read a
+hosted kernel audit, is retired.
+A write collaborator's PR ordinarily gets at most four automatic rounds. An
+outside contributor's PR in this lane gets no unattended round, and a write
+collaborator requests one with `/protocol-b review`. Only a repository admin can override
 a finding or incomplete-scope item, with affected claims not outside reviewed.
 Editorial notes do not block. There is no mandatory second human or CODEOWNERS
 approval. Compilation or queuing alone does not replace the required review.
@@ -105,4 +104,6 @@ observed for the public repository, with their verification limits.
 Proof-only PRs need not rewrite the manuscript. A PR promoting a new polynomial
 record still needs the complete current TeX and matching PDF required by
 `docs/release-policy.md`. Licenses and third-party attribution remain as stated
-in the repository; this infrastructure change grants no new license.
+in the repository. The Apache 2.0 licence in `src/` covers only the Deicyde fork's
+original material in `comparator/`, `src/` and `scripts/lean/` (see `src/NOTICE`); it grants
+no licence to any other material.

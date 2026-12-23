@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main():
     repo = Path(__file__).resolve().parents[3]
-    package = repo / "quartics" / "quartic-4973"
+    package = repo / "research" / "quartics" / "quartic-4973"
     rows = json.loads(gzip.decompress((package / "candidate-rows.json.gz").read_bytes()))
     records = [json.loads(line) for line in
                gzip.decompress((package / "certificate.jsonl.gz").read_bytes()).splitlines()]

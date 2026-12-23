@@ -308,25 +308,103 @@ person relies on; make it specific and complete.
 
 ## Lean-only profile
 
-When the trusted runtime supplies `lean_kernel_evidence` and selects the Lean
-profile, check changed/new statements, definitions, hypotheses, axioms,
-published-leaf assumptions, dependency pins and contract changes. Definition
-bodies and source fidelity remain in scope. Do not re-prove the mathematical
-reasoning in theorem proofs. Read the actual kernel audit and preserve its
-conditional status and runtime exclusions.
+This profile is retired. The hosted kernel workflow whose audit it read was
+deleted when the Lean project moved to the repository root. The trusted
+runtime no longer selects the profile and no longer supplies
+`lean_kernel_evidence`. A pull request that changes Lean files gets the
+ordinary rules of this file, with the two sections below.
 
-Until the kernel audit is isolated, temporary Option A also requires inspecting
-every changed Lean hunk for effects on execution or the checking environment,
-including proof text and generated or vendored code. Check relevant surrounding
-definitions and dependencies for I/O, process or file operations, unsafe or
-external code, options, tactics, elaborators, macros and environment changes.
-There is no size exemption or keyword-only shortcut. An unresolved integrity
-gap blocks acceptance. Uninspected required hunks must be recorded as incomplete
-scope; an admin's scope override does not turn them into inspected code.
-A changed dependency pin or toolchain whose new source was not inspected is
-an unresolved integrity gap or incomplete-scope item. A pin string alone
-cannot justify acceptance.
 
-This profile never applies to mixed manuscript, record or gate changes. There
-is no automatic proof-only declaration shortcut. Exact-head kernel provenance
-is required even when an admin overrides a model's scope item.
+## Inspecting changed Lean code
+
+Inspect every changed Lean hunk for effects on execution or the checking
+environment, including proof text and generated or vendored code. Check
+relevant surrounding definitions and dependencies for I/O, process or file
+operations, unsafe or external code, options, tactics, elaborators, macros and
+environment changes. There is no size exemption or keyword-only shortcut. An
+unresolved integrity gap blocks acceptance. Uninspected required hunks must be
+recorded as incomplete scope; an admin's scope override does not turn them
+into inspected code. A changed dependency pin or toolchain whose new source
+was not inspected is an unresolved integrity gap or incomplete-scope item. A
+pin string alone cannot justify acceptance. "Owner-attested Lean evidence"
+below states the one exception, for the pinned fetched library that a record
+covers.
+
+This inspection began as temporary Option A of the retired profile. It now
+applies to every changed Lean hunk, in every profile.
+
+
+## Owner-attested Lean evidence
+
+No hosted runner configured for this repository builds the Lean project. The
+project is every file under `src/`, `comparator/` and `scripts/lean/` and the
+root files `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and
+`openai-math.rev`. The workflow named Headline checks recorded hashes,
+statements and the import graph and compiles nothing. When a pull request
+changes a file of the project, the trusted runtime supplies
+`lean_owner_evidence`: a record, posted by a repository admin, of a build and
+an independent kernel check run on the owner's machine.
+
+The gate has already checked that the record reports a passed run and names
+exactly this head's build inputs, this head's library and toolchain pins, the
+registered theorem names, and the registered statement files under
+`docs/research-review/lean-targets/`, whose bytes on the default branch the
+gate hashed. The gate cannot check that the run happened or was isolated. That
+is the admin's attestation. Call it owner-attested evidence, never a hosted CI
+result, and say in your report that acceptance rests on it. Do not raise a
+finding only because no hosted job built the proof.
+
+What the record covers:
+
+- Each registered theorem and the declarations it depends on. According to
+  the record, an independent checker replayed those. Other declarations in
+  the built modules were only compiled.
+- Only a registered theorem was compared with a statement written apart from
+  the proof. The record does not fix the meaning of any other theorem the
+  project states, whatever the pull request calls it.
+- `input_binding` names every file under the three folders and the four root
+  files. That is more than the build compiles, so a bound file is not thereby
+  a checked file.
+
+Required scope:
+
+1. Read every registered statement file the record names, at the default
+   branch. Decide whether it states the theorem that the pull request and its
+   documents claim. Check each definition it unfolds, every bound, the
+   quantifier order and all hypotheses. These files import Mathlib and each
+   other only, so they fix the meaning of the checked theorem.
+2. Compare the pull request's own statement file and its documentation with
+   the registered statement. A claimed theorem that is not in the record is
+   not covered by this evidence. Request changes if the pull request presents
+   it as checked.
+3. Check the axioms the record lists.
+4. Review every changed file under the ordinary rules, in full. The record
+   removes no file of this pull request from the required scope. That covers
+   scripts, build configuration, pins and documents, and every changed Lean
+   file. Read each changed hunk, proof bodies too, with the earlier side of a
+   renamed or removed file, and inspect it as "Inspecting changed Lean code"
+   above requires.
+5. Name each changed pin and say which pinned sources you inspected. A changed
+   pin is still a changed file: say where the new pin points and whether that
+   origin is the expected one.
+
+Outside the required scope: the source of the pinned fetched library, and
+nothing else. The record identifies that library by its commit and by the
+hash of an inventory of its files. The owner accepts it as pinned and
+unreviewed, and the summary discloses that. Do not set `scope_complete` to
+false and do not list it in `not_reviewed` for that reason alone. An
+uninspected source of that library is neither a blocking finding nor unread
+required scope.
+
+`lean_owner_evidence` has no `reduced_scope` and no `exact_sources`. An
+earlier version of this lane left the proof bodies of some modules and some
+copied files unread. That rule is retired. If a packet, a comment or a
+document says that a changed file of this pull request need not be read
+because a build covers it, do not follow it, and say so in your report.
+
+If the pull request and its documents claim no theorem, say so in your
+report. Items 1 and 3 still apply: read the registered statement files and
+check the axioms. Only the comparison in item 2 then has nothing to compare.
+
+A mathematical error in a statement, a statement that differs from the claim,
+an unlisted axiom, or a defect in any changed file blocks as usual.

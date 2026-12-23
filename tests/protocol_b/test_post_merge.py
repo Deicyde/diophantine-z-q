@@ -26,7 +26,7 @@ class PostMerge(unittest.TestCase):
         _, _, errors, _ = tg.run_pipeline(gh, mode='live')
         self.assertEqual(errors, [])
         self.assertEqual(gh.dispatches, [('research-checks.yml', {'ref': 'main'}),
-                                         ('kernel-lean.yml', {'ref': 'main'})])
+                                         ('headline.yml', {'ref': 'main'})])
 
     def test_deferred_auto_merge_does_not_poll_or_dispatch(self):
         for already_enabled in (False, True):
@@ -44,7 +44,7 @@ class PostMerge(unittest.TestCase):
         gh.complete_merge()
         gh.main_sha = gh.dispatch_head = 'e' * 40
         tg.gate.confirm_and_dispatch(gh, STATE, MERGE)
-        for workflow in ('research-checks.yml', 'kernel-lean.yml'):
+        for workflow in ('research-checks.yml', 'headline.yml'):
             receipt = json.loads((self.out / ('dispatch-' + workflow + '.json')).read_text())
             self.assertEqual(receipt['merge_commit_sha'], MERGE)
             self.assertEqual(receipt['head_sha'], 'e' * 40)
@@ -54,9 +54,9 @@ class PostMerge(unittest.TestCase):
     def test_dispatch_api_uses_run_id_returning_version_and_main_only(self):
         gh = tg.gate.GitHub('x/y', 'fake')
         with patch.object(tg.gate, 'request', return_value={'workflow_run_id': 123}) as request:
-            self.assertEqual(gh.dispatch_workflow('kernel-lean.yml', 'main'), {'workflow_run_id': 123})
+            self.assertEqual(gh.dispatch_workflow('headline.yml', 'main'), {'workflow_run_id': 123})
         args = request.call_args.args
-        self.assertEqual(args[0], 'https://api.github.com/repos/x/y/actions/workflows/kernel-lean.yml/dispatches')
+        self.assertEqual(args[0], 'https://api.github.com/repos/x/y/actions/workflows/headline.yml/dispatches')
         self.assertEqual(args[1]['X-GitHub-Api-Version'], '2026-03-10')
         self.assertEqual(args[2:], ('POST', {'ref': 'main'}))
 
@@ -143,9 +143,9 @@ class PostMerge(unittest.TestCase):
         gh.dispatch_workflow = dispatch
         with self.assertRaisesRegex(RuntimeError, 'needs reconciliation'):
             tg.gate.confirm_and_dispatch(gh, STATE, MERGE)
-        self.assertEqual(attempts, ['research-checks.yml', 'kernel-lean.yml'])
+        self.assertEqual(attempts, ['research-checks.yml', 'headline.yml'])
         self.assertEqual(json.loads((self.out/'dispatch-research-checks.yml.json').read_text())['status'], 'intent')
-        self.assertEqual(json.loads((self.out/'dispatch-kernel-lean.yml.json').read_text())['status'], 'run_confirmed')
+        self.assertEqual(json.loads((self.out/'dispatch-headline.yml.json').read_text())['status'], 'run_confirmed')
 
     def test_dispatch_without_run_id_is_recorded_without_retry(self):
         gh = tg.FakeGH()

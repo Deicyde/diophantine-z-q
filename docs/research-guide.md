@@ -8,7 +8,7 @@ Version 14 is [*Z is Diophantine in Q*, Version 14](../manuscripts/quartic_v14.p
 
 The [Version 13 guide](manuscript-revisions/version13/GUIDE.md) and [supplement](../research/version13/README.md) preserve the 394/411-variable edition. Continue with the [Version 12 reductions, inventory and reviews](manuscript-revisions/version12/README.md) and [supplement](../research/version12/README.md), followed by the [Version 11 repair and reviews](manuscript-revisions/version11/README.md) and [supplement](../research/version11/README.md), followed by the [Version 10 review response](manuscript-revisions/version10/README.md) and [supplement](../research/version10/README.md), followed by the [Version 9 inventory extension](quartic-523-540/README.md), then its [inherited inventory](quartic-962/README.md). It records exact source versions, hypotheses, conventions and manuscript bindings, including the new prime-pattern argument and its publication-status qualifications. The [Version 9 revision record](quartic-523-540/revision.json) binds the new section and every other edit to the exact Version 8 baseline. The finite polynomial checks and the arithmetic proof have separate scopes. The [build instructions](building.md) explain how to reproduce the artifacts.
 
-The [research handoff guide](../handoff/README.md) identifies the Version 7 full and current-only archives. Both contain the public snapshot and selected research notes, with no conversational transcript. The full archive also embeds the unchanged Version 6 full archive, with its earlier historical baseline.
+The [research handoff guide](../research/handoff/README.md) identifies the Version 7 full and current-only archives. Both contain the public snapshot and selected research notes, with no conversational transcript. The full archive also embeds the unchanged Version 6 full archive, with its earlier historical baseline.
 
 ## Version 7 audits
 
@@ -24,7 +24,7 @@ The [organized collaborator collection](../research/2026-11-06-collaborator-note
 
 ## Historical materials
 
-The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../construction/README.md) and [accepted Lean helpers](../lean/README.md) remain available in this checkout.
+The [Version 2 release](https://github.com/elliotglazer/diophantine-z-q/releases/tag/quartic-12504-version-2) and its [12,504-variable package](../research/quartics/quartic-12504/README.md) remain separate historical records. The remainder of this guide describes the [November 4, 2026 research handoff](https://github.com/elliotglazer/diophantine-z-q/releases/tag/research-handoff-2026-11-04-r2). It preserves earlier research history and does not contain either the Version 2 or Version 3 quartic package or all subsequent audits. Its `current/` directory means current at the archive date. The [original large construction](../research/construction/README.md) remains available in this checkout, and the [accepted Lean helpers](https://github.com/elliotglazer/diophantine-z-q/tree/a2c4bbf42ad099e0321efb3ef70b0bfc35862fe1/lean/README.md) in its history.
 
 ## Reading the archived manuscript
 
@@ -60,7 +60,7 @@ The archive's K215 and ZFC-related files record additional research. The archive
 
 ## Verify and restore the archive
 
-This section applies to the historical November 4 archive. For the current research archives, use the [handoff guide](../handoff/README.md). Download the historical ZIP from its release. Its SHA-256 is:
+This section applies to the historical November 4 archive. For the current research archives, use the [handoff guide](../research/handoff/README.md). Download the historical ZIP from its release. Its SHA-256 is:
 
 ```text
 827765f17087e1794c15770221a3a2d0fefed25839566a4a9bfb3b5aaa1ed42b
@@ -84,7 +84,7 @@ On macOS:
 shasum -a 256 z-in-q-research-handoff-2026-11-04-r2.zip
 ```
 
-The repository's [SHA256SUMS](../SHA256SUMS) identifies the files in the current release and the historical archive separately. Matching a hash establishes file identity, not mathematical correctness.
+The repository's [SHA256SUMS](../research/release-notes/SHA256SUMS) identifies the files in the current release and the historical archive separately. Matching a hash establishes file identity, not mathematical correctness.
 
 Extract the zip, then open `START_HERE.md`, `CURRENT_STATE.json`, and `INDEX.html`. The HTML index works locally without a server. Original file paths map to their stored copies through `MANIFEST.json` and `FILE_INDEX.csv`.
 
@@ -119,7 +119,7 @@ Start with these records:
 
 The complete elliptic model, height, restricted-converse, pole-completeness, multiplication, computation, and construction/bounds groups, and their ordinary-value composition, remain open as complete formalized interfaces. Proven helper results do not by themselves close those interfaces. Integration 32's observation was interrupted and was not accepted.
 
-The archive omits dependency caches and compiled Lean binaries. The current repository now includes the accepted helper snapshot and [a procedure that compiles it into fresh project artifacts](building.md#lean-helpers). The saved historical compiler receipts describe their particular checked inputs, not every file in the archive.
+The archive omits dependency caches and compiled Lean binaries. The accepted helper snapshot and its build procedure were later removed from the tree and remain in its history ([lean/ at a2c4bbf](https://github.com/elliotglazer/diophantine-z-q/tree/a2c4bbf42ad099e0321efb3ef70b0bfc35862fe1/lean)); [Lean contributions](lean-contributions.md) describes the current Lean proof. The saved historical compiler receipts describe their particular checked inputs, not every file in the archive.
 
 ## Archive scope
 

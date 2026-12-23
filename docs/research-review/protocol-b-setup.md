@@ -44,7 +44,8 @@ tokens at job cleanup. The ordinary workflow token reads sources, posts comments
 and requests protected merges and post-merge workflow dispatches. Only the App
 token writes the review check. Outside admission uses a separate short-lived
 App token to record the spending reservation. The non-secret App ID is passed
-from admission to the kernel preparation job; that job has no Environment.
+from admission to the preparation job, which the workflow file names
+`kernel_preflight`; that job has no Environment.
 The Actions job is named `Run reviewers and publish App check`. It is distinct
 from the App-issued `Protocol B / review` check, or `Protocol B / test review`
 in test mode. A green Actions job alone is not App acceptance.
@@ -60,8 +61,8 @@ heads do not pass.
 Authors with current write, maintain or admin access keep their existing
 automatic review. Outside authors receive the bounded admission process below.
 A current write collaborator may still post `/protocol-b review` to request a
-round that admission refused. That command permits review and, for qualifying
-Lean changes, exact-head kernel preparation; it does not approve a merge.
+round that admission refused. That command permits review; it does not approve
+a merge.
 Permissions are checked through GitHub's API, not author-association text.
 
 Before review, and again before each model request, the gate reads required
@@ -139,12 +140,23 @@ merge decision. Git entry modes are read at the pinned revision; links,
 submodules, missing entries and incomplete trees do not qualify. A refusal identifies its reason and allows a collaborator to
 request review explicitly.
 
+The mechanical stage also refuses any change to the Lean project, on either
+side of a rename, with the reason `lean_owner_evidence`. The Lean project is
+every file under `src/`, `comparator/` and `scripts/lean/` and the root files
+`lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and `openai-math.rev`.
+A path that is already protected, such as `lean-toolchain` or a file under
+`scripts/`, keeps the reason `protected_path`. No hosted runner configured for
+this repository builds the Lean project, so an unattended request has no
+evidence to offer. The
+refusal comes before any allowance is reserved and before the triage call. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
+
 For Lean, at most three changed modules qualify. The whole changed source is
 read, not only added lines. Kernel/elaboration options beyond `autoImplicit
 false`, unsafe or external code, macros, elaborators, initialization, instances,
 notation and file/process operations require individual maintainer inspection.
 This is a conservative lexical screen, not a proof of safety. All existing
-kernel and source-review checks remain in force.
+source-review checks remain in force.
 
 The allowance is one unattended attempt per PR, three per author in seven
 days, five per UTC day and forty per UTC calendar month across the project.
@@ -195,7 +207,7 @@ Lean helper merges remain manual until a compatible independent type-theory
 checker is established. A reviewer scope item still blocks unless an admin
 explicitly overrides it. No release authority is granted by this process.
 
-Research or Kernel workflow completion and the hourly maintenance event can
+Research checks or Headline workflow completion and the hourly maintenance event can
 reconsider an unstarted outside PR after its computations pass. Each wake reads
 at most ten pages of the open-PR list and examines a rotating window of eight
 PRs. The offset advances by eight per UTC hour, so a refused old PR cannot
@@ -210,9 +222,8 @@ Refused heads are skipped. Failed or pending computations become eligible for
 reconsideration after 15 minutes; author/project quota refusals after 24 hours.
 These are new mechanical checks, not replays of an admitted attempt. Permanent
 refusals and uncertain effects require a collaborator. An active explicit
-review command pauses unattended admission across the repository, including
-while that command waits for kernel evidence. Jobs that prepare evidence or
-call reviewers do not start after the run is cancelled.
+review command pauses unattended admission across the repository. Jobs that
+prepare evidence or call reviewers do not start after the run is cancelled.
 
 Only protected default-branch code runs; no triggering workflow artifact is
 executed. The hourly pass also recovers pending admission jobs replaced by
@@ -497,6 +508,10 @@ blocks. The summary records the admin and reason and states that affected
 claims are **not outside reviewed**. An incomplete review stays recorded as
 incomplete after the override.
 
+A repository admin supplies build evidence for the Lean project with a third
+command, `/protocol-b lean-evidence`, followed by one record. It starts no run and calls no model. See
+[Owner-attested Lean evidence](#owner-attested-lean-evidence).
+
 ## Testing before activation
 
 1. Obtain non-author-family review of the implementation and its repairs.
@@ -516,7 +531,7 @@ incomplete after the override.
 6. Verify that a branch or tag workflow cannot obtain the Environment keys.
    Record run links and limitations. Do not describe offline simulated reviews
    as live model validation.
-7. After the owner approves activation, preserve all 14 computation checks and
+7. After the owner approves activation, preserve all 13 computation checks and
    strict up-to-date protection, require `Protocol B / review` **from the new
    App's integration ID**, enable repository auto-merge, and set
    `PROTOCOL_B_MODE=live`. The ruleset's bypass list must be empty. The owner
@@ -577,9 +592,9 @@ Merging with the workflow's `GITHUB_TOKEN` does **not** trigger `main`'s `push`
 workflows. After a **direct merge**, this gate reads the PR back once and confirms
 that it is merged with the reviewed head into `main`. The confirmed commit must
 match the PUT response and be contained in `main`. Only then does it dispatch
-Research checks and Kernel Lean build and audit, each with `ref: main` and no
+Research checks and Headline, each with `ref: main` and no
 inputs. This needs Actions write permission on the workflow token. It does not
-change the receiving workflows, the kernel contract, or the check-only App's
+change the receiving workflows or the check-only App's
 permissions, and it sends no environment secrets to the dispatched jobs.
 
 The dispatch uses GitHub API version `2026-03-10`, which returns the new run ID.
@@ -587,19 +602,17 @@ The gate reads that exact run and records its `head_sha` alongside the confirmed
 merge commit. `main` may advance between merging and dispatching. In that case
 the artifact records the difference; it does not pin, rewind, or claim to have
 tested the older commit. Both receiving workflows retain their existing
-concurrency and cancellation behavior. The dispatched kernel job performs the
-full audit because its scope skip applies only to pull-request events.
+concurrency and cancellation behavior. The Headline job checks the Lean
+sources and statements against recorded hashes and compiles no Lean.
 
 A dispatched run is not identical to a push-triggered run. The manuscript version
 check validates current state; its publication-transition check has already run
-on the PR. Dispatched kernel runs neither save the push-only kernel cache nor
-serve as push-run base evidence for later PR progress tables. Those tables can
-therefore report `not_measured`. This gate change preserves those limitations.
+on the PR.
 
 **Deferred auto-merges require a manual step.** The review job does not poll for
 them, and there is no closed-PR or `workflow_run` handler. Once a maintainer
 confirms a deferred merge, they must open Actions and run both **Research checks**
-and **Kernel Lean build and audit** with branch **main**. The same applies if
+and **Headline** with branch **main**. The same applies if
 auto-merge was already enabled. `post-merge-manual.json` records this limitation
 in the gate artifact. A successful App check is not evidence of post-merge tests.
 
@@ -852,7 +865,6 @@ reports and a `nonblocking-notes.json` artifact also retain them. If backlog
 delivery fails, the original PR report remains durable, the failure is recorded,
 and it does not change review acceptance or stop a protected merge.
 
-The Lean profile below uses the same one-round rule with a narrower model-review scope.
 
 
 ### Admin decisions on incomplete review
@@ -1158,9 +1170,8 @@ can leave no completed run, and the review proceeds regardless.
 4. It waits up to 80 minutes for the runs and records their outcome. No error
    in this step can fail the job or stop the review: a missing, failed or late
    run is recorded, and the reviewers see whatever exists. The job's own
-   360-minute limit still applies: a pull request that first waits most of that
-   time for kernel evidence and then waits for a checker can exceed it, in which
-   case no review starts. Two gate runs that overlap can each dispatch the same
+   360-minute limit still applies. If the wait for a checker exceeds it, no
+   review starts. Two gate runs that overlap can each dispatch the same
    package; the newest run is the one used. A run that already
    exists for the package at that head, including a failed or cancelled one,
    is never dispatched again; after an infrastructure failure a maintainer
@@ -1237,114 +1248,508 @@ profile and count. The full profile retains its four-automatic-round limit.
 
 ## Lean profile
 
-PRs confined to `ZInQKernel.lean`, `ZInQKernel/**/*.lean`, `lean/ZInQ.lean`,
-`lean/ZInQ/**/*.lean`, `ThirdParty/GreenTao/**/*.lean`, `lakefile.toml`,
-`lake-manifest.json`, `lean-toolchain` and `KERNEL_CONTRACT.json` qualify.
-Mixed manuscript, record, audit-script or gate changes use full review. Lean
-files outside the audited module roots also use full review, including the
-frozen reference statement, which is compared but not replayed as a module.
-Both reviewers check statements, definitions, hypotheses, axioms, published-leaf
-assumptions, pins and contract changes, including their source meaning and consumers.
-They do not re-prove the mathematical reasoning in theorem proof bodies.
+This profile is retired. It applied to pull requests confined to the audited
+Lean roots `lean/ZInQ/`, `ThirdParty/GreenTao/` and `ZInQKernel/`, and it
+waited for the hosted workflow "Kernel Lean build and audit" to build and
+audit the exact head. On 22 December 2026
+[#211](https://github.com/elliotglazer/diophantine-z-q/pull/211) moved the
+Lean project to the repository root and deleted that workflow, its contract
+file and those three folders.
 
-Temporary Option A applies until the kernel audit is isolated from candidate
-execution. Both reviewers must inspect every changed Lean hunk for execution
-and checking-environment effects, including proof text and generated or vendored
-code. They follow relevant dependencies and inspect I/O, process/file operations,
-unsafe or external code, options, tactics, elaborators, macros and environment
-changes. There is no size exemption or keyword-only shortcut. An unresolved
-integrity gap blocks acceptance; missing required inspection is an explicit
-incomplete-scope item. This is an interim human/model inspection safeguard,
-not process isolation or a claim that a successful build authenticates itself.
+What the gate does now:
 
-### Direct kernel execution and secret separation
+- No pull request is eligible for the profile. The preparation job still
+  runs. Its Lean step waits for nothing and records `eligible: false`. Its
+  second step still runs the contribution package checkers.
+- The two kernel jobs are no longer required computations. The job "Lean
+  proof sources and statements" of the Headline workflow is one. It checks
+  the Lean sources against `scripts/lean/inputs.sha256`, the statements and
+  the import graph, and it compiles no Lean.
+- No hosted job builds the Lean project. A pull request that changes it uses
+  [owner-attested Lean evidence](#owner-attested-lean-evidence).
+- The scheduled cleanup no longer looks for the reserved branches under
+  `codex/protocol-b-kernel/`. None exists, and nothing reachable creates one.
+- The profile's code stays in the workflow file, unreachable, until a later
+  gate change removes it.
 
-The initial rollout prerequisites were satisfied on November 17, 2026:
-[PR137](https://github.com/elliotglazer/diophantine-z-q/pull/137), the
-cache-provenance follow-up to PR133, merged as
-`5c7ad7973b911ebc0ee1532cc8fcf5dbf70b52f4`, and the controlled fork-dispatch
-test passed. The [test record](reviews/fork-dispatch-2026-11-17/README.md)
-links the successful exact-head kernel run, the gate's authenticated preflight
-receipt and the original public report. The owner had authorized outside-PR
-use after those two prerequisites passed; the PR133 overrides alone did not
-authorize it. This was a controlled execution/provenance test on an
-admin-operated fork, not a test of unaffiliated-contributor authorization or
-of the new unattended admission path. Each outside PR still needs a current
-collaborator's review command or the separately verified unattended admission
-described above, and must pass all remaining source and evidence checks.
 
-A separate preparation job, without an environment or provider/App keys, waits
-up to 180 minutes for direct kernel execution at the exact reviewed head. Its
-time is separate from the 120-minute model-review job. Only successful `push`
-or `workflow_dispatch` runs of this repository's kernel workflow can supply
-evidence. A `pull_request` test-merge run is never accepted for this purpose,
-even if its audit JSON claims the PR head or its other changes look disjoint.
-Failed, missing, ambiguous or unmatched evidence prevents model calls.
+## Owner-attested Lean evidence
 
-For a fork or another head without a direct run, preparation creates an immutable
-branch in `codex/protocol-b-kernel/<PR>/<head SHA>/<base SHA>` at that head and
-dispatches `kernel-lean.yml` there. Before either write, the PR must target and
-contain the current default-branch tip. The exact workflow at both base and head
-must match the reviewed SHA256 embedded in the gate. The complete `scripts`,
-`tests` and `.github` trees, checkout attributes and any `.gitmodules` entry must
-also match the protected base. This binds every local helper and action/workflow
-reference used by the pinned workflow. A workflow change needs a separately
-reviewed pin update; it cannot silently broaden this producer.
+The Lean project is at the repository root. `lakefile.toml` defines it, its
+sources are under `src/` and `comparator/`, and it builds on the `openai/math`
+library at the commit in `openai-math.rev`. Measured on the owner's machine on
+21 December 2026, the library has 16,146 modules and takes about 30 core-hours
+and 49 GB to build, and the independent check of the headline theorem peaks at
+38 GiB of memory. GitHub's standard runners have 4 cores, 16 GB of memory and
+a six-hour limit, so no hosted runner configured for this repository builds
+this project. The Headline workflow checks the sources against a list of
+hashes and compiles nothing.
 
-On an outside author's Lean PR, a current collaborator's `/protocol-b review`
-command, or a verified unattended admission under the limits above, permits
-creating that branch in this repository and running the outside code there.
-The build uses the pinned workflow's read-only token and
-receives no environment or secrets. It does not wait for the separate
-first-time-contributor approval used by fork `pull_request` runs. The reserved
-branch remains visible until the PR closes and its runs are confirmed terminal.
+For this project the gate accepts a record of a build and an independent
+kernel check that a repository admin ran outside GitHub and posted on the pull
+request. The gate checks the record against what it reads from the repository
+itself, and "What the gate checks" below lists those checks. That the run
+happened, and that it was isolated, is the admin's attestation. Every summary
+that uses a record says so.
 
-That pinned kernel workflow uses GitHub-hosted runners, SHA-pinned actions,
-read-only permissions, no environments and no secrets. Project build-cache
-restore runs only on the exact, case-sensitive `refs/heads/main` ref.
-A pre-checkout shell step performs this comparison because Actions string
-equality ignores case; branches named `Main` or `MAIN` do not qualify.
-Ordinary pull-request merge refs also build without the project cache. Every non-main execution skips the
-restore action completely, including exact-key and fallback-key lookup on an
-ordinary branch or a predictable reserved ref with caches from an earlier run.
-An accepted non-main direct run therefore cannot inherit those earlier project
-build outputs. This also applies when the gate reuses an existing direct run:
-the head must contain the exact pinned workflow with this restriction. The
-separate pinned Mathlib cache fetch is unchanged. The explicit project-cache
-save runs only on pushes to `main`, never on these dispatches. The reserved
-branch namespace must never be used as a PR base or as the starting point for
-another branch. GitHub scopes any candidate-created caches to that branch;
-main and sibling branches must not restore them. Option A inspection must also
-consider candidate code attempting cache or runner-environment mutations.
+### When it applies
 
-Ref creation is the durable at-most-once claim. The gate never moves an existing
-ref and never dispatches again for an existing claim without a visible run.
-It records intent before writes, preserves the exact dispatch response/run ID,
-and confirms the run's repository, event, workflow, branch and execution SHA.
-An uncertain write or missing receipt stops preparation and retains the claim
-for a maintainer to reconcile against actual Actions records. Time passing is
-not evidence that a dispatch failed. Do not delete an unresolved claim to retry.
+The lane applies to any pull request that changes, removes or renames a file
+of the Lean project:
 
-A separate job with no environment or provider/App keys cleans only unmoved
-refs in that namespace after the PR is closed and all runs on the ref are
-terminal, with at least one confirmed exact-head execution. It runs on PR
-closure and hourly, since workflow-token merges do not emit ordinary closed
-workflow events. Unknown or active runs keep their refs. Cleanup records the
-ref, PR, head/base, run IDs and outcome; it never deletes a real contributor branch.
+- a file under `src/`, `comparator/` or `scripts/lean/`;
+- `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` or `openai-math.rev`
+  at the root.
 
-The bounded `audit.json` is read without extracting or executing downloaded
-files. The run must have succeeded; its artifact must bind that run and head,
-and the downloaded ZIP must match GitHub's artifact digest. The audit must bind
-the head and contract, and cover all changed Lean modules. Reviewers receive
-the actual used axioms, target statuses, conditional headline type and runtime
-declarations not replayed. The durable App decision retains the run/attempt,
-artifact/digest, audited commit, trusted source binding and audit hash. A model
-scope override still requires this authentic evidence; it cannot replace it.
+Either side of a rename counts. So does a file that takes the place of one of
+the three folders, and a file named `lakefile.lean`, `openai-math` or `.lake`
+at the root. Letter case is ignored here, so `Lakefile.lean` and `Src/A.lean`
+count too. So does any path under a top folder that differs from `scripts` by
+letter case alone, such as `Scripts/other.py`, because item 3 below refuses
+every head that tracks one. The rule is as wide as the folders on purpose. A pull request
+that changes one comment in one script under `scripts/lean/` waits for a
+record, because the record names every one of these files. The review profile
+is chosen as before, and every file in the pull request gets that profile's
+ordinary review.
 
-There is no regex-based proof-only fast path or statement-only reuse. A disjoint
-rebase may reuse a completed model review only under the existing whole-diff and
-dependency rules, and needs fresh exact-head kernel evidence. One paid round
-consumes the automatic allowance; later model calls need a write collaborator's
-`/protocol-b review`. Admin decisions remain explicit, exact-head overrides.
-The existing required computation checks still apply. No model review is
-treated as formal verification.
+Without a valid record for the head's build inputs the gate calls no model.
+There are two places where it stops:
+
+1. **Unattended admission.** The mechanical screen refuses an outside
+   contributor's pull request in this lane with the reason
+   `lean_owner_evidence`. It reserves no allowance and makes no triage call.
+   Such a pull request gets no unattended review at all. The route is an
+   admin's record first, then a collaborator's `/protocol-b review`.
+2. **The review itself.** The check reads "Lean review awaits owner-attested
+   build evidence for this head" and gives the reason. No reviewer is called.
+
+An admin's override of reviewer findings needs the record too. It cannot stand
+in for the build attestation.
+
+A review or an override in this lane also waits until every other required
+check has passed on the head. The check then reads "Lean review waits until
+every other required check has passed on this head", and no reviewer is
+called. An accepted pull request can therefore merge at once.
+
+### The command
+
+````text
+/protocol-b lean-evidence <full-head-SHA>
+```json
+{ one lean-evidence/v2 record }
+```
+````
+
+The comment holds that line, one fenced `json` block with one object, and
+nothing else. It is at most 48 KiB. It must come from a current repository
+admin and be unedited, by the rule for override comments above. A comment
+from anyone else is skipped whatever it holds, so nobody else's comment can
+supply a record or stand in for an admin's. What a person with write access
+can do to an admin's own comment is under "What a record cannot show".
+
+The record's schema is `lean-evidence/v2`. A `lean-evidence/v1` record was
+made for the layout before the Lean project moved to the repository root. The
+gate refuses it by name, in a new review and in the reading that would reuse
+an earlier decision.
+
+The gate reads the admins' comments from the newest back. It stops at the
+first one that is a record or may have been one:
+
+- a record that was edited is refused;
+- a comment that starts with the command and is not a well-formed record is
+  refused, whether it was edited or not;
+- a comment that names the command elsewhere in its text and was edited is
+  refused, because what it said when it was posted is unknown.
+
+In each case no older record stands in. Post a new record. An unedited admin
+comment that only mentions the command inside other text never was a record,
+and the gate passes over it. The gate asks GitHub once per account in each
+reading whether that account is an admin, and it asks again in the next
+reading.
+
+The comment starts no review. GitHub lists a run of this workflow for it with
+every job skipped. It is an ordinary discussion comment, so the next review
+reads it and must cover it. Post it before requesting the review. The newest
+admin record on the pull request decides. A later record that reports a failed
+run therefore blocks, for as long as its comment stays as it was posted.
+"What a record cannot show" says who can change that, and how an admin
+withdraws a record for good.
+
+### What the gate checks
+
+1. **Base.** The pull request targets the default branch, its base is the
+   current tip, and the head contains it.
+2. **Build inputs.** The gate hashes one line `mode blob<TAB>path` for every
+   file under three folders and for four root files, sorted by path. It
+   requires the record to carry the same folders, root files, file count and
+   SHA-256. The folders are `src/`, `comparator/` and `scripts/lean/`. The
+   root files are `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and
+   `openai-math.rev`. `lakefile.toml` names `src` and `comparator` as the
+   project's only source folders, and the scripts under `scripts/lean/` fetch
+   the library and run the project's own checks. No path under the folders is
+   left out. On 22 December 2026 the binding named 1,473 files. Each folder is
+   read as its own Git subtree, and an incomplete listing is refused. Every
+   folder and every root file must exist as what it is. A symbolic link, a
+   submodule, an entry that is neither a regular nor an executable file, or a
+   control character in a path is refused.
+3. **Reserved names.** A head that tracks `lakefile.lean`, `openai-math` or
+   `.lake` at the root is refused. Lake can read a `lakefile.lean` in place of
+   `lakefile.toml`. `lakefile.toml` takes the library from `openai-math/lean`
+   and its packages from below that folder, and `.lake` holds build outputs.
+   `.gitignore` keeps `openai-math` and `.lake` untracked. A tracked file at
+   one of these names would be read by the build while no record binds it, so
+   a gate change must bind the name first. A head is refused as well when it
+   tracks a name that differs by letter case alone from a reserved name, a
+   bound root file, `src`, `comparator`, `scripts` or `scripts/lean`. Examples
+   are `Lakefile.lean`, `Src/` and `scripts/Lean/`. On a checkout that ignores
+   letter case, Lake would read such a file as the project's own. The attested
+   build runs on Linux from a staged tree and would not.
+4. **Staged tree.** The attested build runs on a staged tree that holds
+   exactly the bound files, each with its Git mode, and nothing else from the
+   repository. The record repeats the binding as `build.staged_tree`,
+   recomputed from a walk of every file in that folder with no path left out,
+   so one extra file changes it. The gate refuses a record whose staged tree
+   is not the binding.
+5. **Built commit.** The commit the record says it built must be readable
+   through this repository, have the tree the record states, and have the
+   same build inputs as the head. GitHub also serves a commit that exists
+   only in a fork, so the reading does not show that the commit is on a
+   branch here. Nothing depends on that, because the gate recomputes the
+   commit's tree and build inputs itself.
+6. **Pins.** The gate reads two pins from the head and the record must repeat
+   each one. The library commit is the one 40-character commit ID in
+   `openai-math.rev`. The toolchain is the one line of `lean-toolchain`. A
+   head whose file names no single value is refused. Both files are bound
+   files too, so a changed pin also changes the binding.
+7. **Targets.** The record's theorems must be exactly the
+   [registered targets](lean-targets/README.md), with the registered statement
+   files' hashes. The gate also hashes those files on the default branch and
+   refuses the record if one differs from its pin.
+8. **Run facts.** Status `passed`. Lake exit code 0. Zero error lines, `sorry`
+   lines, rebuilt library modules, differences in the library tree, and missing
+   or changed patched files. The axioms printed by the build and the axiom
+   records in the export are equal and within `propext`, `Classical.choice` and
+   `Quot.sound`. The checker's three verdict lines agree with the record's
+   counts, and the wrong-type control was rejected. The build had no network
+   and did not run as root, the toolchain was unchanged, and the clean
+   verifier's wall checks passed before and after. The record names the
+   SHA-256 of each log list, the SHA-256 of the checker, the compiler and the
+   exporter, and the clean verifier's Mathlib commit. The counts must come
+   from the checker's export mode, where the count without a request equals
+   the count of the compared solution. Counts from its olean mode differ by
+   one and would be refused.
+9. **Changed files.** Both reviewers are given GitHub's list of the pull
+   request's changed files, and GitHub can serve another list while a run
+   reads it. The base and the head cannot change. Before any reviewer is
+   called, the gate lists every bound folder and root file at both commits.
+   The bound files that differ must be exactly the ones the list gives as
+   added or changed, and each of those rows must carry the blob the head has.
+   The files that the base has and the head lacks must be exactly the ones
+   the list gives as removed, or as the earlier name of a renamed file. A
+   change of mode alone is a difference. A list that fails this stops the run
+   with no model call, and an override does not pass it. Item 1 makes the
+   pull request's diff the difference of the two trees. The result depends on
+   the two commits alone, so the gate does not compare again when it reads
+   the record later.
+
+Three sets of files differ, and the record keeps them apart:
+
+- **Bound.** The binding names every file of the Lean project at the head.
+  One of them is `scripts/lean/inputs.sha256`, the project's own list of
+  source hashes. The binding therefore fixes that list, and the gate no
+  longer pins or counts it separately.
+- **Listed.** `scripts/lean/inputs.sha256` lists most of the bound files with
+  their SHA-256, 1,445 of the 1,473 on 22 December 2026. The Headline job
+  checks on a hosted runner that the sources at the head equal the list. That
+  job compiles nothing, and its result is no build evidence.
+- **Compiled.** The attested build compiles the modules that the default
+  targets of `lakefile.toml` reach. A bound file is not thereby a compiled
+  file, and a compiled declaration is not thereby one that the independent
+  checker replayed.
+
+### What the record's fields mean
+
+The gate checks the form of every field below. The truth of each is the
+operator's attestation.
+
+- `base_at_run`. The default-branch tip when the run fetched the head.
+- `pins.library_inventory_sha256`. The SHA-256 of the operator's list of the
+  frozen library build, one line per file with its size and hash.
+- `build.library_modules_rebuilt`. Library modules that Lake compiled during
+  the run. Zero means the frozen build was reused whole.
+- `build.dependency_tree_entries_same` and `build.dependency_tree_differences`.
+  After the build the operator lists every file of the build's library copy
+  again and compares the list with the frozen library's. The first field
+  counts equal entries. The second counts entries that differ, are missing or
+  are new.
+- `build.patched_package_files`. The frozen library build holds package
+  files that were patched when the library was prepared, 761 for the commit
+  pinned on 22 December 2026. The operator's list has each one's hash after
+  patching. After the build each is hashed again, and `matched`, `missing`
+  and `changed` count the results. This is a check of the library copy. The
+  staged tree is a check of the project's own files, and neither replaces the
+  other.
+- `isolation.build_network` and `isolation.build_uid`. The build runs in a
+  new network namespace that has no interface. Before the build, a request
+  to GitHub from inside that namespace must fail, which the record states as
+  `net=unreachable`. The second field is the numeric user of the build, which
+  is not root.
+- `isolation.toolchain_unchanged_and_root_owned`. `yes` when, after the build
+  and after the export, every file of the pinned toolchain and of the
+  exporter had the hash in a list that root made before the run, and root
+  owned it. The build user could not have replaced one.
+- `isolation.clean_guest_wall_check_before` and `..._after`. The counts of
+  passed and failed checks of one script, run in the clean verifier before
+  the registered statement is compiled and again after the comparison. It
+  checks that the verifier's user is not root and has no privileged group or
+  passwordless `sudo`, that no host drive is mounted or can be mounted, that
+  no host program can be started and none is on the `PATH`, that the
+  environment holds no token, key or secret, and that the home holds no Git
+  credentials, no SSH keys and no candidate code.
+- `isolation.clean_mathlib_commit`. The Mathlib commit of the clean verifier.
+- `theorems[].request_sha256`. The SHA-256 of the request, which is the
+  checker input the clean verifier exported from the registered
+  `RequestedBound.lean` before the proof export entered it.
+- `theorems[].export_sha256` and `export_bytes`. The proof export that the
+  build produced and the clean verifier checked.
+- `theorems[].declarations`. The checker's own counts for the export alone,
+  for the request, and for the export when compared with the request.
+- `tools_sha256` and `log_lists_sha256`. The file hashes of the checker, the
+  compiler and the exporter in the clean verifier, and for each stage the
+  SHA-256 of a list of that stage's log files with their hashes. The logs
+  stay on the operator's machine.
+
+### When the gate reads the record again
+
+The gate reads the record when a review or an override starts. It repeats
+every check above before each later use of that decision:
+
+1. after the reviewers finish, before the decision;
+2. before an override is applied and its comment is posted;
+3. before the App check is published;
+4. before a completed review of the same head is left in force on an
+   automatic event, both for a collaborator's pull request and, in the
+   admission step that ends the run early, for an outside contributor's;
+5. when `/protocol-b merge` is processed;
+6. at merge readiness, immediately before the gate merges.
+
+At step 4 the gate reads again for the completed review it reuses. If a
+later successful check exists for the head, such as an admin override of an
+incomplete review, the gate reads again for that check's record too.
+
+A decision holds only while the newest admin record is the same one, by
+comment, SHA-256, commits, inputs, pins and tool hashes. A newer admin record,
+an edit, a deleted comment, a lost admin role, a moved default branch or a
+changed registered statement file each end the acceptance. The check then
+fails with the reason, and nothing merges. At steps 5 and 6 the successful
+check already exists, so the gate withdraws it. The check keeps its
+decisions, its conclusion becomes a failure, and its summary begins with the
+reason. A new acceptance needs a valid record and a new review command.
+
+A request that GitHub refuses fails the run and decides nothing about the
+record. A reading that comes back incomplete is treated differently. After a
+truncated listing, a page limit, an incomplete list of changed files or a
+spent read budget the gate cannot show that the record still holds, so it
+counts the record as one that no longer holds. A new review command recovers
+from that.
+
+For an outside contributor's pull request the admission step reads through a
+client that sends only reads and counts them against a limit of 240. Whether
+a comment was edited is known only from a GraphQL query, so that client sends
+one fixed query for this reading and counts it too. It still refuses every
+other request that is not a read. A failed reading there replaces the
+completed review's check with a blocked one, and a collaborator must request
+a new review.
+
+The gate never asks GitHub for a deferred merge in this lane, because GitHub
+would merge later without reading the record. If the required checks are not
+ready at the merge, the gate stops, and the same command is posted again once
+they have passed.
+
+### Rules retired with the old layout
+
+Until 22 December 2026 the Lean project was a package under `qualitative/`,
+and two rules took changed files out of the reviewers' required scope.
+
+- **The reduced scope.** The proof bodies of changed Lean modules of the
+  package were outside the required scope when a record covered them.
+- **The exact-copy rule `new-exact-copy/v1`.** A new file under `src/` whose
+  bytes equalled an entry of the package's input list was outside the
+  required scope, and the gate did not send its patch.
+
+Neither rule exists now. The record removes no changed file from the required
+scope. The reviewers read every changed hunk of the Lean project, proof bodies
+included, and the gate sends the patch of every changed file unless the whole
+packet is too large and all patches are deferred. A later gate change may
+bring back a reduced scope for modules that a record covers. It needs its own
+review.
+
+No decision saved under either rule is reused. The gate reuses a report or a
+decision only when the workflow file and the reviewers' instruction file are
+the ones it was made under, and the change that retired the two rules altered
+both. A pull request that was accepted before that change gets a new review.
+As a second barrier the gate refuses by name a saved decision that carries
+the exact-copy rule's field, and the check then says that the acceptance was
+made under a retired rule that left some changed files unread.
+
+### Reuse across pushes
+
+A record names the head it was posted for, but the gate accepts it by build
+inputs. A push that changes only files outside the Lean project, or a merge of
+the default branch that changes no bound file, needs no new build and no new
+comment. Any change to a bound file voids the record. That includes a comment
+in a script under `scripts/lean/` and a document under `src/`.
+
+A record carries the number of its pull request, so a comment copied from
+another pull request is refused. One run can still back a record on each of
+several pull requests. The condition is that the pull request's build inputs
+and pins equal those of the commit the run built. The operator writes one
+record for each pull request from the same logs, each with its own number,
+and the gate checks each like any other record.
+
+### What a record cannot show
+
+- **That the run happened.** The verdict lines are rebuilt from the record's
+  own counts. They show that a record is complete and consistent. They do not
+  show that it is true. The logs stay on the owner's machine, and the record
+  carries the hashes of their lists.
+- **Isolation.** The network, user and wall-check facts are reported by the
+  operator. So is `build.staged_tree`: the operator's program computes it from
+  the folder it built, and the gate cannot see that folder.
+- **More than the registered theorem.** According to the record, the checker
+  replayed each registered theorem and the declarations it depends on. Other
+  declarations in the built modules were only compiled. Only
+  `ZInQ.DegreeBound.headline_bounded` is registered. The default targets also
+  build other theorems, among them `ZInQ.Mazur.conjecture_false` and
+  `ZInQ.Hilbert10.rationals_undecidable`. No record compares one of those
+  with a statement written apart from the proof until a gate change registers
+  it.
+- **The mathematics of library proofs.** No person or model reviews them.
+- **A change after publication.** The gate does not withdraw a check it has
+  already published when a record changes later. It reads the record only
+  when an event on the pull request starts one of the steps listed above. The
+  hourly run does not return to a finished review. Its own merge paths read
+  the record again. A person who merges by hand must look for a newer record
+  first. So must a person who turns on GitHub's auto-merge for the pull
+  request, because GitHub then merges on the published check alone.
+- **A write that fails.** The gate replaces or withdraws a check with one
+  write. If GitHub does not accept that write, or cannot be read at all, the
+  run fails and nothing merges, but the earlier check stays as it was.
+- **A deleted comment.** The gate cannot see a comment that was deleted. An
+  admin comment edited so that it no longer names the command reads the same
+  as one that never was a record. In both cases an older valid record for
+  the same build inputs decides again.
+- **Other people with write access.** GitHub lets anyone with write access
+  edit or delete another person's comment. Such a person cannot supply a
+  record, because the gate refuses an edited comment. They can block a
+  record by editing it. They can also remove an admin's newer record, and
+  an older valid record for the same build inputs then decides again. To
+  withdraw a record for good, an admin edits or deletes every record on the
+  pull request for those build inputs. A newer record that reports a failed
+  run withdraws the older ones only while it stays.
+- **Fetched inputs.** The gate compares the two pins with the head. It does
+  not fetch the library. That the build used exactly that library commit and
+  toolchain, and that the library copy was the frozen one with its patched
+  files unchanged, is the operator's attestation.
+
+The record comment is the admin's acceptance of the pins it names, as pinned
+and unreviewed sources. No other comment or file carries that acceptance. A
+changed pin changes a build input, so the old record stops applying, and the
+new record is the acceptance of the new pin.
+
+Three commits can differ, and the summary names each one: the head named on
+the command line, the commit the record says it built, and the default
+branch's commit when the run started. The gate accepts a record at a later
+head only through equal build inputs. It never treats the command's head or
+the recorded base as the reviewed head or base.
+
+One fixed statement carries these limits, the admin's name, the comment, the
+record's SHA-256, the three commits, the two pins, the input hash, the
+checker's hash and the clean verifier's Mathlib commit. It appears in the App
+check summary, in the round summary comment and in an override's acceptance
+comment, whether or not the decision accepts. The App record keeps the same
+provenance and the same limits without the record body. The statement says
+what the record reports. What each reviewer read is in that reviewer's report.
+
+### What the reviewers do
+
+Each reviewer that runs receives the record as `lean_owner_evidence`. A report
+that the gate reuses from an earlier round was written with that round's
+record. Every record must name the same registered theorems and statement
+files, which are fixed in the gate. The reviewers read the registered
+statement files and decide whether those state what the pull request claims.
+They compare the pull request's own statement file and documents with the
+registered statement, and check the listed axioms. When the pull request and
+its documents claim no theorem, the reviewers say so. They still read the
+registered statement files and check the listed axioms, and only the
+comparison has nothing to compare.
+
+They review every changed file in full under the ordinary rules. The record
+removes none from the required scope. For the Lean project that means every
+changed hunk, proof bodies too, with the earlier side of a renamed or removed
+file, and the inspection of each hunk for execution and environment effects.
+The source of the pinned fetched library is outside the required scope, and
+nothing else is. A changed pin is still a changed file, so the reviewers say
+where the new pin points and whether that origin is the expected one. A
+changed toolchain whose new source was not inspected is an incomplete-scope
+item, as the reviewers' instructions say for every pull request.
+
+### Producing a record
+
+1. Fetch the head by commit ID. Check the pins before running anything from
+   the pull request.
+2. Stage a tree that holds exactly the files the binding names, each with
+   its Git mode. Walk every file in the staged folder, leave no path out,
+   compute the binding from that walk and record it as `build.staged_tree`.
+3. Build offline, as an unprivileged user, against a disposable copy of the
+   frozen library. Require zero rebuilt library modules, an identical
+   library tree afterwards, and no missing or changed patched file.
+4. Export the theorem. In a separate clean verifier that never holds candidate
+   code, compile the registered statement files from the default branch, then
+   run the checker in export mode alone, in comparison, and on the wrong-type
+   control.
+5. Write the record. It names the checker, the compiler and the exporter by
+   SHA-256 and the clean verifier's Mathlib commit. It names no machine,
+   personal path or account.
+6. Have a second reader check the logs against the record before it is posted.
+   By the owner's decision of 21 December 2026, the agent that ran the build
+   may post the record from the owner's account once the run has passed and
+   the other agent has read the logs.
+
+The program that produces a record is not in the repository yet. Until it is,
+the fields mean what "What the record's fields mean" above and the gate's
+validator say.
+
+### Limits
+
+- One machine and one operator produce the records. A larger hosted runner
+  that writes the same record format can replace the attestation. The gate
+  would then verify a workflow run in place of an admin's comment.
+- Every change to a bound file needs a new build and a new record. On
+  22 December 2026 the offline build of 1,437 project modules against the
+  frozen library took 24 minutes on the owner's machine, and the independent
+  replay of the export of four theorems took 14 minutes with a peak of
+  38 GiB.
+- One theorem is registered. A record says nothing about the meaning of any
+  other theorem the project states. Registering one is a gate change with its
+  own review.
+- The record removes nothing from the reviewers' required scope, so a pull
+  request with many changed Lean files costs a full reading. A change to the
+  Lean project alone gets the standard context budget of 400,000 estimated
+  tokens for each reviewer. Changed Lean files that do not fit within it end
+  in an incomplete-scope item, and the round does not accept.
+- The folders, the root files, the reserved names, the pin locations and the
+  targets are constants in the gate. A change of layout or a new theorem needs
+  a gate change first, with its own review.
+- Whether the lane applies is decided from GitHub's list of the pull
+  request's changed files, and the reviewers are given that list. For the
+  files a record binds, the gate compares the list with the base and the head
+  before any reviewer is called, as item 9 of "What the gate checks"
+  describes. A list that names no file of the Lean project does not enter the
+  lane and is not compared, and no path outside the Lean project is compared.
+  For those, the gate reads the list once in a run, compares its length with
+  the pull request's count, and reads the head again when the reviewers have
+  finished. A head that changes and changes back within one run could leave
+  such a list out of step with the reviewed head. That holds for every pull
+  request, in every profile. A later gate change should take the whole list
+  from the base and head commits.

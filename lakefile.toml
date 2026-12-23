@@ -1,25 +1,60 @@
-name = "z_in_q_kernel"
+name = "z_in_q_bridge"
 version = "0.1.0"
-defaultTargets = ["ZInQKernel"]
+defaultTargets = ["solution", "Hilbert10"]
+# Use openai/math's patched dependencies in the location its lakefile requires.
+packagesDir = "openai-math/lean/.lake/packages"
 
 [[require]]
-name = "mathlib"
-scope = "leanprover-community"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.35.0"
+name = "OAI"
+path = "openai-math/lean"
 
-# Upstream's accepted helper snapshot, kept byte for byte in `lean/`.
-[[require]]
-name = "z_in_q"
-path = "lean"
+# The project modules imported by the solution.
+[[lean_lib]]
+name = "ZInQBridge"
+srcDir = "src"
+globs = ["ZInQBridge.+"]
 
 [[lean_lib]]
 name = "ZInQKernel"
+srcDir = "src"
+globs = ["ZInQKernel.+"]
 
-# Vendored Green-Tao proof (Vilin97/Autoformalization, green-tao/, Apache-2.0); see
-# ThirdParty/GreenTao/NOTICE.md.
+[[lean_lib]]
+name = "ZInQ"
+srcDir = "src"
+globs = ["ZInQ.+"]
+
 [[lean_lib]]
 name = "GreenTaoVendor"
-srcDir = "ThirdParty/GreenTao"
+srcDir = "src"
 roots = ["Submission", "ChallengeDeps"]
-leanOptions = { autoImplicit = false }
+
+# Quantitative estimates used by the solution.
+[[lean_lib]]
+name = "SizeBounds"
+srcDir = "src"
+roots = ["ConstantsBound", "HeightBound", "TemplateBound", "SizeAssembly"]
+
+# Corollaries of the headline: the answers to the Mazur and Hilbert10Q challenges.
+[[lean_lib]]
+name = "Corollaries"
+srcDir = "src"
+globs = ["Corollaries.+"]
+
+# The three challenges import only Mathlib. The solution imports them.
+[[lean_lib]]
+name = "challenge"
+srcDir = "comparator"
+roots = ["challenge", "Mazur", "Hilbert10Q"]
+
+[[lean_lib]]
+name = "solution"
+srcDir = "comparator"
+
+# Hilbert's tenth problem over ℚ with no hypothesis: the solution of the reference statement
+# comparator/Hilbert10/Challenge.lean. The reference ends in a `sorry` and is not a Lake target;
+# scripts/lean/verify.sh compiles it apart from the project.
+[[lean_lib]]
+name = "Hilbert10"
+srcDir = "comparator"
+roots = ["Hilbert10.Solution"]

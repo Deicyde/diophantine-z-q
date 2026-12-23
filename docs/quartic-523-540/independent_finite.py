@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 import os
 OUT = Path(os.environ.get('ODD_PRODUCT_OUTPUT', str(ROOT.parents[1]/'build/odd-product')))
 OUT.mkdir(parents=True, exist_ok=True)
-DATA = ROOT.parents[1] / 'quartics/quartic-523-540'
+DATA = ROOT.parents[1] / 'research/quartics/quartic-523-540'
 
 
 def read(path):

@@ -124,7 +124,7 @@ def check_file(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1] /
-                        "construction/precision-natural-polynomial.json")
+                        "research/construction/precision-natural-polynomial.json")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     result = check_file(args.source)

@@ -8,7 +8,7 @@ import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKET = ROOT / 'quartics/quartic-394-411'
+PACKET = ROOT / 'research/quartics/quartic-394-411'
 
 
 def make_mapper(packet, original_root, manifest):
