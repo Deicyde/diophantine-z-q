@@ -1743,8 +1743,8 @@ jobs:
               'record does not fix the meaning of any other theorem the project states.',
               'The files the record binds are more than the files its build compiles.',
               'What each reviewer read is in that reviewer\'s report. The record removes no file of this '
-              'pull request from the required review scope. The source of pinned fetched libraries is '
-              'outside that scope.',
+              'pull request from the required review scope. The sources of the pinned fetched library and '
+              'of the pinned Lean toolchain are outside that scope.',
               'Fetched inputs are accepted as pinned and unreviewed, and this record is the admin\'s '
               'acceptance of the pins it names.')
           OWNER_LEAN_REVIEW_INSTRUCTION = (
@@ -1780,11 +1780,13 @@ jobs:
               'and documents, and every changed Lean file. Read each changed hunk, proof bodies too, '
               'with the earlier side of a renamed or removed file, and inspect it for execution and '
               'environment effects. (5) Name each changed pin. The record identifies the fetched '
-              'library by its commit and by the hash of an inventory of its files. The owner accepts '
-              'it as pinned and unreviewed, and the summary discloses that. Say which pinned sources '
+              'library by its commit and by the hash of an inventory of its files, and the Lean '
+              'toolchain by the one line of lean-toolchain. The owner accepts both as pinned and '
+              'unreviewed, and the summary discloses that. A changed pin is still a changed file: '
+              'say where the new pin points and whether that origin is the expected one. Say which pinned sources '
               'you inspected. An uninspected pinned source that the record covers is neither a blocking '
-              'finding nor unread required scope. Outside the required scope: the source of pinned '
-              'fetched libraries, and nothing else. The record attests an '
+              'finding nor unread required scope. Outside the required scope: the source of the pinned '
+              'fetched library and of the pinned Lean toolchain, and nothing else. The record attests an '
               'offline unprivileged build on a staged tree that held exactly the bound files, and a '
               'separate clean verifier that never held candidate code. '
               'If the '
@@ -1798,7 +1800,13 @@ jobs:
 
 
           def owner_lean_lane_path(path):
-              """A bound folder or a path under it, a bound root file, or a reserved name or a path under it."""
+              """A bound folder or a path under it, a bound root file, or a reserved name or a path under it.
+
+              Letter case is ignored. A name that differs from one of these by case alone
+              is the same file on a checkout that ignores case. Its pull request needs a
+              record, and owner_lean_entries then refuses the head that tracks it.
+              """
+              path = path.casefold()
               if path in OWNER_LEAN_INPUT_FILES:
                   return True
               folders = OWNER_LEAN_INPUT_ROOTS + tuple(name+'/' for name in OWNER_LEAN_RESERVED)
@@ -2004,7 +2012,18 @@ jobs:
                       raise ValueError('Malformed source tree for Lean evidence')
                   return {item['path']: item for item in tree['tree']}
 
+              def no_case_variant(level, names, folder=''):
+                  # On a checkout that ignores letter case, Lake reads Lakefile.lean as
+                  # lakefile.lean and Src/ as src/. No record binds such a name.
+                  for name in level:
+                      if name not in names and name.casefold() in names:
+                          raise ValueError('Lean evidence refused: this head tracks '+folder+name+', which differs by '
+                                           'letter case alone from a name of the Lean project. A checkout that '
+                                           'ignores case would build from it, and no record binds it.')
+
               top = listing(tree_id)
+              no_case_variant(top, set(OWNER_LEAN_RESERVED) | set(OWNER_LEAN_INPUT_FILES)
+                              | {root.split('/')[0] for root in OWNER_LEAN_INPUT_ROOTS})
               for name in OWNER_LEAN_RESERVED:
                   if name in top:
                       raise ValueError('Lean evidence refused: this head tracks '+name+' at the root, which the build '
@@ -2017,6 +2036,7 @@ jobs:
               for root in OWNER_LEAN_INPUT_ROOTS:
                   level, parts = top, root.rstrip('/').split('/')
                   for index, part in enumerate(parts):
+                      no_case_variant(level, {part}, '/'.join(parts[:index]+['']))
                       if (level.get(part) or {}).get('type') != 'tree' or not isinstance(level[part].get('sha'), str):
                           raise ValueError('A Lean build input folder is missing or is not an ordinary folder: '+root)
                       level = listing(level[part]['sha'], index == len(parts) - 1)

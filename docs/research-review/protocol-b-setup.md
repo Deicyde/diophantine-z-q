@@ -531,7 +531,7 @@ command, `/protocol-b lean-evidence`, followed by one record. It starts no run a
 6. Verify that a branch or tag workflow cannot obtain the Environment keys.
    Record run links and limitations. Do not describe offline simulated reviews
    as live model validation.
-7. After the owner approves activation, preserve all 14 computation checks and
+7. After the owner approves activation, preserve all 13 computation checks and
    strict up-to-date protection, require `Protocol B / review` **from the new
    App's integration ID**, enable repository auto-merge, and set
    `PROTOCOL_B_MODE=live`. The ruleset's bypass list must be empty. The owner
@@ -1259,7 +1259,8 @@ file and those three folders.
 What the gate does now:
 
 - No pull request is eligible for the profile. The preparation job still
-  runs. It waits for nothing and records `eligible: false`.
+  runs. Its Lean step waits for nothing and records `eligible: false`. Its
+  second step still runs the contribution package checkers.
 - The two kernel jobs are no longer required computations. The job "Lean
   proof sources and statements" of the Headline workflow is one. It checks
   the Lean sources against `scripts/lean/inputs.sha256`, the statements and
@@ -1302,7 +1303,8 @@ of the Lean project:
 
 Either side of a rename counts. So does a file that takes the place of one of
 the three folders, and a file named `lakefile.lean`, `openai-math` or `.lake`
-at the root. The rule is as wide as the folders on purpose. A pull request
+at the root. Letter case is ignored here, so `Lakefile.lean` and `Src/A.lean`
+count too. The rule is as wide as the folders on purpose. A pull request
 that changes one comment in one script under `scripts/lean/` waits for a
 record, because the record names every one of these files. The review profile
 is chosen as before, and every file in the pull request gets that profile's
@@ -1394,7 +1396,12 @@ withdraws a record for good.
    and its packages from below that folder, and `.lake` holds build outputs.
    `.gitignore` keeps `openai-math` and `.lake` untracked. A tracked file at
    one of these names would be read by the build while no record binds it, so
-   a gate change must bind the name first.
+   a gate change must bind the name first. A head is refused as well when it
+   tracks a name that differs by letter case alone from a reserved name, a
+   bound root file, `src`, `comparator`, `scripts` or `scripts/lean`. Examples
+   are `Lakefile.lean`, `Src/` and `scripts/Lean/`. On a checkout that ignores
+   letter case, Lake would read such a file as the project's own. The attested
+   build runs on Linux from a staged tree and would not.
 4. **Staged tree.** The attested build runs on a staged tree that holds
    exactly the bound files, each with its Git mode, and nothing else from the
    repository. The record repeats the binding as `build.staged_tree`,
@@ -1558,11 +1565,17 @@ and two rules took changed files out of the reviewers' required scope.
 Neither rule exists now. The record removes no changed file from the required
 scope. The reviewers read every changed hunk of the Lean project, proof bodies
 included, and the gate sends the patch of every changed file unless the whole
-packet is too large and all patches are deferred. The gate does not reuse a
-saved decision that was made under the exact-copy rule. The check then says
-that the acceptance was made under a retired rule that left some changed
-files unread. A later gate change may bring back a reduced scope for modules
-that a record covers. It needs its own review.
+packet is too large and all patches are deferred. A later gate change may
+bring back a reduced scope for modules that a record covers. It needs its own
+review.
+
+No decision saved under either rule is reused. The gate reuses a report or a
+decision only when the workflow file and the reviewers' instruction file are
+the ones it was made under, and the change that retired the two rules altered
+both. A pull request that was accepted before that change gets a new review.
+As a second barrier the gate refuses by name a saved decision that carries
+the exact-copy rule's field, and the check then says that the acceptance was
+made under a retired rule that left some changed files unread.
 
 ### Reuse across pushes
 
@@ -1624,8 +1637,8 @@ and the gate checks each like any other record.
   toolchain, and that the library copy was the frozen one with its patched
   files unchanged, is the operator's attestation.
 
-The record comment is the admin's acceptance of the pins it names, as pinned
-and unreviewed sources. No other comment or file carries that acceptance. A
+The record comment is the admin's acceptance of the two pins it names, the
+library commit and the toolchain, as pinned and unreviewed sources. No other comment or file carries that acceptance. A
 changed pin changes a build input, so the old record stops applying, and the
 new record is the acceptance of the new pin.
 
@@ -1660,8 +1673,10 @@ They review every changed file in full under the ordinary rules. The record
 removes none from the required scope. For the Lean project that means every
 changed hunk, proof bodies too, with the earlier side of a renamed or removed
 file, and the inspection of each hunk for execution and environment effects.
-The source of the pinned fetched library is outside the required scope, and
-nothing else is.
+The source of the pinned fetched library and of the pinned Lean toolchain is
+outside the required scope, and nothing else is. A changed pin is still a
+changed file, so the reviewers say where the new pin points and whether that
+origin is the expected one.
 
 ### Producing a record
 
@@ -1703,9 +1718,19 @@ validator say.
   other theorem the project states. Registering one is a gate change with its
   own review.
 - The record removes nothing from the reviewers' required scope, so a pull
-  request with many changed Lean files costs a full reading.
+  request with many changed Lean files costs a full reading. A change to the
+  Lean project alone gets the standard context budget of 400,000 estimated
+  tokens for each reviewer. Changed Lean files that do not fit within it end
+  in an incomplete-scope item, and the round does not accept.
 - The folders, the root files, the reserved names, the pin locations and the
   targets are constants in the gate. A change of layout or a new theorem needs
   a gate change first, with its own review.
-- Whether the lane applies is decided from GitHub's list of changed files.
-  The binding itself is computed from the head's Git trees.
+- Whether the lane applies, and which files the reviewers are given, is
+  decided from GitHub's list of the pull request's changed files. The binding
+  itself is computed from the head's Git trees. The gate reads the list once
+  in a run and compares its length with the pull request's count. It reads the
+  head again when the reviewers have finished. It does not derive the list
+  from the two commits, so a head that changes and changes back within one
+  run could leave the list out of step with the reviewed head. That holds for
+  every pull request, in every profile. A later gate change should take the
+  list from the base and head commits.

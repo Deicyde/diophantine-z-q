@@ -553,6 +553,30 @@ class Evidence(unittest.TestCase):
         self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'],
                          gate.owner_lean_binding(tree())['files'] + 1)
 
+    def test_a_head_that_tracks_a_case_variant_of_a_project_name_is_refused(self):
+        # On a checkout that ignores letter case these are lakefile.lean, src/, .lake and so on.
+        for extra, shown in [(blob('Lakefile.lean'), 'Lakefile.lean'), (blob('LAKEFILE.TOML'), 'LAKEFILE.TOML'),
+                             (blob('Src/ZInQ/X.lean'), 'Src'), (blob('.Lake/packages/x/X.lean'), '.Lake'),
+                             (blob('OpenAI-Math/lean/OAI.lean'), 'OpenAI-Math'), (blob('Lean-Toolchain'), 'Lean-Toolchain'),
+                             (blob('Lake-Manifest.json'), 'Lake-Manifest.json'), (blob('openai-math.REV'), 'openai-math.REV'),
+                             (blob('Comparator/x.lean'), 'Comparator'), (blob('Scripts/lean/x.sh'), 'Scripts'),
+                             (blob('scripts/Lean/x.sh'), 'scripts/Lean'), (blob('scripts/LEAN'), 'scripts/LEAN'),
+                             (blob('\u017frc/X.lean'), '\u017frc')]:
+            gh = OwnerGH()
+            gh.trees[HEAD] = (TREE_HEAD, tree() + [extra])
+            with self.subTest(name=shown), self.assertRaisesRegex(
+                    ValueError, 'Lean evidence refused: this head tracks ' + re.escape(shown) + ', which differs by letter case alone'):
+                gate.owner_lean_entries(gh, TREE_HEAD)
+        # The same spellings deeper in the tree, and names that only resemble a project name, are other files.
+        gh = OwnerGH()
+        gh.trees[HEAD] = (TREE_HEAD, tree() + [blob('docs/Lakefile.lean'), blob('research/Src/x'), blob('scripts/Leaner/x'),
+                                               blob('Srcs/x'), blob('src/Lakefile.lean'), blob('scripts/lean/Lean')])
+        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'],
+                         gate.owner_lean_binding(tree())['files'] + 2)
+        # The comparison is against the names as the gate spells them, which are in lower case.
+        for name in (gate.OWNER_LEAN_RESERVED + gate.OWNER_LEAN_INPUT_FILES + gate.OWNER_LEAN_INPUT_ROOTS):
+            self.assertEqual(name, name.casefold())
+
     def test_no_record_and_records_without_authority(self):
         for comments in ([], [comment('/protocol-b review', 'owner')], [posted(user='author')],
                          [dict(posted(user='author'), updated_at='later')],
@@ -828,6 +852,15 @@ class Lane(unittest.TestCase):
                      'ZInQKernel/A.lean', 'qualitative/proof/A.lean', 'docs/research-review/lean-targets/x/A.lean'):
             self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
         self.assertFalse(gate.owner_lean_touched([]))
+        # Letter case does not take a path out of the lane. Such a head is then refused by its tree.
+        for path in ('Lakefile.lean', 'LAKEFILE.TOML', 'Src/ZInQ/A.lean', 'SRC', '.Lake/x', 'OpenAI-Math/lean/OAI.lean',
+                     'Lean-Toolchain', 'scripts/Lean/verify.sh', 'Scripts/lean/verify.sh', 'COMPARATOR/x.lean',
+                     '\u017frc/A.lean'):
+            with self.subTest(path=path):
+                self.assertTrue(gate.owner_lean_touched([changed(path, status='added')]))
+                self.assertTrue(gate.owner_lean_touched([changed('docs/a.md', previous_filename=path, status='renamed')]))
+        for path in ('Srcs/A.lean', 'Scripts/other.py', 'docs/Lakefile.lean', 'SRC.md'):
+            self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
 
     def test_other_pull_requests_are_untouched(self):
         gh = OwnerGH(files=[changed('p.tex')])
@@ -950,8 +983,8 @@ class Lane(unittest.TestCase):
                        'Other declarations in the built modules were only compiled',
                        'does not fix the meaning of any other theorem the project states',
                        'a bound file is not thereby a checked file',
-                       'Outside the required scope: the source of pinned fetched libraries, and nothing else',
-                       'accepts it as pinned and unreviewed', 'blocks as usual'):
+                       'Outside the required scope: the source of the pinned fetched library and of the pinned Lean toolchain, and nothing else',
+                       'accepts both as pinned and unreviewed', 'A changed pin is still a changed file', 'blocks as usual'):
             self.assertIn(phrase, text)
         for phrase in ('reduced_scope', 'exact_sources', 'qualitative/', 'ThirdParty/', 'ZInQKernel/', 'lean/ZInQ/',
                        'Do not set scope_complete to false', 'modules that the record covers',

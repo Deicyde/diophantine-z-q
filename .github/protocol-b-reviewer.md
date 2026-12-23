@@ -327,8 +327,8 @@ recorded as incomplete scope; an admin's scope override does not turn them
 into inspected code. A changed dependency pin or toolchain whose new source
 was not inspected is an unresolved integrity gap or incomplete-scope item. A
 pin string alone cannot justify acceptance. "Owner-attested Lean evidence"
-below states the one exception, for the pinned fetched library that a record
-covers.
+below states the one exception, for the fetched library and the Lean
+toolchain that a record names.
 
 This inspection began as temporary Option A of the retired profile. It now
 applies to every changed Lean hunk, in every profile.
@@ -384,13 +384,16 @@ Required scope:
    file. Read each changed hunk, proof bodies too, with the earlier side of a
    renamed or removed file, and inspect it as "Inspecting changed Lean code"
    above requires.
-5. Name each changed pin and say which pinned sources you inspected.
+5. Name each changed pin and say which pinned sources you inspected. A changed
+   pin is still a changed file: say where the new pin points and whether that
+   origin is the expected one.
 
-Outside the required scope: the source of the pinned fetched library, and
-nothing else. The record identifies that library by its commit and by the
-hash of an inventory of its files. The owner accepts it as pinned and
+Outside the required scope: the source of the pinned fetched library and of
+the pinned Lean toolchain, and nothing else. The record identifies the library
+by its commit and by the hash of an inventory of its files, and the toolchain
+by the one line of `lean-toolchain`. The owner accepts both as pinned and
 unreviewed, and the summary discloses that. Do not set `scope_complete` to
-false and do not list it in `not_reviewed` for that reason alone. An
+false and do not list either in `not_reviewed` for that reason alone. An
 uninspected pinned source that the record covers is neither a blocking finding
 nor unread required scope.
 

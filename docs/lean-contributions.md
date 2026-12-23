@@ -85,11 +85,13 @@ the PR's own statement file and every changed file in full. That includes
 every changed Lean hunk, proofs and generated or vendored code too, which they
 also inspect for execution and checking-environment effects. Missing
 inspection is recorded as incomplete scope. Only the source of the pinned
-fetched library is outside their required reading. The earlier
+fetched library and of the pinned Lean toolchain is outside their required
+reading. The earlier
 [Lean profile](research-review/protocol-b-setup.md#lean-profile), which read a
 hosted kernel audit, is retired.
-One paid round is followed by a maintainer decision; another review requires a
-write collaborator's `/protocol-b review`. Only a repository admin can override
+A write collaborator's PR ordinarily gets at most four automatic rounds. An
+outside contributor's PR in this lane gets no unattended round, and a write
+collaborator requests one with `/protocol-b review`. Only a repository admin can override
 a finding or incomplete-scope item, with affected claims not outside reviewed.
 Editorial notes do not block. There is no mandatory second human or CODEOWNERS
 approval. Compilation or queuing alone does not replace the required review.
