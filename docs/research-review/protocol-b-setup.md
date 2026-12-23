@@ -1652,8 +1652,8 @@ and the gate checks each like any other record.
   toolchain, and that the library copy was the frozen one with its patched
   files unchanged, is the operator's attestation.
 
-The record comment is the admin's acceptance of the two pins it names, the
-library commit and the toolchain, as pinned and unreviewed sources. No other comment or file carries that acceptance. A
+The record comment is the admin's acceptance of the pins it names, as pinned
+and unreviewed sources. No other comment or file carries that acceptance. A
 changed pin changes a build input, so the old record stops applying, and the
 new record is the acceptance of the new pin.
 
@@ -1688,10 +1688,11 @@ They review every changed file in full under the ordinary rules. The record
 removes none from the required scope. For the Lean project that means every
 changed hunk, proof bodies too, with the earlier side of a renamed or removed
 file, and the inspection of each hunk for execution and environment effects.
-The source of the pinned fetched library and of the pinned Lean toolchain is
-outside the required scope, and nothing else is. A changed pin is still a
-changed file, so the reviewers say where the new pin points and whether that
-origin is the expected one.
+The source of the pinned fetched library is outside the required scope, and
+nothing else is. A changed pin is still a changed file, so the reviewers say
+where the new pin points and whether that origin is the expected one. A
+changed toolchain whose new source was not inspected is an incomplete-scope
+item, as the reviewers' instructions say for every pull request.
 
 ### Producing a record
 

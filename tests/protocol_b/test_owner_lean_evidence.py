@@ -1015,8 +1015,8 @@ class Lane(unittest.TestCase):
                        'Other declarations in the built modules were only compiled',
                        'does not fix the meaning of any other theorem the project states',
                        'a bound file is not thereby a checked file',
-                       'Outside the required scope: the source of the pinned fetched library and of the pinned Lean toolchain, and nothing else',
-                       'accepts both as pinned and unreviewed', 'A changed pin is still a changed file', 'blocks as usual'):
+                       'Outside the required scope: the source of pinned fetched libraries, and nothing else',
+                       'accepts it as pinned and unreviewed', 'A changed pin is still a changed file', 'blocks as usual'):
             self.assertIn(phrase, text)
         for phrase in ('reduced_scope', 'exact_sources', 'qualitative/', 'ThirdParty/', 'ZInQKernel/', 'lean/ZInQ/',
                        'Do not set scope_complete to false', 'modules that the record covers',

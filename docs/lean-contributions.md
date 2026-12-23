@@ -85,8 +85,7 @@ the PR's own statement file and every changed file in full. That includes
 every changed Lean hunk, proofs and generated or vendored code too, which they
 also inspect for execution and checking-environment effects. Missing
 inspection is recorded as incomplete scope. Only the source of the pinned
-fetched library and of the pinned Lean toolchain is outside their required
-reading. The earlier
+fetched library is outside their required reading. The earlier
 [Lean profile](research-review/protocol-b-setup.md#lean-profile), which read a
 hosted kernel audit, is retired.
 A write collaborator's PR ordinarily gets at most four automatic rounds. An
