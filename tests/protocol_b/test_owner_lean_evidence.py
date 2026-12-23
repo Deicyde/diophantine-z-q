@@ -1,7 +1,8 @@
 """Owner-attested Lean evidence: the admin command, the input binding and the lane.
 
 Offline. Every identity here is a fixture. The record factory follows the shape of
-the record made from the build of pull request 185 on 21 December 2026.
+the record made from the build of pull request 185 on 21 December 2026, without the
+fields that the move of the Lean project to the repository root retired.
 """
 import base64
 from contextlib import ExitStack
@@ -21,22 +22,10 @@ from test_outside_admission import candidate, response
 from test_outside_screen import NOW, file as outside_file, pr as outside_pr
 
 ROOT = Path(__file__).resolve().parents[2]
-TREE_HEAD, TREE_BUILT, BUILT = '1' * 40, '2' * 40, 'e' * 40
-# The tree of the base commit, for the pull requests that change the import root.
-TREE_BASE = '5' * 40
+TREE_HEAD, TREE_BUILT, TREE_BASE, BUILT = '1' * 40, '2' * 40, '4' * 40, 'e' * 40
 NAME = 'ZInQ.DegreeBound.headline_bounded'
-# Two sources that the package's input list names under the import root.
-SRC_A, SRC_B = 'src/ZInQBridge/TauCetiMW/B.lean', 'src/ZInQKernel/Contrib/TauCeti/A.lean'
-SRC_BYTES = {SRC_A: b'import A\ntheorem b : True := a\n', SRC_B: b'theorem a : True := trivial\n'}
-INPUT_LIST = (b'0' * 64 + b'  proof/HeightBound.lean\n'
-              + b''.join(hashlib.sha256(SRC_BYTES[path]).hexdigest().encode() + b'  ' + path.encode() + b'\n'
-                         for path in (SRC_A, SRC_B)))
-PIN_BLOBS = {'qualitative/openai-math.rev': b'c' * 40 + b'\n',
-             'qualitative/lean-toolchain': b'leanprover/lean4:v4.34.1\n',
-             'qualitative/audit/inputs.sha256': INPUT_LIST,
-             'qualitative/prepare.py': b'FORK = "https://example.invalid/fork.git"\nREV = "' + b'f' * 40 + b'"\n'}
-PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1', 'fork_commit': 'f' * 40,
-        'input_list_sha256': hashlib.sha256(INPUT_LIST).hexdigest(), 'input_list_records': 3}
+PIN_BLOBS = {'openai-math.rev': b'c' * 40 + b'\n', 'lean-toolchain': b'leanprover/lean4:v4.34.1\n'}
+PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1'}
 # The registered statement files as the default branch holds them.
 TARGET_BLOBS = {gate.OWNER_LEAN_TARGET_DIR + target['directory'] + '/' + name:
                 (ROOT / gate.OWNER_LEAN_TARGET_DIR / target['directory'] / name).read_bytes()
@@ -49,27 +38,16 @@ def blob(path, sha='9' * 40, mode='100644'):
     return {'path': path, 'mode': mode, 'type': 'blob', 'sha': sha}
 
 
+ROOT_FILES = ('lakefile.toml', 'lake-manifest.json', 'lean-toolchain', 'openai-math.rev')
+
+
 def tree():
-    """One file in every input root, the excluded documents and unrelated paths."""
-    return [blob('qualitative/README.md'), blob('qualitative/NOTICE'),
-            blob('qualitative/THIRD_PARTY_NOTICES.md'), blob('qualitative/licences/Mathlib/LICENSE'),
-            blob('qualitative/lakefile.toml'), blob('qualitative/lean-toolchain'),
-            blob('qualitative/openai-math.rev'), blob('qualitative/prepare.py'),
-            blob('qualitative/setup.sh', mode='100755'), blob('qualitative/audit/inputs.sha256'),
-            blob('qualitative/comparator/challenge.lean'), blob('qualitative/proof/HeightBound.lean'),
-            blob('lean/ZInQ/Basic.lean'), blob('ThirdParty/GreenTao/Submission.lean'),
-            blob('ZInQKernel/Model/A.lean'),
-            blob('ZInQKernel.lean'), blob('lean/Frozen/Target.lean'), blob('README.md'), blob('docs/x.md')]
-
-
-def git_id(data):
-    return hashlib.sha1(b'blob %d\0' % len(data) + data).hexdigest()
-
-
-def src_blob(path, data=None, **changes):
-    """A tree entry as the Git trees API lists a file, with its size."""
-    data = SRC_BYTES[path] if data is None else data
-    return {'path': path, 'mode': '100644', 'type': 'blob', 'sha': git_id(data), 'size': len(data), **changes}
+    """The four bound root files, files in every bound folder and unrelated paths."""
+    return [blob(name) for name in ROOT_FILES] + [
+        blob('src/ZInQ/HeightBound.lean'), blob('src/ZInQKernel/Model/A.lean'), blob('src/README.md'),
+        blob('comparator/challenge.lean'), blob('scripts/lean/verify.sh', mode='100755'),
+        blob('scripts/lean/inputs.sha256'),
+        blob('scripts/other.py'), blob('README.md'), blob('docs/x.md'), blob('research/note.md')]
 
 
 def edited(path, **changes):
@@ -78,14 +56,17 @@ def edited(path, **changes):
     return entries
 
 
+def without(*paths):
+    return [entry for entry in tree() if entry['path'] not in paths]
+
+
 def record(binding=None, **changes):
     binding = binding or gate.owner_lean_binding(tree())
     value = {
-        'schema': 'lean-evidence/v1', 'status': 'passed', 'provenance': 'owner_attested_local',
+        'schema': 'lean-evidence/v2', 'status': 'passed', 'provenance': 'owner_attested_local',
         'pull_request': 1, 'built_commit': HEAD, 'built_tree': TREE_HEAD, 'base_at_run': BASE,
         'input_binding': binding,
-        'pins': dict(PINS, library_inventory_sha256='2' * 64,
-                     own_source_check_verified=PINS['input_list_records']),
+        'pins': dict(PINS, library_inventory_sha256='2' * 64),
         'build': {'lake_exit_code': 0, 'error_lines': 0, 'sorry_lines': 0, 'library_modules_rebuilt': 0,
                   'dependency_tree_differences': 0, 'dependency_tree_entries_same': 667208,
                   'patched_package_files': {'matched': 761, 'missing': 0, 'changed': 0},
@@ -132,14 +113,14 @@ class OwnerGH(FakeGH):
     def __init__(self, files=None):
         super().__init__()
         self.pr['base']['repo'] = {'full_name': self.repo}
-        self.files = files or [changed('qualitative/proof/HeightBound.lean')]
+        self.files = files or [changed('src/ZInQ/HeightBound.lean')]
         self.pr['changed_files'] = len(self.files)
         self.trees = {HEAD: (TREE_HEAD, tree())}
         self.tree_reads, self.admins, self.truncated, self.missing = [], {'owner'}, set(), set()
         self.outside, self.permission_reads = set(), []
         self.blobs, self.blob_reads = {**PIN_BLOBS, **TARGET_BLOBS}, []
-        # Git blobs by id, as /git/blobs serves them.
-        self.git_blobs, self.git_blob_reads, self.blob_answers = {}, [], {}
+        # By tree id: fields that replace the answer's own, and a change to its rows.
+        self.tree_answers, self.tree_edits = {}, {}
         # Every required check but the review check itself has passed on this head.
         self.check_runs = [{'id': i, 'name': name, 'head_sha': HEAD, 'status': 'completed',
                             'conclusion': 'success', 'app': {'id': 15368}}
@@ -155,9 +136,34 @@ class OwnerGH(FakeGH):
     def folder_id(tree_id, folder):
         return hashlib.sha1(f'{tree_id}:{folder}'.encode()).hexdigest() if folder else tree_id
 
+    def listed(self, files):
+        """Rows as GitHub gives them: a file that the head has carries its blob there."""
+        at_head = {e['path']: e['sha'] for e in self.trees[HEAD][1]}
+        for item in files:
+            item.setdefault('sha', at_head.get(item['filename'], 'f' * 40))
+        return files
+
+    def base_entries(self):
+        """Unless a test sets a base: the one whose difference from the head is the list of changed files."""
+        entries = {e['path']: dict(e) for e in self.trees[HEAD][1]}
+        for item in self.files:
+            path, status = item['filename'], item.get('status')
+            if status == 'removed':
+                entries.setdefault(path, blob(path, sha='0' * 40))
+            elif status in ('added', 'renamed', 'copied'):
+                entries.pop(path, None)
+            elif path in entries:
+                entries[path]['sha'] = '0' * 40
+            if status == 'renamed':
+                entries.setdefault(item['previous_filename'], blob(item['previous_filename'], sha='0' * 40))
+        return list(entries.values())
+
+    def commits(self):
+        return {BASE: (TREE_BASE, self.base_entries()), **self.trees}
+
     def listing(self, ident, recursive):
         """Serve one folder of a flat fixture tree the way the Git trees API does."""
-        for tree_id, entries in self.trees.values():
+        for tree_id, entries in self.commits().values():
             folders = {''} | {'/'.join(e['path'].split('/')[:n]) for e in entries for n in range(1, e['path'].count('/') + 1)}
             for folder in folders:
                 if self.folder_id(tree_id, folder) != ident:
@@ -171,7 +177,7 @@ class OwnerGH(FakeGH):
         raise AssertionError(('unknown tree', ident))
 
     def pages(self, path):
-        return self.files if path.endswith('/files') else super().pages(path)
+        return self.listed(self.files) if path.endswith('/files') else super().pages(path)
 
     def blob(self, path, ref):
         self.blob_reads.append((path, ref))
@@ -185,20 +191,16 @@ class OwnerGH(FakeGH):
 
     def call(self, path, method='GET', data=None):
         if path.startswith('/git/commits/'):
-            commit = path.rsplit('/', 1)[1]
-            if commit not in self.trees:
+            commit, commits = path.rsplit('/', 1)[1], self.commits()
+            if commit not in commits:
                 raise gate.RequestError({'status': 404, 'path': path})
-            return {'sha': commit, 'tree': {'sha': self.trees[commit][0]}}
+            return {'sha': commit, 'tree': {'sha': commits[commit][0]}}
         if path.startswith('/git/trees/'):
             ident, _, query = path.split('/')[3].partition('?')
             self.tree_reads.append(path)
-            return {'sha': ident, 'truncated': ident in self.truncated, 'tree': self.listing(ident, query == 'recursive=1')}
-        if path.startswith('/git/blobs/'):
-            ident = path.rsplit('/', 1)[1]
-            self.git_blob_reads.append(ident)
-            data = self.git_blobs[ident]
-            return {'sha': ident, 'encoding': 'base64', 'size': len(data),
-                    'content': base64.encodebytes(data).decode(), **self.blob_answers.get(ident, {})}
+            rows = self.tree_edits.get(ident, list)(self.listing(ident, query == 'recursive=1'))
+            return {'sha': ident, 'truncated': ident in self.truncated, 'tree': rows,
+                    **self.tree_answers.get(ident, {})}
         if path.endswith('/permission'):
             login = path.split('/')[2]
             self.permission_reads.append(login)
@@ -225,28 +227,33 @@ class RegisteredTargets(unittest.TestCase):
                 for module in imports:
                     self.assertTrue(module.startswith('Mathlib.') or module in local, (file, module))
 
-    def test_input_roots_cover_every_path_the_package_copies(self):
-        # qualitative/prepare.py maps a listed module to one of these places.
-        roots = gate.OWNER_LEAN_INPUT_ROOTS
-        self.assertTrue(gate.OWNER_LEAN_ROOT in roots and all(root.endswith('/') for root in roots))
-        listing = ROOT / 'qualitative/audit/inputs.sha256'
-        if not listing.is_file():
-            self.skipTest('The package moved; a gate change must name the new roots')
-        proof = {p.relative_to(ROOT / 'qualitative/proof').as_posix() for p in (ROOT / 'qualitative/proof').rglob('*.lean')}
-        fetched = ('ZInQKernel/Contrib/TauCeti/', 'ZInQBridge/TauCetiMW/')
-        copied = 0
-        for line in listing.read_text(encoding='utf-8').splitlines():
-            name = line.split('  ', 1)[1]
-            if not name.startswith('src/') or name[4:] in proof or name[4:].startswith(fetched):
-                continue
-            rel = name[4:]
-            path = ('lean/' + rel if rel.startswith('ZInQ/') else
-                    'ThirdParty/GreenTao/' + rel if rel.startswith(('Submission/', 'Submission.lean', 'ChallengeDeps.lean'))
-                    else rel)
-            self.assertTrue(path.startswith(roots), path)
+    def test_the_bound_paths_cover_what_the_project_reads(self):
+        # The build file on the default branch names where the project's sources are.
+        lake = (ROOT / 'lakefile.toml').read_text(encoding='utf-8')
+        folders = re.findall(r'^srcDir\s*=\s*"([^"]*)"', lake, re.M)
+        tables = re.findall(r'^\[\[(?:lean_lib|lean_exe)\]\]', lake, re.M)
+        # A library with no srcDir would read its sources from the root, which no record binds.
+        self.assertTrue(tables)
+        self.assertEqual(len(folders), len(tables))
+        for folder in folders:
+            self.assertIn(folder.rstrip('/') + '/', gate.OWNER_LEAN_INPUT_ROOTS, folder)
+        # Every other place it names is the fetched library, which a record identifies by its pin.
+        others = re.findall(r'^(?:packagesDir|path)\s*=\s*"([^"]*)"', lake, re.M)
+        self.assertTrue(others)
+        for value in others:
+            self.assertIn(value.split('/')[0], gate.OWNER_LEAN_RESERVED, value)
+        for name in gate.OWNER_LEAN_INPUT_FILES:
+            self.assertTrue((ROOT / name).is_file(), name)
+        for root in gate.OWNER_LEAN_INPUT_ROOTS:
+            self.assertTrue((ROOT / root).is_dir(), root)
+        self.assertFalse((ROOT / 'lakefile.lean').exists())
+        # The project's own input list names bound paths only.
+        listed = [line.split('  ', 1)[1] for line in
+                  (ROOT / 'scripts/lean/inputs.sha256').read_text(encoding='utf-8').splitlines()]
+        self.assertTrue(listed)
+        for path in listed:
+            self.assertTrue(path.startswith(gate.OWNER_LEAN_INPUT_ROOTS) or path in gate.OWNER_LEAN_INPUT_FILES, path)
             self.assertTrue((ROOT / path).is_file(), path)
-            copied += 1
-        self.assertGreater(copied, 0)
 
 
 class Command(unittest.TestCase):
@@ -283,43 +290,78 @@ class Command(unittest.TestCase):
 
 
 class Binding(unittest.TestCase):
-    def test_counts_every_input_root_and_nothing_else(self):
+    BOUND = ROOT_FILES + ('src/ZInQ/HeightBound.lean', 'src/ZInQKernel/Model/A.lean', 'src/README.md',
+                          'comparator/challenge.lean', 'scripts/lean/verify.sh', 'scripts/lean/inputs.sha256')
+
+    def test_counts_every_bound_file_and_nothing_else(self):
         binding = gate.owner_lean_binding(tree())
-        self.assertEqual(binding['files'], 11)
+        self.assertEqual(set(binding), {'roots', 'root_files', 'files', 'sha256'})
+        self.assertEqual(binding['files'], len(self.BOUND))
         self.assertEqual(binding['roots'], list(gate.OWNER_LEAN_INPUT_ROOTS))
-        self.assertEqual(binding['excluded'], list(gate.OWNER_LEAN_NOT_INPUTS))
-        for path in ['qualitative/proof/HeightBound.lean', 'qualitative/audit/inputs.sha256', 'qualitative/prepare.py',
-                     'lean/ZInQ/Basic.lean', 'ThirdParty/GreenTao/Submission.lean', 'ZInQKernel/Model/A.lean']:
+        self.assertEqual(binding['root_files'], list(gate.OWNER_LEAN_INPUT_FILES))
+        for path in self.BOUND:
             self.assertNotEqual(gate.owner_lean_binding(edited(path, sha='0' * 40)), binding, path)
-        for path in ['qualitative/README.md', 'qualitative/NOTICE', 'qualitative/THIRD_PARTY_NOTICES.md',
-                     'qualitative/licences/Mathlib/LICENSE', 'ZInQKernel.lean', 'lean/Frozen/Target.lean',
-                     'README.md', 'docs/x.md']:
+        for path in ['scripts/other.py', 'README.md', 'docs/x.md', 'research/note.md']:
             self.assertEqual(gate.owner_lean_binding(edited(path, sha='0' * 40)), binding, path)
+
+    def test_the_hash_is_over_mode_id_and_path_in_path_order(self):
+        rows = sorted((e['path'], e['mode'], e['sha']) for e in tree() if e['path'] in self.BOUND)
+        joined = ''.join(f'{mode} {sha}\t{path}\n' for path, mode, sha in rows).encode()
+        self.assertEqual(gate.owner_lean_binding(tree())['sha256'], hashlib.sha256(joined).hexdigest())
 
     def test_added_removed_and_mode_changes_count(self):
         binding = gate.owner_lean_binding(tree())
-        self.assertEqual(gate.owner_lean_binding(tree() + [blob('qualitative/proof/Extra.lean')])['files'], 12)
-        self.assertNotEqual(gate.owner_lean_binding(edited('qualitative/setup.sh', mode='100644')), binding)
-        self.assertEqual(gate.owner_lean_binding([e for e in tree() if e['path'] != 'ZInQKernel/Model/A.lean'])['files'], 10)
+        self.assertEqual(gate.owner_lean_binding(tree() + [blob('src/ZInQ/Extra.lean')])['files'], len(self.BOUND) + 1)
+        self.assertNotEqual(gate.owner_lean_binding(edited('scripts/lean/verify.sh', mode='100644')), binding)
+        self.assertEqual(gate.owner_lean_binding([e for e in tree() if e['path'] != 'src/ZInQKernel/Model/A.lean'])['files'],
+                         len(self.BOUND) - 1)
         self.assertEqual(gate.owner_lean_binding(list(reversed(tree()))), binding)
 
-    def test_only_the_named_documents_are_left_out(self):
+    def test_every_file_under_a_bound_folder_counts_and_no_lookalike_does(self):
         binding = gate.owner_lean_binding(tree())
-        for path, counted in [('qualitative/proof/README.md', True), ('qualitative/README.md.lean', True),
-                              ('qualitative/licences/New/LICENSE', False), ('qualitative/licences.lean', True),
-                              ('qualitative2/x.lean', False), ('lean/ZInQ.lean', False), ('ZInQKernelX/a.lean', False)]:
+        for path, counted in [('src/ZInQ/README.md', True), ('src/licences/Mathlib/LICENSE', True),
+                              ('comparator/notes.txt', True), ('scripts/lean/results.txt', True),
+                              ('srcs/A.lean', False), ('src.lean', False), ('scripts/leaner/x.py', False),
+                              ('scripts/lean.py', False), ('comparator.md', False), ('docs/src/A.lean', False),
+                              ('lean/lakefile.toml', False), ('docs/lean-toolchain', False),
+                              ('openai-math.rev.bak', False), ('qualitative/proof/A.lean', False),
+                              ('ZInQKernel/A.lean', False)]:
             self.assertEqual(gate.owner_lean_binding(tree() + [blob(path)]) != binding, counted, path)
 
     def test_links_submodules_and_control_characters_are_refused(self):
-        for extra in [blob('qualitative/proof/Link.lean', mode='120000'), blob('ZInQKernel/Link.lean', mode='120000'),
-                      {'path': 'qualitative/vendor', 'mode': '160000', 'type': 'commit', 'sha': '4' * 40},
-                      blob('qualitative/proof/a\n100644 ' + '0' * 40 + '\tqualitative/proof/b.lean')]:
+        for extra in [blob('src/ZInQ/Link.lean', mode='120000'), blob('comparator/Link.lean', mode='120000'),
+                      {'path': 'src/vendor', 'mode': '160000', 'type': 'commit', 'sha': '4' * 40},
+                      {'path': 'scripts/lean/vendor', 'mode': '160000', 'type': 'commit', 'sha': '4' * 40},
+                      blob('src/ZInQ/a\n100644 ' + '0' * 40 + '\tsrc/ZInQ/b.lean')]:
             with self.assertRaises(ValueError):
                 gate.owner_lean_binding(tree() + [extra])
+        for name in ROOT_FILES:
+            with self.assertRaisesRegex(ValueError, 'submodule or symbolic link'):
+                gate.owner_lean_binding(edited(name, mode='120000'))
+        # The same things outside the bound paths are no concern of a record.
+        gate.owner_lean_binding(tree() + [blob('docs/Link.lean', mode='120000'),
+                                          {'path': 'vendor', 'mode': '160000', 'type': 'commit', 'sha': '4' * 40}])
 
-    def test_a_head_without_the_package_is_refused(self):
-        with self.assertRaisesRegex(ValueError, 'no build inputs under qualitative/'):
-            gate.owner_lean_binding([e for e in tree() if not e['path'].startswith('qualitative')])
+    def test_a_malformed_entry_is_refused(self):
+        for entries in (edited('src/README.md', mode='100664'), edited('src/README.md', sha='xyz'),
+                        edited('lakefile.toml', sha=None), edited('comparator/challenge.lean', sha='9' * 39),
+                        tree() + [blob('src/README.md')], tree() + [blob('lean-toolchain', sha='0' * 40)]):
+            with self.assertRaisesRegex(ValueError, 'Malformed source tree'):
+                gate.owner_lean_binding(entries)
+
+    def test_a_head_without_a_bound_folder_or_root_file_is_refused(self):
+        for name in ROOT_FILES:
+            with self.assertRaisesRegex(ValueError, 'no build input at ' + re.escape(name) + r'\.'):
+                gate.owner_lean_binding([e for e in tree() if e['path'] != name])
+        for root in gate.OWNER_LEAN_INPUT_ROOTS:
+            with self.assertRaisesRegex(ValueError, 'no build input at ' + re.escape(root) + r'\.'):
+                gate.owner_lean_binding([e for e in tree() if not e['path'].startswith(root)])
+        with self.assertRaisesRegex(ValueError, 'A gate change must name the Lean inputs first'):
+            gate.owner_lean_binding([blob('README.md')])
+        # The layout before the move to the root has none of them.
+        with self.assertRaisesRegex(ValueError, 'no build input at lakefile.toml'):
+            gate.owner_lean_binding([blob('qualitative/lakefile.toml'), blob('qualitative/proof/A.lean'),
+                                     blob('lean/ZInQ/Basic.lean'), blob('ZInQKernel/Model/A.lean')])
 
 
 class Record(unittest.TestCase):
@@ -340,7 +382,9 @@ class Record(unittest.TestCase):
 
     def test_identity(self):
         self.refused(lambda r: None, 'another pull request', number=2)
-        self.refused(lambda r: r.update(schema='lean-evidence/v2'), 'schema')
+        self.refused(lambda r: r.update(schema='lean-evidence/v1'), 'schema is not lean-evidence/v2')
+        self.refused(lambda r: r.update(schema='lean-evidence/v3'), 'schema')
+        self.refused(lambda r: r.pop('schema'), 'schema')
         self.refused(lambda r: r.update(status='failed'), 'status')
         self.refused(lambda r: r.update(provenance='ci'), 'provenance')
         self.refused(lambda r: r.update(pull_request='1'), 'another pull request')
@@ -350,16 +394,22 @@ class Record(unittest.TestCase):
         self.refused(lambda r: r.update(base_at_run=None), 'base_at_run')
 
     def test_binding_and_pins(self):
-        self.refused(lambda r: None, 'build inputs differ', entries=edited('ZInQKernel/Model/A.lean', sha='0' * 40))
-        self.refused(lambda r: r['input_binding'].update(excluded=['qualitative/README.md']), 'build inputs differ')
-        self.refused(lambda r: r['input_binding'].update(roots=['qualitative/']), 'build inputs differ')
+        self.refused(lambda r: None, 'build inputs differ', entries=edited('src/ZInQKernel/Model/A.lean', sha='0' * 40))
+        self.refused(lambda r: None, 'build inputs differ', entries=edited('openai-math.rev', sha='0' * 40))
+        self.refused(lambda r: r['input_binding'].update(excluded=['src/README.md']), 'build inputs differ')
+        self.refused(lambda r: r['input_binding'].update(roots=['src/']), 'build inputs differ')
+        self.refused(lambda r: r['input_binding'].update(root_files=['lakefile.toml']), 'build inputs differ')
+        self.refused(lambda r: r['input_binding'].pop('root_files'), 'build inputs differ')
         self.refused(lambda r: None, 'pin differs from this head: library_commit', pins=dict(self.PINS, library_commit='d' * 40))
         self.refused(lambda r: None, 'pin differs from this head: toolchain', pins=dict(self.PINS, toolchain='leanprover/lean4:v4.35.0'))
         self.refused(lambda r: None, 'pin differs', pins=dict(self.PINS, library_commit=''))
-        self.refused(lambda r: r['pins'].update(own_source_check_verified=1379), 'input list counts')
-        self.refused(lambda r: r['pins'].update(fork_commit='main'), 'pin differs from this head: fork_commit')
-        self.refused(lambda r: r['pins'].update(input_list_sha256='1' * 64), 'pin differs from this head: input_list_sha256')
+        self.refused(lambda r: r['pins'].pop('toolchain'), 'pin differs from this head: toolchain')
+        self.refused(lambda r: r['pins'].update(library_commit=None), 'pin differs from this head: library_commit')
         self.refused(lambda r: r['pins'].pop('library_inventory_sha256'), 'library inventory')
+        # A record may say more about its pins than the two the gate reads from the head.
+        value = record()
+        value['pins']['note'] = 'more'
+        self.check(value)
 
     def test_build(self):
         for field in ('lake_exit_code', 'error_lines', 'sorry_lines', 'library_modules_rebuilt', 'dependency_tree_differences'):
@@ -367,7 +417,10 @@ class Record(unittest.TestCase):
             self.refused(lambda r, f=field: r['build'].update({f: False}), 'build: ' + field)
             self.refused(lambda r, f=field: r['build'].pop(f), 'build: ' + field)
         self.refused(lambda r: r['build']['patched_package_files'].update(changed=1), 'build: patched package files')
+        self.refused(lambda r: r['build']['patched_package_files'].update(missing=1), 'build: patched package files')
         self.refused(lambda r: r['build']['patched_package_files'].update(missing=False), 'build: patched package files')
+        self.refused(lambda r: r['build']['patched_package_files'].pop('matched'), 'build: patched package files')
+        self.refused(lambda r: r['build'].pop('patched_package_files'), 'build: patched package files')
         self.refused(lambda r: r['build'].update(project_modules_built=0), 'build: project_modules_built')
 
     def test_the_staged_tree_must_be_exactly_the_bound_files(self):
@@ -375,18 +428,17 @@ class Record(unittest.TestCase):
         self.refused(lambda r: r['build']['staged_tree'].update(sha256='0' * 64), 'build: the staged tree')
         self.refused(lambda r: r['build'].update(staged_tree=r['input_binding']), 'build: the staged tree')
 
-    def test_a_build_that_could_read_a_left_out_document_is_refused(self):
-        # A module may read qualitative/README.md while it elaborates. The
-        # binding leaves that file out, so the folder that was built must not
-        # have held it. Here the build ran on all four roots as checked out.
-        with patch.object(gate, 'OWNER_LEAN_NOT_INPUTS', ()):
+    def test_a_build_on_more_or_other_files_than_the_bound_ones_is_refused(self):
+        # A module may read any file of the folder it is built in while it
+        # elaborates. Here the build ran on a checkout that held the documents too.
+        with patch.object(gate, 'OWNER_LEAN_INPUT_ROOTS', gate.OWNER_LEAN_INPUT_ROOTS + ('docs/',)):
             whole = gate.owner_lean_binding(tree())
-        self.assertEqual(whole['files'], gate.owner_lean_binding(tree())['files'] + 4)
+        self.assertEqual(whole['files'], gate.owner_lean_binding(tree())['files'] + 1)
         self.refused(lambda r: r['build'].update(staged_tree={'files': whole['files'], 'sha256': whole['sha256']}),
                      'build: the staged tree is not exactly the bound inputs')
-        # The same count with one left-out document in place of a bound file.
-        swapped = gate.owner_lean_binding([e for e in tree() if e['path'] != 'ZInQKernel/Model/A.lean']
-                                          + [blob('qualitative/proof/README.lean')])
+        # The same count with another file in place of a bound one.
+        swapped = gate.owner_lean_binding([e for e in tree() if e['path'] != 'src/ZInQKernel/Model/A.lean']
+                                          + [blob('src/ZInQ/Other.lean')])
         self.assertEqual(swapped['files'], gate.owner_lean_binding(tree())['files'])
         self.refused(lambda r: r['build'].update(staged_tree={'files': swapped['files'], 'sha256': swapped['sha256']}),
                      'build: the staged tree is not exactly the bound inputs')
@@ -450,23 +502,109 @@ class Evidence(unittest.TestCase):
         self.assertEqual(got['theorems'], [NAME])
         self.assertEqual((got['tools_sha256'], got['clean_mathlib_commit']), (TOOLS, MATHLIB))
         self.assertEqual(got['record_sha256'], hashlib.sha256(json.dumps(record(), sort_keys=True).encode()).hexdigest())
-        # One listing of the commit's top folder per root, one per folder on the way down, one subtree each.
-        self.assertEqual(len(gh.tree_reads), 10)
-        self.assertEqual(sum(read.endswith('?recursive=1') for read in gh.tree_reads), 4)
+        # One listing of the commit's top folder, one of scripts/ on the way down, one subtree per bound folder.
+        self.assertEqual(len(gh.tree_reads), 5)
+        self.assertEqual(sum(read.endswith('?recursive=1') for read in gh.tree_reads), 3)
         self.assertNotIn(TREE_HEAD + '?recursive=1', ' '.join(gh.tree_reads))
 
-    def test_roots_are_read_as_subtrees_and_must_be_complete(self):
+    def test_bound_folders_are_read_as_subtrees_and_must_be_complete(self):
         gh = OwnerGH()
         self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD)), gate.owner_lean_binding(tree()))
-        gh.truncated = {gh.folder_id(TREE_HEAD, 'ZInQKernel')}
-        with self.assertRaisesRegex(ValueError, 'Incomplete source tree'):
-            gate.owner_lean_entries(gh, TREE_HEAD)
+        for folder in ('', 'src', 'comparator', 'scripts', 'scripts/lean'):
+            for answer in ({'truncated': True}, {'sha': '0' * 40}, {'tree': None}, {'tree': {}}):
+                gh = OwnerGH()
+                gh.tree_answers = {gh.folder_id(TREE_HEAD, folder): answer}
+                with self.subTest(folder=folder, answer=answer), self.assertRaisesRegex(ValueError, 'Incomplete source tree'):
+                    gate.owner_lean_entries(gh, TREE_HEAD)
+        # A folder that is no bound one is never read.
         gh = OwnerGH()
-        gh.trees[HEAD] = (TREE_HEAD, [e for e in tree() if not e['path'].startswith('ThirdParty/')])
-        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'], 10)
-        gh.trees[HEAD] = (TREE_HEAD, [e for e in tree() if not e['path'].startswith('lean/')] + [blob('lean/ZInQ')])
-        with self.assertRaisesRegex(ValueError, 'not an ordinary folder: lean/ZInQ/'):
-            gate.owner_lean_entries(gh, TREE_HEAD)
+        gh.truncated = {gh.folder_id(TREE_HEAD, 'docs'), gh.folder_id(TREE_HEAD, 'research')}
+        gate.owner_lean_entries(gh, TREE_HEAD)
+        self.assertNotIn(TREE_HEAD + '?recursive=1', ' '.join(gh.tree_reads))
+
+    def test_a_malformed_listing_is_refused(self):
+        edits = {'a name twice': lambda rows: rows + [dict(rows[0])],
+                 'no name': lambda rows: rows + [{'mode': '100644', 'type': 'blob', 'sha': '9' * 40}],
+                 'an empty name': lambda rows: rows + [blob('')],
+                 'a name that is no text': lambda rows: rows + [blob(7)],
+                 'a row that is no object': lambda rows: rows + ['src']}
+        for folder in ('', 'src', 'comparator', 'scripts', 'scripts/lean'):
+            for name, edit in edits.items():
+                gh = OwnerGH()
+                gh.tree_edits = {gh.folder_id(TREE_HEAD, folder): edit}
+                with self.subTest(folder=folder, edit=name), self.assertRaisesRegex(ValueError, 'Malformed source tree'):
+                    gate.owner_lean_entries(gh, TREE_HEAD)
+
+    def test_every_bound_folder_and_root_file_must_be_there_as_what_it_is(self):
+        def entries(listing):
+            gh = OwnerGH()
+            gh.trees[HEAD] = (TREE_HEAD, listing)
+            return gate.owner_lean_entries(gh, TREE_HEAD)
+
+        module = {'mode': '160000', 'type': 'commit', 'sha': '4' * 40}
+        for root in gate.OWNER_LEAN_INPUT_ROOTS:
+            without = [e for e in tree() if not e['path'].startswith(root)]
+            for listing in (without, without + [blob(root[:-1])], without + [blob(root[:-1], mode='120000')],
+                            without + [dict(module, path=root[:-1])]):
+                with self.subTest(root=root), self.assertRaisesRegex(
+                        ValueError, 'missing or is not an ordinary folder: ' + re.escape(root)):
+                    entries(listing)
+        no_scripts = [e for e in tree() if not e['path'].startswith('scripts/')]
+        for listing in (no_scripts, no_scripts + [blob('scripts')], no_scripts + [dict(module, path='scripts')]):
+            with self.assertRaisesRegex(ValueError, 'missing or is not an ordinary folder: scripts/lean/'):
+                entries(listing)
+        for name in ROOT_FILES:
+            without = [e for e in tree() if e['path'] != name]
+            for listing in (without, without + [blob(name + '/inner')], without + [dict(module, path=name)]):
+                with self.subTest(name=name), self.assertRaisesRegex(
+                        ValueError, 'at the root is missing or is not a file: ' + re.escape(name)):
+                    entries(listing)
+        # A link in place of a root file is listed as a file, and the binding refuses it.
+        with self.assertRaisesRegex(ValueError, 'submodule or symbolic link'):
+            gate.owner_lean_binding(entries(edited('lean-toolchain', mode='120000')))
+
+    def test_a_head_that_tracks_a_reserved_name_is_refused(self):
+        module = {'mode': '160000', 'type': 'commit', 'sha': '4' * 40}
+        for extra, name in [(blob('lakefile.lean'), 'lakefile.lean'), (blob('openai-math/lean/OAI.lean'), 'openai-math'),
+                            (dict(module, path='openai-math'), 'openai-math'),
+                            (blob('openai-math', mode='120000'), 'openai-math'),
+                            (blob('.lake/packages/x/X.lean'), '.lake'), (blob('lakefile.lean/x'), 'lakefile.lean')]:
+            gh = OwnerGH()
+            gh.trees[HEAD] = (TREE_HEAD, tree() + [extra])
+            with self.subTest(name=name), self.assertRaisesRegex(
+                    ValueError, 'Lean evidence refused: this head tracks ' + re.escape(name) + ' at the root'):
+                gate.owner_lean_entries(gh, TREE_HEAD)
+        self.assertEqual(set(gate.OWNER_LEAN_RESERVED), {'lakefile.lean', 'openai-math', '.lake'})
+        # The same names deeper in the tree are other files.
+        gh = OwnerGH()
+        gh.trees[HEAD] = (TREE_HEAD, tree() + [blob('docs/lakefile.lean'), blob('research/.lake/x'),
+                                               blob('src/openai-math/X.lean')])
+        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'],
+                         gate.owner_lean_binding(tree())['files'] + 1)
+
+    def test_a_head_that_tracks_a_case_variant_of_a_project_name_is_refused(self):
+        # On a checkout that ignores letter case these are lakefile.lean, src/, .lake and so on.
+        for extra, shown in [(blob('Lakefile.lean'), 'Lakefile.lean'), (blob('LAKEFILE.TOML'), 'LAKEFILE.TOML'),
+                             (blob('Src/ZInQ/X.lean'), 'Src'), (blob('.Lake/packages/x/X.lean'), '.Lake'),
+                             (blob('OpenAI-Math/lean/OAI.lean'), 'OpenAI-Math'), (blob('Lean-Toolchain'), 'Lean-Toolchain'),
+                             (blob('Lake-Manifest.json'), 'Lake-Manifest.json'), (blob('openai-math.REV'), 'openai-math.REV'),
+                             (blob('Comparator/x.lean'), 'Comparator'), (blob('Scripts/lean/x.sh'), 'Scripts'),
+                             (blob('scripts/Lean/x.sh'), 'scripts/Lean'), (blob('scripts/LEAN'), 'scripts/LEAN'),
+                             (blob('\u017frc/X.lean'), '\u017frc')]:
+            gh = OwnerGH()
+            gh.trees[HEAD] = (TREE_HEAD, tree() + [extra])
+            with self.subTest(name=shown), self.assertRaisesRegex(
+                    ValueError, 'Lean evidence refused: this head tracks ' + re.escape(shown) + ', which differs by letter case alone'):
+                gate.owner_lean_entries(gh, TREE_HEAD)
+        # The same spellings deeper in the tree, and names that only resemble a project name, are other files.
+        gh = OwnerGH()
+        gh.trees[HEAD] = (TREE_HEAD, tree() + [blob('docs/Lakefile.lean'), blob('research/Src/x'), blob('scripts/Leaner/x'),
+                                               blob('Srcs/x'), blob('src/Lakefile.lean'), blob('scripts/lean/Lean')])
+        self.assertEqual(gate.owner_lean_binding(gate.owner_lean_entries(gh, TREE_HEAD))['files'],
+                         gate.owner_lean_binding(tree())['files'] + 2)
+        # The comparison is against the names as the gate spells them, which are in lower case.
+        for name in (gate.OWNER_LEAN_RESERVED + gate.OWNER_LEAN_INPUT_FILES + gate.OWNER_LEAN_INPUT_ROOTS):
+            self.assertEqual(name, name.casefold())
 
     def test_no_record_and_records_without_authority(self):
         for comments in ([], [comment('/protocol-b review', 'owner')], [posted(user='author')],
@@ -593,14 +731,14 @@ class Evidence(unittest.TestCase):
     def test_a_record_survives_a_push_that_changes_no_build_input(self):
         # The record was built at BUILT. The head later gained a README change and a merge of main.
         gh = OwnerGH()
-        gh.trees = {HEAD: (TREE_HEAD, edited('qualitative/README.md', sha='0' * 40)), BUILT: (TREE_BUILT, tree())}
+        gh.trees = {HEAD: (TREE_HEAD, edited('README.md', sha='0' * 40)), BUILT: (TREE_BUILT, tree())}
         gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT), head=BUILT)]
         got = self.read(gh)
         self.assertEqual((got['attested_head'], got['built_commit'], got['built_tree'], got['head']),
                          (BUILT, BUILT, TREE_BUILT, HEAD))
 
     def test_a_push_that_changes_a_build_input_voids_the_record(self):
-        for path in ('qualitative/proof/HeightBound.lean', 'ZInQKernel/Model/A.lean', 'qualitative/openai-math.rev'):
+        for path in ('src/ZInQ/HeightBound.lean', 'src/ZInQKernel/Model/A.lean', 'openai-math.rev'):
             gh = OwnerGH()
             gh.trees = {HEAD: (TREE_HEAD, edited(path, sha='0' * 40)), BUILT: (TREE_BUILT, tree())}
             gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT), head=BUILT)]
@@ -612,7 +750,7 @@ class Evidence(unittest.TestCase):
         gh.comments = [posted(record(built_commit=BUILT, built_tree=TREE_BUILT))]
         with self.assertRaisesRegex(ValueError, 'cannot be read through this repository'):
             self.read(gh)
-        gh.trees[BUILT] = (TREE_BUILT, edited('lean/ZInQ/Basic.lean', sha='0' * 40))
+        gh.trees[BUILT] = (TREE_BUILT, edited('comparator/challenge.lean', sha='0' * 40))
         with self.assertRaisesRegex(ValueError, 'other build inputs than this head'):
             self.read(gh)
         gh.trees[BUILT] = (TREE_BUILT, tree())
@@ -629,39 +767,40 @@ class Evidence(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'pin differs from this head: library_commit'):
             self.read(gh)
         gh = OwnerGH()
-        gh.comments, gh.missing = [posted()], {'qualitative/lean-toolchain'}
-        with self.assertRaisesRegex(ValueError, 'this head has no readable qualitative/lean-toolchain'):
+        gh.comments, gh.missing = [posted()], {'lean-toolchain'}
+        with self.assertRaisesRegex(ValueError, 'this head has no readable lean-toolchain'):
             self.read(gh)
 
-    def test_the_input_list_and_the_fork_pin_are_read_from_the_head(self):
-        gh = OwnerGH()
-        gh.comments = [posted()]
-        gh.blobs['qualitative/audit/inputs.sha256'] += b'1' * 64 + b'  proof/Added.lean\n'
-        with self.assertRaisesRegex(ValueError, 'pin differs from this head: input_list_sha256'):
-            self.read(gh)
-        gh = OwnerGH()
-        gh.comments = [posted()]
-        gh.blobs['qualitative/prepare.py'] = PIN_BLOBS['qualitative/prepare.py'].replace(b'f' * 40, b'a' * 40)
-        with self.assertRaisesRegex(ValueError, 'pin differs from this head: fork_commit'):
-            self.read(gh)
-        for script in (b'REV = "main"\n', b'# REV = "' + b'f' * 40 + b'"\n',
-                       PIN_BLOBS['qualitative/prepare.py'] * 2, b'    REV = "' + b'f' * 40 + b'"\n'):
+    def test_a_pin_file_at_the_head_must_name_one_value(self):
+        for value in (b'main\n', b'c' * 39 + b'\n', b'C' * 40 + b'\n', b'c' * 40 + b'\n' + b'd' * 40 + b'\n', b'\n'):
             gh = OwnerGH()
             gh.comments = [posted()]
-            gh.blobs['qualitative/prepare.py'] = script
-            with self.assertRaisesRegex(ValueError, 'prepare.py at this head names no single fork commit'):
+            gh.blobs['openai-math.rev'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'Lean evidence refused: openai-math.rev at this head names no single commit'):
+                self.read(gh)
+        for value in (b'\n', b'two words\n', b'one\ntwo\n', b'-x\n', b'x' * 101 + b'\n'):
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            gh.blobs['lean-toolchain'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'Lean evidence refused: lean-toolchain at this head names no single toolchain'):
                 self.read(gh)
         gh = OwnerGH()
         gh.comments = [posted()]
-        gh.blobs['qualitative/prepare.py'] = PIN_BLOBS['qualitative/prepare.py'].replace(b'\n', b'\r\n')
-        self.assertEqual(self.read(gh)['pins']['fork_commit'], 'f' * 40)
+        gh.blobs['openai-math.rev'] = b'c' * 40 + b'\r\n'
+        self.assertEqual(self.read(gh)['pins'], PINS)
 
-    def test_the_package_script_on_the_default_branch_names_one_fork_commit(self):
-        path, pattern = gate.OWNER_LEAN_FORK_PIN
-        self.assertEqual(len(gate.re.findall(pattern, (ROOT / path).read_text(encoding='utf-8'), gate.re.M)), 1)
-        self.assertTrue((ROOT / gate.OWNER_LEAN_INPUT_LIST).is_file())
-        for path in gate.OWNER_LEAN_PIN_FILES.values():
-            self.assertTrue((ROOT / path).is_file())
+    def test_the_pin_files_on_the_default_branch_each_name_one_value(self):
+        blobs = {path: (ROOT / path).read_bytes() for path in gate.OWNER_LEAN_PIN_FILES.values()}
+
+        class Head:
+            @staticmethod
+            def blob(path, ref):
+                return blobs[path]
+
+        self.assertEqual(set(gate.owner_lean_pins(Head, HEAD)), {'library_commit', 'toolchain'})
+        self.assertTrue(set(gate.OWNER_LEAN_PIN_FILES.values()) <= set(gate.OWNER_LEAN_INPUT_FILES))
 
 
 class OutsideAdmission(unittest.TestCase):
@@ -670,11 +809,13 @@ class OutsideAdmission(unittest.TestCase):
     @staticmethod
     def touching():
         moved = outside_file('docs/notes/Old.lean')
-        moved.update(status='renamed', previous_filename='qualitative/proof/Old.lean')
-        return {'a document that the binding leaves out': outside_file('qualitative/README.md'),
-                'a proof module': outside_file('qualitative/proof/HeightBound.lean', 'theorem t : True := trivial',
+        moved.update(status='renamed', previous_filename='src/ZInQ/Old.lean')
+        return {'a document under a bound folder': outside_file('src/README.md'),
+                'a proof module': outside_file('src/ZInQ/HeightBound.lean', 'theorem t : True := trivial',
                                                'theorem t : True := by trivial'),
-                'a rename out of the root': moved}
+                'a comparator file': outside_file('comparator/challenge.lean'),
+                'the library pin': outside_file('openai-math.rev'),
+                'a rename out of a bound folder': moved}
 
     def test_the_mechanical_screen_stops_the_lane(self):
         for name, item in self.touching().items():
@@ -684,9 +825,10 @@ class OutsideAdmission(unittest.TestCase):
                 self.assertIn('/protocol-b lean-evidence', result['detail'])
                 self.assertIn("a collaborator's /protocol-b review", result['detail'])
         self.assertTrue(gate.outside_screen(outside_pr(), [outside_file()], True, [], NOW)['allowed'])
-        # A protected file under the root keeps the reason it already had.
-        result = gate.outside_screen(outside_pr(), [outside_file('qualitative/lean-toolchain')], True, [], NOW)
-        self.assertEqual(result['reason'], 'protected_path')
+        # A bound path that was protected before keeps the reason it had.
+        for path in ('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'scripts/lean/verify.sh'):
+            result = gate.outside_screen(outside_pr(), [outside_file(path)], True, [], NOW)
+            self.assertEqual((result['allowed'], result['reason']), (False, 'protected_path'), path)
 
     def test_no_slot_is_reserved_and_no_triage_model_is_called(self):
         for name, item in self.touching().items():
@@ -722,13 +864,35 @@ class OutsideAdmission(unittest.TestCase):
 
 
 class Lane(unittest.TestCase):
-    def test_touching_the_root_is_what_selects_the_lane(self):
-        self.assertTrue(gate.owner_lean_touched([changed('README.md'), changed('qualitative/proof/A.lean')]))
-        self.assertTrue(gate.owner_lean_touched([changed('src/A.lean', previous_filename='qualitative/proof/A.lean')]))
-        self.assertTrue(gate.owner_lean_touched([changed('qualitative/README.md', status='removed')]))
-        for path in ('qualitative.md', 'ZInQKernel/A.lean', 'lean/ZInQ/A.lean', 'docs/qualitative/x.md'):
+    def test_touching_a_bound_path_is_what_selects_the_lane(self):
+        for path in ('src/ZInQ/A.lean', 'src/README.md', 'comparator/challenge.lean', 'scripts/lean/verify.sh',
+                     'lakefile.lean', 'openai-math/lean/OAI.lean', 'openai-math', '.lake/packages/x/X.lean',
+                     # A file that takes the place of a bound folder.
+                     'src', 'comparator', 'scripts/lean') + ROOT_FILES:
+            with self.subTest(path=path):
+                self.assertTrue(gate.owner_lean_touched([changed('README.md'), changed(path)]))
+                self.assertTrue(gate.owner_lean_touched([changed(path, status='added')]))
+                self.assertTrue(gate.owner_lean_touched([changed(path, status='removed')]))
+                # Either side of a rename.
+                self.assertTrue(gate.owner_lean_touched([changed('docs/Moved.lean', previous_filename=path, status='renamed')]))
+                self.assertTrue(gate.owner_lean_touched([changed(path, previous_filename='docs/Old.lean', status='renamed')]))
+        for path in ('README.md', 'srcs/A.lean', 'src.md', 'scripts/other.py', 'scripts/leaner/x.py', 'scripts/lean.py',
+                     'docs/src/A.lean', 'docs/lakefile.toml', 'openai-math.rev.md', 'lean/ZInQ/A.lean',
+                     'ZInQKernel/A.lean', 'qualitative/proof/A.lean', 'docs/research-review/lean-targets/x/A.lean'):
             self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
         self.assertFalse(gate.owner_lean_touched([]))
+        # Letter case does not take a path out of the lane. Such a head is then refused by its tree.
+        for path in ('Lakefile.lean', 'LAKEFILE.TOML', 'Src/ZInQ/A.lean', 'SRC', '.Lake/x', 'OpenAI-Math/lean/OAI.lean',
+                     'Lean-Toolchain', 'scripts/Lean/verify.sh', 'Scripts/lean/verify.sh', 'COMPARATOR/x.lean',
+                     '\u017frc/A.lean',
+                     # scripts/ is bound only below scripts/lean/, and every later head with such a folder is refused.
+                     'Scripts/other.py', 'SCRIPTS/x/y.py', 'Scripts'):
+            with self.subTest(path=path):
+                self.assertTrue(gate.owner_lean_touched([changed(path, status='added')]))
+                self.assertTrue(gate.owner_lean_touched([changed('docs/a.md', previous_filename=path, status='renamed')]))
+        for path in ('Srcs/A.lean', 'scripts/Other.py', 'docs/Scripts/other.py', 'Scriptss/x.py', 'docs/Lakefile.lean',
+                     'SRC.md'):
+            self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
 
     def test_other_pull_requests_are_untouched(self):
         gh = OwnerGH(files=[changed('p.tex')])
@@ -744,7 +908,9 @@ class Lane(unittest.TestCase):
         cases = [([], 'No repository admin has posted'),
                  ([posted(user='author')], 'No repository admin has posted'),
                  ([posted(record(status='failed'))], 'status is not passed'),
-                 ([posted(record(gate.owner_lean_binding(edited('qualitative/prepare.py', sha='0' * 40))))], 'build inputs differ')]
+                 ([posted(record(gate.owner_lean_binding(edited('scripts/lean/verify.sh', sha='0' * 40))))], 'build inputs differ'),
+                 # A record made for the layout before the move to the root.
+                 ([posted(record(schema='lean-evidence/v1'))], 'schema is not lean-evidence/v2')]
         for comments, reason in cases:
             gh = OwnerGH()
             gh.comments = comments
@@ -759,7 +925,7 @@ class Lane(unittest.TestCase):
                 self.assertEqual(gh.merge_requests, [])
 
     def test_a_valid_record_reaches_both_reviewers_and_the_summary(self):
-        gh = OwnerGH(files=[changed('qualitative/proof/HeightBound.lean'), changed('qualitative/README.md')])
+        gh = OwnerGH(files=[changed('src/ZInQ/HeightBound.lean'), changed('README.md')])
         gh.comments = [posted()]
         seen = []
 
@@ -767,9 +933,9 @@ class Lane(unittest.TestCase):
             seen.append(reviewer.input['lean_owner_evidence'])
             self.assertIn('owner-attested evidence', reviewer.instructions)
             self.assertIn('registered statement file', reviewer.instructions)
-            self.assertIn('Do not set scope_complete to false', reviewer.instructions)
-            self.assertEqual(reviewer.input['lean_owner_evidence']['reduced_scope'],
-                             ['qualitative/proof/HeightBound.lean'])
+            self.assertIn('Review every changed file under the ordinary rules, in full', reviewer.instructions)
+            for retired in ('reduced_scope', 'exact_sources'):
+                self.assertNotIn(retired, reviewer.input['lean_owner_evidence'])
             self.assertNotIn('EVERY changed Lean hunk', reviewer.instructions)
             self.assertNotIn('lean_kernel_evidence', reviewer.input)
             # The record is an ordinary comment, so a reviewer covers it by reading the discussion.
@@ -791,7 +957,7 @@ class Lane(unittest.TestCase):
         self.assertIn("the clean verifier's Mathlib commit " + MATHLIB, summary)
         for text in ('an owner-attested local build, not a hosted CI run', 'Admin owner posted the record',
                      'issuecomment-31', 'The gate cannot check that the run happened or was isolated',
-                     'accepted as pinned and unreviewed', NAME, 'library ' + 'c' * 40, 'fork ' + 'f' * 40,
+                     'accepted as pinned and unreviewed', NAME, 'library ' + 'c' * 40, 'toolchain leanprover/lean4:v4.34.1',
                      'The command names head ' + HEAD, 'built commit ' + HEAD,
                      'when the default branch was at ' + BASE, "the admin's acceptance of the pins it names"):
             self.assertIn(text, summary)
@@ -840,42 +1006,67 @@ class Lane(unittest.TestCase):
     def test_the_instruction_names_what_stays_in_scope(self):
         text = gate.OWNER_LEAN_REVIEW_INSTRUCTION
         for phrase in ('never as a hosted CI', 'docs/research-review/lean-targets/', 'Check the axioms',
-                       'every changed file that is not listed in lean_owner_evidence.reduced_scope',
-                       'every changed file under lean/ZInQ/, ThirdParty/GreenTao/ and ZInQKernel/, Lean modules included',
-                       'proof bodies too, and inspect it for execution and environment effects',
-                       'is no evidence for the root project', 'more than that build compiles',
+                       'No hosted runner configured for this repository builds that project',
+                       'Review every changed file under the ordinary rules, in full',
+                       'The record removes no file of this PR from the required scope',
+                       'every changed Lean file. Read each changed hunk, proof bodies too',
+                       'with the earlier side of a renamed or removed file',
+                       'inspect it for execution and environment effects',
                        'Other declarations in the built modules were only compiled',
-                       'changed Lean modules under qualitative/ that reduced_scope lists',
-                       'it applies to every other changed Lean file',
-                       'accepts them as pinned and unreviewed', 'blocks as usual'):
+                       'does not fix the meaning of any other theorem the project states',
+                       'a bound file is not thereby a checked file',
+                       'Outside the required scope: the source of pinned fetched libraries, and nothing else',
+                       'accepts it as pinned and unreviewed', 'A changed pin is still a changed file', 'blocks as usual'):
             self.assertIn(phrase, text)
-        for phrase in ('modules that the record covers', 'modules built under this evidence',
+        for phrase in ('reduced_scope', 'exact_sources', 'qualitative/', 'ThirdParty/', 'ZInQKernel/', 'lean/ZInQ/',
+                       'Do not set scope_complete to false', 'modules that the record covers',
                        'which no GitHub-hosted job builds'):
             self.assertNotIn(phrase, text)
+        for text in (gate.OWNER_LEAN_LANE_NAMES, gate.OWNER_LEAN_REVIEW_INSTRUCTION):
+            for name in gate.OWNER_LEAN_INPUT_ROOTS + gate.OWNER_LEAN_INPUT_FILES:
+                self.assertIn(name, text)
 
-    def test_only_changed_lean_modules_under_the_package_root_get_reduced_scope(self):
-        files = [changed('qualitative/proof/HeightBound.lean'), changed('qualitative/comparator/challenge.lean'),
-                 changed('qualitative/proof/Old.lean', status='removed'), changed('qualitative/prepare.py'),
-                 changed('qualitative/README.md'), changed('qualitative/lakefile.toml'),
-                 changed('lean/ZInQ/Basic.lean'), changed('ThirdParty/GreenTao/Submission.lean'),
-                 changed('ZInQKernel/Model/A.lean'), changed('docs/research-review/lean-targets/x/A.lean'),
-                 changed('qualitative/proof/Moved.lean', previous_filename='lean/ZInQ/Moved.lean', status='renamed')]
-        self.assertEqual(gate.owner_lean_reduced_scope(files),
-                         ['qualitative/comparator/challenge.lean', 'qualitative/proof/HeightBound.lean',
-                          'qualitative/proof/Moved.lean'])
-        gh = OwnerGH(files=[changed('qualitative/proof/HeightBound.lean'), changed('lean/ZInQ/Basic.lean')])
-        gh.comments = [posted()]
+    def test_the_record_takes_no_changed_file_out_of_the_review(self):
+        files = [changed('src/ZInQ/HeightBound.lean'), changed('comparator/challenge.lean'),
+                 changed('src/ZInQ/Old.lean', status='removed'), changed('scripts/lean/verify.sh'),
+                 changed('src/README.md'), changed('lakefile.toml'), changed('docs/x.md'),
+                 changed('src/ZInQ/Moved.lean', previous_filename='src/ZInQKernel/Moved.lean', status='renamed')]
+        # The head has the file that was moved. The fixture's base has what the list says changed.
+        head = tree() + [blob('src/ZInQ/Moved.lean')]
+        gh = OwnerGH(files=files)
+        gh.trees[HEAD] = (TREE_HEAD, head)
+        gh.comments = [posted(record(gate.owner_lean_binding(head)))]
         seen = []
 
         def provider(reviewer):
-            seen.append(reviewer.input['lean_owner_evidence']['reduced_scope'])
+            seen.append(([item['filename'] for item in reviewer.input['files']],
+                         all(item.get('patch') for item in reviewer.input['files'])))
+            self.assertFalse(hasattr(reviewer, 'withheld'))
+            for retired in ('reduced_scope', 'exact_sources'):
+                self.assertNotIn(retired, reviewer.input['lean_owner_evidence'])
             reviewer.history_read = True
             return report()
 
         _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual((errors, seen), ([], [['qualitative/proof/HeightBound.lean']] * 2))
-        # A mixed pull request is not the Lean profile, so nothing shortens its ordinary review.
+        self.assertEqual((errors, seen), ([], [([item['filename'] for item in files], True)] * 2))
+        # A pull request in this lane is never the retired Lean profile, so nothing shortens its review.
         self.assertEqual(state['review_profile']['name'], 'full')
+        stored = json.loads(gate.decision_text(state, state['reports'], []))['owner_lean_provenance']
+        for retired in ('reduced_scope', 'exact_sources'):
+            self.assertNotIn(retired, stored)
+
+    def test_a_head_that_tracks_a_reserved_name_gets_no_review(self):
+        gh = OwnerGH(files=[changed('lakefile.lean', status='added')])
+        gh.trees[HEAD] = (TREE_HEAD, tree() + [blob('lakefile.lean')])
+        gh.comments = [posted()]
+        provider = Mock(side_effect=AssertionError('No review before evidence'))
+        with patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+            _, app, _, state = run_pipeline(gh, provider=provider)
+        provider.assert_not_called()
+        self.assertEqual(app.final['conclusion'], 'action_required')
+        self.assertIn('awaits owner-attested build evidence', state['summary'])
+        self.assertIn('this head tracks lakefile.lean at the root', state['summary'])
+        self.assertEqual(gh.merge_requests, [])
 
     def test_no_model_is_called_until_the_other_required_checks_have_passed(self):
         for status, conclusion in (('in_progress', None), ('queued', None)):
@@ -892,700 +1083,172 @@ class Lane(unittest.TestCase):
                 self.assertEqual((state.get('paid_rounds'), gh.merge_requests), (0, []))
 
 
-README = b'# Sources\n'
-# What a sorting says of the rule it was made under.
-RULE = {'rule': 'new-exact-copy/v1', 'root': 'src/',
-        'folders': ['src/ZInQBridge/TauCetiMW/', 'src/ZInQKernel/Contrib/TauCeti/']}
-# The reviewer's own loop, which run_pipeline replaces.
-REAL_RUN = gate.Review.run
+SRC, OLD = 'src/ZInQ/HeightBound.lean', '0' * 40
 
 
-def importing(extra_files=(), entries=None, comments=None, base_entries=()):
-    """A pull request that adds both listed sources and a document under the import root.
+class ChangedFiles(unittest.TestCase):
+    """What the list of changed files says of the Lean project, against the two commits."""
+    REFUSAL = 'the files listed for the Lean project are not the difference between the base and this head'
 
-    The base has no src/ folder unless base_entries names files there.
-    """
-    gh = OwnerGH(files=[changed(SRC_A, status='added'), changed(SRC_B, status='added'),
-                        changed('src/README.md', status='added'), *extra_files])
-    listed = [src_blob(SRC_A), src_blob(SRC_B), src_blob('src/README.md', README)] if entries is None else entries
-    gh.trees = {HEAD: (TREE_HEAD, tree() + listed), BASE: (TREE_BASE, tree() + list(base_entries))}
-    gh.git_blobs = {git_id(data): data for data in (*SRC_BYTES.values(), README)}
-    gh.comments = [posted()] if comments is None else comments
-    return gh
+    def gh(self, files, base):
+        gh = OwnerGH(files=files)
+        gh.trees[BASE] = (TREE_BASE, base)
+        return gh
 
+    def compare(self, gh):
+        return gate.owner_lean_changed_files(gh, HEAD, BASE, gh.pages('/pulls/1/files'))
 
-def copies_line(paths):
-    lines = ''.join(f'{hashlib.sha256(SRC_BYTES[path]).hexdigest()}  {path}\n' for path in paths)
-    return hashlib.sha256(lines.encode()).hexdigest()
+    def same(self, files, base, changed_count=0, removed=0):
+        self.assertEqual(self.compare(self.gh(files, base)),
+                         {'head': HEAD, 'base': BASE, 'changed': changed_count, 'removed': removed})
 
-
-class InputList(unittest.TestCase):
-    """The list the package checks its sources against, read at the head."""
-
-    def test_only_the_plain_format_is_read(self):
-        self.assertEqual(gate.owner_lean_list_records(INPUT_LIST),
-                         {'proof/HeightBound.lean': '0' * 64,
-                          SRC_A: hashlib.sha256(SRC_BYTES[SRC_A]).hexdigest(),
-                          SRC_B: hashlib.sha256(SRC_BYTES[SRC_B]).hexdigest()})
-        line = b'0' * 64 + b'  a/b.lean\n'
-        self.assertEqual(gate.owner_lean_list_records(line + b'1' * 64 + b'  a/b c.lean\n'),
-                         {'a/b.lean': '0' * 64, 'a/b c.lean': '1' * 64})
-        bad = {'empty': b'', 'a blank line': b'\n', 'no final newline': line[:-1], 'the same path twice': line * 2,
-               'binary mode': b'0' * 64 + b' *a/b.lean\n', 'one space': b'0' * 64 + b' a/b.lean\n',
-               'a short hash': b'0' * 63 + b'  a/b.lean\n', 'an upper-case hash': b'A' * 64 + b'  a/b.lean\n',
-               'a carriage return': b'0' * 64 + b'  a/b.lean\r\n', 'a tab in a path': b'0' * 64 + b'  a\tb.lean\n',
-               'an escaped name': b'\\' + b'0' * 64 + b'  a/b.lean\n', 'a backslash in a path': b'0' * 64 + b'  a\\b.lean\n',
-               'a path that starts with a space': b'0' * 64 + b'   a/b.lean\n', 'no path': b'0' * 64 + b'  \n',
-               'bytes that are not UTF-8': b'0' * 64 + b'  a/\xff.lean\n', 'a trailing blank line': line + b'\n'}
-        for name, data in bad.items():
-            with self.subTest(name), self.assertRaisesRegex(ValueError, 'is not a well-formed list'):
-                gate.owner_lean_list_records(data)
-
-    def test_the_list_on_the_default_branch_is_well_formed(self):
-        records = gate.owner_lean_list_records((ROOT / gate.OWNER_LEAN_INPUT_LIST).read_bytes())
-        self.assertTrue(any(path.startswith(gate.OWNER_LEAN_IMPORT_ROOT) and path.endswith('.lean') for path in records))
-
-    def test_a_record_repeats_the_number_of_records_in_the_list(self):
-        gh = gh_with_record()
-        self.assertEqual(gate.owner_lean_evidence(gh, gh.pr, gh.comments)['pins'], PINS)
-        for count in (2, 4, 3.0, '3', True, None):
-            gh = OwnerGH()
-            gh.comments = [posted(record(pins=dict(record()['pins'], input_list_records=count,
-                                                    own_source_check_verified=count)))]
-            with self.subTest(count=count), self.assertRaisesRegex(ValueError, 'pin differs from this head: input_list_records'):
-                gate.owner_lean_evidence(gh, gh.pr, gh.comments)
-
-    def test_a_malformed_list_at_the_head_refuses_every_record(self):
-        gh = gh_with_record()
-        gh.blobs[gate.OWNER_LEAN_INPUT_LIST] = INPUT_LIST + b'not a record\n'
-        with self.assertRaisesRegex(ValueError, 'Lean evidence refused: .* is not a well-formed list'):
-            gate.owner_lean_evidence(gh, gh.pr, gh.comments)
-
-
-class ExactSources(unittest.TestCase):
-    """Which changed files under the import root have the bytes of a listed source."""
-
-    @staticmethod
-    def sort(gh, files=None, pin=PINS['input_list_sha256']):
-        return gate.owner_lean_exact_sources(gh, HEAD, BASE, gh.files if files is None else files, pin)
-
-    def test_identical_copies_are_found_by_hashing_the_blobs_at_the_head(self):
-        gh = importing()
-        self.assertEqual(self.sort(gh), {
-            **RULE, 'list': 'qualitative/audit/inputs.sha256', 'list_sha256': PINS['input_list_sha256'],
-            'files': 2, 'sha256': copies_line([SRC_A, SRC_B]), 'other_files': 1,
-            'paths': [SRC_A, SRC_B], 'other': ['src/README.md']})
-        # Only a listed path is fetched, and the list is read at the head.
-        self.assertEqual(sorted(gh.git_blob_reads), sorted(git_id(data) for data in SRC_BYTES.values()))
-        self.assertEqual(gh.blob_reads, [(gate.OWNER_LEAN_INPUT_LIST, HEAD)])
-        # The root is read as its own subtree, never as one listing of the repository.
-        # The base has no such folder here, so its top listing is all that is read.
-        self.assertEqual(gh.tree_reads, ['/git/trees/' + TREE_HEAD,
-                                         '/git/trees/' + gh.folder_id(TREE_HEAD, 'src') + '?recursive=1',
-                                         '/git/trees/' + TREE_BASE])
-
-    def test_anything_else_under_the_root_keeps_ordinary_review(self):
-        other = b'theorem b : False := sorry\n'
-        cases = {'other bytes': (src_blob(SRC_A, other), True),
-                 'one byte changed': (src_blob(SRC_A, SRC_BYTES[SRC_A][:-1] + b' '), True),
-                 'one byte added': (src_blob(SRC_A, SRC_BYTES[SRC_A] + b'\n'), True),
-                 'an executable file': (src_blob(SRC_A, mode='100755'), False),
-                 'a link': (src_blob(SRC_A, mode='120000'), False),
-                 'a submodule': ({'path': SRC_A, 'mode': '160000', 'type': 'commit', 'sha': 'a' * 40}, False),
-                 'a file over the limit': (src_blob(SRC_A, size=gate.OWNER_LEAN_COPY_LIMIT + 1), False),
-                 'a listing without a size': ({k: v for k, v in src_blob(SRC_A).items() if k != 'size'}, False)}
-        for name, (entry, fetched) in cases.items():
-            gh = importing(entries=[entry, src_blob(SRC_B), src_blob('src/README.md', README)])
-            gh.git_blobs.update({git_id(data): data for data in (
-                other, SRC_BYTES[SRC_A][:-1] + b' ', SRC_BYTES[SRC_A] + b'\n')})
-            with self.subTest(name):
-                result = self.sort(gh)
-                self.assertEqual((result['paths'], result['other'], result['files'], result['other_files']),
-                                 ([SRC_B], ['src/README.md', SRC_A], 1, 2))
-                self.assertEqual(result['sha256'], copies_line([SRC_B]))
-                self.assertEqual(entry['sha'] in gh.git_blob_reads, fetched)
-
-    def test_a_path_the_list_does_not_name_or_that_is_not_lean_is_never_a_copy(self):
-        new, data = 'src/New.lean', b'theorem n : True := trivial\n'
-        gh = importing(extra_files=[changed(new, status='added')],
-                       entries=[src_blob(SRC_A), src_blob(SRC_B), src_blob('src/README.md', README), src_blob(new, data)])
-        result = self.sort(gh)
-        self.assertEqual((result['paths'], result['other']), ([SRC_A, SRC_B], ['src/New.lean', 'src/README.md']))
-        self.assertNotIn(git_id(data), gh.git_blob_reads)
-        # A listed path under the root that is not a Lean file is not fetched either.
-        listed = INPUT_LIST + hashlib.sha256(README).hexdigest().encode() + b'  src/README.md\n'
-        gh = importing()
-        gh.blobs[gate.OWNER_LEAN_INPUT_LIST] = listed
-        result = self.sort(gh, pin=hashlib.sha256(listed).hexdigest())
-        self.assertEqual((result['paths'], result['other']), ([SRC_A, SRC_B], ['src/README.md']))
-        self.assertNotIn(git_id(README), gh.git_blob_reads)
-
-    def test_removed_files_and_other_folders_are_not_sorted(self):
-        # The base has both files and the head has neither: one is removed, one moves out.
-        gh = importing(entries=[], base_entries=[src_blob(SRC_A), src_blob(SRC_B)])
-        files = [changed(SRC_A, status='removed'), changed('docs/src/x.lean'), changed('lean/src/x.lean'),
-                 changed('qualitative/proof/HeightBound.lean'),
-                 changed('docs/Moved.lean', status='renamed', previous_filename=SRC_B)]
-        self.assertIsNone(self.sort(gh, files))
-        # Both commits were listed to compare the removals. Nothing was hashed and the list was not read.
-        self.assertEqual((gh.git_blob_reads, gh.blob_reads), ([], []))
-        self.assertEqual(gh.tree_reads, ['/git/trees/' + TREE_HEAD, '/git/trees/' + TREE_BASE,
-                                         '/git/trees/' + gh.folder_id(TREE_BASE, 'src') + '?recursive=1'])
-        # A list that names no path under the root is not compared at all.
-        gh = importing()
-        self.assertIsNone(self.sort(gh, [changed('docs/src/x.lean'), changed('qualitative/proof/HeightBound.lean')]))
-        self.assertEqual((gh.git_blob_reads, gh.tree_reads, gh.blob_reads), ([], [], []))
-
-    def test_the_removed_files_must_be_the_ones_the_base_has_and_the_head_lacks(self):
-        refusal = 'the files listed under src/ are not the difference between the base and this head'
-        prior = 'src/prior.lean'
-        moved = importing(base_entries=[src_blob(prior, SRC_BYTES[SRC_A])])
-        rest = [changed(SRC_B, status='added'), changed('src/README.md', status='added')]
-        # The list Git gives: one renamed row. The file is not new, so a reviewer sees the move.
-        result = self.sort(moved, [changed(SRC_A, status='renamed', previous_filename=prior), *rest])
-        self.assertEqual((result['paths'], result['other']), ([SRC_B], ['src/README.md', SRC_A]))
-        # The same destinations with the old path left out. The removal would go unseen.
-        moved = importing(base_entries=[src_blob(prior, SRC_BYTES[SRC_A])])
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(moved)
-        self.assertEqual(moved.git_blob_reads, [])
-        # A removed row says the same as the renamed one about what left the folder.
-        result = self.sort(moved, [*moved.files, changed(prior, status='removed')])
-        self.assertEqual((result['paths'], result['other']), ([SRC_A, SRC_B], ['src/README.md']))
-        # A removal the trees do not show: the path was never there, or the head still has it.
-        gh = importing()
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh, [*gh.files, changed('src/Never.lean', status='removed')])
-        gh = importing()
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh, [changed(SRC_A, status='removed'), changed(SRC_B, status='added'),
-                           changed('src/README.md', status='added')])
-        # Only a removed row, while the head in fact adds files.
-        gh = importing()
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh, [changed('src/Never.lean', status='removed')])
-        # A removal listed twice.
-        gh = importing(entries=[], base_entries=[src_blob(SRC_A)])
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh, [changed(SRC_A, status='removed'), changed(SRC_A, status='removed')])
-        self.assertIsNone(self.sort(gh, [changed(SRC_A, status='removed')]))
-        # A copy keeps its source, so its earlier name is no removal. A copy out of the folder changes nothing there.
-        gh = importing(entries=[src_blob(SRC_A), src_blob(SRC_B), src_blob('src/README.md', README)],
-                       base_entries=[src_blob(SRC_B)])
-        result = self.sort(gh, [changed(SRC_A, status='copied', previous_filename=SRC_B),
-                                changed('src/README.md', status='added')])
-        self.assertEqual((result['paths'], result['other']), ([], ['src/README.md', SRC_A]))
-        gh = importing(entries=[src_blob(SRC_B)], base_entries=[src_blob(SRC_B)])
-        self.assertIsNone(self.sort(gh, [changed('docs/Copy.lean', status='copied', previous_filename=SRC_B)]))
-        self.assertEqual(gh.blob_reads, [])
-
-    def test_only_a_newly_added_file_is_a_copy(self):
-        # The bytes are those of the listed source every time. An old path, or an
-        # earlier version, is something a reviewer has to see.
-        old = SRC_A[:-6] + 'Old.lean'
-        cases = {'renamed into the folder': changed(SRC_A, status='renamed', previous_filename='qualitative/proof/B.lean'),
-                 'renamed inside the folder': changed(SRC_A, status='renamed', previous_filename=old),
-                 'copied': changed(SRC_A, status='copied', previous_filename=SRC_B),
-                 'modified': changed(SRC_A, status='modified'), 'changed': changed(SRC_A, status='changed'),
-                 'no status': {k: v for k, v in changed(SRC_A).items() if k != 'status'},
-                 'added with an earlier path': changed(SRC_A, status='added', previous_filename=SRC_B)}
-        for name, item in cases.items():
-            # A rename inside the folder leaves the base's old path behind.
-            gh = importing(base_entries=[src_blob(old, SRC_BYTES[SRC_A])] if name == 'renamed inside the folder' else ())
-            with self.subTest(name):
-                result = self.sort(gh, [item, changed(SRC_B, status='added'), changed('src/README.md', status='added')])
-                self.assertEqual((result['paths'], result['other'], result['files'], result['other_files']),
-                                 ([SRC_B], ['src/README.md', SRC_A], 1, 2))
-                self.assertEqual(gh.git_blob_reads, [git_id(SRC_BYTES[SRC_B])])
-
-    def test_a_file_the_base_already_has_is_not_new_whatever_github_calls_it(self):
-        # The base holds another version of the path. The head has the listed bytes, and the
-        # list of changed files calls the file added.
-        earlier = b'theorem b : False := sorry\n'
-        gh = importing(base_entries=[src_blob(SRC_A, earlier)])
-        result = self.sort(gh)
-        self.assertEqual((result['paths'], result['other']), ([SRC_B], ['src/README.md', SRC_A]))
-        self.assertNotIn(git_id(SRC_BYTES[SRC_A]), gh.git_blob_reads)
-        # Both trees were listed, each folder as its own subtree.
-        self.assertEqual(gh.tree_reads, ['/git/trees/' + TREE_HEAD,
-                                         '/git/trees/' + gh.folder_id(TREE_HEAD, 'src') + '?recursive=1',
-                                         '/git/trees/' + TREE_BASE,
-                                         '/git/trees/' + gh.folder_id(TREE_BASE, 'src') + '?recursive=1'])
+    def refused(self, files, base, reason=None):
+        gh = self.gh(files, base)
+        with self.assertRaisesRegex(ValueError, reason or self.REFUSAL):
+            self.compare(gh)
+        return gh
 
     def test_the_listed_files_must_be_the_difference_between_base_and_head(self):
-        refusal = 'the files listed under src/ are not the difference between the base and this head'
-        # A file the base has unchanged is not part of the pull request.
-        gh = importing(base_entries=[src_blob(SRC_A)])
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh)
-        self.assertEqual(gh.git_blob_reads, [])
-        result = self.sort(gh, [changed(SRC_B, status='added'), changed('src/README.md', status='added')])
-        self.assertEqual((result['paths'], result['other']), ([SRC_B], ['src/README.md']))
-        # A list read for another head: it lacks a file this head changes, or names one it does not have.
-        gh = importing()
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh, [changed(SRC_A, status='added'), changed(SRC_B, status='added')])
-        gh = importing(extra_files=[changed('src/Ghost.lean', status='added')])
-        with self.assertRaisesRegex(ValueError, refusal):
-            self.sort(gh)
-        self.assertEqual(gh.git_blob_reads, [])
-        # A change of mode alone is a difference, and the file is not new.
-        gh = importing(entries=[src_blob(SRC_A, mode='100755'), src_blob(SRC_B), src_blob('src/README.md', README)],
-                       base_entries=[src_blob(SRC_A)])
-        result = self.sort(gh, [changed(SRC_A, status='modified'), changed(SRC_B, status='added'),
-                                changed('src/README.md', status='added')])
-        self.assertEqual((result['paths'], result['other']), ([SRC_B], ['src/README.md', SRC_A]))
+        base = edited(SRC, sha=OLD)
+        gh = self.gh([changed(SRC), changed('README.md')], base)
+        self.assertEqual(self.compare(gh), {'head': HEAD, 'base': BASE, 'changed': 1, 'removed': 0})
+        # Both commits were listed: the root and each bound folder, twice.
+        self.assertEqual(len(gh.tree_reads), 2 * 5)
+        self.assertEqual({'/git/trees/' + TREE_HEAD, '/git/trees/' + TREE_BASE} - set(gh.tree_reads), set())
+        # A list read for another head, with as many files: it names a file this head does
+        # not change and leaves out the one it does.
+        for files in ([changed('src/README.md')], [changed('comparator/challenge.lean')], [changed('lean-toolchain')],
+                      # It lacks the file this head changes, or names one more.
+                      [changed('README.md')], [changed(SRC), changed('src/README.md')],
+                      # A path this head does not have.
+                      [changed('src/Ghost.lean', status='added')],
+                      [changed(SRC), changed('src/Ghost.lean', status='added')],
+                      # The same file under a name that differs by letter case.
+                      [changed('Src/ZInQ/HeightBound.lean')]):
+            with self.subTest(files=[item['filename'] for item in files]):
+                self.refused(files, base)
 
-    def test_a_path_listed_twice_is_refused(self):
-        gh = importing(extra_files=[changed(SRC_A, status='modified')])
-        with self.assertRaisesRegex(ValueError, 'a path under src/ is listed twice'):
-            self.sort(gh)
-        self.assertEqual((gh.git_blob_reads, gh.tree_reads), ([], []))
+    def test_every_bound_folder_and_root_file_is_compared(self):
+        for path in ('src/README.md', 'src/ZInQKernel/Model/A.lean', 'comparator/challenge.lean',
+                     'scripts/lean/verify.sh', 'scripts/lean/inputs.sha256') + ROOT_FILES:
+            with self.subTest(path=path):
+                base = edited(path, sha=OLD)
+                self.same([changed(path)], base, 1)
+                self.refused([changed('README.md')], base)
+                self.refused([changed(SRC)], base)
+        # A file outside the Lean project is not compared, whatever the list says of it.
+        self.same([changed('docs/x.md')], edited('scripts/other.py', sha=OLD))
+        self.same([changed('scripts/other.py'), changed('research/Ghost.md', status='removed')], tree())
 
-    def test_only_the_two_staging_folders_hold_copies(self):
-        # Listed sources with the listed bytes, added as new files, outside the two folders.
-        self.assertEqual(gate.OWNER_LEAN_COPY_DIRS, ('src/ZInQBridge/TauCetiMW/', 'src/ZInQKernel/Contrib/TauCeti/'))
-        data = b'theorem s : True := trivial\n'
-        outside = ['src/ZInQKernel/Submission/S.lean', 'src/ZInQKernel/Contrib/TauCetiX/S.lean',
-                   'src/ZInQBridge/TauCetiMW.lean', 'src/ZInQKernel/Contrib/TauCeti.lean', 'src/S.lean']
-        listed = INPUT_LIST + b''.join(hashlib.sha256(data).hexdigest().encode() + b'  ' + path.encode() + b'\n'
-                                       for path in outside)
-        gh = importing(extra_files=[changed(path, status='added') for path in outside],
-                       entries=[src_blob(SRC_A), src_blob(SRC_B), src_blob('src/README.md', README),
-                                *(src_blob(path, data) for path in outside)])
-        gh.blobs[gate.OWNER_LEAN_INPUT_LIST] = listed
-        gh.git_blobs[git_id(data)] = data
-        result = self.sort(gh, pin=hashlib.sha256(listed).hexdigest())
-        self.assertEqual((result['paths'], result['other']), ([SRC_A, SRC_B], sorted([*outside, 'src/README.md'])))
-        self.assertNotIn(git_id(data), gh.git_blob_reads)
-        # They are the folders the package's own recipe fetches from the pinned fork commit.
-        recipe = (ROOT / 'qualitative' / 'prepare.py').read_text(encoding='utf-8')
-        self.assertIn('TAU = ("ZInQKernel/Contrib/TauCeti/", "ZInQBridge/TauCetiMW/")\n', recipe)
-        self.assertEqual(sorted(gate.OWNER_LEAN_COPY_DIRS),
-                         sorted('src/' + folder for folder in ('ZInQKernel/Contrib/TauCeti/', 'ZInQBridge/TauCetiMW/')))
-        # On the default branch the list names sources in both folders, all of them Lean files,
-        # and other sources under src/ that the rule leaves alone.
-        records = gate.owner_lean_list_records((ROOT / gate.OWNER_LEAN_INPUT_LIST).read_bytes())
-        for folder in gate.OWNER_LEAN_COPY_DIRS:
-            inside = [path for path in records if path.startswith(folder)]
-            self.assertTrue(inside and all(path.endswith('.lean') for path in inside), folder)
-        self.assertTrue(any(path.startswith('src/') and not path.startswith(gate.OWNER_LEAN_COPY_DIRS)
-                            for path in records))
+    def test_a_new_file_must_be_listed(self):
+        base = without('src/README.md')
+        self.same([changed('src/README.md', status='added')], base, 1)
+        self.refused([changed('README.md')], base)
+        self.refused([changed(SRC)], base)
 
-    def test_the_documents_of_an_import_keep_ordinary_review(self):
-        documents = {'src/README.md': README, 'src/licences/TauCeti/LICENSE': b'Apache\n',
-                     'src/licences/TauCeti/NOTICE': b'Notice\n'}
-        gh = importing(extra_files=[changed(path, status='added') for path in documents if path != 'src/README.md'],
-                       entries=[src_blob(SRC_A), src_blob(SRC_B), *(src_blob(p, d) for p, d in documents.items())])
-        result = self.sort(gh)
-        self.assertEqual((result['paths'], result['other'], result['other_files']), ([SRC_A, SRC_B], sorted(documents), 3))
-        self.assertEqual(sorted(gh.git_blob_reads), sorted(git_id(data) for data in SRC_BYTES.values()))
+    def test_a_change_of_mode_alone_is_a_difference(self):
+        path = 'scripts/lean/verify.sh'
+        base = edited(path, mode='100644')
+        self.same([changed(path, status='changed')], base, 1)
+        self.refused([changed('README.md')], base)
 
-    def test_the_bytes_received_must_be_the_blob_asked_for(self):
-        ident = git_id(SRC_BYTES[SRC_A])
-        answers = {'other bytes': {'content': base64.encodebytes(b'other\n').decode()},
-                   'another id': {'sha': 'a' * 40}, 'another encoding': {'encoding': 'utf-8'},
-                   'no content': {'content': None}, 'content that is not base64': {'content': 'a'}}
-        for name, answer in answers.items():
-            gh = importing()
-            gh.blob_answers[ident] = answer
-            with self.subTest(name), self.assertRaisesRegex(ValueError, 'Incomplete blob for Lean evidence: ' + ident):
-                self.sort(gh)
+    def test_the_removed_files_must_be_the_ones_the_base_has_and_the_head_lacks(self):
+        prior = 'src/ZInQ/Prior.lean'
+        base = tree() + [blob(prior)]
+        # A removed row, or the earlier name of a file that was moved out of the project.
+        self.same([changed(prior, status='removed')], base, 0, 1)
+        self.same([changed('docs/Prior.lean', status='renamed', previous_filename=prior)], base, 0, 1)
+        # No row for it at all, and the same number of rows.
+        self.refused([changed('README.md')], base)
+        # A removal the trees do not show: the path was never there, or the head still has it.
+        self.refused([changed(prior, status='removed'), changed('src/Never.lean', status='removed')], base)
+        self.refused([changed(prior, status='removed'), changed('src/README.md', status='removed')], base)
+        self.refused([changed('src/Never.lean', status='removed')], base)
+        # A removal listed twice.
+        self.refused([changed(prior, status='removed'), changed(prior, status='removed')], base)
+        # A move inside the project: one renamed row says where the file was.
+        moved = without(SRC) + [blob(prior)]
+        self.same([changed(SRC, status='renamed', previous_filename=prior)], moved, 1, 1)
+        # The destination with the old path left out. The removal would go unseen.
+        self.refused([changed(SRC, status='added')], moved)
+        # The old path with the destination left out.
+        self.refused([changed(prior, status='removed')], moved)
+        # A move into the project from outside it removes nothing there.
+        self.same([changed(SRC, status='renamed', previous_filename='docs/Old.lean')], without(SRC), 1)
+        # A copy keeps its source, so its earlier name is no removal.
+        self.same([changed('src/README.md', status='copied', previous_filename=SRC)], without('src/README.md'), 1)
+        self.refused([changed('src/README.md', status='copied', previous_filename=SRC), changed(SRC, status='removed')],
+                     without('src/README.md'))
 
-    def test_the_list_must_be_the_one_the_record_pins(self):
-        gh = importing()
-        with self.assertRaisesRegex(ValueError, 'the input list at this head is not the one the record pins'):
-            self.sort(gh, pin='e' * 64)
-        self.assertEqual(gh.git_blob_reads, [])
-        gh = importing()
-        gh.missing = {gate.OWNER_LEAN_INPUT_LIST}
-        with self.assertRaisesRegex(ValueError, 'this head has no readable qualitative/audit/inputs.sha256'):
-            self.sort(gh)
+    def test_a_file_listed_twice_is_refused_before_any_tree_is_read(self):
+        gh = self.refused([changed(SRC), changed(SRC)], edited(SRC, sha=OLD),
+                          'a file of the Lean project is listed twice')
+        self.assertEqual(gh.tree_reads, [])
 
-    def test_a_changed_file_must_be_in_a_complete_listing_of_the_head(self):
-        gh = importing()
-        gh.truncated = {gh.folder_id(TREE_HEAD, 'src')}
-        with self.assertRaisesRegex(ValueError, 'Incomplete source tree for Lean evidence'):
-            self.sort(gh)
-        gh = importing(base_entries=[src_blob('src/Old.lean', README)])
-        gh.truncated = {gh.folder_id(TREE_BASE, 'src')}
-        with self.assertRaisesRegex(ValueError, 'Incomplete source tree for Lean evidence'):
-            self.sort(gh)
-        gh = importing()
-        del gh.trees[BASE]
-        with self.assertRaises(gate.RequestError):
-            self.sort(gh)
-        gh = importing(entries=[])
-        gh.trees = {HEAD: (TREE_HEAD, tree() + [blob('src')]), BASE: (TREE_BASE, tree())}
-        with self.assertRaisesRegex(ValueError, 'A Lean input root is not an ordinary folder: src/'):
-            self.sort(gh)
+    def test_a_listed_file_must_have_the_content_this_head_has(self):
+        reason = 'does not have the content this head has'
+        base = edited(SRC, sha=OLD)
+        # The same paths, read for a head where the file had other content.
+        self.refused([changed(SRC, sha='7' * 40)], base, reason)
+        self.refused([changed(SRC, sha=OLD)], base, reason)
+        self.refused([changed(SRC, sha=None)], base, reason)
+        # A file outside the project is not compared that way.
+        self.same([changed(SRC), changed('README.md', sha='7' * 40)], base, 1)
 
+    def test_a_base_that_cannot_be_listed_is_refused(self):
+        reason = 'could not be listed at the base of this pull request'
+        self.refused([changed(SRC)], edited(SRC, sha=OLD) + [blob('lakefile.lean')], reason)
+        self.refused([changed(SRC)], without('lean-toolchain'), reason)
+        gh = self.gh([changed(SRC)], edited(SRC, sha=OLD))
+        gh.truncated.add(gh.folder_id(TREE_BASE, 'src'))
+        with self.assertRaisesRegex(ValueError, reason + '. Incomplete source tree'):
+            self.compare(gh)
 
-class ImportLane(unittest.TestCase):
-    """A pull request that changes files under the import root."""
-
-    def test_a_change_under_the_import_root_selects_the_lane(self):
-        self.assertEqual(gate.OWNER_LEAN_LANE_ROOTS, ('qualitative/', 'src/'))
-        self.assertFalse(set(gate.OWNER_LEAN_LANE_ROOTS[1:]) & set(gate.OWNER_LEAN_INPUT_ROOTS))
-        for item in (changed(SRC_A, status='added'), changed('src/README.md'), changed(SRC_A, status='removed'),
-                     changed('docs/A.lean', status='renamed', previous_filename=SRC_A)):
-            self.assertTrue(gate.owner_lean_touched([changed('README.md'), item]), item)
-        for path in ('src', 'srcs/A.lean', 'docs/src/A.lean', 'lean/src/A.lean', 'Src/A.lean'):
-            self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
-
-    def test_no_other_workflow_names_a_lane_root(self):
-        # The reviewer instruction says that no hosted job builds from either folder.
-        for path in sorted((ROOT / '.github' / 'workflows').iterdir()):
-            if path.name == Path(gate.WORKFLOW).name:
-                continue
-            text = path.read_text(encoding='utf-8')
-            for root in gate.OWNER_LEAN_LANE_ROOTS:
-                self.assertIsNone(re.search(r'(?<![A-Za-z0-9_.-])' + re.escape(root), text), (path.name, root))
-
-    def test_no_model_is_called_and_nothing_is_hashed_without_a_record(self):
-        for comments, reason in (([], 'No repository admin has posted'),
-                                 ([posted(record(status='failed'))], 'status is not passed')):
-            gh = importing(comments=comments)
-            provider = Mock(side_effect=AssertionError('No review before evidence'))
-            with self.subTest(reason=reason), patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+    def test_a_list_that_is_not_the_difference_stops_the_review_before_any_model(self):
+        # The record is valid for this head. The list is one for another head, with as many files.
+        for files in ([changed('src/README.md')], [changed(SRC, sha='7' * 40)]):
+            gh = self.gh(files, edited(SRC, sha=OLD))
+            gh.comments = [posted()]
+            provider = Mock(side_effect=AssertionError('No review'))
+            with patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
                 _, app, _, state = run_pipeline(gh, provider=provider)
-                provider.assert_not_called()
-                self.assertEqual(app.final['conclusion'], 'action_required')
-                self.assertIn('awaits owner-attested build evidence', state['summary'])
-                self.assertIn(reason, state['summary'])
-                self.assertEqual((gh.git_blob_reads, gh.merge_requests), ([], []))
+            provider.assert_not_called()
+            self.assertEqual(app.final['conclusion'], 'action_required')
+            self.assertIn('could not match the changed files listed for the Lean project', state['summary'])
+            self.assertIn('No model was called', state['summary'])
+            self.assertIn('Incomplete changed files for Lean evidence', state['summary'])
+            self.assertEqual(gh.merge_requests, [])
 
-    def test_the_required_checks_come_before_the_hashing(self):
-        gh = importing()
-        gh.check_runs[0].update(status='in_progress', conclusion=None)
-        provider = Mock(side_effect=AssertionError('No review before the checks'))
-        _, app, _, state = run_pipeline(gh, provider=provider)
-        provider.assert_not_called()
-        self.assertIn('waits until every other required check has passed', state['summary'])
-        self.assertEqual(gh.git_blob_reads, [])
-
-    def test_identical_copies_leave_the_required_scope_and_the_rest_stays(self):
-        gh = importing()
-        seen = []
-
-        def provider(reviewer):
-            seen.append(reviewer.input['lean_owner_evidence'])
-            for phrase in ('Files under src/:', 'exact_sources.other lists every other file this PR adds or changes under src/',
-                           'is a file this PR adds under src/ZInQBridge/TauCetiMW/ or src/ZInQKernel/Contrib/TauCeti/',
-                           'A file this PR removes from src/ is in neither list',
-                           'Items (1) and (3) still apply: read the registered statement files and check the axioms',
-                           'No evidence covers those, Lean or not', 'say in your report that no build covers them',
-                           'the attested build read nothing from that folder',
-                           'the content of the files under src/ that reduced_scope lists'):
-                self.assertIn(phrase, reviewer.instructions)
-            reviewer.history_read = True
-            return report()
-
-        _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual((errors, len(seen), app.final['conclusion']), ([], 2, 'success'))
-        self.assertEqual(seen[0], seen[1])
-        summary = {**RULE, 'list': 'qualitative/audit/inputs.sha256',
-                   'list_sha256': PINS['input_list_sha256'], 'files': 2, 'sha256': copies_line([SRC_A, SRC_B]),
-                   'other_files': 1}
-        self.assertEqual(seen[0]['reduced_scope'], [SRC_A, SRC_B])
-        self.assertEqual(seen[0]['exact_sources'], {**summary, 'other': ['src/README.md']})
-        said = app.final['output']['summary']
-        for text in ('New files under src/ZInQBridge/TauCetiMW/ and src/ZInQKernel/Contrib/TauCeti/ that the gate found '
-                     'byte-identical to entries of that input list: 2 '
-                     '(SHA-256 over their hash and path lines ' + summary['sha256'] + ')',
-                     'Other files that this pull request adds or changes under src/, which no evidence covers and '
-                     'which this rule leaves to ordinary review: 1.',
-                     'The bound build inputs are not under src/, so the attested build read nothing from that folder.'):
-            self.assertIn(text, said)
-        self.assertEqual(state['owner_lean_evidence']['exact_sources']['paths'], [SRC_A, SRC_B])
-        # A saved decision keeps the counts and hashes. The paths stay out of the check.
-        stored = json.loads(app.final['output']['text'])['owner_lean_provenance']
-        self.assertEqual(stored['exact_sources'], summary)
-        self.assertEqual(gate.owner_lean_disclosure(stored), gate.owner_lean_disclosure(state['owner_lean_evidence']))
-        shown = [p['body'] for p in gh.posts if p['body'].startswith(gate.SUMMARY_MARKER)]
-        self.assertIn('byte-identical to entries of that input list: 2', shown[0])
-
-    def test_the_text_of_an_identical_copy_is_not_sent(self):
-        gh = importing()
-        sent, packets = [], []
-
-        def provider(reviewer):
-            # What run() does before the first request.
-            with patch.object(gate, 'record'):
-                reviewer.prepare_initial_input()
-            sent.append({item['filename']: item for item in reviewer.input['files']})
-            packets.append(reviewer.initial_packet)
-            self.assertIn('The inline patch of each identical copy is not sent', reviewer.instructions)
-            reviewer.history_read = True
-            return report()
-
-        _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual((errors, len(sent)), ([], 2))
-        for files in sent:
-            self.assertEqual(sorted(files), sorted([SRC_A, SRC_B, 'src/README.md']))
-            for path in (SRC_A, SRC_B):
-                self.assertNotIn('patch', files[path])
-                self.assertEqual(files[path]['patch_omitted'], 'Not sent. Identical copy of a listed source, '
-                                 'outside the required scope. Not read evidence.')
-                self.assertEqual(files[path]['patch_hunks'], ['@@ -1 +1 @@'])
-                self.assertEqual({k: v for k, v in files[path].items() if k not in {'patch_omitted', 'patch_hunks'}},
-                                 {k: v for k, v in changed(path, status='added').items() if k != 'patch'})
-            # A file that is not a copy keeps its patch.
-            self.assertEqual(files['src/README.md'], changed('src/README.md', status='added'))
-        for packet in packets:
-            self.assertEqual((packet['patches_deferred'], packet['deferred_patch_count'], packet['changed_files']),
-                             (True, 2, 3))
-        # The pull request's own file list is untouched, so the diff identity is.
-        self.assertTrue(all('patch' in item for item in gh.files))
-
-    def prepared(self, files, withheld):
-        gh = FakeGH()
-        review = gate.Review(gh, gh.pr, files, [], {}, {}, 'trusted', 'astra', 'new result or route')
-        review.withheld = set(withheld)
-        with patch.object(gate, 'record'):
-            review.prepare_initial_input()
-        return gh, review
-
-    def test_an_oversized_packet_keeps_the_short_note_on_a_copy(self):
-        large = '@@ -1 +1 @@\n-old\n+' + 'x' * 120_000
-        files = [changed(SRC_A, status='added'), *(changed(f'p{i}.tex', large) for i in range(4))]
-        _, review = self.prepared(files, {SRC_A})
-        sent = {item['filename']: item for item in review.input['files']}
-        self.assertTrue(sent[SRC_A]['patch_omitted'].startswith('Not sent. Identical copy'))
-        for i in range(4):
-            self.assertTrue(sent[f'p{i}.tex']['patch_omitted'].startswith('Deferred from the initial packet.'))
-        self.assertTrue(all('patch' not in item for item in review.input['files']))
-        # Each path is counted once.
-        self.assertEqual((review.initial_packet['patches_deferred'], review.initial_packet['deferred_patch_count'],
-                          review.initial_packet['changed_files']), (True, 5, 5))
-        self.assertTrue(all('patch' in item for item in files))
-
-    def test_a_copy_that_github_sent_no_patch_for_is_left_as_it_is(self):
-        bare = {k: v for k, v in changed(SRC_A, status='added').items() if k != 'patch'}
-        files = [bare, changed('src/README.md', status='added')]
-        _, review = self.prepared(files, {SRC_A})
-        self.assertEqual(review.input['files'], files)
-        self.assertEqual((review.initial_packet['patches_deferred'], review.initial_packet['deferred_patch_count']),
-                         (False, 0))
-
-    def test_a_report_with_copies_outside_its_scope_is_not_reused_at_another_head(self):
-        # The sorting depends on the head's list and on file modes, which the diff identity does not hold.
-        files = [changed(SRC_A, status='added'), changed('src/README.md', status='added')]
-        gh, review = self.prepared(files, {SRC_A})
-        with self.assertRaisesRegex(ValueError, 'cross-head reuse disabled'):
-            gate.make_reuse_binding(gh, gh.pr, files, review)
-        with patch.object(gate, 'record'):
-            self.assertIsNone(gate.optional_reuse_binding(gh, gh.pr, files, review))
-        # The refusal comes from the copies alone: with none outside its scope, the same review is bound.
-        gh = FakeGH()
-        gh.text = lambda path, ref: 'one\ntwo\nthree' if ref == BASE else 'one\nTWO\nthree'
-        plain = [changed('p.tex', '@@ -2 +2 @@\n-two\n+TWO')]
-        review = gate.Review(gh, gh.pr, plain, [], {}, {}, 'instructions', 'astra', 'local mathematical')
-        self.assertEqual(gate.make_reuse_binding(gh, gh.pr, plain, review)['version'], 3)
-        review.withheld = {SRC_A}
-        with self.assertRaisesRegex(ValueError, 'cross-head reuse disabled'):
-            gate.make_reuse_binding(gh, gh.pr, plain, review)
-        # In a run, both saved reports of an import carry no binding, so another head calls both reviewers again.
-        gh = importing()
-        _, app, errors, state = run_pipeline(gh, provider=reading)
-        saved = json.loads(app.final['output']['text'])
-        self.assertEqual((errors, sorted(saved['reports'])), ([], sorted(gate.MODELS)))
-        moved = json.loads(json.dumps(gh.pr))
-        moved['head']['sha'] = 'c' * 40
-        for envelope in saved['reports'].values():
-            self.assertIsNone(envelope.get('reuse_binding'))
-            self.assertFalse(gate.reusable_on_rebase(gh, moved, gh.files, envelope))
-
-    def test_no_patch_is_withheld_outside_the_import_root(self):
-        gh = gh_with_record()
-        seen = []
-
-        def provider(reviewer):
-            with patch.object(gate, 'record'):
-                reviewer.prepare_initial_input()
-            seen.append((reviewer.withheld, reviewer.input['files'], reviewer.initial_packet['patches_deferred']))
-            reviewer.history_read = True
-            return report()
-
-        run_pipeline(gh, provider=provider)
-        self.assertEqual(seen[0], (set(), gh.files, False))
-        # A reviewer outside the lane has nothing withheld either.
-        review = gate.Review(gh, gh.pr, [changed('p.tex')], [], {}, {}, 'trusted', 'astra', 'new result or route')
-        self.assertEqual(review.withheld, set())
-
-    def test_a_copy_that_differs_is_named_for_ordinary_review(self):
-        other = b'theorem b : False := sorry\n'
-        gh = importing(entries=[src_blob(SRC_A, other), src_blob(SRC_B), src_blob('src/README.md', README)])
-        gh.git_blobs[git_id(other)] = other
-        seen = []
-
-        def provider(reviewer):
-            seen.append(reviewer.input['lean_owner_evidence'])
-            reviewer.history_read = True
-            return report()
-
-        _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual(errors, [])
-        self.assertEqual(seen[0]['reduced_scope'], [SRC_B])
-        self.assertEqual((seen[0]['exact_sources']['other'], seen[0]['exact_sources']['other_files']),
-                         (['src/README.md', SRC_A], 2))
-        self.assertIn('this rule leaves to ordinary review: 2.', app.final['output']['summary'])
-
-    def test_each_blob_is_hashed_once_however_often_the_record_is_read_again(self):
-        gh = importing()
-        _, app, errors, state = run_pipeline(gh, provider=reading)
-        self.assertEqual((errors, app.final['conclusion']), ([], 'success'))
-        self.assertEqual(sorted(gh.git_blob_reads), sorted(git_id(data) for data in SRC_BYTES.values()))
-        # A later reading compares the record's identity, which holds head and base,
-        # and requires the summary of the sorting that the decision was made on.
-        stored = json.loads(app.final['output']['text'])['owner_lean_provenance']
-        self.assertEqual(stored, accepted(gh)['owner_lean_provenance'])
-        before = list(gh.git_blob_reads)
-        for recorded in (stored, state['owner_lean_evidence']):
-            self.assertEqual(gate.owner_lean_recheck(gh, gh.pr, recorded)['record_sha256'], stored['record_sha256'])
-        self.assertEqual(gh.git_blob_reads, before)
-        for key in ('head', 'base'):
-            self.assertIn(key, gate.OWNER_LEAN_IDENTITY)
-
-    def test_a_decision_is_reused_only_with_the_summary_of_its_sorting(self):
-        gh = importing()
-        stored = accepted(gh)['owner_lean_provenance']
-        self.assertEqual(stored['exact_sources']['rule'], 'new-exact-copy/v1')
-        gh.git_blob_reads.clear()
-        cases = {'no summary': None, 'a summary that is not an object': 'new-exact-copy/v1',
-                 'another rule': dict(stored['exact_sources'], rule='new-exact-copy/v0'),
-                 'other folders': dict(stored['exact_sources'], folders=['src/']),
-                 'another list': dict(stored['exact_sources'], list_sha256='e' * 64),
-                 'another root': dict(stored['exact_sources'], root='qualitative/'),
-                 'another list file': dict(stored['exact_sources'], list='qualitative/audit/other.sha256'),
-                 'a digest in upper case': dict(stored['exact_sources'], sha256=stored['exact_sources']['sha256'].upper()),
-                 'a short digest': dict(stored['exact_sources'], sha256=stored['exact_sources']['sha256'][:63]),
-                 'a digest that is not text': dict(stored['exact_sources'], sha256=None),
-                 'the digest of no copies with two copies': dict(stored['exact_sources'],
-                                                                 sha256=hashlib.sha256(b'').hexdigest()),
-                 'a digest of copies with none counted': dict(stored['exact_sources'], files=0, other_files=3),
-                 **{'no ' + key: {k: v for k, v in stored['exact_sources'].items() if k != key}
-                    for key in stored['exact_sources']},
-                 'a file too few': dict(stored['exact_sources'], files=1),
-                 'a file too many': dict(stored['exact_sources'], other_files=2),
-                 'a negative count': dict(stored['exact_sources'], files=4, other_files=-1),
-                 'a count that is not a whole number': dict(stored['exact_sources'], files=2.0),
-                 'a count that is a truth value': dict(stored['exact_sources'], files=True, other_files=2)}
-        for name, summary in cases.items():
-            with self.subTest(name), self.assertRaisesRegex(
-                    gate.OwnerLeanChanged, 'does not record a comparison of the changed files under src/ with '
-                                           'the input list under the current rule'):
-                gate.owner_lean_recheck(gh, gh.pr, dict(stored, exact_sources=summary))
-        # Nothing is hashed again to make up for a missing summary.
-        self.assertEqual(gh.git_blob_reads, [])
-        self.assertEqual(sorted(stored['exact_sources']), ['files', 'folders', 'list', 'list_sha256', 'other_files',
-                                                           'root', 'rule', 'sha256'])
-        # A pull request whose files under src/ are all "other" keeps the digest of no lines.
-        gh = importing(entries=[src_blob(SRC_A, mode='100755'), src_blob(SRC_B, mode='100755'),
-                                src_blob('src/README.md', README)])
-        none = accepted(gh)['owner_lean_provenance']
-        self.assertEqual((none['exact_sources']['files'], none['exact_sources']['other_files'],
-                          none['exact_sources']['sha256']), (0, 3, hashlib.sha256(b'').hexdigest()))
-        gate.owner_lean_recheck(gh, gh.pr, none)
-        # A summary on a pull request that changes nothing there is not this pull request's.
-        gh = gh_with_record()
-        saved = accepted(gh)['owner_lean_provenance']
-        self.assertIsNone(saved['exact_sources'])
-        gate.owner_lean_recheck(gh, gh.pr, saved)
-        with self.assertRaisesRegex(gate.OwnerLeanChanged, 'records a comparison of files under src/ that this '
-                                                           'pull request does not change'):
-            gate.owner_lean_recheck(gh, gh.pr, dict(saved, exact_sources=stored['exact_sources']))
-
-    def test_a_saved_decision_without_the_summary_is_not_reused_on_an_automatic_event(self):
-        gh = importing()
-        saved = accepted(gh)
-
-        def saved_review(value):
+    def test_an_override_does_not_pass_a_list_that_is_not_the_difference(self):
+        # The override of test_an_admin_override_still_needs_the_record, which succeeds on a true list.
+        for files, passes in (([changed(SRC)], True), ([changed('src/README.md')], False)):
+            gh = self.gh(files, edited(SRC, sha=OLD))
+            gh.admins.add('collaborator')
             app = FakeApp()
-            app.checks[5] = {'id': 5, 'name': 'Protocol B / test review', 'head_sha': HEAD, 'status': 'completed',
-                             'conclusion': 'success', 'app': {'id': APP_ID}, 'output': {'text': json.dumps(value)}}
-            return app
-
-        provider = Mock(side_effect=AssertionError('A saved decision calls no model'))
-        # With the summary the decision stays in force, and nothing is hashed again.
-        gh.git_blob_reads.clear()
-        _, app, errors, state = run_pipeline(gh, saved_review(saved), provider=provider)
-        self.assertEqual((errors, state, app.created, gh.git_blob_reads), ([], None, [], []))
-        for name, summary in (('none', None), ('another rule', dict(saved['owner_lean_provenance']['exact_sources'],
-                                                                    rule='new-exact-copy/v0'))):
-            stale = json.loads(json.dumps(saved))
-            stale['owner_lean_provenance']['exact_sources'] = summary
-            with self.subTest(name):
-                _, app, errors, state = run_pipeline(gh, saved_review(stale), provider=provider)
+            pair = {'astra': envelope(), 'fable': envelope('fable', complete=False, review=report(
+                scope_complete=False, not_reviewed=['Interrupted before inspection']))}
+            app.prior(pair)
+            item = gate.review_scope_item(pair['fable'])['id']
+            order = comment('/protocol-b override ' + HEAD + ' ' + item + ' accept incomplete scope', 'collaborator')
+            gh.comments = [report_comment(v) for v in pair.values()] + [posted(), order]
+            provider = Mock(side_effect=AssertionError('No model during override'))
+            with self.subTest(passes=passes):
+                _, app, errors, state = run_pipeline(gh, app, provider=provider, event={
+                    'issue': {'number': 1}, 'comment': order, 'sender': {'login': 'collaborator'}})
                 provider.assert_not_called()
-                self.assertEqual((len(app.created), app.final['conclusion']), (1, 'failure'))
-                self.assertIn('does not record a comparison of the changed files under src/', state['summary'])
-                self.assertEqual((gh.git_blob_reads, gh.merge_requests), ([], []))
+                self.assertEqual(app.final['conclusion'], 'success' if passes else 'action_required')
+                said = [p['body'] for p in gh.posts if p['body'].startswith('Accepted by collaborator override')]
+                self.assertEqual(len(said), 1 if passes else 0)
+                if not passes:
+                    self.assertIn('could not match the changed files listed for the Lean project', state['summary'])
+                    self.assertEqual(gh.merge_requests, [])
 
-    def test_a_pull_request_of_copies_alone_still_needs_a_source_read(self):
-        # The five later import batches change nothing but copies, and no patch is sent.
-        gh = OwnerGH(files=[changed(SRC_A, status='added'), changed(SRC_B, status='added')])
-        gh.trees = {HEAD: (TREE_HEAD, tree() + [src_blob(SRC_A), src_blob(SRC_B)]), BASE: (TREE_BASE, tree())}
-        gh.git_blobs = {git_id(data): data for data in SRC_BYTES.values()}
-        gh.comments = [posted()]
-        statement = next(iter(TARGET_BLOBS))
-        turns = {}
-
-        def model(family, instructions, conversation, **kwargs):
-            def call(name, args, ident):
-                return ({'type': 'function_call', 'name': name, 'arguments': json.dumps(args), 'call_id': ident}
-                        if family == 'astra' else {'type': 'tool_use', 'name': name, 'input': args, 'id': ident})
-
-            seen = turns.setdefault(family, [])
-            seen.append(copy.deepcopy(conversation))
-            if len(seen) == 2:
-                output = [call('read_history', {}, 'h'),
-                          call('read_file', {'path': statement, 'revision': 'head', 'start': 1, 'count': 50}, 'r')]
-            else:
-                output = [call('finish_review', report(), 'f%d' % len(seen))]
-            return output, gate.MODELS[family], {}, 'm', 'completed' if family == 'astra' else 'tool_use'
-
-        reviews = []
-
-        def provider(reviewer):
-            self.assertIn('Items (1) and (3) still apply: read the registered statement files',
-                          reviewer.instructions)
-            result = REAL_RUN(reviewer)
-            reviews.append(reviewer)
-            return result
-
-        with patch.object(gate, 'model_turn', model):
-            _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual((errors, len(reviews), app.final['conclusion']), ([], 2, 'success'))
-        for reviewer in reviews:
-            # No patch was displayed, so the first final report had nothing behind it.
-            self.assertEqual([('patch' in item, item['patch_omitted'][:9]) for item in reviewer.input['files']],
-                             [(False, 'Not sent.')] * 2)
-            seen = turns[reviewer.family]
-            self.assertEqual(len(seen), 3)
-            self.assertIn('Final review requires prior source/history reads', json.dumps(seen[1]))
-            self.assertEqual([read['path'] for read in reviewer.reads], [statement])
-            self.assertTrue(reviewer.history_read)
-        self.assertEqual(state['owner_lean_evidence']['exact_sources']['other_files'], 0)
-
-    def test_files_that_cannot_be_sorted_stop_the_review_before_any_model(self):
-        gh = importing(extra_files=[changed('src/Ghost.lean', status='added')])
-        provider = Mock(side_effect=AssertionError('No review'))
-        with patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
-            _, app, _, state = run_pipeline(gh, provider=provider)
-        provider.assert_not_called()
-        self.assertEqual(app.final['conclusion'], 'action_required')
-        self.assertIn('could not compare the changed files under src/ with the input list', state['summary'])
-        self.assertIn('No model was called', state['summary'])
-        self.assertIn('are not the difference between the base and this head', state['summary'])
-        self.assertEqual((gh.git_blob_reads, gh.merge_requests), ([], []))
-
-    def test_a_read_that_github_refuses_during_the_sorting_ends_the_run_before_any_model(self):
-        gh = importing()
+    def test_a_read_that_github_refuses_during_the_comparison_ends_the_run_before_any_model(self):
+        gh = gh_with_record()
         original = gh.call
 
         def call(path, method='GET', data=None):
-            if path.startswith('/git/blobs/'):
+            if path == '/git/commits/' + BASE:
                 raise gate.RequestError({'status': 502, 'path': path})
             return original(path, method, data)
 
@@ -1598,85 +1261,13 @@ class ImportLane(unittest.TestCase):
         self.assertNotEqual((app.final or {}).get('conclusion'), 'success')
         self.assertEqual(gh.merge_requests, [])
 
-    def test_removals_and_moves_out_need_a_record_and_sort_nothing(self):
-        for name, files in (('removed', [changed(SRC_A, status='removed')]),
-                            ('moved out', [changed('docs/Moved.lean', status='renamed', previous_filename=SRC_A)])):
-            # Without a record no model runs.
-            gh = OwnerGH(files=files)
-            gh.trees[BASE] = (TREE_BASE, tree() + [src_blob(SRC_A)])
-            provider = Mock(side_effect=AssertionError('No review before evidence'))
-            with self.subTest(name, record=False):
-                _, app, _, state = run_pipeline(gh, provider=provider)
-                provider.assert_not_called()
-                self.assertIn('awaits owner-attested build evidence', state['summary'])
-            # With one, nothing is sorted and the saved decision says so.
-            gh = OwnerGH(files=files)
-            gh.trees[BASE] = (TREE_BASE, tree() + [src_blob(SRC_A)])
-            gh.comments = [posted()]
-            with self.subTest(name, record=True):
-                _, app, errors, state = run_pipeline(gh, provider=reading)
-                self.assertEqual((errors, app.final['conclusion']), ([], 'success'))
-                stored = json.loads(app.final['output']['text'])['owner_lean_provenance']
-                self.assertIsNone(stored['exact_sources'])
-                self.assertEqual((gh.git_blob_reads, state['owner_lean_evidence']['exact_sources']), ([], None))
-                self.assertNotIn('byte-identical to entries', app.final['output']['summary'])
-                gate.owner_lean_recheck(gh, gh.pr, stored)
-
-    def test_an_unattended_outside_request_is_refused(self):
-        for item in (outside_file(SRC_A), outside_file('src/README.md')):
-            result = gate.outside_screen(outside_pr(), [item], True, [], NOW)
-            self.assertEqual((result['allowed'], result['reason']), (False, 'lean_owner_evidence'))
-            self.assertIn('A change under qualitative/ or src/ needs', result['detail'])
-
-    def test_an_override_sorts_the_files_and_says_so(self):
-        gh = importing()
-        gh.admins.add('collaborator')
-        app = FakeApp()
-        pair = {'astra': envelope(), 'fable': envelope('fable', complete=False, review=report(
-            scope_complete=False, not_reviewed=['Interrupted before inspection']))}
-        app.prior(pair)
-        item = gate.review_scope_item(pair['fable'])['id']
-        order = comment('/protocol-b override ' + HEAD + ' ' + item + ' accept incomplete scope', 'collaborator')
-        gh.comments = [report_comment(v) for v in pair.values()] + [posted(), order]
-        provider = Mock(side_effect=AssertionError('No model during override'))
-        _, app, errors, state = run_pipeline(gh, app, provider=provider, event={
-            'issue': {'number': 1}, 'comment': order, 'sender': {'login': 'collaborator'}})
-        provider.assert_not_called()
-        self.assertEqual((errors, app.final['conclusion']), ([], 'success'))
-        said = [p['body'] for p in gh.posts if p['body'].startswith('Accepted by collaborator override')]
-        self.assertIn('byte-identical to entries of that input list: 2', said[0])
-
-    def test_a_pull_request_under_the_package_root_alone_says_nothing_of_it(self):
-        gh = gh_with_record()
+    def test_a_list_that_is_the_difference_goes_on_to_both_reviewers(self):
+        gh = self.gh([changed(SRC), changed('README.md')], edited(SRC, sha=OLD))
+        gh.comments = [posted()]
         seen = []
-
-        def provider(reviewer):
-            seen.append(reviewer.input['lean_owner_evidence'])
-            reviewer.history_read = True
-            return report()
-
-        _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual(errors, [])
-        self.assertIsNone(seen[0]['exact_sources'])
-        self.assertIsNone(state['owner_lean_evidence']['exact_sources'])
-        self.assertEqual(gh.git_blob_reads, [])
-        self.assertNotIn('byte-identical to entries', app.final['output']['summary'])
-        self.assertIsNone(json.loads(app.final['output']['text'])['owner_lean_provenance']['exact_sources'])
-
-    def test_a_pull_request_under_both_roots_gets_both_reductions(self):
-        # The list, the recipe and the pins are never in the reduced scope.
-        gh = importing(extra_files=[changed('qualitative/proof/HeightBound.lean'), changed('qualitative/README.md'),
-                                    changed('qualitative/audit/inputs.sha256'), changed('qualitative/prepare.py'),
-                                    changed('qualitative/openai-math.rev'), changed('qualitative/lean-toolchain')])
-        seen = []
-
-        def provider(reviewer):
-            seen.append(reviewer.input['lean_owner_evidence']['reduced_scope'])
-            reviewer.history_read = True
-            return report()
-
-        _, app, errors, state = run_pipeline(gh, provider=provider)
-        self.assertEqual((errors, seen[0]), ([], ['qualitative/proof/HeightBound.lean', SRC_A, SRC_B]))
+        _, app, errors, state = run_pipeline(gh, provider=lambda reviewer: seen.append(reviewer) or reading(reviewer))
+        self.assertEqual((errors, len(seen)), ([], 2))
+        self.assertEqual(app.final['conclusion'], 'success')
 
 
 def accepted(gh, lane=True, **extra):
@@ -1689,9 +1280,6 @@ def accepted(gh, lane=True, **extra):
              'review_round': {'number': 1, 'started': True, 'run': '1', 'attempt': '1', 'trigger': 'command'}}
     if lane:
         evidence = gate.owner_lean_evidence(gh, gh.pr, gh.comments)
-        # As main does once the other required checks have passed.
-        evidence['exact_sources'] = gate.owner_lean_exact_sources(
-            gh, HEAD, BASE, gh.files, evidence['pins']['input_list_sha256'])
         saved['owner_lean_provenance'] = gate.owner_lean_provenance({'owner_lean_evidence': evidence})
     return {**saved, **extra}
 
@@ -1752,7 +1340,7 @@ class Freshness(unittest.TestCase):
         gh.comments = [posted()]
         saved = json.loads(json.dumps(accepted(gh)))['owner_lean_provenance']
         self.assertEqual(gate.owner_lean_recheck(gh, gh.pr, saved)['comment'], 31)
-        self.assertEqual(set(saved), set(gate.OWNER_LEAN_IDENTITY) | {'comment_url', 'exact_sources', 'limits'})
+        self.assertEqual(set(saved), set(gate.OWNER_LEAN_IDENTITY) | {'comment_url', 'limits'})
         # A newer valid record is another record, even when it reports the same build.
         gh.comments.append(posted(record(note='posted again'), ident=32))
         with self.assertRaisesRegex(ValueError, 'no longer holds. The newest admin record is another one'):
@@ -1765,7 +1353,7 @@ class Freshness(unittest.TestCase):
         gh = OwnerGH()
         gh.comments = [posted()]
         saved = accepted(gh)['owner_lean_provenance']
-        with self.assertRaisesRegex(ValueError, 'records no Lean evidence for a change under qualitative/'):
+        with self.assertRaisesRegex(ValueError, 'records no Lean evidence for a change to the Lean project'):
             gate.owner_lean_recheck(gh, gh.pr, None)
         gh.pr['changed_files'] = 2
         with self.assertRaisesRegex(gate.OwnerLeanChanged, 'GitHub omitted changed files'):
@@ -1780,7 +1368,7 @@ class Freshness(unittest.TestCase):
             gate.owner_lean_recheck(gh, gh.pr, saved)
         other = OwnerGH(files=[changed('p.tex')])
         self.assertIsNone(gate.owner_lean_recheck(other, other.pr, None))
-        with self.assertRaisesRegex(ValueError, 'changes nothing under qualitative/ or src/'):
+        with self.assertRaisesRegex(ValueError, 'changes nothing of the Lean project'):
             gate.owner_lean_recheck(other, other.pr, saved)
         self.assertEqual(other.tree_reads, [])
 
@@ -1873,6 +1461,48 @@ class Freshness(unittest.TestCase):
                 self.assertEqual(app.final['conclusion'], 'failure')
                 self.assertIn('The Lean evidence this acceptance used no longer holds', state['summary'])
                 self.assertIn(reason, state['summary'])
+
+    def test_a_decision_of_a_retired_rule_is_not_reused(self):
+        gh = OwnerGH()
+        gh.comments = [posted()]
+        saved = accepted(gh)['owner_lean_provenance']
+        self.assertEqual(gate.owner_lean_recheck(gh, gh.pr, saved)['comment'], 31)
+        # The exact-copy rule left some changed files unread.
+        copies = dict(saved, exact_sources={'rule': 'new-exact-copy/v1', 'files': ['src/README.md']})
+        with self.assertRaisesRegex(gate.OwnerLeanChanged, 'made under a retired rule that left some changed files unread'):
+            gate.owner_lean_recheck(gh, gh.pr, copies)
+        # A decision saved before the move to the root names other inputs and pins.
+        before = dict(saved, input_binding={'roots': ['qualitative/'], 'excluded': [], 'files': 11, 'sha256': '0' * 64},
+                      pins=dict(saved['pins'], fork_commit='f' * 40, input_list_sha256='1' * 64))
+        with self.assertRaisesRegex(gate.OwnerLeanChanged, 'The newest admin record is another one'):
+            gate.owner_lean_recheck(gh, gh.pr, before)
+
+    def test_a_saved_decision_of_a_retired_rule_is_not_left_in_force(self):
+        def saved_review(gh, change):
+            decision = accepted(gh)
+            change(decision['owner_lean_provenance'])
+            app = FakeApp()
+            app.checks[5] = {'id': 5, 'name': 'Protocol B / test review', 'head_sha': HEAD, 'status': 'completed',
+                             'conclusion': 'success', 'app': {'id': APP_ID},
+                             'output': {'text': json.dumps(decision)}}
+            return app
+
+        cases = {'made under a retired rule that left some changed files unread':
+                 lambda saved: saved.update(exact_sources={'rule': 'new-exact-copy/v1', 'files': ['src/README.md']}),
+                 'The newest admin record is another one':
+                 lambda saved: saved.update(input_binding={'roots': ['qualitative/'], 'excluded': [], 'files': 11,
+                                                           'sha256': '0' * 64})}
+        provider = Mock(side_effect=AssertionError('A saved decision calls no model'))
+        for reason, change in cases.items():
+            gh = OwnerGH()
+            gh.comments = [posted()]
+            with self.subTest(reason=reason):
+                _, app, errors, state = run_pipeline(gh, saved_review(gh, change), provider=provider)
+                provider.assert_not_called()
+                self.assertEqual(len(app.created), 1)
+                self.assertEqual(app.final['conclusion'], 'failure')
+                self.assertIn(reason, state['summary'])
+                self.assertEqual(gh.merge_requests, [])
 
     def test_a_later_override_of_an_incomplete_review_is_read_again_too(self):
         """The saved decision is the completed review. The check in force can be a later override."""
@@ -2071,9 +1701,10 @@ class Freshness(unittest.TestCase):
         self.assertEqual(app.final['conclusion'], 'success')
         self.assertEqual(gh.merge_requests, [{'sha': HEAD, 'merge_method': 'merge'}])
         self.assertIsNone(gh.graphql)
-        # Ten tree reads make one reading of the record: at the start, at the
-        # decision, at publication and at merge readiness.
-        self.assertEqual(len(gh.tree_reads), 4 * 10)
+        # Five tree reads make one reading of the record: at the start, at the
+        # decision, at publication and at merge readiness. The comparison of the
+        # list of changed files lists the head and the base once more, at the start.
+        self.assertEqual(len(gh.tree_reads), 4 * 5 + 2 * 5)
 
 
 class Wire:
@@ -2181,7 +1812,7 @@ class OutsideRetention(unittest.TestCase):
         gh.check_runs[-1]['output']['text'] = json.dumps(saved)
         outcome, _ = self.event(gh)
         self.assertEqual(outcome['stage'], 'needs_maintainer')
-        self.assertIn('records no Lean evidence for a change under qualitative/', outcome['error'])
+        self.assertIn('records no Lean evidence for a change to the Lean project (src/', outcome['error'])
         # Control: a change outside the root has no record, and none is looked for.
         other = self.reviewed([changed('p.tex')])
         outcome, writes = self.event(other)
@@ -2290,7 +1921,7 @@ class Disclosure(unittest.TestCase):
         def provider(reviewer):
             reviewer.history_read = True
             return report(decision='changes_requested', findings=[
-                {'id': 'F1', 'location': 'qualitative/prepare.py:1', 'objection': 'The pin moved without a reason.'}])
+                {'id': 'F1', 'location': 'openai-math.rev:1', 'objection': 'The pin moved without a reason.'}])
 
         _, app, errors, state = run_pipeline(gh, provider=provider)
         self.assertEqual(app.final['conclusion'], 'failure')
@@ -2304,11 +1935,15 @@ class Disclosure(unittest.TestCase):
         said = gate.owner_lean_disclosure(gate.owner_lean_evidence(gh, gh.pr, gh.comments))
         for phrase in ('not a hosted CI run', 'According to the record', 'each registered theorem and the declarations it depends on',
                        'Other declarations in the built modules were only compiled',
-                       "no evidence for the root project's own targets", 'more than the files its build compiles',
+                       'Only a registered theorem was compared with a statement written apart from the proof',
+                       'does not fix the meaning of any other theorem the project states',
+                       'more than the files its build compiles',
+                       'The record removes no file of this pull request from the required review scope',
                        "What each reviewer read is in that reviewer's report", 'cannot check that the run happened or was isolated',
                        'accepted as pinned and unreviewed'):
             self.assertIn(phrase, said)
-        for phrase in ('Proof modules were kernel-checked', 'not read by the reviewers', 'verified'):
+        for phrase in ('Proof modules were kernel-checked', 'not read by the reviewers', 'verified', 'fork ',
+                       'exact copies', 'input list'):
             self.assertNotIn(phrase, said)
 
     def test_other_pull_requests_show_nothing_of_it(self):

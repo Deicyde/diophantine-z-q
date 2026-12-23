@@ -59,5 +59,6 @@ request's `comparator/challenge.lean` by tokens, apart from comments, binder
 names and parentheses. The owner reports that the check that used them
 accepted the proof's theorem and rejected `WrongBound.lean`. That run was
 local, and nothing in this repository records it.
-`qualitative/audit/results.txt` says that the export comparison was not run
+At that time the package's own record of its run, then at
+`qualitative/audit/results.txt`, said that the export comparison was not run
 in the contributors' own rerun.

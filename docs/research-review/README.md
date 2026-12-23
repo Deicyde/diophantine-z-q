@@ -28,15 +28,18 @@ review in progress or unresolved attempt. The command can spend review
 credits. The live workflow can merge a collaborator's PR, including a Lean
 PR, after acceptance and all required checks, without another merge command.
 
-**PRs that change `qualitative/` or `src/`.** The hosted runners configured
-for this repository do not build the Lean project under `qualitative/`, and
-`src/` is where copies of its sources are staged. Before a review can start, a
+**PRs that change the Lean project.** The Lean project is every file under
+`src/`, `comparator/` and `scripts/lean/` and the root files `lakefile.toml`,
+`lake-manifest.json`, `lean-toolchain` and `openai-math.rev`. No hosted runner
+configured for this repository builds it. Before a review can start, a
 repository admin posts a record of a local build and an independent kernel
 check with `/protocol-b lean-evidence`. The gate calls no model without a valid
 record for the head's build inputs, or before every other required check has
 passed on the head. An outside contributor's pull request there gets no
 unattended review. After the record, a collaborator requests the review with
-`/protocol-b review`. The gate reads the record again before it decides,
+`/protocol-b review`. The reviewers read every changed file in full, proof
+bodies included. Any later change to a file of the project needs a new build
+and a new record. The gate reads the record again before it decides,
 publishes or merges, and a record that changed ends the acceptance. See
 [Owner-attested Lean evidence](protocol-b-setup.md#owner-attested-lean-evidence)
 and the [registered targets](lean-targets/README.md).
@@ -70,7 +73,7 @@ a current write collaborator's `/protocol-b merge <full head SHA>` comment.
 That command uses an existing successful App check and all required merge
 checks without calling a model. A review command alone does not approve merging.
 
-Completion of Research checks or the Kernel build and the hourly maintenance
+Completion of Research checks or the Headline workflow and the hourly maintenance
 run can each revisit eligible outside PRs. Contributors need no API keys or
 local review runner. Repair a finding by updating the branch. If a review
 is still needed, ask a write collaborator to check the current head and

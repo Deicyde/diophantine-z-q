@@ -72,30 +72,25 @@ con-leche, and reviewers compare the sources and the recorded run with the base.
 ## Acceptance
 
 Lean PRs follow the active [Protocol B contributor guide](research-review/README.md):
-both approved models review the exact revision. Qualifying Lean-only changes use
-the [Lean profile](research-review/protocol-b-setup.md#lean-profile): models check
-statements, definitions, hypotheses, axioms, published-leaf assumptions, pins
-and contract changes, using the recorded build and checker output. They do not re-prove
-theorem proof bodies. Temporary Option A
-also requires inspection of every changed Lean hunk, including proofs and
-generated or vendored code, for execution and checking-environment effects.
-Missing inspection is recorded as incomplete scope. Mixed manuscript, record
-or gate changes use full review.
-A PR that changes the package under `qualitative/`, or a file under `src/`,
+both approved models review the exact revision. A PR that changes the Lean
+project (a file under `src/`, `comparator/` or `scripts/lean/`, or
+`lakefile.toml`, `lake-manifest.json`, `lean-toolchain` or `openai-math.rev`)
 follows the
 [owner-attested Lean evidence](research-review/protocol-b-setup.md#owner-attested-lean-evidence)
-lane. The configured hosted runners build no Lean project from either folder,
-so a repository
-admin first posts a record of a local build and an independent kernel check.
-Reviewers then check the registered statement, the axioms, the PR's own
-statement file and every other changed file in full. Two things are outside
-their required reading: the proof bodies of the package's own changed Lean
-modules, and new files in `src/ZInQBridge/TauCetiMW/` or
-`src/ZInQKernel/Contrib/TauCeti/` that the gate found byte-identical to a
-source in the package's input list. Any other file under `src/` has no build
-evidence and gets ordinary review.
-One paid round is followed by a maintainer decision; another review requires a
-write collaborator's `/protocol-b review`. Only a repository admin can override
+lane. No configured hosted runner builds the project, so a repository admin
+first posts a record of a local build and an independent kernel check of the
+exact build inputs. Any later change to one of those files needs a new build
+and a new record. Reviewers then check the registered statement, the axioms,
+the PR's own statement file and every changed file in full. That includes
+every changed Lean hunk, proofs and generated or vendored code too, which they
+also inspect for execution and checking-environment effects. Missing
+inspection is recorded as incomplete scope. Only the source of the pinned
+fetched library is outside their required reading. The earlier
+[Lean profile](research-review/protocol-b-setup.md#lean-profile), which read a
+hosted kernel audit, is retired.
+A write collaborator's PR ordinarily gets at most four automatic rounds. An
+outside contributor's PR in this lane gets no unattended round, and a write
+collaborator requests one with `/protocol-b review`. Only a repository admin can override
 a finding or incomplete-scope item, with affected claims not outside reviewed.
 Editorial notes do not block. There is no mandatory second human or CODEOWNERS
 approval. Compilation or queuing alone does not replace the required review.
