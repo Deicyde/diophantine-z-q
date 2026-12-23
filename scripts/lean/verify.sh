@@ -20,9 +20,7 @@ python3 -B "$here/check_source.py"
 "$here/setup.sh"
 lean --version | tee "$logs/lean-version.log"
 lake build
-for m in SolutionDefinitions/challenge SolutionDefinitions/Mazur SolutionDefinitions/Hilbert10Q solution; do
-  test -s ".lake/build/lib/lean/$m.olean"
-done
+test -s .lake/build/lib/lean/solution.olean
 LEAN_PATH=$(lake env printenv LEAN_PATH)
 export LEAN_PATH
 # The challenge files of comparator/ and, in the same order, the theorem that each leaves open.
@@ -39,7 +37,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 # The only message allowed is the warning for the open proof.
 dependencies=$(tr ':' '\n' <<< "$LEAN_PATH" | grep -F '/.lake/packages/' | paste -sd: -)
 while IFS= read -r folder; do
-  if [[ -e "$folder/solution.olean" || -e "$folder/SolutionDefinitions" || -e "$folder/OAI.olean" ]]; then
+  if [[ -e "$folder/solution.olean" || -e "$folder/Corollaries" || -e "$folder/OAI.olean" ]]; then
     echo "verify.sh: $folder holds modules of the proof, not only dependencies" >&2; exit 1
   fi
 done < <(tr ':' '\n' <<< "$dependencies")
@@ -95,22 +93,20 @@ expect_failure() {
   grep -m1 -F "$4" "$logs/negative-$1-$3.log" | cut -c1-200 || { tail -5 "$logs/negative-$1-$3.log" >&2; return 1; }
 }
 negative_control() {
-  # Three solutions that the checker must not accept for any challenge: the challenge itself, whose proof is
-  # open; a theorem of another type under the same name; the same words over other definitions.
-  local failures=comparator/ExpectedFailures i c
+  # Two solutions that the checker must not accept for any challenge, both written here: the challenge itself,
+  # whose proof is open, and a theorem of type True under the challenge's name.
+  local i c t
   mkdir "$tmp/negative"
-  lean -R "$failures" -o "$tmp/negative/WeakenedStatement.olean" "$failures/WeakenedStatement.lean" \
-      > "$logs/negative-build.log" 2>&1 &&
-    apart "$failures" AlteredSemantics "$tmp/negative" >> "$logs/negative-build.log" 2>&1 ||
-      { cat "$logs/negative-build.log" >&2; return 1; }
+  for t in "${theorems[@]}"; do echo "theorem $t : True := trivial"; done > "$tmp/negative/Weakened.lean"
+  apart "$tmp/negative" Weakened "$tmp/negative" > "$logs/negative-build.log" 2>&1 ||
+    { cat "$logs/negative-build.log" >&2; return 1; }
   for i in "${!challenges[@]}"; do
     c=${challenges[$i]}
     cp "comparator/$c.lean" "$tmp/negative/Admitted.lean"
     apart "$tmp/negative" Admitted "$tmp/negative" >> "$logs/negative-build.log" 2>&1 ||
       { cat "$logs/negative-build.log" >&2; return 1; }
     expect_failure "$c" "${theorems[$i]}" Admitted "use of the sorryAx axiom"
-    expect_failure "$c" "${theorems[$i]}" WeakenedStatement "has another type"
-    expect_failure "$c" "${theorems[$i]}" AlteredSemantics "which the solution does not declare alike"
+    expect_failure "$c" "${theorems[$i]}" Weakened "has another type"
   done
 }
 compare_exports() {

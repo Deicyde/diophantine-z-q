@@ -3,8 +3,8 @@ Copyright 2026 the contributors to Deicyde/diophantine-z-q
 
 The original material of the Deicyde/diophantine-z-q fork in comparator/, src/ and scripts/lean/ is
 licensed under the Apache License, Version 2.0 (see LICENSE in this folder). This includes the files
-added with this layout: comparator/Mazur.lean, comparator/Hilbert10Q.lean, comparator/SolutionDefinitions/,
-comparator/ExpectedFailures/, src/Corollaries/, and the scripts and records in scripts/lean/.
+added with this layout: comparator/Mazur.lean, comparator/Hilbert10Q.lean, src/BoundedStatement.lean,
+src/Corollaries/, and the scripts and records in scripts/lean/.
 
 That licence does not cover:
 

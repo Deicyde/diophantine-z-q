@@ -17,9 +17,8 @@ incidentally to a proof.
 Here `D = T^65536` with `T = 2^(2^(3·2^41600000))`. Each challenge file imports only Mathlib, states the
 definitions that its statement needs and ends with its theorem, proved by `sorry`: the layout of Lean's
 Comparator. `comparator/solution.lean` proves the three theorems under the same names and does not import the
-challenges. It takes its definitions from `comparator/SolutionDefinitions/`, which repeats the definitions of
-each challenge word for word. The two files under `comparator/ExpectedFailures/` are solutions that the checker
-must reject.
+challenges, so modules of `src/` repeat their definitions: `src/BoundedStatement.lean`,
+`src/Corollaries/Mazur.lean` and `src/Corollaries/Hilbert10Q.lean`.
 
 No statement has a hypothesis. The solution proves the third theorem from
 `ZInQ.Hilbert10.rationals_of_integers`, that a negative answer over `ℤ` gives one over `ℚ`, and from
@@ -40,8 +39,8 @@ Put new modules in `src/` with imports of the specific declarations they use, an
 `comparator/solution.lean` or from a module it imports: `scripts/lean/check_source.py` rejects modules outside
 the import closure of `solution`, and any module of the solution that imports a challenge. A change to a
 challenge file in `comparator/` changes a statement. Keep it separate and explain why it is needed. A challenge
-and its copy in `comparator/SolutionDefinitions/` must keep the same imports and the same text for each
-definition; the same script checks this.
+and its module of `src/` must keep the same text for each definition of the challenge; the same script checks
+this, and the checker requires the compiled definitions to be identical.
 
 ## Build and check
 

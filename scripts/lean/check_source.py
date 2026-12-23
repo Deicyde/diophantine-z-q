@@ -2,8 +2,8 @@
 """Check the Lean sources, the challenge statements and the solution's import closure.
 
 Each of the three challenge files of comparator/ imports only Mathlib and holds definitions and one theorem
-whose proof is left open. comparator/solution.lean proves the three theorems and imports everything else,
-among it comparator/SolutionDefinitions/, which repeats the definitions of each challenge for the solution.
+whose proof is left open. comparator/solution.lean proves the three theorems and imports everything else. It
+cannot import a challenge, so a module of src/ repeats each challenge's definitions.
 
 With --recorded, also compare every input with scripts/lean/inputs.sha256.
 """
@@ -19,11 +19,13 @@ SRC = ROOT / "src"
 CMP = ROOT / "comparator"
 ENTRY = "solution"
 # Each challenge file, by module name, with what it must hold besides its imports: its definitions, in
-# order and by full name, and its other code, line for line. The lines of OPEN are the theorem whose proof
-# is left open, with the namespace that only the theorem needs; the rest of the code is the frame of the
-# definitions, which the solution's copy must repeat.
+# order and by full name, and its other code, line for line. "proof" is the file of src/ that repeats the
+# definitions. openai/math declares names that change how a definition compiles (`MvPolynomial.coeff`), so
+# the copy of challenge.lean must also have the challenge's imports.
 CHALLENGES = {
     "challenge": {
+        "proof": "src/BoundedStatement.lean",
+        "same imports": True,
         "definitions": ["ZInQ.BoundedHeadline", "ZInQ.Bounds.referenceDegree", "ZInQ.Bounds.referenceCoefficient",
                         "ZInQ.Bounds.maxVariables", "ZInQ.Bounds.maxDegree", "ZInQ.Bounds.maxAbsCoefficient",
                         "ZInQ.Bounds.target"],
@@ -35,17 +37,17 @@ CHALLENGES = {
                  "  sorry",
                  "end DegreeBound",
                  "end ZInQ"],
-        "open": slice(3, 7),
     },
     "Mazur": {
+        "proof": "src/Corollaries/Mazur.lean",
         "definitions": ["ZInQ.Mazur.rationalPoints", "ZInQ.Mazur.MazurConjecture"],
         "code": ["namespace ZInQ.Mazur",
                  "theorem conjecture_false : ¬ MazurConjecture := by",
                  "  sorry",
                  "end ZInQ.Mazur"],
-        "open": slice(1, 3),
     },
     "Hilbert10Q": {
+        "proof": "src/Corollaries/Hilbert10Q.lean",
         "definitions": ["ZInQ.Hilbert10.PolynomialCode", "ZInQ.Hilbert10.codeVariable",
                         "ZInQ.Hilbert10.decodePolynomial", "ZInQ.Hilbert10.decodeCode",
                         "ZInQ.Hilbert10.RatCodeSolvable"],
@@ -54,38 +56,21 @@ CHALLENGES = {
                  "theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable := by",
                  "  sorry",
                  "end ZInQ.Hilbert10"],
-        "open": slice(2, 4),
     },
 }
-# The solution's copies of the challenges' definitions, and the solution.
-DEFINITIONS = "SolutionDefinitions"
-COMPARATOR = {f"{DEFINITIONS}.{name}" for name in CHALLENGES} | {ENTRY}
-# The solutions that the checker must reject. verify.sh compiles them and the challenge files apart from the
-# project; no module of the solution may import any of them.
-EXPECTED_FAILURES = {"ExpectedFailures/WeakenedStatement.lean", "ExpectedFailures/AlteredSemantics.lean"}
-APART = {name + ".lean" for name in CHALLENGES} | EXPECTED_FAILURES
-# Top-level names of the modules that are compiled apart.
-APART_TOPS = set(CHALLENGES) | {"ExpectedFailures"}
+COMPARATOR = {ENTRY}
+# verify.sh compiles the challenge files apart from the project; no module of the solution may import one.
+APART = {name + ".lean" for name in CHALLENGES}
 BOUNDS = {"ConstantsBound", "HeightBound", "TemplateBound", "SizeAssembly"}
 COROLLARIES = {"Corollaries.Mazur", "Corollaries.Hilbert10Q", "Corollaries.Hilbert10Z",
                "ZInQKernel.Contrib.H10Reduction"}
 # The port of cameronfreer/hilbert10.
 VENDORED_H10 = "ZInQKernel.Contrib.Hilbert10."
-TOPS = ({"ZInQBridge", "ZInQKernel", "ZInQ", "Submission", "ChallengeDeps", "Corollaries", DEFINITIONS, ENTRY}
-        | BOUNDS)
+STATEMENT = "BoundedStatement"
+TOPS = {"ZInQBridge", "ZInQKernel", "ZInQ", "Submission", "ChallengeDeps", "Corollaries", STATEMENT, ENTRY} | BOUNDS
 # Documentation and licences of the proof that sit beside the modules in src/.
 SRC_DOCS = {"README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "CONTRIBUTORS.md"}
-# One-line definitions that the solution's copies must contain as whole lines, not continued on the next line:
-# the statements that the solution and the corollaries are written with.
-REQUIRED = {
-    "challenge": ["def target : Prop := BoundedHeadline maxVariables maxDegree maxAbsCoefficient"],
-    "Mazur": ["def target : Prop := ¬ MazurConjecture"],
-    "Hilbert10Q": ["def Hilbert10Z : Prop := ¬ ComputablePred IntCodeSolvable",
-                   "def Hilbert10Q : Prop := ¬ ComputablePred RatCodeSolvable",
-                   "def target : Prop := Hilbert10Z → Hilbert10Q"],
-}
-# Words that may not occur in the code of the solution's copies: declarations other than definitions, and new
-# syntax. A challenge's definitions are compared with these copies, so the same holds for them.
+# Words that may not occur in a challenge's definitions: other declarations, placeholders and new syntax.
 DEFINITIONS_FORBIDDEN = (r"\b(axiom|sorry|admit|theorem|lemma|opaque|unsafe|native_decide|instance|notation|"
                          r"macro|macro_rules|syntax|elab|elab_rules|infix|infixl|infixr|prefix|postfix|"
                          r"binder_predicate)\b")
@@ -108,43 +93,36 @@ def code(text):
     return "\n".join(line.split("--", 1)[0] for line in text.splitlines())
 
 
-def defines(text, line):
-    """Whether `line` is a whole line of code that the next line of code does not continue."""
-    lines = [s.rstrip() for s in code(text).splitlines() if s.strip()]
-    return any(s == line and (i + 1 == len(lines) or not lines[i + 1][:1].isspace())
-               for i, s in enumerate(lines))
-
-
 def definitions(text):
     """The definitions of a file, by full name: each starts at an unindented `def` or `abbrev` and runs through
     the indented lines of code after it, and its name is prefixed by the namespaces open at that line. Also
     return the other lines of code."""
-    found, rest, current, spaces = {}, [], None, []
+    found, rest, current, scopes = {}, [], None, []
     for s in code(text).splitlines():
         s = s.rstrip()
         if not s:
             continue
         m = re.match(r"(?:noncomputable\s+)?(?:def|abbrev)\s+(\S+)", s)
         if m:
-            name = ".".join(spaces + [m[1]])
+            name = ".".join([n for kind, n in scopes if kind == "namespace"] + [m[1]])
             need(name not in found, f"Repeated definition {name}")
             current = found.setdefault(name, [])
         elif not s[:1].isspace():
             current = None
-            scope = re.fullmatch(r"(namespace|end)\s+(\S+)", s)
-            if scope and scope[1] == "namespace":
-                spaces.append(scope[2])
+            scope = re.fullmatch(r"(namespace|section|end)\s+(\S+)", s)
+            if scope and scope[1] != "end":
+                scopes.append((scope[1], scope[2]))
             elif scope:
-                need(spaces and spaces[-1] == scope[2], f"Unmatched `{s}`")
-                spaces.pop()
+                need(scopes and scopes[-1][1] == scope[2], f"Unmatched `{s}`")
+                scopes.pop()
         (rest if current is None else current).append(s)
-    need(not spaces, f"Unclosed namespace {'.'.join(spaces)}")
+    need(not scopes, "Unclosed namespace or section")
     return {name: "\n".join(lines) for name, lines in found.items()}, rest
 
 
 def check_challenge(name):
-    """A challenge file imports only Mathlib and holds its definitions and one open theorem. The solution's copy
-    has the same imports and the same frame, and defines each of the challenge's definitions with the same text."""
+    """A challenge file imports only Mathlib and holds its definitions and one open theorem. The proof repeats
+    each of those definitions under the same name with the same text."""
     spec, rel = CHALLENGES[name], name + ".lean"
     text = (CMP / rel).read_text()
     scope = imports(text)
@@ -153,17 +131,13 @@ def check_challenge(name):
     need(list(found) == spec["definitions"], f"Unexpected definitions in {rel}: {list(found)}")
     need(rest[:len(scope)] == ["import " + n for n in scope] and rest[len(scope):] == spec["code"],
          f"Unexpected code in {rel}: expected its imports, its definitions and the open theorem")
-    copy_rel = f"{DEFINITIONS}/{rel}"
-    copy = (CMP / copy_rel).read_text()
-    need(imports(copy) == scope, f"{rel} and {copy_rel} import different modules")
-    need(not re.search(DEFINITIONS_FORBIDDEN, code(copy)), f"Unexpected declaration or syntax in {copy_rel}")
-    for s in REQUIRED[name]:
-        need(defines(copy, s), f"Missing or extended definition in {copy_rel}: {s}")
-    shared, frame = definitions(copy)
-    kept = spec["code"][:spec["open"].start] + spec["code"][spec["open"].stop:]
-    need(frame[len(scope):] == kept, f"{copy_rel} does not have the namespaces of {rel}")
+    proof = (ROOT / spec["proof"]).read_text()
+    need(not spec.get("same imports") or imports(proof) == scope,
+         f"{spec['proof']} must have the imports of {rel}")
+    repeated, _ = definitions(proof)
     for full, body in found.items():
-        need(shared.get(full) == body, f"{rel} and {copy_rel} define {full} differently")
+        need(not re.search(DEFINITIONS_FORBIDDEN, body), f"Unexpected declaration or syntax in {full} of {rel}")
+        need(repeated.get(full) == body, f"{rel} and {spec['proof']} define {full} differently")
 
 
 def imports(text):
@@ -186,18 +160,16 @@ def main():
     args = parser.parse_args()
     files = {'.'.join(p.relative_to(SRC).with_suffix('').parts): p for p in SRC.rglob("*.lean")}
     need({p.relative_to(CMP).as_posix() for p in CMP.rglob("*") if p.is_file() and p.name != ".DS_Store"} ==
-         {m.replace(".", "/") + ".lean" for m in COMPARATOR} | APART | {"README.md"},
-         "Expected exactly README.md, challenge.lean, Mazur.lean, Hilbert10Q.lean, solution.lean, a copy of each "
-         "challenge's definitions in SolutionDefinitions/ and the two files of ExpectedFailures/ in comparator/")
+         {m + ".lean" for m in COMPARATOR} | APART | {"README.md"},
+         "Expected exactly README.md, challenge.lean, Mazur.lean, Hilbert10Q.lean and solution.lean in comparator/")
     for p in SRC.rglob("*"):
         if p.is_file() and p.suffix != ".lean" and p.name != ".DS_Store":
             rel = p.relative_to(SRC)
             need(rel.as_posix() in SRC_DOCS or rel.parts[0] == "licences", f"Unexpected file in src/: {rel}")
-    need((BOUNDS | COROLLARIES | {"ZInQBridge.RootNumber.Sign", VENDORED_H10 + "Endpoints"}) <= files.keys(),
+    need((BOUNDS | COROLLARIES | {STATEMENT, "ZInQBridge.RootNumber.Sign", VENDORED_H10 + "Endpoints"}) <= files.keys(),
          "Missing proof file")
-    need(not ({n.split(".", 1)[0] for n in files} & ({n.split(".", 1)[0] for n in COMPARATOR} | APART_TOPS)),
-         "Ambiguous comparison module")
-    files.update({name: CMP / (name.replace(".", "/") + ".lean") for name in COMPARATOR})
+    need(not ({n.split(".", 1)[0] for n in files} & (COMPARATOR | set(CHALLENGES))), "Ambiguous comparison module")
+    files.update({name: CMP / (name + ".lean") for name in COMPARATOR})
     if args.recorded:
         manifest = set()
         for line in (S / "inputs.sha256").read_text().splitlines():
@@ -212,7 +184,7 @@ def main():
     for name in CHALLENGES:
         check_challenge(name)
     vendored = {n for n in files if n.startswith(VENDORED_H10)}
-    for name in BOUNDS | COROLLARIES | vendored | {ENTRY}:
+    for name in BOUNDS | COROLLARIES | vendored | {STATEMENT, ENTRY}:
         need(not re.search(r"\b(axiom|sorry|admit|sorryAx|unsafe|native_decide)\b", code(files[name].read_text())),
              f"Unexpected declaration in {name}")
     seen, pending = set(), [ENTRY]
@@ -224,12 +196,12 @@ def main():
         seen.add(n)
         for dep in imports(files[n].read_text()):
             top = dep.split(".", 1)[0]
-            need(top not in APART_TOPS, f"{n} imports {dep}, which is compiled apart from the solution")
+            need(top not in CHALLENGES, f"{n} imports {dep}, a challenge file")
             if top in TOPS:
                 pending.append(dep)
     need(seen == set(files), f"Unreachable project modules: {sorted(set(files) - seen)}")
-    print(f"All {len(seen) - len(COMPARATOR):,} src/ modules and the {len(COMPARATOR)} comparator modules "
-          f"are in the import closure of {ENTRY}; the three challenge files are outside it.")
+    print(f"All {len(seen) - 1:,} src/ modules are in the import closure of {ENTRY}; "
+          f"the three challenge files are outside it.")
     print(dict(sorted(collections.Counter(n.split('.')[0] for n in seen).items())))
 
 

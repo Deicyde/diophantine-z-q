@@ -21,8 +21,6 @@ example : ZInQ.Bounds.target := ZInQ.DegreeBound.headline_bounded
 -- The theorem over `ℚ` is the conclusion of the reduction from `ℤ`.
 example : ZInQ.Hilbert10.Hilbert10Q := ZInQ.Hilbert10.rationals_undecidable
 
-example : ZInQ.Mazur.target := ZInQ.Mazur.conjecture_false
-
 example : ¬ ComputablePred ZInQ.Hilbert10.IntCodeSolvable := ZInQ.Hilbert10.integers_undecidable
 
 open ZInQ.Bounds in
@@ -94,9 +92,11 @@ run_cmd liftTermElabM do
   let mazur ← instantiateMVars (← elabType (← `(¬ ZInQ.Mazur.MazurConjecture)))
   let undecidable ← instantiateMVars
     (← elabType (← `(¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable)))
+  let reduction ← instantiateMVars
+    (← elabType (← `(ZInQ.Hilbert10.Hilbert10Z → ZInQ.Hilbert10.Hilbert10Q)))
   for (name, type) in [(root, Lean.mkConst ``ZInQ.Bounds.target),
       (``ZInQ.Mazur.conjecture_false, mazur),
-      (``ZInQ.Hilbert10.rationals_of_integers, Lean.mkConst ``ZInQ.Hilbert10.target),
+      (``ZInQ.Hilbert10.rationals_of_integers, reduction),
       (``ZInQ.Hilbert10.integers_undecidable, Lean.mkConst ``ZInQ.Hilbert10.Hilbert10Z),
       (``ZInQ.Hilbert10.rationals_undecidable, undecidable)] do
     let some (.thmInfo d) := env.find? name | throwError "Missing theorem {name}"

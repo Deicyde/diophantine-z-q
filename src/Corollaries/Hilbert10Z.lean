@@ -1,4 +1,4 @@
-import SolutionDefinitions.Hilbert10Q
+import Corollaries.Hilbert10Q
 import ZInQKernel.Contrib.Hilbert10.Endpoints
 
 /-!

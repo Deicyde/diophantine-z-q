@@ -3,13 +3,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
-# The definitions of `comparator/challenge.lean`, for the solution
-
-The solution proves a theorem of the same name as the one that `comparator/challenge.lean` leaves
-open, so it cannot import that file. This module repeats the challenge's definitions word for word.
-The checker requires each of them to be identical to the challenge's, and
-`scripts/lean/check_source.py` compares the text. The statement to read is the challenge; this copy
-is part of the proof.
+The definitions of `comparator/challenge.lean`, for the solution, which cannot import the challenge.
+Keep the imports equal to the challenge's: openai/math declares its own `MvPolynomial.coeff`, and with it
+imported `P.coeff a` compiles to a different term.
 -/
 
 namespace ZInQ
@@ -38,4 +34,5 @@ noncomputable def maxAbsCoefficient : ℕ := referenceCoefficient 41600000
 def target : Prop := BoundedHeadline maxVariables maxDegree maxAbsCoefficient
 
 end Bounds
+
 end ZInQ

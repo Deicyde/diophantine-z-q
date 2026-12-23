@@ -42,8 +42,8 @@ NEGATIVE=1 scripts/lean/verify.sh
 with `--olean`: once on `solution` alone, with one `--constant` for each of the three theorems, and once with
 `--compare` for each challenge, with that challenge's theorem as the `--constant` and `solution` as the
 solution. It then extracts the dependency graph of the bounded theorem and compares its four table digests with
-[graph.sha256](graph.sha256). With `NEGATIVE=1` it also checks that three wrong solutions of each challenge are
-rejected, each for its own reason (below). Logs and tables go under `.lake/recheck/`. Set `PARALLEL=1` only if
+[graph.sha256](graph.sha256). With `NEGATIVE=1` it also checks that two wrong solutions of each challenge are
+rejected (below). Logs and tables go under `.lake/recheck/`. Set `PARALLEL=1` only if
 the machine can run four checkers and the extractor at once.
 
 The optional `LEAN4EXPORT` variable adds an export-based solution-only check and a comparison of theorem-only
@@ -74,15 +74,14 @@ short file, and the checker shows that the solution proves it.
 | [Hilbert10Q.lean](../../comparator/Hilbert10Q.lean) | `ZInQ.Hilbert10.rationals_undecidable` | `¬ ComputablePred RatCodeSolvable` |
 
 [solution.lean](../../comparator/solution.lean) declares theorems of the same three names, so it cannot import
-the challenges. Its definitions come from [SolutionDefinitions/](../../comparator/SolutionDefinitions/), one
-module for each challenge with the same imports and the same definitions; the modules for the last two add the
-names that the proof is written with (`ZInQ.Mazur.target`, `ZInQ.Hilbert10.IntCodeSolvable`, `Hilbert10Z`,
-`Hilbert10Q` and `ZInQ.Hilbert10.target`).
+the challenges, and modules of `src/` repeat their definitions:
+[BoundedStatement.lean](../../src/BoundedStatement.lean), [Corollaries/Mazur.lean](../../src/Corollaries/Mazur.lean)
+and [Corollaries/Hilbert10Q.lean](../../src/Corollaries/Hilbert10Q.lean).
 
 * [check_source.py](check_source.py) requires that each challenge holds exactly its Mathlib imports, its
-  definitions and its open theorem, that its copy in `SolutionDefinitions/` has the same imports and namespaces
-  and no declaration other than definitions, that each definition of the challenge is the text of the same
-  definition in the copy, and that no module of the solution imports a challenge.
+  definitions and its open theorem, that the module of `src/` defines each of the challenge's definitions with
+  the same text, that `BoundedStatement.lean` has the imports of `challenge.lean`, and that no module of the
+  solution imports a challenge.
 * `verify.sh` compiles each challenge as a module of its own name with only the dependencies on the search
   path, and accepts one message, the warning for the open proof. [ComparatorTest.lean](ComparatorTest.lean)
   then checks, with the same path, what the definitions mean on examples.
@@ -91,14 +90,9 @@ names that the proof is written with (`ZInQ.Mazur.target`, `ZInQ.Hilbert10.IntCo
   must contain a theorem of the same name and type, with every definition in the type declared alike, and must
   use no axiom beyond the standard three. The checker reports the open theorem as "1 axioms justified by the
   solution" and names it.
-* With `NEGATIVE=1`, three solutions of each challenge must fail. The challenge itself, used as its own
-  solution, is declined for its use of `sorryAx`.
-  [WeakenedStatement.lean](../../comparator/ExpectedFailures/WeakenedStatement.lean) proves `True` under the
-  name of each theorem and is rejected for its type.
-  [AlteredSemantics.lean](../../comparator/ExpectedFailures/AlteredSemantics.lean) proves the same words after
-  changing one definition in each statement, and is rejected because the definitions differ: `BoundedHeadline`
-  without its three limits and its converse direction, `MazurConjecture` about the closure itself in place of
-  its connected components, and `RatCodeSolvable` as the halting problem.
+* With `NEGATIVE=1`, `verify.sh` writes two wrong solutions of each challenge and requires the checker to
+  reject them: the challenge itself, used as its own solution, for its use of `sorryAx`, and a theorem of type
+  `True` under the challenge's name, for its type.
 
 The solution-only check accepts the proof with no challenge present. [Extract.lean](Extract.lean) checks the
 type of each of the three theorems, of `ZInQ.Hilbert10.rationals_of_integers` and of

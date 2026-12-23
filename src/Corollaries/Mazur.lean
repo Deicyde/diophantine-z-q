@@ -1,9 +1,23 @@
-import SolutionDefinitions.Mazur
-import ZInQKernel.Target
+import Mathlib.Algebra.MvPolynomial.Eval
+import Mathlib.Topology.Connected.Clopen
+import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Instances.Int
 import Mathlib.Topology.Connected.TotallyDisconnected
+import ZInQKernel.Target
 
 namespace ZInQ.Mazur
+
+/-- The rational points of the affine algebraic set over `ℚ` cut out by the polynomials in `S`,
+as points of `ℝⁿ`. -/
+def rationalPoints {n : ℕ} (S : Finset (MvPolynomial (Fin n) ℚ)) : Set (Fin n → ℝ) :=
+  {x | ∃ y : Fin n → ℚ, (∀ p ∈ S, MvPolynomial.eval y p = 0) ∧ ∀ i, (y i : ℝ) = x i}
+
+/-- **Mazur's conjecture** on the topology of rational points, for affine algebraic sets over `ℚ`:
+the closure of the rational points has only finitely many connected components. As `V(ℝ)` is closed
+in `ℝⁿ`, this closure is the closure of `V(ℚ)` in `V(ℝ)`. -/
+def MazurConjecture : Prop :=
+  ∀ (n : ℕ) (S : Finset (MvPolynomial (Fin n) ℚ)),
+    Finite (ConnectedComponents (closure (rationalPoints S)))
 
 open MvPolynomial
 
@@ -12,7 +26,7 @@ zeros of `P` project onto `ℤ`. The first coordinate takes integer values on th
 `ℝⁿ⁺¹`, because `ℤ` is closed in `ℝ`, so it is a continuous map to the discrete space `ℤ`. It is
 constant on each connected component and takes every integer value, so there are infinitely many
 components. -/
-theorem target_of_headline (h : ZInQ.Headline) : target := by
+theorem conjecture_false_of_headline (h : ZInQ.Headline) : ¬ MazurConjecture := by
   intro hM
   obtain ⟨n, P, hP⟩ := h
   let S : Finset (MvPolynomial (Fin (n + 1)) ℚ) := {P.map (Int.castRingHom ℚ)}

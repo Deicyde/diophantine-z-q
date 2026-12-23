@@ -29,6 +29,11 @@ name = "GreenTaoVendor"
 srcDir = "src"
 roots = ["Submission", "ChallengeDeps"]
 
+# The definitions of comparator/challenge.lean, repeated for the solution with the challenge's imports.
+[[lean_lib]]
+name = "BoundedStatement"
+srcDir = "src"
+
 # Quantitative estimates used by the solution.
 [[lean_lib]]
 name = "SizeBounds"
@@ -42,14 +47,8 @@ srcDir = "src"
 globs = ["Corollaries.+"]
 
 # The three challenge files of comparator/ (challenge.lean, Mazur.lean, Hilbert10Q.lean) import only Mathlib
-# and each ends in a theorem whose proof is a `sorry`. They are not Lake targets, and neither are the
-# expected failures: scripts/lean/verify.sh compiles them apart from the project.
-
-# The definitions of the three challenges, repeated for the solution.
-[[lean_lib]]
-name = "SolutionDefinitions"
-srcDir = "comparator"
-globs = ["SolutionDefinitions.+"]
+# and each ends in a theorem whose proof is a `sorry`. They are not Lake targets:
+# scripts/lean/verify.sh compiles them apart from the project.
 
 # The proofs of the three theorems that the challenges leave open.
 [[lean_lib]]

@@ -1,6 +1,4 @@
-import SolutionDefinitions.challenge
-import SolutionDefinitions.Mazur
-import SolutionDefinitions.Hilbert10Q
+import BoundedStatement
 import ConstantsBound
 import HeightBound
 import TemplateBound
@@ -11,30 +9,14 @@ import Corollaries.Hilbert10Q
 import Corollaries.Hilbert10Z
 
 /-!
-# The solution of the three challenges
+# The solution
 
-Proofs of the theorems that `challenge.lean`, `Mazur.lean` and `Hilbert10Q.lean` leave open:
-
-* `ZInQ.DegreeBound.headline_bounded`: one integer polynomial defines `ℤ` in `ℚ` and has the
-  claimed variable count, total degree and coefficient bound. All tower comparisons are symbolic.
-* `ZInQ.Mazur.conjecture_false`: Mazur's conjecture on the topology of rational points is false.
-* `ZInQ.Hilbert10.rationals_undecidable`: Hilbert's tenth problem over `ℚ` has a negative answer.
-
-The last two follow from the unbounded statement `ZInQ.Headline`, proved as `ZInQ.Bridge.headline`.
-For Hilbert's tenth problem there are two steps:
-
-* `ZInQ.Hilbert10.rationals_of_integers`: a negative answer over `ℤ` gives one over `ℚ`, because
-  `ℤ` has a Diophantine definition in `ℚ`;
-* `ZInQ.Hilbert10.integers_undecidable` (`src/Corollaries/Hilbert10Z.lean`): the answer over `ℤ`
-  is negative, by the theorem of Davis, Putnam, Robinson and Matiyasevich as proved in
-  `cameronfreer/hilbert10`.
-
-Neither this module nor anything it imports imports a challenge file. The definitions in the three
-statements are those of `comparator/SolutionDefinitions/`, which repeat the challenges' word for
-word.
+Proofs of the theorems that `challenge.lean`, `Mazur.lean` and `Hilbert10Q.lean` leave open. This
+file does not import them: `src/BoundedStatement.lean` and `src/Corollaries/` repeat their definitions.
 -/
 
-namespace ZInQ.DegreeBound
+namespace ZInQ
+namespace DegreeBound
 
 /-- Apply the construction at any sufficiently large height threshold
 that realizes the effective abc cutoff. -/
@@ -60,36 +42,30 @@ private theorem at_index {t j : ℕ} (ht : 2 ^ 2 ^ 4624 ≤ t)
   subst t
   exact headline_at ht hK
 
-/-- **`ℤ` is Diophantine in `ℚ`**, by one polynomial within the three limits of `ZInQ.Bounds`:
-the theorem that `challenge.lean` leaves open. -/
+/-- `ℤ` is Diophantine in `ℚ`, by one polynomial within the three limits of `ZInQ.Bounds`. -/
 theorem headline_bounded : Bounds.target :=
   at_index (j := 41600000) threshold_large cutoff_eq rfl
 
-#print axioms ZInQ.DegreeBound.headline_bounded
-
-end ZInQ.DegreeBound
+end DegreeBound
+end ZInQ
 
 namespace ZInQ.Mazur
 
-/-- **Mazur's conjecture is false**: the theorem that `Mazur.lean` leaves open. -/
+/-- Mazur's conjecture is false. -/
 theorem conjecture_false : ¬ MazurConjecture :=
-  target_of_headline ZInQ.Bridge.headline
+  conjecture_false_of_headline ZInQ.Bridge.headline
 
 end ZInQ.Mazur
 
 namespace ZInQ.Hilbert10
 
 /-- A negative answer to Hilbert's tenth problem over `ℤ` gives one over `ℚ`. -/
-theorem rationals_of_integers : target :=
-  target_of_headline ZInQ.Bridge.headline
+theorem rationals_of_integers : Hilbert10Z → Hilbert10Q :=
+  rationals_of_integers_of_headline ZInQ.Bridge.headline
 
-/-- **Hilbert's tenth problem over `ℚ` has a negative answer**: no algorithm decides whether an
-integer polynomial has a rational zero. The theorem that `Hilbert10Q.lean` leaves open. -/
+/-- Hilbert's tenth problem over `ℚ` has a negative answer: no algorithm decides whether an
+integer polynomial has a rational zero. -/
 theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable :=
   rationals_of_integers integers_undecidable
 
 end ZInQ.Hilbert10
-
-#print axioms ZInQ.Mazur.conjecture_false
-#print axioms ZInQ.Hilbert10.rationals_of_integers
-#print axioms ZInQ.Hilbert10.rationals_undecidable

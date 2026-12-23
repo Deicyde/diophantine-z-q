@@ -2,29 +2,6 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Computability.RE
 
-/-!
-# Hilbert's tenth problem over `ℚ`: the challenge
-
-Hilbert's tenth problem over a ring asks for an algorithm that decides whether a polynomial with
-integer coefficients has a zero in the ring. Over `ℤ` there is none, by the theorem of Davis,
-Putnam, Robinson and Matiyasevich (1970). Over `ℚ` the question was open. The theorem at the end
-of this file states that there is none over `ℚ` either.
-
-A pair `(n, k)` names an integer polynomial in `n` variables: `k` numbers a list of terms in
-Mathlib's standard numbering of `PolynomialCode`, and the terms give the polynomial.
-`RatCodeSolvable` says that this polynomial has a zero in `ℚⁿ`.
-
-This file imports three Mathlib modules and nothing else. Only its final theorem is deliberately
-unproved: that `sorry` is the question, and the file has no other. The proof is
-`comparator/solution.lean`, which does not import this file. The checker compares the two: the
-solution must prove a theorem of the same name and statement, and each definition below must be
-identical to the definition of the same name in the solution, where they come from
-`comparator/SolutionDefinitions/Hilbert10Q.lean`.
-
-The check shows that the solution proves this statement. Whether the statement says what it is
-meant to say is for a reader of this file to judge.
--/
-
 namespace ZInQ.Hilbert10
 
 open MvPolynomial
@@ -50,8 +27,8 @@ def decodeCode (k : ℕ) : PolynomialCode :=
 def RatCodeSolvable (a : ℕ × ℕ) : Prop :=
   ∃ x : Fin a.1 → ℚ, eval₂ (Int.castRingHom ℚ) x (decodePolynomial a.1 (decodeCode a.2)) = 0
 
-/-- **Hilbert's tenth problem over `ℚ` has a negative answer**: no algorithm decides whether an
-integer polynomial has a rational zero. The proof is deliberately left open here. -/
+/-- Hilbert's tenth problem over `ℚ` has a negative answer: no algorithm decides whether an
+integer polynomial has a rational zero. -/
 theorem rationals_undecidable : ¬ ComputablePred RatCodeSolvable := by
   sorry
 

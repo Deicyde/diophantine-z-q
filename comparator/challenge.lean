@@ -2,25 +2,6 @@ import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.Field.Rat
 import Mathlib.Data.Fin.Tuple.Basic
 
-/-!
-# A Diophantine definition of `ℤ` in `ℚ` with explicit bounds: the challenge
-
-The theorem at the end of this file states that one polynomial with integer coefficients defines
-`ℤ` in `ℚ`: a rational number `q` is an integer exactly when the polynomial has a rational zero
-whose first coordinate is `q`. The number of variables, the total degree and the absolute values of
-the coefficients of that polynomial are within the three limits of `ZInQ.Bounds`.
-
-This file imports three Mathlib modules and nothing else. Only its final theorem is deliberately
-unproved: that `sorry` is the question, and the file has no other. The proof is
-`comparator/solution.lean`, which does not import this file. The checker compares the two: the
-solution must prove a theorem of the same name and statement, and each definition below must be
-identical to the definition of the same name in the solution, where they come from
-`comparator/SolutionDefinitions/challenge.lean`.
-
-The check shows that the solution proves this statement. Whether the statement says what it is
-meant to say is for a reader of this file to judge.
--/
-
 namespace ZInQ
 
 /-- One polynomial over ℤ whose rational zeros project onto exactly ℤ.
@@ -50,8 +31,7 @@ end Bounds
 
 namespace DegreeBound
 
-/-- **`ℤ` is Diophantine in `ℚ`**, by one polynomial within the three limits of `ZInQ.Bounds`.
-The proof is deliberately left open here. -/
+/-- `ℤ` is Diophantine in `ℚ`, by one polynomial within the three limits of `ZInQ.Bounds`. -/
 theorem headline_bounded : Bounds.target := by
   sorry
 

@@ -139,9 +139,12 @@ class Sources(unittest.TestCase):
                 self.alter(f"comparator/{name}.lean", old, new)
                 self.assertRejected()
 
-    def test_second_sorry_in_a_challenge_is_rejected(self):
-        self.alter("comparator/Hilbert10Q.lean", "def decodeCode (k : ℕ) : PolynomialCode :=\n",
-                   "def decodeCode (k : ℕ) : PolynomialCode := sorry\ndef unused (k : ℕ) : PolynomialCode :=\n")
+    def test_sorry_in_a_definition_of_a_challenge_is_rejected(self):
+        # Both sides agree here, so only the scan of the challenge's definitions can catch it.
+        old = "def decodeCode (k : ℕ) : PolynomialCode :=\n  (Encodable.decode (α := PolynomialCode) k).getD []"
+        new = "def decodeCode (k : ℕ) : PolynomialCode :=\n  sorry"
+        self.alter("comparator/Hilbert10Q.lean", old, new)
+        self.alter("src/Corollaries/Hilbert10Q.lean", old, new)
         self.assertRejected()
 
     def test_changed_definition_in_a_challenge_is_rejected(self):
@@ -156,7 +159,7 @@ class Sources(unittest.TestCase):
                 self.alter(f"comparator/{name}.lean", old, new)
                 self.assertRejected()
 
-    def test_changed_definition_in_the_solution_copy_is_rejected(self):
+    def test_changed_definition_in_the_proof_is_rejected(self):
         for name, old, new in (
                 ("challenge", "def maxVariables : ℕ := 292890231498", "def maxVariables : ℕ := 292890231499"),
                 ("Mazur", "Finite (ConnectedComponents (closure (rationalPoints S)))",
@@ -164,13 +167,22 @@ class Sources(unittest.TestCase):
                 ("Hilbert10Q", "  if h : k < n then X ⟨k, h⟩ else 0", "  if h : k < n then X ⟨k, h⟩ else 1")):
             with self.subTest(name):
                 self.fresh()
-                self.alter(f"comparator/SolutionDefinitions/{name}.lean", old, new)
+                self.alter(source.CHALLENGES[name]["proof"], old, new)
                 self.assertRejected()
 
     def test_definition_moved_to_another_namespace_is_rejected(self):
-        self.alter("comparator/SolutionDefinitions/challenge.lean",
+        self.alter("src/BoundedStatement.lean",
                    "def maxVariables : ℕ := 292890231498\n",
                    "end Bounds\ndef maxVariables : ℕ := 292890231498\nnamespace Bounds\n")
+        self.assertRejected()
+
+    def test_other_import_in_the_copy_of_the_bounded_statement_is_rejected(self):
+        self.alter("src/BoundedStatement.lean", "import Mathlib.Algebra.Field.Rat\n",
+                   "import Mathlib.Algebra.Field.Rat\nimport Mathlib.Algebra.MvPolynomial.CommRing\n")
+        self.assertRejected()
+
+    def test_definition_missing_from_the_proof_is_rejected(self):
+        self.alter("src/Corollaries/Mazur.lean", "def MazurConjecture : Prop :=", "def MazurConjecture2 : Prop :=")
         self.assertRejected()
 
     def test_extra_definition_in_a_challenge_is_rejected(self):
@@ -191,24 +203,6 @@ class Sources(unittest.TestCase):
                 p.write_text("import ZInQKernel.Target\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
                 self.assertRejected()
 
-    def test_other_imports_in_the_solution_copy_are_rejected(self):
-        p = self.tmp / "comparator" / "SolutionDefinitions" / "challenge.lean"
-        p.write_text("import Mathlib.Topology.Instances.Real.Lemmas\n" + p.read_text(encoding="utf-8"),
-                     encoding="utf-8")
-        self.assertRejected()
-
-    def test_theorem_in_the_solution_copy_is_rejected(self):
-        self.append("comparator/SolutionDefinitions/Mazur.lean", "\ntheorem extra : True := trivial\n")
-        self.assertRejected()
-
-    def test_extended_target_is_rejected(self):
-        p = self.tmp / "comparator" / "SolutionDefinitions" / "Mazur.lean"
-        text = p.read_text(encoding="utf-8")
-        line = "def target : Prop := ¬ MazurConjecture\n"
-        self.assertIn(line, text)
-        p.write_text(text.replace(line, line + "  ∨ True\n"), encoding="utf-8")
-        self.assertRejected()
-
     # The solution and the proof.
 
     def test_solution_importing_a_challenge_is_rejected(self):
@@ -220,7 +214,7 @@ class Sources(unittest.TestCase):
                 self.assertRejected()
 
     def test_proof_module_importing_a_challenge_is_rejected(self):
-        self.alter("src/Corollaries/Mazur.lean", "import SolutionDefinitions.Mazur\n", "import Mazur\n")
+        self.alter("src/Corollaries/Mazur.lean", "import ZInQKernel.Target\n", "import ZInQKernel.Target\nimport Mazur\n")
         self.assertRejected()
 
     def test_module_outside_the_closure_is_rejected(self):
@@ -241,10 +235,6 @@ class Sources(unittest.TestCase):
 
     def test_extra_file_in_comparator_is_rejected(self):
         (self.tmp / "comparator" / "Extra.lean").write_text("theorem extra : True := trivial\n", encoding="utf-8")
-        self.assertRejected()
-
-    def test_missing_expected_failure_is_rejected(self):
-        (self.tmp / "comparator" / "ExpectedFailures" / "AlteredSemantics.lean").unlink()
         self.assertRejected()
 
 if __name__ == "__main__":

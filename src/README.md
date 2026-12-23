@@ -100,8 +100,10 @@ header of `ZInQKernel/Contrib/H10Reduction.lean` names `ThirdParty/H10Reduction.
 [licences/H10Reduction/LICENSE](licences/H10Reduction/LICENSE).
 
 [scripts/lean/check_source.py](../scripts/lean/check_source.py) checks that every module here is in the import
-closure of `solution`, that the challenge files import only Mathlib, and that no module of the solution
-imports a challenge; with `--recorded` it compares every source with
+closure of `solution`, that the challenge files import only Mathlib, that no module of the solution
+imports a challenge, and that [BoundedStatement](BoundedStatement.lean),
+[Corollaries/Mazur](Corollaries/Mazur.lean) and [Corollaries/Hilbert10Q](Corollaries/Hilbert10Q.lean) repeat each
+definition of their challenge with the same text; with `--recorded` it compares every source with
 [inputs.sha256](../scripts/lean/inputs.sha256).
 
 ## Licences and credits
