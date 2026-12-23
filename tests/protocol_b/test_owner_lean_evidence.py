@@ -22,7 +22,7 @@ from test_outside_admission import candidate, response
 from test_outside_screen import NOW, file as outside_file, pr as outside_pr
 
 ROOT = Path(__file__).resolve().parents[2]
-TREE_HEAD, TREE_BUILT, BUILT = '1' * 40, '2' * 40, 'e' * 40
+TREE_HEAD, TREE_BUILT, TREE_BASE, BUILT = '1' * 40, '2' * 40, '4' * 40, 'e' * 40
 NAME = 'ZInQ.DegreeBound.headline_bounded'
 PIN_BLOBS = {'openai-math.rev': b'c' * 40 + b'\n', 'lean-toolchain': b'leanprover/lean4:v4.34.1\n'}
 PINS = {'library_commit': 'c' * 40, 'toolchain': 'leanprover/lean4:v4.34.1'}
@@ -54,6 +54,10 @@ def edited(path, **changes):
     entries = tree()
     next(e for e in entries if e['path'] == path).update(changes)
     return entries
+
+
+def without(*paths):
+    return [entry for entry in tree() if entry['path'] not in paths]
 
 
 def record(binding=None, **changes):
@@ -132,9 +136,34 @@ class OwnerGH(FakeGH):
     def folder_id(tree_id, folder):
         return hashlib.sha1(f'{tree_id}:{folder}'.encode()).hexdigest() if folder else tree_id
 
+    def listed(self, files):
+        """Rows as GitHub gives them: a file that the head has carries its blob there."""
+        at_head = {e['path']: e['sha'] for e in self.trees[HEAD][1]}
+        for item in files:
+            item.setdefault('sha', at_head.get(item['filename'], 'f' * 40))
+        return files
+
+    def base_entries(self):
+        """Unless a test sets a base: the one whose difference from the head is the list of changed files."""
+        entries = {e['path']: dict(e) for e in self.trees[HEAD][1]}
+        for item in self.files:
+            path, status = item['filename'], item.get('status')
+            if status == 'removed':
+                entries.setdefault(path, blob(path, sha='0' * 40))
+            elif status in ('added', 'renamed', 'copied'):
+                entries.pop(path, None)
+            elif path in entries:
+                entries[path]['sha'] = '0' * 40
+            if status == 'renamed':
+                entries.setdefault(item['previous_filename'], blob(item['previous_filename'], sha='0' * 40))
+        return list(entries.values())
+
+    def commits(self):
+        return {BASE: (TREE_BASE, self.base_entries()), **self.trees}
+
     def listing(self, ident, recursive):
         """Serve one folder of a flat fixture tree the way the Git trees API does."""
-        for tree_id, entries in self.trees.values():
+        for tree_id, entries in self.commits().values():
             folders = {''} | {'/'.join(e['path'].split('/')[:n]) for e in entries for n in range(1, e['path'].count('/') + 1)}
             for folder in folders:
                 if self.folder_id(tree_id, folder) != ident:
@@ -148,7 +177,7 @@ class OwnerGH(FakeGH):
         raise AssertionError(('unknown tree', ident))
 
     def pages(self, path):
-        return self.files if path.endswith('/files') else super().pages(path)
+        return self.listed(self.files) if path.endswith('/files') else super().pages(path)
 
     def blob(self, path, ref):
         self.blob_reads.append((path, ref))
@@ -162,10 +191,10 @@ class OwnerGH(FakeGH):
 
     def call(self, path, method='GET', data=None):
         if path.startswith('/git/commits/'):
-            commit = path.rsplit('/', 1)[1]
-            if commit not in self.trees:
+            commit, commits = path.rsplit('/', 1)[1], self.commits()
+            if commit not in commits:
                 raise gate.RequestError({'status': 404, 'path': path})
-            return {'sha': commit, 'tree': {'sha': self.trees[commit][0]}}
+            return {'sha': commit, 'tree': {'sha': commits[commit][0]}}
         if path.startswith('/git/trees/'):
             ident, _, query = path.split('/')[3].partition('?')
             self.tree_reads.append(path)
@@ -855,11 +884,14 @@ class Lane(unittest.TestCase):
         # Letter case does not take a path out of the lane. Such a head is then refused by its tree.
         for path in ('Lakefile.lean', 'LAKEFILE.TOML', 'Src/ZInQ/A.lean', 'SRC', '.Lake/x', 'OpenAI-Math/lean/OAI.lean',
                      'Lean-Toolchain', 'scripts/Lean/verify.sh', 'Scripts/lean/verify.sh', 'COMPARATOR/x.lean',
-                     '\u017frc/A.lean'):
+                     '\u017frc/A.lean',
+                     # scripts/ is bound only below scripts/lean/, and every later head with such a folder is refused.
+                     'Scripts/other.py', 'SCRIPTS/x/y.py', 'Scripts'):
             with self.subTest(path=path):
                 self.assertTrue(gate.owner_lean_touched([changed(path, status='added')]))
                 self.assertTrue(gate.owner_lean_touched([changed('docs/a.md', previous_filename=path, status='renamed')]))
-        for path in ('Srcs/A.lean', 'Scripts/other.py', 'docs/Lakefile.lean', 'SRC.md'):
+        for path in ('Srcs/A.lean', 'scripts/Other.py', 'docs/Scripts/other.py', 'Scriptss/x.py', 'docs/Lakefile.lean',
+                     'SRC.md'):
             self.assertFalse(gate.owner_lean_touched([changed(path)]), path)
 
     def test_other_pull_requests_are_untouched(self):
@@ -999,8 +1031,11 @@ class Lane(unittest.TestCase):
                  changed('src/ZInQ/Old.lean', status='removed'), changed('scripts/lean/verify.sh'),
                  changed('src/README.md'), changed('lakefile.toml'), changed('docs/x.md'),
                  changed('src/ZInQ/Moved.lean', previous_filename='src/ZInQKernel/Moved.lean', status='renamed')]
+        # The head has the file that was moved. The fixture's base has what the list says changed.
+        head = tree() + [blob('src/ZInQ/Moved.lean')]
         gh = OwnerGH(files=files)
-        gh.comments = [posted()]
+        gh.trees[HEAD] = (TREE_HEAD, head)
+        gh.comments = [posted(record(gate.owner_lean_binding(head)))]
         seen = []
 
         def provider(reviewer):
@@ -1046,6 +1081,193 @@ class Lane(unittest.TestCase):
                 self.assertIn('waits until every other required check has passed', state['summary'])
                 self.assertIn('No model was called', state['summary'])
                 self.assertEqual((state.get('paid_rounds'), gh.merge_requests), (0, []))
+
+
+SRC, OLD = 'src/ZInQ/HeightBound.lean', '0' * 40
+
+
+class ChangedFiles(unittest.TestCase):
+    """What the list of changed files says of the Lean project, against the two commits."""
+    REFUSAL = 'the files listed for the Lean project are not the difference between the base and this head'
+
+    def gh(self, files, base):
+        gh = OwnerGH(files=files)
+        gh.trees[BASE] = (TREE_BASE, base)
+        return gh
+
+    def compare(self, gh):
+        return gate.owner_lean_changed_files(gh, HEAD, BASE, gh.pages('/pulls/1/files'))
+
+    def same(self, files, base, changed_count=0, removed=0):
+        self.assertEqual(self.compare(self.gh(files, base)),
+                         {'head': HEAD, 'base': BASE, 'changed': changed_count, 'removed': removed})
+
+    def refused(self, files, base, reason=None):
+        gh = self.gh(files, base)
+        with self.assertRaisesRegex(ValueError, reason or self.REFUSAL):
+            self.compare(gh)
+        return gh
+
+    def test_the_listed_files_must_be_the_difference_between_base_and_head(self):
+        base = edited(SRC, sha=OLD)
+        gh = self.gh([changed(SRC), changed('README.md')], base)
+        self.assertEqual(self.compare(gh), {'head': HEAD, 'base': BASE, 'changed': 1, 'removed': 0})
+        # Both commits were listed: the root and each bound folder, twice.
+        self.assertEqual(len(gh.tree_reads), 2 * 5)
+        self.assertEqual({'/git/trees/' + TREE_HEAD, '/git/trees/' + TREE_BASE} - set(gh.tree_reads), set())
+        # A list read for another head, with as many files: it names a file this head does
+        # not change and leaves out the one it does.
+        for files in ([changed('src/README.md')], [changed('comparator/challenge.lean')], [changed('lean-toolchain')],
+                      # It lacks the file this head changes, or names one more.
+                      [changed('README.md')], [changed(SRC), changed('src/README.md')],
+                      # A path this head does not have.
+                      [changed('src/Ghost.lean', status='added')],
+                      [changed(SRC), changed('src/Ghost.lean', status='added')],
+                      # The same file under a name that differs by letter case.
+                      [changed('Src/ZInQ/HeightBound.lean')]):
+            with self.subTest(files=[item['filename'] for item in files]):
+                self.refused(files, base)
+
+    def test_every_bound_folder_and_root_file_is_compared(self):
+        for path in ('src/README.md', 'src/ZInQKernel/Model/A.lean', 'comparator/challenge.lean',
+                     'scripts/lean/verify.sh', 'scripts/lean/inputs.sha256') + ROOT_FILES:
+            with self.subTest(path=path):
+                base = edited(path, sha=OLD)
+                self.same([changed(path)], base, 1)
+                self.refused([changed('README.md')], base)
+                self.refused([changed(SRC)], base)
+        # A file outside the Lean project is not compared, whatever the list says of it.
+        self.same([changed('docs/x.md')], edited('scripts/other.py', sha=OLD))
+        self.same([changed('scripts/other.py'), changed('research/Ghost.md', status='removed')], tree())
+
+    def test_a_new_file_must_be_listed(self):
+        base = without('src/README.md')
+        self.same([changed('src/README.md', status='added')], base, 1)
+        self.refused([changed('README.md')], base)
+        self.refused([changed(SRC)], base)
+
+    def test_a_change_of_mode_alone_is_a_difference(self):
+        path = 'scripts/lean/verify.sh'
+        base = edited(path, mode='100644')
+        self.same([changed(path, status='changed')], base, 1)
+        self.refused([changed('README.md')], base)
+
+    def test_the_removed_files_must_be_the_ones_the_base_has_and_the_head_lacks(self):
+        prior = 'src/ZInQ/Prior.lean'
+        base = tree() + [blob(prior)]
+        # A removed row, or the earlier name of a file that was moved out of the project.
+        self.same([changed(prior, status='removed')], base, 0, 1)
+        self.same([changed('docs/Prior.lean', status='renamed', previous_filename=prior)], base, 0, 1)
+        # No row for it at all, and the same number of rows.
+        self.refused([changed('README.md')], base)
+        # A removal the trees do not show: the path was never there, or the head still has it.
+        self.refused([changed(prior, status='removed'), changed('src/Never.lean', status='removed')], base)
+        self.refused([changed(prior, status='removed'), changed('src/README.md', status='removed')], base)
+        self.refused([changed('src/Never.lean', status='removed')], base)
+        # A removal listed twice.
+        self.refused([changed(prior, status='removed'), changed(prior, status='removed')], base)
+        # A move inside the project: one renamed row says where the file was.
+        moved = without(SRC) + [blob(prior)]
+        self.same([changed(SRC, status='renamed', previous_filename=prior)], moved, 1, 1)
+        # The destination with the old path left out. The removal would go unseen.
+        self.refused([changed(SRC, status='added')], moved)
+        # The old path with the destination left out.
+        self.refused([changed(prior, status='removed')], moved)
+        # A move into the project from outside it removes nothing there.
+        self.same([changed(SRC, status='renamed', previous_filename='docs/Old.lean')], without(SRC), 1)
+        # A copy keeps its source, so its earlier name is no removal.
+        self.same([changed('src/README.md', status='copied', previous_filename=SRC)], without('src/README.md'), 1)
+        self.refused([changed('src/README.md', status='copied', previous_filename=SRC), changed(SRC, status='removed')],
+                     without('src/README.md'))
+
+    def test_a_file_listed_twice_is_refused_before_any_tree_is_read(self):
+        gh = self.refused([changed(SRC), changed(SRC)], edited(SRC, sha=OLD),
+                          'a file of the Lean project is listed twice')
+        self.assertEqual(gh.tree_reads, [])
+
+    def test_a_listed_file_must_have_the_content_this_head_has(self):
+        reason = 'does not have the content this head has'
+        base = edited(SRC, sha=OLD)
+        # The same paths, read for a head where the file had other content.
+        self.refused([changed(SRC, sha='7' * 40)], base, reason)
+        self.refused([changed(SRC, sha=OLD)], base, reason)
+        self.refused([changed(SRC, sha=None)], base, reason)
+        # A file outside the project is not compared that way.
+        self.same([changed(SRC), changed('README.md', sha='7' * 40)], base, 1)
+
+    def test_a_base_that_cannot_be_listed_is_refused(self):
+        reason = 'could not be listed at the base of this pull request'
+        self.refused([changed(SRC)], edited(SRC, sha=OLD) + [blob('lakefile.lean')], reason)
+        self.refused([changed(SRC)], without('lean-toolchain'), reason)
+        gh = self.gh([changed(SRC)], edited(SRC, sha=OLD))
+        gh.truncated.add(gh.folder_id(TREE_BASE, 'src'))
+        with self.assertRaisesRegex(ValueError, reason + '. Incomplete source tree'):
+            self.compare(gh)
+
+    def test_a_list_that_is_not_the_difference_stops_the_review_before_any_model(self):
+        # The record is valid for this head. The list is one for another head, with as many files.
+        for files in ([changed('src/README.md')], [changed(SRC, sha='7' * 40)]):
+            gh = self.gh(files, edited(SRC, sha=OLD))
+            gh.comments = [posted()]
+            provider = Mock(side_effect=AssertionError('No review'))
+            with patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+                _, app, _, state = run_pipeline(gh, provider=provider)
+            provider.assert_not_called()
+            self.assertEqual(app.final['conclusion'], 'action_required')
+            self.assertIn('could not match the changed files listed for the Lean project', state['summary'])
+            self.assertIn('No model was called', state['summary'])
+            self.assertIn('Incomplete changed files for Lean evidence', state['summary'])
+            self.assertEqual(gh.merge_requests, [])
+
+    def test_an_override_does_not_pass_a_list_that_is_not_the_difference(self):
+        # The override of test_an_admin_override_still_needs_the_record, which succeeds on a true list.
+        for files, passes in (([changed(SRC)], True), ([changed('src/README.md')], False)):
+            gh = self.gh(files, edited(SRC, sha=OLD))
+            gh.admins.add('collaborator')
+            app = FakeApp()
+            pair = {'astra': envelope(), 'fable': envelope('fable', complete=False, review=report(
+                scope_complete=False, not_reviewed=['Interrupted before inspection']))}
+            app.prior(pair)
+            item = gate.review_scope_item(pair['fable'])['id']
+            order = comment('/protocol-b override ' + HEAD + ' ' + item + ' accept incomplete scope', 'collaborator')
+            gh.comments = [report_comment(v) for v in pair.values()] + [posted(), order]
+            provider = Mock(side_effect=AssertionError('No model during override'))
+            with self.subTest(passes=passes):
+                _, app, errors, state = run_pipeline(gh, app, provider=provider, event={
+                    'issue': {'number': 1}, 'comment': order, 'sender': {'login': 'collaborator'}})
+                provider.assert_not_called()
+                self.assertEqual(app.final['conclusion'], 'success' if passes else 'action_required')
+                said = [p['body'] for p in gh.posts if p['body'].startswith('Accepted by collaborator override')]
+                self.assertEqual(len(said), 1 if passes else 0)
+                if not passes:
+                    self.assertIn('could not match the changed files listed for the Lean project', state['summary'])
+                    self.assertEqual(gh.merge_requests, [])
+
+    def test_a_read_that_github_refuses_during_the_comparison_ends_the_run_before_any_model(self):
+        gh = gh_with_record()
+        original = gh.call
+
+        def call(path, method='GET', data=None):
+            if path == '/git/commits/' + BASE:
+                raise gate.RequestError({'status': 502, 'path': path})
+            return original(path, method, data)
+
+        gh.call = call
+        provider = Mock(side_effect=AssertionError('No review'))
+        with patch.object(gate, 'model_turn', side_effect=AssertionError('No provider')):
+            _, app, errors, state = run_pipeline(gh, provider=provider)
+        provider.assert_not_called()
+        self.assertTrue(errors)
+        self.assertNotEqual((app.final or {}).get('conclusion'), 'success')
+        self.assertEqual(gh.merge_requests, [])
+
+    def test_a_list_that_is_the_difference_goes_on_to_both_reviewers(self):
+        gh = self.gh([changed(SRC), changed('README.md')], edited(SRC, sha=OLD))
+        gh.comments = [posted()]
+        seen = []
+        _, app, errors, state = run_pipeline(gh, provider=lambda reviewer: seen.append(reviewer) or reading(reviewer))
+        self.assertEqual((errors, len(seen)), ([], 2))
+        self.assertEqual(app.final['conclusion'], 'success')
 
 
 def accepted(gh, lane=True, **extra):
@@ -1480,8 +1702,9 @@ class Freshness(unittest.TestCase):
         self.assertEqual(gh.merge_requests, [{'sha': HEAD, 'merge_method': 'merge'}])
         self.assertIsNone(gh.graphql)
         # Five tree reads make one reading of the record: at the start, at the
-        # decision, at publication and at merge readiness.
-        self.assertEqual(len(gh.tree_reads), 4 * 5)
+        # decision, at publication and at merge readiness. The comparison of the
+        # list of changed files lists the head and the base once more, at the start.
+        self.assertEqual(len(gh.tree_reads), 4 * 5 + 2 * 5)
 
 
 class Wire:

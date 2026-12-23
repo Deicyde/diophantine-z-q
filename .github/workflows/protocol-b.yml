@@ -1806,8 +1806,15 @@ jobs:
               is the same file on a checkout that ignores case. Its pull request needs a
               record, and owner_lean_entries then refuses the head that tracks it.
               """
+              first = path.split('/')[0]
               path = path.casefold()
               if path in OWNER_LEAN_INPUT_FILES:
+                  return True
+              # scripts/ is bound only below scripts/lean/. A top folder that differs from
+              # it by case alone would still be refused in every later head, so the pull
+              # request that adds one is in the lane and is refused itself.
+              if any(first != top and first.casefold() == top
+                     for top in {root.split('/')[0] for root in OWNER_LEAN_INPUT_ROOTS}):
                   return True
               folders = OWNER_LEAN_INPUT_ROOTS + tuple(name+'/' for name in OWNER_LEAN_RESERVED)
               # A file that replaces a bound folder has the folder's name without the slash.
@@ -2160,6 +2167,69 @@ jobs:
                           'record_sha256': hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest(),
                           'record': value}
               raise ValueError('No repository admin has posted a /protocol-b lean-evidence record on this pull request.')
+
+
+          def owner_lean_changed_files(gh, head, base, files):
+              """The list of changed files gives, for the files a record binds, what differs between base and head.
+
+              Reviewers are given GitHub's list of the pull request's changed files.
+              GitHub can serve another list while a run reads it, and the two commits
+              cannot change. Every bound folder and root file is listed here at both.
+              The bound files that differ must be exactly the ones the list gives as
+              added or changed, each with the content this head has. The files that
+              the base has and the head lacks must be exactly the ones it gives as
+              removed, or as the earlier name of a renamed file. A list read for
+              another head is refused that way, before any reviewer is called. The
+              status of a file is not checked beyond this, and neither is a path
+              outside the Lean project.
+
+              The lane requires the base to be the default-branch tip with nothing
+              behind, so the pull request's diff is the difference of these two trees.
+              The result depends on head and base alone. Both are part of a record's
+              identity and neither can change, so a later reading of the record does
+              not compare again.
+              """
+              def files_at(commit_id):
+                  commit = gh.call('/git/commits/'+commit_id)
+                  if commit.get('sha') != commit_id:
+                      raise ValueError('Unexpected commit for Lean evidence')
+                  return {item['path']: item for item in owner_lean_entries(gh, commit['tree']['sha'])
+                          if item.get('type') != 'tree'}
+
+              def identity(entry):
+                  return tuple((entry or {}).get(key) for key in ('type', 'mode', 'sha'))
+
+              def named(item, key):
+                  path = item.get(key)
+                  return path if isinstance(path, str) and owner_lean_lane_path(path) else None
+
+              refusal = ('Incomplete changed files for Lean evidence: the files listed for the Lean project are not '
+                         'the difference between the base and this head')
+              present = [item for item in files if item.get('status') != 'removed' and named(item, 'filename')]
+              paths = sorted(item['filename'] for item in present)
+              if len(paths) != len(set(paths)):
+                  raise ValueError('Incomplete changed files for Lean evidence: a file of the Lean project is listed twice')
+              at_head = files_at(head)
+              try:
+                  at_base = files_at(base)
+              except ValueError as error:
+                  raise ValueError('The Lean project could not be listed at the base of this pull request. '
+                                   +str(error)) from None
+              if paths != sorted(path for path in at_head if identity(at_head[path]) != identity(at_base.get(path))):
+                  raise ValueError(refusal)
+              # GitHub gives each listed file the blob it has at the head the list was made for.
+              if any(item.get('sha') != at_head[item['filename']]['sha'] for item in present):
+                  raise ValueError('Incomplete changed files for Lean evidence: a file listed for the Lean project does '
+                                   'not have the content this head has')
+              # What left the project: a removed file, and the earlier name of a renamed
+              # one unless the head has a file there again. A copy keeps its source.
+              gone = [named(item, 'filename') for item in files if item.get('status') == 'removed']
+              gone += [named(item, 'previous_filename') for item in files
+                       if item.get('status') == 'renamed' and item.get('previous_filename') not in at_head]
+              removed = sorted(path for path in at_base if path not in at_head)
+              if sorted(path for path in gone if path) != removed:
+                  raise ValueError(refusal)
+              return {'head': head, 'base': base, 'changed': len(paths), 'removed': len(removed)}
 
 
           def owner_lean_recorded(state):
@@ -5158,6 +5228,18 @@ jobs:
                           state.update(conclusion='action_required', summary=
                               'Lean review waits until every other required check has passed on this head, so '
                               'that an accepted pull request merges at once. No model was called.')
+                          record('decision.json', state)
+                          return
+                      # Both reviewers are given this list of changed files. What it says of
+                      # the Lean project must be what the two commits say, which no later
+                      # event can change. This reads both trees, after the cheaper stops above.
+                      try:
+                          record('lean-changed-files.json', owner_lean_changed_files(
+                              gh, pr['head']['sha'], pr['base']['sha'], files))
+                      except ValueError as error:
+                          state.update(conclusion='action_required', summary=
+                              'Lean review could not match the changed files listed for the Lean project with the '
+                              'base and this head. No model was called. '+str(error))
                           record('decision.json', state)
                           return
 

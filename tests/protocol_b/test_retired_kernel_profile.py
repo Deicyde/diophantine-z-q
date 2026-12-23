@@ -102,6 +102,16 @@ class RetiredProfile(unittest.TestCase):
         self.assertNotIn('actions/checkout', workflow)
         self.assertNotIn('zipfile.extract', workflow)
 
+    def test_the_cleanup_job_holds_no_secret_and_the_reviewers_wait_for_the_preparation(self):
+        preparation = workflow.split('  kernel_preflight:', 1)[1].split('  run_reviewers:', 1)[0]
+        cleanup = workflow.split('  cleanup_kernel_refs:', 1)[1]
+        self.assertNotIn('environment: protocol-b', cleanup)
+        self.assertNotIn('secrets.', cleanup)
+        self.assertIn('needs: [route_request, kernel_preflight]', workflow)
+        self.assertIn("needs.route_request.outputs.eligible == 'true'", preparation)
+        self.assertIn("needs.outside_admission.outputs.proceed == 'true'", preparation)
+        self.assertIn("cron: '17 * * * *'", workflow)
+
 
 class NamedWorkflows(unittest.TestCase):
     def test_no_retired_job_is_required_and_the_source_check_is(self):

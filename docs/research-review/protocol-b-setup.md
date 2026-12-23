@@ -1304,7 +1304,9 @@ of the Lean project:
 Either side of a rename counts. So does a file that takes the place of one of
 the three folders, and a file named `lakefile.lean`, `openai-math` or `.lake`
 at the root. Letter case is ignored here, so `Lakefile.lean` and `Src/A.lean`
-count too. The rule is as wide as the folders on purpose. A pull request
+count too. So does any path under a top folder that differs from `scripts` by
+letter case alone, such as `Scripts/other.py`, because item 3 below refuses
+every head that tracks one. The rule is as wide as the folders on purpose. A pull request
 that changes one comment in one script under `scripts/lean/` waits for a
 record, because the record names every one of these files. The review profile
 is chosen as before, and every file in the pull request gets that profile's
@@ -1436,6 +1438,19 @@ withdraws a record for good.
    from the checker's export mode, where the count without a request equals
    the count of the compared solution. Counts from its olean mode differ by
    one and would be refused.
+9. **Changed files.** Both reviewers are given GitHub's list of the pull
+   request's changed files, and GitHub can serve another list while a run
+   reads it. The base and the head cannot change. Before any reviewer is
+   called, the gate lists every bound folder and root file at both commits.
+   The bound files that differ must be exactly the ones the list gives as
+   added or changed, and each of those rows must carry the blob the head has.
+   The files that the base has and the head lacks must be exactly the ones
+   the list gives as removed, or as the earlier name of a renamed file. A
+   change of mode alone is a difference. A list that fails this stops the run
+   with no model call, and an override does not pass it. Item 1 makes the
+   pull request's diff the difference of the two trees. The result depends on
+   the two commits alone, so the gate does not compare again when it reads
+   the record later.
 
 Three sets of files differ, and the record keeps them apart:
 
@@ -1725,12 +1740,15 @@ validator say.
 - The folders, the root files, the reserved names, the pin locations and the
   targets are constants in the gate. A change of layout or a new theorem needs
   a gate change first, with its own review.
-- Whether the lane applies, and which files the reviewers are given, is
-  decided from GitHub's list of the pull request's changed files. The binding
-  itself is computed from the head's Git trees. The gate reads the list once
-  in a run and compares its length with the pull request's count. It reads the
-  head again when the reviewers have finished. It does not derive the list
-  from the two commits, so a head that changes and changes back within one
-  run could leave the list out of step with the reviewed head. That holds for
-  every pull request, in every profile. A later gate change should take the
-  list from the base and head commits.
+- Whether the lane applies is decided from GitHub's list of the pull
+  request's changed files, and the reviewers are given that list. For the
+  files a record binds, the gate compares the list with the base and the head
+  before any reviewer is called, as item 9 of "What the gate checks"
+  describes. A list that names no file of the Lean project does not enter the
+  lane and is not compared, and no path outside the Lean project is compared.
+  For those, the gate reads the list once in a run, compares its length with
+  the pull request's count, and reads the head again when the reviewers have
+  finished. A head that changes and changes back within one run could leave
+  such a list out of step with the reviewed head. That holds for every pull
+  request, in every profile. A later gate change should take the whole list
+  from the base and head commits.
