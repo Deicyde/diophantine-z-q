@@ -80,6 +80,11 @@ changed the imports of [RootNumber](ZInQBridge/RootNumber.lean) and
 [RootNumber/Calibration](ZInQBridge/RootNumber/Calibration.lean), and made [Submission](Submission.lean) import
 the 14 Green–Tao modules the build uses instead of `Submission/Helpers.lean`.
 
+Further optional prunes removed first-party modules that were imported but whose declarations the proof does not
+use. The first removed 15 modules of the Route K certified-rank route (`ZInQKernel/Hypotheses/CertifiedRank.lean`,
+`ZInQKernel/RouteK/Assembly/Realize.lean` and the `RouteK/Slots` and `RouteK/System` modules), reached only through
+the unused CR₃^Sel section of [RouteK/Selmer/Covering](ZInQKernel/RouteK/Selmer/Covering.lean), which it deleted.
+
 Comments in the modules are kept as they were checked, so some name paths and records of the fork. The header
 of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, now
 [docs/frozen-target/](../docs/frozen-target/README.md), and a decision record of the fork; in this repository
