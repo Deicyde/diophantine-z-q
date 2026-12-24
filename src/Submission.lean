@@ -1,5 +1,18 @@
 import ChallengeDeps
-import Submission.Helpers
+import Submission.ArithmeticProgression.Count
+import Submission.Finite.Mean
+import Submission.GreenTao.CofinalPrimeTransference
+import Submission.GreenTao.FinalTransferenceAssembly
+import Submission.GreenTao.Parameters
+import Submission.Hypergraph.SourceFullBundleRemovalAssembly
+import Submission.Primes.ReducedResidues
+import Submission.Primes.WTrick
+import Submission.Sieve.CyclicMajorant
+import Submission.Sieve.SmoothCutoff
+import Submission.Sieve.StandardCyclicLinearForms
+import Submission.Szemeredi.OrderedRemoval
+import Submission.Transference.RelativeCountingParameterSelection
+import Submission.Transference.RelativeSzemeredi
 
 open LeanEval.NumberTheory
 

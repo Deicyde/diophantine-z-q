@@ -72,6 +72,14 @@ unchanged, 40 are the fork's versions of files there, 92 are new, and 536 are th
 [Multiplication/Certificate/Parity](ZInQKernel/Multiplication/Certificate/Parity.lean) proves its parity lemma for
 the curves $y^2=x(x-\ell)(x+3\ell)$, and [Target](ZInQKernel/Target.lean) adds `ZInQ.Headline`.
 
+A later prune removed 593 modules that `solution` does not import: all 536 Tau Ceti modules (the 530 under
+`ZInQKernel/Contrib/TauCeti/` and the six under `ZInQBridge/TauCetiMW/`), 26 Green–Tao modules and 31 of the
+fork's modules of the earlier Cassels–Tate route. It moved `dimThreeCount` and `simultaneousConstruction`
+unchanged into the new module [PoleS12/Construction](ZInQKernel/Contrib/OneProof/PoleS12/Construction.lean),
+changed the imports of [RootNumber](ZInQBridge/RootNumber.lean) and
+[RootNumber/Calibration](ZInQBridge/RootNumber/Calibration.lean), and made [Submission](Submission.lean) import
+the 14 Green–Tao modules the build uses instead of `Submission/Helpers.lean`.
+
 Comments in the modules are kept as they were checked, so some name paths and records of the fork. The header
 of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, now
 [docs/frozen-target/](../docs/frozen-target/README.md), and a decision record of the fork; in this repository

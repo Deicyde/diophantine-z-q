@@ -1,14 +1,19 @@
-import ZInQBridge.Headline
+import ZInQBridge.AnalyticRank
+import ZInQBridge.Height
+import ZInQKernel.MainQualitative
+import ZInQKernel.Contrib.OneProof.PoleS12.Construction
+import ZInQKernel.Contrib.PoleRC.DescentM
+import ZInQKernel.Contrib.PoleRC.Reduction
+import ZInQKernel.Contrib.PoleRC.MordellWeilM
 import OAI.NumberTheory.BSD.RADCOM
 import OAI.NumberTheory.RankCircuits.LT.Coda
 
 /-!
 # The headline from a zero of `L(E_ℓ, s)` at `s = 1`
 
-`ZInQ.Bridge.headline_of_casselsTateSquare` has one hypothesis, the Cassels–Tate input of the manuscript's
-Lemma 5.4. The proof uses it for one thing: a rational point of infinite order on each curve
+The proof of the headline needs a rational point of infinite order on each curve
 `E_ℓ : y² = x(x − ℓ)(x + 3ℓ)` whose explicit 2-Selmer system `PoleRC.SelM ℓ` has 8 elements. This file gets
-that point from the `L`-function instead.
+that point from the `L`-function.
 
 OpenAI's theorem on the rank has two halves, and one of them makes points: if the entire `L`-function of an
 elliptic curve `E` over `ℚ` vanishes to order at least `m` at `s = 1`, then `E(ℚ)` has `m` points that are
@@ -18,15 +23,11 @@ independent modulo torsion (`OAI.NumberTheory.BSD.RADCOM.independent`). With `m 
 * `VanishingAtOneCurves`: `L(E_ℓ, 1) = 0` for the positive squarefree `ℓ ≡ 11 (mod 12)` with `#SelM ℓ = 8`,
   stated with Mathlib's `E.LSeries` as the kernel's `AnalyticRankOne` is (`headline_of_vanishing`).
 
-Two statements give `VanishingAtOneCurves`:
-
-* the hypothesis of `headline_of_casselsTateSquare` (`vanishingAtOneCurves_of_casselsTateSquare`): Lemma 5.4
-  gives Selmer corank one, and Theorem 5.3, which this package proves, gives analytic rank one;
-* `RootNumberNegOneCurves` (`vanishingAtOneCurves_of_rootNumber`): the functional equation of `L(E_ℓ, s)` has
-  sign `−1`. openai/math proves the functional equation `Λ(2 − s) = w Λ(s)` with `w = 1 ∨ w = −1` for every
-  elliptic curve over `ℚ` (`OAI.NumberTheory.RankCircuits.HW.IsCompletion`, from
-  `OAI.NumberTheory.RankCircuits.LT.modularity`), and does not say which sign a curve has. If `w = −1`, then
-  `Λ(1) = 0`, so `L(E, 1) = 0`.
+`RootNumberNegOneCurves` gives `VanishingAtOneCurves` (`vanishingAtOneCurves_of_rootNumber`): the functional
+equation of `L(E_ℓ, s)` has sign `−1`. openai/math proves the functional equation `Λ(2 − s) = w Λ(s)` with
+`w = 1 ∨ w = −1` for every elliptic curve over `ℚ` (`OAI.NumberTheory.RankCircuits.HW.IsCompletion`, from
+`OAI.NumberTheory.RankCircuits.LT.modularity`), and does not say which sign a curve has. If `w = −1`, then
+`Λ(1) = 0`, so `L(E, 1) = 0`.
 
 `ZInQBridge.RootNumber.Sign` proves `RootNumberNegOneCurves` by twisting the modular form of
 `E_{−1}` and determining its sign on two curves of rank one. It then applies `headline_of_rootNumber`
@@ -36,7 +37,7 @@ order. The two calibration curves use the kernel's 2-Selmer count.
 
 namespace ZInQ.Bridge
 
-open ZInQ.Manuscript ZInQ.Manuscript.SelmerTwoPower OAI.NumberTheory
+open ZInQ.Manuscript OAI.NumberTheory
 
 /-- **`L(E, 1) = 0`**, in the convention of the kernel's `ZInQ.Manuscript.AnalyticRankOne`: some entire
 function agrees with Mathlib's `L`-series of `E` on `Re s > 3/2` and vanishes at `s = 1`. Such a function is
@@ -112,18 +113,8 @@ theorem vanishingAtOneCurves_of_rootNumber (hW : RootNumberNegOneCurves) : Vanis
   obtain ⟨L, Λ, hc, hs⟩ := hW ℓ hℓ hsf h12
   exact vanishesAtOne_of_sign hc hs
 
-/-- **The Cassels–Tate square property of the curves `E_ℓ` gives the zeros**: Lemma 5.4
-(`PoleS12.lemma54At_of_casselsTate`) gives `corank_{ℤ₂} Sel_{2^∞}(E_ℓ/ℚ) = 1` where `#SelM ℓ = 8`, and
-Theorem 5.3 (`restrictedConverseGenuine`) turns that into analytic rank one. So `VanishingAtOneCurves` is
-implied by the hypothesis of `headline_of_casselsTateSquare`. -/
-theorem vanishingAtOneCurves_of_casselsTateSquare (hCT : PoleS12.CasselsTateSquareCurves) :
-    VanishingAtOneCurves := fun ℓ hℓ hsf h12 h8 =>
-  vanishesAtOne_of_analyticRankOne
-    (restrictedConverseGenuine ℓ hℓ hsf h12 (PoleS12.lemma54At_of_casselsTate hCT ℓ hℓ hsf h12 h8))
-
 /-- **`CR_M` from the zeros of `L(E_ℓ, s)` at `s = 1`**: the point of infinite order above, then the
-kernel's complete 2-descent (`PoleRC.descentGlueM`) and Mordell's theorem at `E_ℓ` (`PoleRC.mordellWeilM`),
-as in `crm_of_casselsTateSquare`. -/
+kernel's complete 2-descent (`PoleRC.descentGlueM`) and Mordell's theorem at `E_ℓ` (`PoleRC.mordellWeilM`). -/
 theorem crm_of_vanishing (hV : VanishingAtOneCurves) : PoleRC.CRM :=
   fun ℓ hℓ hsf h12 h8 β hβ => by
     have := curve_isElliptic (ℓ := (ℓ : ℚ)) (by exact_mod_cast hℓ.ne')
@@ -144,9 +135,5 @@ theorem headline_of_vanishing (hV : VanishingAtOneCurves) : ZInQ.Headline :=
 for every positive squarefree `ℓ ≡ 11 (mod 12)`. -/
 theorem headline_of_rootNumber (hW : RootNumberNegOneCurves) : ZInQ.Headline :=
   headline_of_vanishing (vanishingAtOneCurves_of_rootNumber hW)
-
-/-- `headline_of_casselsTateSquare` is a case of `headline_of_vanishing`. -/
-example (hCT : PoleS12.CasselsTateSquareCurves) : ZInQ.Headline :=
-  headline_of_vanishing (vanishingAtOneCurves_of_casselsTateSquare hCT)
 
 end ZInQ.Bridge
