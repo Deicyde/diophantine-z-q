@@ -1,5 +1,5 @@
 import ZInQKernel.Compiler.Programs.PrecisionMachine
-import ZInQKernel.Compiler.Programs.Cantor
+import ZInQ.CantorDecoder
 
 /-!
 # Correctness of the wrapper

@@ -1,6 +1,5 @@
 import ZInQKernel.Syntax.Constants.Expr
 import ZInQKernel.Syntax.Constants.PrimorialLiteral
-import ZInQ.ExplicitCutoffBounds
 
 /-!
 # The prescribed fixed constants

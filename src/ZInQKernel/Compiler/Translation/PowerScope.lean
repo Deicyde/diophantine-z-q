@@ -1,5 +1,5 @@
+import ZInQKernel.Compiler.Circuits.PowerTemplate
 import ZInQKernel.Compiler.Translation.WellFormed
-import ZInQKernel.Compiler.Circuits.PowerTemplateNodes
 
 /-!
 # Scope of the power template

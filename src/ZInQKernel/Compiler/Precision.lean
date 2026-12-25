@@ -2,7 +2,7 @@ import ZInQKernel.Compiler.Precision.Encoding
 import ZInQKernel.Compiler.Precision.ZCoordinate
 import ZInQKernel.Compiler.Precision.HeightConstant
 import ZInQKernel.Compiler.Precision.Threshold
-import ZInQKernel.Compiler.Precision.Saturation
+import ZInQ.PrecisionAlgorithms
 import ZInQKernel.Compiler.Precision.CappedTest
 import ZInQKernel.Compiler.Precision.NormZero
 import ZInQKernel.Compiler.Precision.Relation

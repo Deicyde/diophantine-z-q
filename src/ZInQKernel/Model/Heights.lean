@@ -7,7 +7,7 @@ import ZInQKernel.Model.Heights.CommonDivisor
 import ZInQKernel.Model.Heights.DuplicationBounds
 import ZInQKernel.Model.Heights.Canonical
 import ZInQKernel.Model.Heights.SmallPoints
-import ZInQKernel.Model.Heights.SquareTest
+import ZInQKernel.Model.Field
 import ZInQKernel.Model.Heights.SearchCheck
 import ZInQKernel.Model.Heights.SearchKernel
 import ZInQKernel.Model.Heights.SearchSound

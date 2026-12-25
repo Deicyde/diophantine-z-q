@@ -1,5 +1,5 @@
 import ZInQKernel.Model.Heights.SearchCheck
-import ZInQKernel.Model.Heights.SquareTest
+import ZInQKernel.Model.Field
 
 /-!
 # Soundness of the checker for the small-height search

@@ -7,7 +7,6 @@ import ZInQKernel.Compiler.Circuits.Exposed
 import ZInQKernel.Compiler.Circuits.Circuit
 import ZInQKernel.Compiler.Circuits.Builder
 import ZInQKernel.Compiler.Circuits.PowerTemplate
-import ZInQKernel.Compiler.Circuits.PowerTemplateNodes
 import ZInQKernel.Compiler.Circuits.Packed.Digits
 import ZInQKernel.Compiler.Circuits.Packed.Masks
 import ZInQKernel.Compiler.Circuits.Packed.StateSelection
@@ -25,7 +24,6 @@ import ZInQKernel.Compiler.Circuits.Packed.Semantics
 import ZInQKernel.Compiler.Circuits.Packed.Polynomial
 import ZInQKernel.Compiler.Circuits.Scope
 import ZInQKernel.Compiler.Circuits.Packed.Scope
-import ZInQKernel.Compiler.Circuits.Hierarchical
 
 /-!
 # Natural circuits and the packed-history compiler

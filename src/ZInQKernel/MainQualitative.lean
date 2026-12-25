@@ -1,4 +1,6 @@
-import ZInQKernel.MainGreenTao
+import ZInQKernel.External.GreenTaoDense
+import ZInQKernel.Density.PropDFinal
+import ZInQKernel.Multiplication.Completeness.AP.PropAP
 import ZInQKernel.Qualitative.Headline
 
 /-!
@@ -11,15 +13,14 @@ import ZInQKernel.Qualitative.Headline
   every `u ∈ ℚ \ 𝒞`. This is hypothesis H (`SixContactMin`) with its constant `H₆(D)` quantified;
 * `PoleCompleteness`, the manuscript's Theorem 5.2.
 
-The main theorem `exists_bounded_integer_polynomial_defining_integers_of_sixContactMin_poleCompleteness`
-(`ZInQKernel/MainGreenTao.lean`) proves the frozen target, with its number of variables and its bounds on
-the degree and the coefficients, from `SixContactMin` and `PoleCompleteness`. The theorem here asks less of
-the height estimate and concludes less: its polynomial depends on the constant `A`, and it has no bounds.
+Compared with the frozen target `ZInQ.FrozenTarget`, which fixes the number of variables and bounds the
+degree and the coefficients, the theorem here asks less of the height estimate and concludes less: its
+polynomial depends on the constant `A`, and it has no bounds.
 The proof is in `ZInQKernel/Qualitative/`: the multiplication guard and the precision shift are chosen
 after `A` (`Qualitative.multiplication_exact`, `Qualitative.main_iff`).
 
-As in the main theorem, the slope representation comes from route AP, with Szemerédi's theorem in the
-primes (`ZInQ.greenTaoDense`) and Proposition D (`ZInQ.Density.goodPrimeDensity`) proved in Lean.
+The slope representation comes from route AP, with Szemerédi's theorem in the primes
+(`ZInQ.greenTaoDense`) and Proposition D (`ZInQ.Density.goodPrimeDensity`) proved in Lean.
 
 ## Trust
 
