@@ -1,4 +1,10 @@
-import ZInQKernel.Syntax.Templates
+import ZInQKernel.Syntax.Templates.Scope
+import ZInQKernel.Syntax.Templates.Member
+import ZInQKernel.Syntax.Templates.Core
+import ZInQKernel.Syntax.Templates.Certificate
+import ZInQKernel.Syntax.Templates.Multiply
+import ZInQKernel.Syntax.Templates.Value
+import ZInQKernel.Syntax.Templates.Library
 
 /-!
 # The outer composition recipes

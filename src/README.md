@@ -67,10 +67,30 @@ with imports redirected (see the [notice](licences/Hilbert10/NOTICE.md)). Of the
 1,373 modules, 705 were in this repository's former `ZInQKernel/`, `lean/ZInQ/` and `ThirdParty/GreenTao/`
 unchanged, 40 are the fork's versions of files there, 92 are new, and 536 are the two Tau Ceti ports. Of the 40,
 35 differ only in module syntax or in a few lines. The other five change the proof:
-[Main](ZInQKernel/Main.lean), [MainGreenTao](ZInQKernel/MainGreenTao.lean) and
+`ZInQKernel/Main.lean`, `ZInQKernel/MainGreenTao.lean` and
 [Hypotheses/Pole](ZInQKernel/Hypotheses/Pole.lean) drop the Route K and certified-rank hypotheses,
 [Multiplication/Certificate/Parity](ZInQKernel/Multiplication/Certificate/Parity.lean) proves its parity lemma for
 the curves $y^2=x(x-\ell)(x+3\ell)$, and [Target](ZInQKernel/Target.lean) adds `ZInQ.Headline`.
+
+A later prune removed 593 modules that `solution` does not import: all 536 Tau Ceti modules (the 530 under
+`ZInQKernel/Contrib/TauCeti/` and the six under `ZInQBridge/TauCetiMW/`), 26 Green–Tao modules and 31 of the
+fork's modules of the earlier Cassels–Tate route. It moved `dimThreeCount` and `simultaneousConstruction`
+unchanged into the new module [PoleS12/Construction](ZInQKernel/Contrib/OneProof/PoleS12/Construction.lean),
+changed the imports of [RootNumber](ZInQBridge/RootNumber.lean) and
+[RootNumber/Calibration](ZInQBridge/RootNumber/Calibration.lean), and made [Submission](Submission.lean) import
+the 14 Green–Tao modules the build uses instead of `Submission/Helpers.lean`.
+
+Further optional prunes removed first-party modules that were imported but whose declarations the proof does not
+use. The first removed 15 modules of the Route K certified-rank route (`ZInQKernel/Hypotheses/CertifiedRank.lean`,
+`ZInQKernel/RouteK/Assembly/Realize.lean` and the `RouteK/Slots` and `RouteK/System` modules), reached only through
+the unused CR₃^Sel section of [RouteK/Selmer/Covering](ZInQKernel/RouteK/Selmer/Covering.lean), which it deleted.
+The second removed 35 further unused first-party modules across five groups: `ZInQ/ExplicitCutoffBounds.lean`,
+the `MainGreenTao`/`Main`/`NodeCheck.{Consts,Reduced}` chain (7 modules), the unused `Assembly/Top` and
+`Multiplication/Top` assembly path (12 modules), the fixed-cutoff tower bounds under `Size/Constants` and
+`Size/Majorants/Towers` (6 modules), and 9 unreferenced leaf modules.
+The third inlined 23 first-party pure-import barrel modules under `ZInQKernel/` into their importers and
+deleted the barrels. 767 modules remain in `src/` (666 deleted and 1 added relative to the 1,432 modules
+of the fork before the prune).
 
 Comments in the modules are kept as they were checked, so some name paths and records of the fork. The header
 of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, now

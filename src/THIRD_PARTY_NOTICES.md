@@ -28,15 +28,9 @@ The paths below are relative to `src/`. The modules come from the
   adapt the construction of [nasqret/z-in-q-lean](https://github.com/nasqret/z-in-q-lean/tree/de33a32dc47dfdb1efa6c70d0b837bc6a5c9a2c6/bounded).
   The [notice](licences/ZInQLeanQualitative/NOTICE.md) describes the theorem, module and namespace changes
   and the [licence](licences/ZInQLeanQualitative/LICENSE) is Apache 2.0.
-* **Green–Tao.** `Submission` and `ChallengeDeps` come from this repository’s former
+* **Green–Tao.** `Submission`, `ChallengeDeps` and the 203 modules under `Submission/` come from this repository’s former
   Green–Tao tree `ThirdParty/GreenTao/`. Vasily Ilin directed the original work with GPT-5.6 Sol in Codex.
   See the [port notice](licences/GreenTao/NOTICE.md) and [Apache 2.0 licence](licences/GreenTao/LICENSE).
-* **Tau Ceti.** Copyright 2026 The Tau Ceti contributors. The build imports 530 modules under
-  `ZInQKernel/Contrib/TauCeti` from the port described in the [notice](licences/TauCeti/NOTICE).
-  Six further modules under `ZInQBridge/TauCetiMW` come from
-  [3bed7e3](https://github.com/TauCetiProject/TauCeti/tree/3bed7e37f3c504a99e8c07e9f309540812a7aa90).
-  The port redirects imports, preserves namespaces and adjusts the proof of `valuation_algebraMap_eq`
-  in `BadPrimes.lean`. The [Apache 2.0 licence](licences/TauCeti/LICENSE) covers both groups.
 * **Selberg sieve.** Copyright 2023 Arend Mellendijk. The four modules under `ZInQKernel/Sieve` use
   [PrimeNumberTheoremAnd at 127b50e](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/127b50e33f6033e2147921167a117af96d9ba4ea)
   with imports redirected. In `ZInQKernel/Density/GaussSieve/SelbergSum.lean`, the adaptation

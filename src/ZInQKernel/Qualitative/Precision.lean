@@ -1,5 +1,9 @@
 import ZInQKernel.Qualitative.Multiplication
 import ZInQKernel.Syntax.Recipes.FixedScalar
+import ZInQKernel.Assembly.Local.TestCompleteness
+import ZInQKernel.Assembly.Close.Soundness
+import ZInQKernel.Assembly.Close.Completeness
+import ZInQ.RationalSeparation
 
 /-!
 # Recovering an integer from a height estimate with any constant

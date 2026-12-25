@@ -1,16 +1,15 @@
 import ZInQKernel.Multiplication.Completeness.AP.SlopeCompleteness
-import ZInQKernel.Multiplication.Top.Exact
-import ZInQKernel.Assembly.Top
+import ZInQKernel.Multiplication.Completeness.Core
+import ZInQKernel.Multiplication.Certificate.Spec
 
 /-!
-# Completeness and the assembly from the slope representation under field 2′
+# Completeness from the slope representation under field 2′
 
 `SlopeRepresentationAP` is `SlopeRepresentation` with `GoodSlope 0` replaced by
 `GoodSlopeAP 0` (field 2′). It is implied by `SlopeRepresentation`
 (`slopeRepresentationAP_of_slopeRepresentation`), and it is all that completeness needs: the
-chain `slopes_of_int` → `completeness_core` → `multiply_complete` → `multiplication_exact` →
-`exists_value_relation_iff` → `assembly` is repeated here with `slope_complete_AP` in place of
-`slope_complete`; the proofs are otherwise those of the originals.
+chain `slopes_of_int` → `completeness_core` → `multiply_complete` is repeated here with
+`slope_complete_AP` in place of `slope_complete`; the proofs are otherwise those of the originals.
 -/
 
 namespace ZInQ.Mult
@@ -92,35 +91,4 @@ theorem multiply_complete_AP (hPC : PoleCompleteness) (h22 : SlopeRepresentation
       | (obtain ⟨s, hs, hsl⟩ := hA 2 1; exact ⟨s, by rw [← sum3]; simpa using hs, hsl⟩)
       | (obtain ⟨s, hs, hsl⟩ := hBs 2; exact ⟨s, by rw [← sum3]; simpa using hs, hsl⟩)
 
-/-- **Correctness of the multiplication template** (input M), from SR′. -/
-theorem multiplication_exact_AP (hH : SixContactMin) (hPC : PoleCompleteness)
-    (h22 : SlopeRepresentationAP) :
-    Translation.MultiplicationExact Syntax.specConstructors FixedConst.cstar.value
-      FixedConst.ell.value FixedConst.T.value := by
-  intro Y₁ Y₂ Y₃
-  constructor
-  · exact multiply_sound hH Y₁ Y₂ Y₃
-  · rintro ⟨a, b, rfl, rfl, rfl⟩
-    exact multiply_complete_AP hPC h22 a b
-
 end ZInQ.Mult
-
-namespace ZInQ.Assembly
-
-open Syntax Compiler.Precision Compiler.Universal
-
-/-- **The exact ordinary-value relation, projected**, under H, PC and SR′. -/
-theorem exists_value_relation_iff_AP (hH : SixContactMin) (hPC : PoleCompleteness)
-    (h22 : Mult.SlopeRepresentationAP) (t : ℚ) :
-    (∃ N : Fin 5 → ℚ, ValueRel N t) ↔ ∃ z : ℤ, (z : ℚ) = t :=
-  have hM := Mult.multiplication_exact_AP hH hPC h22
-  exists_value_relation_iff_of hH hPC hM (close_sound hM) (close_complete hM) t
-
-/-- **The target statement** for `P_*`, under H, PC, SR′ and the addition and multiplication
-bound of the universal halting circuit. The polynomial is the same `specPstar c₃` as in
-`assembly`. -/
-theorem assembly_AP (hB : Compiler.NodeCheck.HaltingAddMulBound) (hH : SixContactMin)
-    (hPC : PoleCompleteness) (h22 : Mult.SlopeRepresentationAP) : FrozenTarget :=
-  ⟨specPstar (c3 : ℤ), Pstar_spec_of hB (exists_value_relation_iff_AP hH hPC h22)⟩
-
-end ZInQ.Assembly

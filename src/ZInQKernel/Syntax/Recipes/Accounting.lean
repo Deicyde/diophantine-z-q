@@ -1,6 +1,5 @@
 import ZInQKernel.Syntax.Recipes.Precision
 import ZInQKernel.Syntax.Recipes.Scope
-import ZInQKernel.Syntax.Recipes.Arith
 
 /-!
 # Witness accounting of the specified polynomial

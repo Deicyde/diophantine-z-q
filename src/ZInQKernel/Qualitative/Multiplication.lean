@@ -1,4 +1,6 @@
 import ZInQKernel.Multiplication.Completeness.AP.Completeness
+import ZInQKernel.Multiplication.Soundness.FiniteBox
+import ZInQKernel.Compiler.Translation.NaturalCode
 import ZInQKernel.Hypotheses.HeightExists
 
 /-!

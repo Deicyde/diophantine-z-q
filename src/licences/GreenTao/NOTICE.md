@@ -8,6 +8,11 @@
   all reachable from `Submission.lean`), plus the repository's `LICENSE` (copied here as `LICENSE`).
   Module names (`ChallengeDeps`, `Submission.*`) and namespaces are unchanged. The `Challenge.lean`/
   `Solution.lean` benchmark wrappers and the `blueprint/` directory of the source are not copied.
+- Files removed later: the build does not import `Submission/Helpers.lean`,
+  `Submission/Sieve/CFZCanonicalDivisorTruncationLimit.lean` or 24 modules of `Submission/Hypergraph/`, so
+  these 26 files were deleted. `Submission.lean` now imports the 14 modules of `Submission/` that the build uses
+  instead of `Submission/Helpers.lean`. `ChallengeDeps.lean`, `Submission.lean` and 203 modules of
+  `Submission/` remain.
 - Upstream toolchain: Lean v4.32.2, Mathlib `905b95818eb32af7874a58b427f50c1711a5e96c`.
 
 ## License
@@ -38,8 +43,9 @@ Each modified file starts with a one-line comment saying that it was changed in 
 Kinds of change:
 
 1. Mathlib renamed the ordered-semiring product lemmas to `₀` forms: `Finset.prod_le_prod` →
-   `Finset.prod_le_prod₀` (46 sites), `Finset.prod_le_one` → `Finset.prod_le_one₀` (21),
-   `Finset.prod_le_prod_of_subset_of_one_le` → `…₀` (2), `Finset.prod_le_prod_of_subset_of_le_one` → `…₀` (2).
+   `Finset.prod_le_prod₀` (41 sites), `Finset.prod_le_one` → `Finset.prod_le_one₀` (18),
+   `Finset.prod_le_prod_of_subset_of_one_le` → `…₀` (2), `Finset.prod_le_prod_of_subset_of_le_one` → `…₀` (1)
+   in the files that remain (46, 21, 2 and 2 before the removal above).
 2. `convert … using 1` (and `simp`) now close definitional side goals themselves: trailing `rfl`,
    `· rfl` or `· congr 1` steps that failed with "No goals" were removed (about 16 sites); conversely one
    site needed an added `rfl`.
@@ -54,19 +60,17 @@ file with `green-tao/` at the source commit above shows every edit.
 
 Modified files (paths relative to this directory):
 
+- `Submission.lean`
 - `Submission/ArithmeticProgression/Count.lean`
 - `Submission/Hypergraph/AdaptiveCoarseTargetRegularity.lean`
-- `Submission/Hypergraph/AdaptiveRegularityParameterSchedule.lean`
 - `Submission/Hypergraph/BundleCountingRecurrence.lean`
 - `Submission/Hypergraph/CoarseConfigurationCounting.lean`
 - `Submission/Hypergraph/CoarseTargetRegularity.lean`
-- `Submission/Hypergraph/ConfigurationWeightedHierarchy.lean`
 - `Submission/Hypergraph/GrowthFunctionComplexRegularity.lean`
 - `Submission/Hypergraph/HypergraphBundleCounting.lean`
 - `Submission/Hypergraph/HypergraphBundleFrozenCut.lean`
 - `Submission/Hypergraph/HypergraphBundleGeneralizedCounting.lean`
 - `Submission/Hypergraph/HypergraphBundleRelativeCounting.lean`
-- `Submission/Hypergraph/LookaheadGeneratedCellRemoval.lean`
 - `Submission/Hypergraph/OrderedBoundaryPartition.lean`
 - `Submission/Hypergraph/OrderedCellLifting.lean`
 - `Submission/Hypergraph/OrderedConfigurationCounting.lean`
@@ -74,16 +78,12 @@ Modified files (paths relative to this directory):
 - `Submission/Hypergraph/OrderedEnergy.lean`
 - `Submission/Hypergraph/OrderedFullBoundary.lean`
 - `Submission/Hypergraph/OrderedRegularizedCells.lean`
-- `Submission/Hypergraph/OrderedStrongCleaning.lean`
-- `Submission/Hypergraph/RankwiseStageShiftedRegularity.lean`
-- `Submission/Hypergraph/RegularizedCells.lean`
 - `Submission/Hypergraph/Simplex.lean`
 - `Submission/Hypergraph/SourceFullBundleRemovalAssembly.lean`
 - `Submission/Hypergraph/SourceFullCoarseTargetRegularity.lean`
 - `Submission/Hypergraph/SourceFullRankwiseBundleCounting.lean`
 - `Submission/Hypergraph/StrongOrderedComplexRegularity.lean`
 - `Submission/Hypergraph/StructuredCleaning.lean`
-- `Submission/Hypergraph/SuffixConfigurationCounting.lean`
 - `Submission/Sieve/CFZCanonicalCarryEulerBridge.lean`
 - `Submission/Sieve/CFZCanonicalDivisorRankinMassPolylog.lean`
 - `Submission/Sieve/CFZCanonicalDivisorRankinTruncation.lean`

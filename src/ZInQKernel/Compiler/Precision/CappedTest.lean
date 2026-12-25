@@ -1,5 +1,5 @@
 import ZInQKernel.Compiler.Precision.HeightConstant
-import ZInQKernel.Compiler.Precision.Saturation
+import ZInQ.PrecisionAlgorithms
 
 /-!
 # The capped precision test

@@ -1,5 +1,5 @@
 import ZInQBridge.Counting
-import ZInQKernel.Contrib.OneProof.PoleCompletenessFromRCGenuine
+import ZInQKernel.Contrib.OneProof.PoleS12.Construction
 import ZInQKernel.Contrib.PoleRC.DescentM
 import ZInQKernel.Contrib.PoleRC.MordellWeilM
 

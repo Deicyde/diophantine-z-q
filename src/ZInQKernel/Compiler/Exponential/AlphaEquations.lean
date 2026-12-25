@@ -1,6 +1,4 @@
 import ZInQKernel.Compiler.Exponential.AlphaGrowth
-import ZInQKernel.Compiler.Exponential.AlphaPell
-import ZInQKernel.Compiler.Exponential.AlphaParameterCongruence
 import ZInQ.AlphaUnordered
 import ZInQ.AlphaIndexCompanion
 import ZInQ.AlphaSquareBridgeDraft

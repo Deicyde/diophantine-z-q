@@ -6,9 +6,8 @@ import ZInQKernel.Syntax.Constants.Fixed
 Blueprint: `syntax/constants/fixed-constants.md`.
 
 Positivity, divisibility and order relations between the named constants, and their
-identification with the catalogue of the hypothesis file and with upstream's
-`ExplicitCutoffBounds`. Everything is proved from the defining equations `Ps_eq`, `W_eq`, …;
-no constant is unfolded or evaluated (see the note in `Fixed.lean`).
+identification with the catalogue of the hypothesis file. Everything is proved from the defining
+equations `Ps_eq`, `W_eq`, …; no constant is unfolded or evaluated (see the note in `Fixed.lean`).
 -/
 
 namespace ZInQ.Syntax
@@ -120,19 +119,6 @@ theorem G0_pos : 0 < G0 := by rw [G0_eq]; norm_num
 
 theorem E0_pos : 0 < E0 := by
   rw [E0_eq]; exact Nat.mul_pos (by norm_num) (pow_pos (Nat.mul_pos D_pos G0_pos) _)
-
-/-- `F` is upstream's `ExplicitCutoffBounds.factorialBase`. -/
-theorem F_eq_factorialBase : F = ExplicitCutoffBounds.factorialBase := by
-  rw [F_eq]; rfl
-
-/-- `D` is upstream's `ExplicitCutoffBounds.d`. -/
-theorem D_eq_explicitCutoffBounds_d : D = ExplicitCutoffBounds.d := by
-  rw [D_eq, F_eq_factorialBase]
-  let f := ExplicitCutoffBounds.factorialBase
-  exact (show ExplicitCutoffBounds.d = f * 3 ^ (256 * f ^ 4) from rfl).symm
-
-/-- `G₀` is upstream's `ExplicitCutoffBounds.g0`. -/
-theorem G0_eq_g0 : G0 = ExplicitCutoffBounds.g0 := by rw [G0_eq]; rfl
 
 /-! ### `R`, `Q` -/
 
