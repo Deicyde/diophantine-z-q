@@ -1,4 +1,29 @@
-import ZInQKernel.Model.Heights
+import ZInQKernel.Model.Heights.XHeight
+import ZInQKernel.Model.Heights.Comparisons
+import ZInQKernel.Model.Heights.Translates
+import ZInQKernel.Model.Heights.DuplicationForms
+import ZInQKernel.Model.Heights.Formula
+import ZInQKernel.Model.Heights.CommonDivisor
+import ZInQKernel.Model.Heights.DuplicationBounds
+import ZInQKernel.Model.Heights.Canonical
+import ZInQKernel.Model.Heights.SmallPoints
+import ZInQKernel.Model.Field.Basic
+import ZInQKernel.Model.Field.ShortWeierstrass
+import ZInQKernel.Model.Field.Curve
+import ZInQKernel.Model.Field.Codes
+import ZInQKernel.Model.Field.CurveC
+import ZInQKernel.Model.Field.Residues
+import ZInQKernel.Model.Field.Euclidean
+import ZInQKernel.Model.Field.Valuation
+import ZInQKernel.Model.Field.Units
+import ZInQKernel.Model.Field.SpecialPrimes
+import ZInQKernel.Model.Field.Dyadic
+import ZInQKernel.Model.Field.Factorization
+import ZInQKernel.Model.Heights.SearchCheck
+import ZInQKernel.Model.Heights.SearchKernel
+import ZInQKernel.Model.Heights.SearchSound
+import ZInQKernel.Model.Heights.Search
+import ZInQKernel.Model.Heights.SearchBox
 import ZInQKernel.Multiplication.Soundness.HeightConstants
 
 /-!

@@ -1,5 +1,5 @@
 import ZInQKernel.Density.PropD
-import ZInQKernel.DensitySieve
+import ZInQKernel.Density.GaussSieve
 
 /-!
 # Proposition D, unconditionally (pd-paper §6.1 file 9)

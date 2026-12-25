@@ -1,5 +1,7 @@
 import ZInQKernel.Assembly.Close.Relation
-import ZInQKernel.Assembly.Real
+import ZInQKernel.Assembly.Real.Subtraction
+import ZInQKernel.Assembly.Real.Accumulation
+import ZInQKernel.Assembly.Real.Derivative
 
 /-!
 # Completeness of Close for every fixed shift

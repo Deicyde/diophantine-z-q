@@ -1,6 +1,26 @@
-import ZInQKernel.Syntax.Templates
-import ZInQKernel.Model.DivisionPolynomials
-import ZInQKernel.Model.Generator
+import ZInQKernel.Syntax.Templates.Scope
+import ZInQKernel.Syntax.Templates.Member
+import ZInQKernel.Syntax.Templates.Core
+import ZInQKernel.Syntax.Templates.Certificate
+import ZInQKernel.Syntax.Templates.Multiply
+import ZInQKernel.Syntax.Templates.Value
+import ZInQKernel.Syntax.Templates.Library
+import ZInQKernel.Model.DivisionPolynomials.Defs
+import ZInQKernel.Model.DivisionPolynomials.Classical
+import ZInQKernel.Model.DivisionPolynomials.Geometry
+import ZInQKernel.Model.DivisionPolynomials.Algebra
+import ZInQKernel.Model.DivisionPolynomials.NonTorsion
+import ZInQKernel.Model.DivisionPolynomials.Jacobian
+import ZInQKernel.Model.DivisionPolynomials.Generic
+import ZInQKernel.Model.DivisionPolynomials.Multiples
+import ZInQKernel.Model.DivisionPolynomials.MulByN
+import ZInQKernel.Model.DivisionPolynomials.FixedPointCodes
+import ZInQKernel.Model.DivisionPolynomials.Components
+import ZInQKernel.Model.Generator.InfiniteOrder
+import ZInQKernel.Model.Generator.Certificate
+import ZInQKernel.Model.Generator.GroupLaw
+import ZInQKernel.Model.Generator.Membership
+import ZInQKernel.Model.Generator.RawAddition
 
 /-!
 # Semantics of the fixed-scalar templates

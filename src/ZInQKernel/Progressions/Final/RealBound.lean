@@ -3,8 +3,16 @@ Plan steps 3.4–3.5 (effective Dirichlet): for a real character `χ ≠ 1` modu
 `‖L(1, χ)‖ ≥ log((1 + √5)/2) / (18 q √q) ≥ 1 / (40 q √q)`.
 -/
 import ZInQKernel.Progressions.Final.RealLimit
-import ZInQKernel.Progressions.QuadField
-import ZInQKernel.Progressions.RealChar
+import ZInQKernel.Progressions.QuadField.Basic
+import ZInQKernel.Progressions.QuadField.Signature
+import ZInQKernel.Progressions.QuadField.Torsion
+import ZInQKernel.Progressions.QuadField.Discriminant
+import ZInQKernel.Progressions.QuadField.Regulator
+import ZInQKernel.Progressions.QuadField.Residue
+import ZInQKernel.Progressions.RealChar.Hensel
+import ZInQKernel.Progressions.RealChar.Local
+import ZInQKernel.Progressions.RealChar.CRT
+import ZInQKernel.Progressions.RealChar.Classification
 
 namespace ZInQ.Progressions
 

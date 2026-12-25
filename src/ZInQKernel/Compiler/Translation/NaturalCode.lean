@@ -1,7 +1,11 @@
 import ZInQKernel.Compiler.Translation.FourSquares
 import ZInQKernel.Compiler.Translation.Points
 import ZInQKernel.Syntax.Templates.Multiply
-import ZInQKernel.Model.Generator
+import ZInQKernel.Model.Generator.InfiniteOrder
+import ZInQKernel.Model.Generator.Certificate
+import ZInQKernel.Model.Generator.GroupLaw
+import ZInQKernel.Model.Generator.Membership
+import ZInQKernel.Model.Generator.RawAddition
 
 /-!
 # The natural-code predicate

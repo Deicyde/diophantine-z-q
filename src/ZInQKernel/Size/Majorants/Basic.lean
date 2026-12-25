@@ -1,4 +1,12 @@
-import ZInQKernel.Syntax.Language
+import ZInQKernel.Syntax.Language.Basic
+import ZInQKernel.Syntax.Language.Formula
+import ZInQKernel.Syntax.Language.Lifting
+import ZInQKernel.Syntax.Language.PointRef
+import ZInQKernel.Syntax.Language.Nodes
+import ZInQKernel.Syntax.Language.Gadgets
+import ZInQKernel.Syntax.Language.Build
+import ZInQKernel.Syntax.Language.Pairs
+import ZInQKernel.Syntax.Language.Size
 import ZInQKernel.Size.Norms.Substitution
 
 /-!

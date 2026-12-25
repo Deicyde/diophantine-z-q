@@ -88,6 +88,9 @@ The second removed 35 further unused first-party modules across five groups: `ZI
 the `MainGreenTao`/`Main`/`NodeCheck.{Consts,Reduced}` chain (7 modules), the unused `Assembly/Top` and
 `Multiplication/Top` assembly path (12 modules), the fixed-cutoff tower bounds under `Size/Constants` and
 `Size/Majorants/Towers` (6 modules), and 9 unreferenced leaf modules.
+The third inlined 23 first-party pure-import barrel modules under `ZInQKernel/` into their importers and
+deleted the barrels. 767 modules remain in `src/` (666 deleted and 1 added relative to the 1,432 modules
+of the fork before the prune).
 
 Comments in the modules are kept as they were checked, so some name paths and records of the fork. The header
 of `ZInQKernel/Target.lean` names `lean/Frozen/BoundedIntegerPolynomial.lean`, now

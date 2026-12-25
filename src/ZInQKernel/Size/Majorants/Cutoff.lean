@@ -1,6 +1,14 @@
 import ZInQKernel.Size.Majorants.RecipeHeights
 import ZInQKernel.Size.Constants.FormalMultiple
-import ZInQKernel.Size.Norms
+import ZInQKernel.Size.Norms.Defs
+import ZInQKernel.Size.Norms.Estimates
+import ZInQKernel.Size.Norms.Substitution
+import ZInQKernel.Size.Norms.Pair
+import ZInQKernel.Size.Norms.Quadratic
+import ZInQKernel.Size.Norms.DivisionPolynomials
+import ZInQKernel.Size.Norms.Coordinates
+import ZInQKernel.Size.Norms.Guard
+import ZInQKernel.Size.Norms.Constructors
 
 /-!
 # Helper bounds for admissible cutoffs

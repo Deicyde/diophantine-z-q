@@ -1,5 +1,31 @@
-import ZInQKernel.Multiplication.Local
-import ZInQKernel.Multiplication.Certificate
+import ZInQKernel.Multiplication.Local.FormalGroup
+import ZInQKernel.Multiplication.Local.Valuations
+import ZInQKernel.Multiplication.Local.Dyadic
+import ZInQKernel.Multiplication.Local.LogCoefficients
+import ZInQKernel.Multiplication.Local.PrimesAbove
+import ZInQKernel.Multiplication.Local.TruncationUnit
+import ZInQKernel.Multiplication.Local.Nonvanishing
+import ZInQKernel.Multiplication.Local.FormalLog
+import ZInQKernel.Multiplication.Local.InvDiffSeries
+import ZInQKernel.Multiplication.Local.TruncationError
+import ZInQKernel.Multiplication.Local.FormalGroupLaw
+import ZInQKernel.Multiplication.Local.PointMap
+import ZInQKernel.Multiplication.Local.FormalLogarithm
+import ZInQKernel.Multiplication.Local.Ratio
+import ZInQKernel.Multiplication.Certificate.Parity
+import ZInQKernel.Multiplication.Certificate.Constants
+import ZInQKernel.Multiplication.Certificate.ClearingArithmetic
+import ZInQKernel.Multiplication.Certificate.Tests
+import ZInQKernel.Multiplication.Certificate.SlopePredicate
+import ZInQKernel.Multiplication.Certificate.ConstantsProperties
+import ZInQKernel.Multiplication.Certificate.LocalTemplates
+import ZInQKernel.Multiplication.Certificate.Guard
+import ZInQKernel.Multiplication.Certificate.LiftLemmas
+import ZInQKernel.Multiplication.Certificate.TestGroup
+import ZInQKernel.Multiplication.Certificate.Slope
+import ZInQKernel.Multiplication.Certificate.HeightCertificate
+import ZInQKernel.Multiplication.Certificate.Multiply
+import ZInQKernel.Multiplication.Certificate.Spec
 import ZInQKernel.Multiplication.Soundness.CommonGroup
 
 /-!

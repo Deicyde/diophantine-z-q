@@ -3,7 +3,10 @@ Plan steps 3.4–3.5 (effective Dirichlet): the residue identity
 `res_K = L(1, χ) · ∏_{p ∣ 2q} (1 - χ(p)/p) (1 - ε_p/p)⁻¹`, obtained from the zeta factorization
 by multiplying by `s - 1` and letting `s → 1⁺`.
 -/
-import ZInQKernel.Progressions.IdealCount
+import ZInQKernel.Progressions.IdealCount.Basic
+import ZInQKernel.Progressions.IdealCount.PrimePower
+import ZInQKernel.Progressions.IdealCount.Splitting
+import ZInQKernel.Progressions.IdealCount.ZetaFactor
 import Mathlib
 
 namespace ZInQ.Progressions

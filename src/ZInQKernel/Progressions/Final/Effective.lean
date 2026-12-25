@@ -4,8 +4,19 @@ characters `χ ≠ 1`, and twenty-two primes `p ≡ a (mod q)` with `q² < p < 2
 `q ≥ 2^16`.
 -/
 import ZInQKernel.Progressions.Final.RealBound
-import ZInQKernel.Progressions.LSeries
-import ZInQKernel.Progressions.Mertens
+import ZInQKernel.Progressions.LSeries.CharSum
+import ZInQKernel.Progressions.LSeries.Tail
+import ZInQKernel.Progressions.LSeries.Bounds
+import ZInQKernel.Progressions.LSeries.PartialSum
+import ZInQKernel.Progressions.LSeries.ComplexChar
+import ZInQKernel.Progressions.Mertens.First
+import ZInQKernel.Progressions.Mertens.Defs
+import ZInQKernel.Progressions.Mertens.Orthogonality
+import ZInQKernel.Progressions.Mertens.Twisted
+import ZInQKernel.Progressions.Mertens.PrimePowers
+import ZInQKernel.Progressions.Mertens.Principal
+import ZInQKernel.Progressions.Mertens.Count
+import ZInQKernel.Progressions.Mertens.Unconditional
 
 namespace ZInQ.Progressions
 
