@@ -7,35 +7,42 @@ Theorems             ZInQ.DegreeBound.headline_bounded : ZInQ.Bounds.target
                      ZInQ.Hilbert10.rationals_undecidable :
                        ¬ ComputablePred ZInQ.Hilbert10.RatCodeSolvable
                        (reference statement comparator/Hilbert10/Challenge.lean)
-Sources              the 1,373 modules of Deicyde/diophantine-z-q at
-                     abbf6066d340594257f5ceca0844a57f58a83610, byte for byte,
-                     plus src/ZInQKernel/Contrib/H10Reduction.lean, src/Corollaries/
-                     and the 55 modules of src/ZInQKernel/Contrib/Hilbert10/, ported
-                     from cameronfreer/hilbert10 at
-                     53313aa90c6b75c43eb3b16b64ad32fce33042cf
+Sources              767 modules in src/ (the 1,432 modules of
+                     Deicyde/diophantine-z-q at 05296575e5206b85b03853a476102fcb81ab6510
+                     after pruning 666 unused modules and adding
+                     src/ZInQKernel/Contrib/OneProof/PoleS12/Construction.lean),
+                     plus the 5 comparator modules
 OpenAI math          25d68c071b4859f800ddbe07a3d51f37830104d2
 Mathlib              d13f23b723b8a846827a245b89c10fc7d3f11612
 Checker              con-leche from Lean 4.37.0, verified mode
                      (sha256 4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06)
 
-The 1,437 project modules were built in a fresh clone with prebuilt
-openai/math and Mathlib dependencies (LEAN_NUM_THREADS=48), in two runs of
-`lake build`: the first was stopped early, the second completed with no error
-and no `sorry`. ./scripts/lean/verify.sh (JOBS=16, PARALLEL=1, NEGATIVE=1) then
-ran `lake build` again, which compiled nothing, and the checks below.
+The 772 project modules (767 in src/ and 5 in comparator/) and their
+openai/math dependencies were built on a Linux Colab High-RAM runtime (12
+threads, 53 GiB RAM) from a fresh clone with the Mathlib build cache. Because
+the container enforces vm.max_map_count = 65530, the final deep OAI-dependent
+modules and verify.sh ran with rhshim.so preloaded via LD_PRELOAD (from
+aapolipponen/rh-lean-check-lumi/rhshim.c, RH_MIN_MAP=65536, RH_MAP_LIMIT=58000)
+so small .olean files are read via Lean's own fallback rather than mapped;
+`lake build` completed with no error and no `sorry` (24,813 jobs).
+./scripts/lean/verify.sh (JOBS=12, PARALLEL=0, NEGATIVE=1) then ran `lake build`
+again, which compiled nothing, and the checks below.
 
 The solution-only check ran on Hilbert10.Solution, which imports solution,
-with all four theorems. The first comparison is the one of the earlier runs:
-the three definition-only challenges against solution. The second compares
-the reference statement, compiled as the module Challenge with only the
-dependencies on its path, against Hilbert10.Solution. Its only message on
-compilation was the warning for the proof it leaves open.
+with all four theorems. The first comparison checks the three definition-only
+challenges against solution. The second compares the reference statement,
+compiled as the module Challenge with only the dependencies on its path,
+against Hilbert10.Solution. Its only message on compilation was the warning
+for the proof it leaves open.
 
-scripts/lean/graph.sha256 was recorded from an extraction of the same proof,
-and the extraction in this run matched it. The tables of declarations and
-dependency edges of the bounded theorem are byte for byte those recorded
-before the fourth theorem was added (500,640 declarations); imports.txt and
-modules.tsv list the larger import set, 57 modules more. The export comparison
+scripts/lean/graph.sha256 was recorded from an extraction of this build, and
+the extraction in the verification run matched it. The dependency edge table
+(dependencies.tsv) is byte for byte the same as before the prune (500,640
+reachable constants, 22,489,892 edges, 18,248 project constants).
+declarations.tsv changed because PoleS12.dimThreeCount and
+PoleS12.simultaneousConstruction moved to PoleS12/Construction; imports.txt
+and modules.tsv reflect the reduced closure (772 project modules instead of
+1,437; 27,134 environment modules instead of 28,848). The export comparison
 has not been run.
 
 The negative checks supplied, under each of the first three names, a theorem
@@ -46,15 +53,18 @@ turned down all six.
 
 Selected output (UTC)
 ---------------------
-Build completed successfully (26527 jobs).
+Building 2026-12-25T02:10:26Z
+Build completed successfully (24813 jobs).
+Built 2026-12-25T06:05:09Z
 'ZInQ.DegreeBound.headline_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Mazur.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.rationals_of_integers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.intCodeSolvable_manyOneEquiv_intSolvable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.integers_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZInQ.Hilbert10.rationals_undecidable' depends on axioms: [propext, Classical.choice, Quot.sound]
-Verifying 2026-12-22T01:18:57Z
-All 1,432 src/ modules and the 5 comparator modules are in the import closure of Hilbert10.Solution; the reference statement is outside it.
+Verifying 2026-12-25T06:59:33Z
+All 767 src/ modules and the 5 comparator modules are in the import closure of Hilbert10.Solution; the reference statement is outside it.
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Checked the challenge statements, all three zero-limit cases and two sample equations.
 comparator/Hilbert10/Challenge.lean:55:8: warning: declaration uses `sorry`
 Checked the reference statement of ZInQ.Hilbert10.rationals_undecidable.
@@ -76,10 +86,10 @@ con-leche: theorem ZInQ.Hilbert10.rationals_undecidable justified by the solutio
 Theorem: ZInQ.DegreeBound.headline_bounded
 Reachable constants: 500,640
 Distinct direct dependency edges: 22,489,892
-Modules in the solution environment: 28,848
-Modules containing reachable constants: 19,557
-Project modules in the import closure: 1,437
-Project modules containing reachable constants: 666
+Modules in the solution environment: 27,134
+Modules containing reachable constants: 19,556
+Project modules in the import closure: 772
+Project modules containing reachable constants: 665
 Reachable constants from project sources: 18,248
 Axioms: Classical.choice, Quot.sound, propext
 axiom: 3
@@ -92,11 +102,10 @@ recursor: 1,464
 theorem: 386,728
 Every ID is reachable. The challenge, size estimates and root-number proof are present.
 No forbidden dependency, including sorryAx or the Cassels–Tate assumptions, occurs.
-con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_bounded, fold position 2926] (--verified)
-con-leche: invalid: axiom ZInQ.Mazur.conjecture_false is not justified by the solution: the solution's ZInQ.Mazur.conjecture_false has another type [at axiom ZInQ.Mazur.conjecture_false, fold position 9683] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_of_integers is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_of_integers has another type [at axiom ZInQ.Hilbert10.rationals_of_integers, fold position 6533] (--verified)
-con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Hilbert10.rationals_undecidable [at theorem ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_undecidable has another type [at axiom ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: its type reads ZInQ.Hilbert10.RatCodeSolvable, which the solution does not declare alike [at axiom ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (--verified)
-Verified 2026-12-22T01:28:53Z
-082bc8d279e2c3486841df653a14b059336cbc15e79268ee9a5ebda6ebbc1df4  scripts/lean/inputs.sha256
+con-leche: invalid: axiom ZInQ.DegreeBound.headline_bounded is not justified by the solution: the solution's ZInQ.DegreeBound.headline_bounded has another type [at axiom ZInQ.DegreeBound.headline_boun
+con-leche: invalid: axiom ZInQ.Mazur.conjecture_false is not justified by the solution: the solution's ZInQ.Mazur.conjecture_false has another type [at axiom ZInQ.Mazur.conjecture_false, fold position
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_of_integers is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_of_integers has another type [at axiom ZInQ.Hilbert10.rationals
+con-leche: the solution Admitted: not implemented yet: use of the sorryAx axiom in value of ZInQ.Hilbert10.rationals_undecidable [at theorem ZInQ.Hilbert10.rationals_undecidable, fold position 6393] (
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: the solution's ZInQ.Hilbert10.rationals_undecidable has another type [at axiom ZInQ.Hilbert10.rationals
+con-leche: invalid: axiom ZInQ.Hilbert10.rationals_undecidable is not justified by the solution: its type reads ZInQ.Hilbert10.RatCodeSolvable, which the solution does not declare alike [at axiom ZInQ
+31e8c2ce0a62fc8f32d8a461e5b9dbceb43f993946ecb26fb4384e33ab4c2c67  scripts/lean/inputs.sha256
